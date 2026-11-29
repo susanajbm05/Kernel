@@ -1,0 +1,74 @@
+ninja: Entering directory `/sources/p11-kit-0.26.5/build'
+ninja: no work to do.
+ 1/67 p11-kit:test-tests               OK              0.06s
+ 2/67 p11-kit:test-compat              OK              0.06s
+ 3/67 p11-kit:test-hash                OK              0.06s
+ 4/67 p11-kit:test-array               OK              0.05s
+ 5/67 p11-kit:test-hex                 OK              0.07s
+ 6/67 p11-kit:test-dict                OK              0.12s
+ 7/67 p11-kit:test-constants           OK              0.05s
+ 8/67 p11-kit:test-attrs               OK              0.05s
+ 9/67 p11-kit:test-buffer              OK              0.05s
+10/67 p11-kit:test-url                 OK              0.05s
+11/67 p11-kit:test-path                OK              0.05s
+12/67 p11-kit:test-lexer               OK              0.06s
+13/67 p11-kit:test-message             OK              0.05s
+14/67 p11-kit:test-argv                OK              0.05s
+15/67 p11-kit:test-runtime             OK              0.05s
+16/67 p11-kit:test-asn1                OK              0.07s
+17/67 p11-kit:test-oid                 OK              0.07s
+18/67 p11-kit:test-progname            OK              0.07s
+19/67 p11-kit:test-util                OK              0.06s
+20/67 p11-kit:test-conf                OK              0.05s
+21/67 p11-kit:test-uri                 OK              0.05s
+22/67 p11-kit:test-pin                 OK              0.06s
+23/67 p11-kit:test-modules             OK              0.05s
+24/67 p11-kit:test-proxy               OK              0.09s
+25/67 p11-kit:test-proxy3              OK              0.08s
+26/67 p11-kit:test-init                OK              0.34s
+27/67 p11-kit:test-iter                OK              0.10s
+28/67 p11-kit:test-rpc-message         OK              0.03s
+29/67 p11-kit:test-deprecated          OK              0.36s
+30/67 p11-kit:test-virtual             OK              0.04s
+31/67 p11-kit:test-managed             OK              0.05s
+32/67 p11-kit:test-log                 OK              0.04s
+33/67 p11-kit:test-log3                OK              0.04s
+34/67 p11-kit:test-filter              OK              0.02s
+35/67 p11-kit:test-rpc                 OK              0.25s
+36/67 p11-kit:test-version             OK              0.01s
+37/67 p11-kit:test-server              OK              0.15s
+38/67 p11-kit:test-objects.sh          OK              0.44s
+39/67 p11-kit:test-lists.sh            OK              0.05s
+40/67 p11-kit:test-messages.sh         OK              0.05s
+41/67 p11-kit:test-server.sh           OK              0.05s
+42/67 p11-kit:test-list-mechanisms.sh  OK              0.12s
+43/67 p11-kit:test-list-tokens.sh      OK              0.15s
+44/67 p11-kit:test-generate-keypair.sh OK              0.20s
+45/67 p11-kit:test-export-public.sh    OK              0.15s
+46/67 p11-kit:test-import-public.sh    OK              0.15s
+47/67 p11-kit:test-profiles.sh         OK              0.74s
+48/67 p11-kit:test-digest              OK              0.01s
+49/67 p11-kit:test-base64              OK              0.01s
+50/67 p11-kit:test-pem                 OK              0.01s
+51/67 p11-kit:test-utf8                OK              0.01s
+52/67 p11-kit:test-x509                OK              0.02s
+53/67 p11-kit:test-persist             OK              0.01s
+54/67 p11-kit:test-index               OK              0.01s
+55/67 p11-kit:test-parser              OK              0.01s
+56/67 p11-kit:test-builder             OK              0.02s
+57/67 p11-kit:test-transport           OK              5.95s
+58/67 p11-kit:test-module              OK              0.09s
+59/67 p11-kit:test-save                OK              0.02s
+60/67 p11-kit:test-enumerate           OK              0.03s
+61/67 p11-kit:test-cer                 OK              0.03s
+62/67 p11-kit:test-bundle              OK              0.03s
+63/67 p11-kit:test-openssl             OK              0.03s
+64/67 p11-kit:test-edk2                OK              0.03s
+65/67 p11-kit:test-jks                 OK              0.03s
+66/67 p11-kit:test-token               OK              4.45s
+67/67 p11-kit:test-transport3          OK              6.99s
+
+Ok:                67  
+Fail:              0   
+
+Full log written to /sources/p11-kit-0.26.5/build/meson-logs/testlog.txt

@@ -1,0 +1,7 @@
+./scripts/locale_install.sh /usr/share/locale/%L/%N bc 
+locale: Cannot set LC_CTYPE to default locale: No such file or directory
+locale: Cannot set LC_MESSAGES to default locale: No such file or directory
+locale: Cannot set LC_COLLATE to default locale: No such file or directory
+./scripts/safe-install.sh -Dm644 manuals/bc.1 /usr/share/man/man1/bc.1
+./scripts/safe-install.sh -Dm644 manuals/dc.1 /usr/share/man/man1/dc.1
+./scripts/exec-install.sh /usr/bin "" "/sources/bc-7.0.3/bin"

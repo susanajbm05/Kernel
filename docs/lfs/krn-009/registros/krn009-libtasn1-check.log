@@ -1,0 +1,1492 @@
+  GEN      public-submodule-commit
+make  check-recursive
+make[1]: Entering directory '/sources/libtasn1-4.21.0'
+Making check in lib
+make[2]: Entering directory '/sources/libtasn1-4.21.0/lib'
+Making check in gl
+make[3]: Entering directory '/sources/libtasn1-4.21.0/lib/gl'
+make  check-recursive
+make[4]: Entering directory '/sources/libtasn1-4.21.0/lib/gl'
+make[5]: Entering directory '/sources/libtasn1-4.21.0/lib/gl'
+make[5]: Nothing to be done for 'check-am'.
+make[5]: Leaving directory '/sources/libtasn1-4.21.0/lib/gl'
+make[4]: Leaving directory '/sources/libtasn1-4.21.0/lib/gl'
+make[3]: Leaving directory '/sources/libtasn1-4.21.0/lib/gl'
+make[3]: Entering directory '/sources/libtasn1-4.21.0/lib'
+make[3]: Nothing to be done for 'check-am'.
+make[3]: Leaving directory '/sources/libtasn1-4.21.0/lib'
+make[2]: Leaving directory '/sources/libtasn1-4.21.0/lib'
+Making check in src
+make[2]: Entering directory '/sources/libtasn1-4.21.0/src'
+Making check in gl
+make[3]: Entering directory '/sources/libtasn1-4.21.0/src/gl'
+make  check-recursive
+make[4]: Entering directory '/sources/libtasn1-4.21.0/src/gl'
+make[5]: Entering directory '/sources/libtasn1-4.21.0/src/gl'
+make[5]: Nothing to be done for 'check-am'.
+make[5]: Leaving directory '/sources/libtasn1-4.21.0/src/gl'
+make[4]: Leaving directory '/sources/libtasn1-4.21.0/src/gl'
+make[3]: Leaving directory '/sources/libtasn1-4.21.0/src/gl'
+make[3]: Entering directory '/sources/libtasn1-4.21.0/src'
+make[3]: Nothing to be done for 'check-am'.
+make[3]: Leaving directory '/sources/libtasn1-4.21.0/src'
+make[2]: Leaving directory '/sources/libtasn1-4.21.0/src'
+Making check in doc
+make[2]: Entering directory '/sources/libtasn1-4.21.0/doc'
+make[3]: Entering directory '/sources/libtasn1-4.21.0/doc'
+make[3]: Nothing to be done for 'check-am'.
+make[3]: Leaving directory '/sources/libtasn1-4.21.0/doc'
+make[2]: Leaving directory '/sources/libtasn1-4.21.0/doc'
+Making check in examples
+make[2]: Entering directory '/sources/libtasn1-4.21.0/examples'
+make  check-am
+make[3]: Entering directory '/sources/libtasn1-4.21.0/examples'
+make[3]: Nothing to be done for 'check-am'.
+make[3]: Leaving directory '/sources/libtasn1-4.21.0/examples'
+make[2]: Leaving directory '/sources/libtasn1-4.21.0/examples'
+Making check in fuzz
+make[2]: Entering directory '/sources/libtasn1-4.21.0/fuzz'
+make  libtasn1_array2tree_fuzzer libtasn1_parser2tree_fuzzer libtasn1_pkix_der_fuzzer libtasn1_gnutls_der_fuzzer asn1_get_length_ber_fuzzer asn1_get_length_der_fuzzer asn1_get_object_id_der_fuzzer asn1_decode_simple_ber_fuzzer asn1_decode_simple_der_fuzzer
+make[3]: Entering directory '/sources/libtasn1-4.21.0/fuzz'
+  CC       libtasn1_array2tree_fuzzer.o
+[01m[Klibtasn1_array2tree_fuzzer.c:32:24:[m[K [01;35m[Kwarning: [m[Kno previous declaration for '[01m[Kpkix_asn1_tab[m[K' [[01;35m[K-Wmissing-variable-declarations[m[K]
+   32 | const asn1_static_node [01;35m[Kpkix_asn1_tab[m[K[] = {
+      |                        [01;35m[K^~~~~~~~~~~~~[m[K
+  CC       main.o
+  CCLD     libtasn1_array2tree_fuzzer
+  CC       libtasn1_parser2tree_fuzzer.o
+  CCLD     libtasn1_parser2tree_fuzzer
+  CC       libtasn1_pkix_der_fuzzer.o
+  CCLD     libtasn1_pkix_der_fuzzer
+  CC       libtasn1_gnutls_der_fuzzer.o
+[01m[Klibtasn1_gnutls_der_fuzzer.c:36:24:[m[K [01;35m[Kwarning: [m[Kno previous declaration for '[01m[Kgnutls_asn1_tab[m[K' [[01;35m[K-Wmissing-variable-declarations[m[K]
+   36 | const asn1_static_node [01;35m[Kgnutls_asn1_tab[m[K[] = {
+      |                        [01;35m[K^~~~~~~~~~~~~~~[m[K
+  CCLD     libtasn1_gnutls_der_fuzzer
+  CC       asn1_get_length_ber_fuzzer.o
+  CCLD     asn1_get_length_ber_fuzzer
+  CC       asn1_get_length_der_fuzzer.o
+  CCLD     asn1_get_length_der_fuzzer
+  CC       asn1_get_object_id_der_fuzzer.o
+  CCLD     asn1_get_object_id_der_fuzzer
+  CC       asn1_decode_simple_ber_fuzzer.o
+  CCLD     asn1_decode_simple_ber_fuzzer
+  CC       asn1_decode_simple_der_fuzzer.o
+  CCLD     asn1_decode_simple_der_fuzzer
+make[3]: Leaving directory '/sources/libtasn1-4.21.0/fuzz'
+make  check-TESTS
+make[3]: Entering directory '/sources/libtasn1-4.21.0/fuzz'
+make[4]: Entering directory '/sources/libtasn1-4.21.0/fuzz'
+PASS: libtasn1_array2tree_fuzzer
+PASS: libtasn1_parser2tree_fuzzer
+PASS: libtasn1_pkix_der_fuzzer
+PASS: libtasn1_gnutls_der_fuzzer
+PASS: asn1_get_length_ber_fuzzer
+PASS: asn1_get_length_der_fuzzer
+PASS: asn1_get_object_id_der_fuzzer
+PASS: asn1_decode_simple_ber_fuzzer
+PASS: asn1_decode_simple_der_fuzzer
+============================================================================
+Testsuite summary for GNU Libtasn1 4.21.0
+============================================================================
+# TOTAL: 9
+# PASS:  9
+# SKIP:  0
+# XFAIL: 0
+# FAIL:  0
+# XPASS: 0
+# ERROR: 0
+============================================================================
+make[4]: Leaving directory '/sources/libtasn1-4.21.0/fuzz'
+make[3]: Leaving directory '/sources/libtasn1-4.21.0/fuzz'
+make[2]: Leaving directory '/sources/libtasn1-4.21.0/fuzz'
+Making check in tests
+make[2]: Entering directory '/sources/libtasn1-4.21.0/tests'
+make  check-am
+make[3]: Entering directory '/sources/libtasn1-4.21.0/tests'
+make  Test_parser Test_tree Test_encoding Test_indefinite Test_errors Test_simple Test_overflow Test_strings Test_choice Test_encdec copynode coding-decoding2 strict-der Test_choice_ocsp ocsp-basic-response octet-string coding-long-oid object-id-decoding spc_pe_image_data setof CVE-2018-1000654 reproducers object-id-encoding version \
+  crlf.sh benchmark.sh threadsafety.sh decoding.sh decoding-invalid-x509.sh decoding-invalid-pkcs7.sh coding.sh parser.sh
+make[4]: Entering directory '/sources/libtasn1-4.21.0/tests'
+  CC       Test_parser.o
+[01m[KTest_parser.c:44:13:[m[K [01;35m[Kwarning: [m[Kno previous declaration for '[01m[KfileCorrectName[m[K' [[01;35m[K-Wmissing-variable-declarations[m[K]
+   44 | const char *[01;35m[KfileCorrectName[m[K;
+      |             [01;35m[K^~~~~~~~~~~~~~~[m[K
+[01m[KTest_parser.c:45:6:[m[K [01;35m[Kwarning: [m[Kno previous declaration for '[01m[KfileErroredName[m[K' [[01;35m[K-Wmissing-variable-declarations[m[K]
+   45 | char [01;35m[KfileErroredName[m[K[] = "Test_parser_ERROR.asn";
+      |      [01;35m[K^~~~~~~~~~~~~~~[m[K
+[01m[KTest_parser.c:49:11:[m[K [01;35m[Kwarning: [m[Kno previous declaration for '[01m[Ktest_array[m[K' [[01;35m[K-Wmissing-variable-declarations[m[K]
+   49 | test_type [01;35m[Ktest_array[m[K[] = {
+      |           [01;35m[K^~~~~~~~~~[m[K
+[01m[KTest_parser.c:[m[K In function '[01m[KreadLine[m[K':
+[01m[KTest_parser.c:130:16:[m[K [01;35m[Kwarning: [m[Kuse of possibly-NULL '[01m[Kfile[m[K' where non-null expected [[01;35m[KCWE-690[m[K] [[01;35m[K-Wanalyzer-possible-null-argument[m[K]
+  130 |   while (((c = [01;35m[Kfgetc (file)[m[K) != EOF) && (c != '\n'))
+      |                [01;35m[K^~~~~~~~~~~~[m[K
+  '[01m[KcreateFile[m[K': events 1-3
+    [01;36m[K│[m[K
+    [01;36m[K│[m[K  142 | [01;36m[KcreateFile[m[K (int lineNumber, const char *line)
+    [01;36m[K│[m[K      | [01;36m[K^~~~~~~~~~[m[K
+    [01;36m[K│[m[K      | [01;36m[K|[m[K
+    [01;36m[K│[m[K      | [01;36m[K(1)[m[K entry to '[01m[KcreateFile[m[K'
+    [01;36m[K│[m[K......
+    [01;36m[K│[m[K  148 |   fileIn = [01;36m[Kfopen (fileCorrectName, "r")[m[K;
+    [01;36m[K│[m[K      |            [01;36m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+    [01;36m[K│[m[K      |            [01;36m[K|[m[K
+    [01;36m[K│[m[K      |            [01;36m[K(2)[m[K this call could return NULL
+    [01;36m[K│[m[K......
+    [01;36m[K│[m[K  151 |   while ([01;36m[KreadLine (fileIn, lineRead)[m[K != EOF)
+    [01;36m[K│[m[K      |          [01;36m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+    [01;36m[K│[m[K      |          [01;36m[K|[m[K
+    [01;36m[K│[m[K      |          [01;36m[K(3)[m[K calling '[01m[KreadLine[m[K' from '[01m[KcreateFile[m[K'
+    [01;36m[K│[m[K
+    [01;36m[K└──> [m[K'[01m[KreadLine[m[K': events 4-5
+           [01;36m[K│[m[K
+           [01;36m[K│[m[K  126 | [01;36m[KreadLine[m[K (FILE *file, char *line)
+           [01;36m[K│[m[K      | [01;36m[K^~~~~~~~[m[K
+           [01;36m[K│[m[K      | [01;36m[K|[m[K
+           [01;36m[K│[m[K      | [01;36m[K(4)[m[K entry to '[01m[KreadLine[m[K'
+           [01;36m[K│[m[K......
+           [01;36m[K│[m[K  130 |   while (((c = [01;36m[Kfgetc (file)[m[K) != EOF) && (c != '\n'))
+           [01;36m[K│[m[K      |                [01;36m[K~~~~~~~~~~~~[m[K
+           [01;36m[K│[m[K      |                [01;36m[K|[m[K
+           [01;36m[K│[m[K      |                [01;36m[K(5)[m[K ⚠️  argument 1 ('[01m[Kfile[m[K') from [01;36m[K(2)[m[K could be NULL where non-null expected
+           [01;36m[K│[m[K
+In file included from [01m[KTest_parser.c:29[m[K:
+[01m[K/usr/include/stdio.h:582:12:[m[K [01;36m[Knote: [m[Kargument 1 of '[01m[Kfgetc[m[K' must be non-null
+  582 | extern int [01;36m[Kfgetc[m[K (FILE *__stream) __nonnull ((1));
+      |            [01;36m[K^~~~~[m[K
+[01m[KTest_parser.c:[m[K In function '[01m[KcreateFile[m[K':
+[01m[KTest_parser.c:155:9:[m[K [01;35m[Kwarning: [m[Kuse of possibly-NULL '[01m[KfileOut[m[K' where non-null expected [[01;35m[KCWE-690[m[K] [[01;35m[K-Wanalyzer-possible-null-argument[m[K]
+  155 |         [01;35m[Kfprintf (fileOut, "%s\n", line)[m[K;
+      |         [01;35m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+  '[01m[KcreateFile[m[K': event 1
+  149 |   fileOut = [01;36m[Kfopen (fileErroredName, "w")[m[K;
+      |             [01;36m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+      |             [01;36m[K|[m[K
+      |             [01;36m[K(1)[m[K this call could return NULL
+  '[01m[KcreateFile[m[K': events 2-6
+  151 |   while (readLine (fileIn, lineRead) [01;36m[K![m[K= EOF)
+      |                                      [01;36m[K^[m[K
+      |                                      [01;36m[K|[m[K
+      |                                      [01;36m[K(2)[m[K following '[01m[Ktrue[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                                        [01;36m[K│[m[K
+      |                                                                        [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K───────────────────────────────────────────────────────────────────────┘[m[K
+  152 |[01;36m[K│[m[K    {
+  153 |[01;36m[K│[m[K      [01;36m[KfileInLineNumber[m[K++;
+      |[01;36m[K│[m[K      [01;36m[K~~~~~~~~~~~~~~~~[m[K                
+      |[01;36m[K│[m[K      [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─────>[m[K[01;36m[K(3)[m[K ...to here
+  154 |       if [01;36m[K([m[KfileInLineNumber == lineNumber)
+      |          [01;36m[K~[m[K                            
+      |          [01;36m[K|[m[K
+      |          [01;36m[K(4)[m[K following '[01m[Ktrue[m[K' branch (when '[01m[KfileInLineNumber == lineNumber[m[K')...[01;36m[K ─>─┐[m[K
+      |                                                                                    [01;36m[K│[m[K
+      |                                                                                    [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K───────────────────────────────────────────────────────────────────────────────────┘[m[K
+  155 |[01;36m[K│[m[K        [01;36m[Kfprintf[m[K[01;36m[K (fileOut, "%s\n", line)[m[K;
+      |[01;36m[K│[m[K        [01;36m[K~~~~~~~[m[K[01;36m[K~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+      |[01;36m[K│[m[K        [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K───────>[m[K[01;36m[K(5)[m[K ...to here
+      |         [01;36m[K(6)[m[K ⚠️  argument 1 ('[01m[KfileOut[m[K') from [01;36m[K(1)[m[K could be NULL where non-null expected
+[01m[K/usr/include/stdio.h:364:12:[m[K [01;36m[Knote: [m[Kargument 1 of '[01m[Kfprintf[m[K' must be non-null
+  364 | extern int [01;36m[Kfprintf[m[K (FILE *__restrict __stream,
+      |            [01;36m[K^~~~~~~[m[K
+[01m[KTest_parser.c:157:9:[m[K [01;35m[Kwarning: [m[Kuse of possibly-NULL '[01m[KfileOut[m[K' where non-null expected [[01;35m[KCWE-690[m[K] [[01;35m[K-Wanalyzer-possible-null-argument[m[K]
+  157 |         [01;35m[Kfprintf (fileOut, "%s\n", lineRead)[m[K;
+      |         [01;35m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+  '[01m[KcreateFile[m[K': event 1
+  149 |   fileOut = [01;36m[Kfopen (fileErroredName, "w")[m[K;
+      |             [01;36m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+      |             [01;36m[K|[m[K
+      |             [01;36m[K(1)[m[K this call could return NULL
+  '[01m[KcreateFile[m[K': events 2-6
+  151 |   while (readLine (fileIn, lineRead) [01;36m[K![m[K= EOF)
+      |                                      [01;36m[K^[m[K
+      |                                      [01;36m[K|[m[K
+      |                                      [01;36m[K(2)[m[K following '[01m[Ktrue[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                                        [01;36m[K│[m[K
+      |                                                                        [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K───────────────────────────────────────────────────────────────────────┘[m[K
+  152 |[01;36m[K│[m[K    {
+  153 |[01;36m[K│[m[K      [01;36m[KfileInLineNumber[m[K++;
+      |[01;36m[K│[m[K      [01;36m[K~~~~~~~~~~~~~~~~[m[K                
+      |[01;36m[K│[m[K      [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─────>[m[K[01;36m[K(3)[m[K ...to here
+  154 |       if [01;36m[K([m[KfileInLineNumber == lineNumber)
+      |          [01;36m[K~[m[K                            
+      |          [01;36m[K|[m[K
+      |          [01;36m[K(4)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[KfileInLineNumber != lineNumber[m[K')...[01;36m[K ─>─┐[m[K
+      |                                                                                     [01;36m[K│[m[K
+......
+      |                                                                                     [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────────────────────────────────────────────┘[m[K
+  157 |[01;36m[K│[m[K        [01;36m[Kfprintf[m[K[01;36m[K (fileOut, "%s\n", lineRead)[m[K;
+      |[01;36m[K│[m[K        [01;36m[K~~~~~~~[m[K[01;36m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+      |[01;36m[K│[m[K        [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K───────>[m[K[01;36m[K(5)[m[K ...to here
+      |         [01;36m[K(6)[m[K ⚠️  argument 1 ('[01m[KfileOut[m[K') from [01;36m[K(1)[m[K could be NULL where non-null expected
+[01m[K/usr/include/stdio.h:364:12:[m[K [01;36m[Knote: [m[Kargument 1 of '[01m[Kfprintf[m[K' must be non-null
+  364 | extern int [01;36m[Kfprintf[m[K (FILE *__restrict __stream,
+      |            [01;36m[K^~~~~~~[m[K
+[01m[KTest_parser.c:160:3:[m[K [01;35m[Kwarning: [m[Kuse of possibly-NULL '[01m[KfileOut[m[K' where non-null expected [[01;35m[KCWE-690[m[K] [[01;35m[K-Wanalyzer-possible-null-argument[m[K]
+  160 |   [01;35m[Kfclose (fileOut)[m[K;
+      |   [01;35m[K^~~~~~~~~~~~~~~~[m[K
+  '[01m[KcreateFile[m[K': event 1
+  149 |   fileOut = [01;36m[Kfopen (fileErroredName, "w")[m[K;
+      |             [01;36m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+      |             [01;36m[K|[m[K
+      |             [01;36m[K(1)[m[K this call could return NULL
+  '[01m[KcreateFile[m[K': events 2-4
+  151 |   while (readLine (fileIn, lineRead) [01;36m[K![m[K= EOF)
+      |                                      [01;36m[K^[m[K
+      |                                      [01;36m[K|[m[K
+      |                                      [01;36m[K(2)[m[K following '[01m[Kfalse[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                                         [01;36m[K│[m[K
+......
+      |                                                                         [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────────────────────────────────┘[m[K
+  160 |[01;36m[K│[m[K  [01;36m[Kfclose[m[K[01;36m[K (fileOut)[m[K;
+      |[01;36m[K│[m[K  [01;36m[K~~~~~~[m[K[01;36m[K~~~~~~~~~~[m[K                    
+      |[01;36m[K│[m[K  [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(3)[m[K ...to here
+      |   [01;36m[K(4)[m[K ⚠️  argument 1 ('[01m[KfileOut[m[K') from [01;36m[K(1)[m[K could be NULL where non-null expected
+[01m[K/usr/include/stdio.h:191:12:[m[K [01;36m[Knote: [m[Kargument 1 of '[01m[Kfclose[m[K' must be non-null
+  191 | extern int [01;36m[Kfclose[m[K (FILE *__stream) __nonnull ((1));
+      |            [01;36m[K^~~~~~[m[K
+  CCLD     Test_parser
+  CC       Test_tree.o
+In file included from [01m[KTest_tree.c:41[m[K:
+[01m[KTest_tree_asn1_tab.c:7:24:[m[K [01;35m[Kwarning: [m[Kno previous declaration for '[01m[KTest_tree_asn1_tab[m[K' [[01;35m[K-Wmissing-variable-declarations[m[K]
+    7 | const asn1_static_node [01;35m[KTest_tree_asn1_tab[m[K[] = {
+      |                        [01;35m[K^~~~~~~~~~~~~~~~~~[m[K
+[01m[KTest_tree.c:79:11:[m[K [01;35m[Kwarning: [m[Kno previous declaration for '[01m[Ktest_array[m[K' [[01;35m[K-Wmissing-variable-declarations[m[K]
+   79 | test_type [01;35m[Ktest_array[m[K[] = {
+      |           [01;35m[K^~~~~~~~~~[m[K
+[01m[KTest_tree.c:[m[K In function '[01m[Kmain[m[K':
+[01m[KTest_tree.c:552:15:[m[K [01;35m[Kwarning: [m[Kuse of uninitialized value '[01m[Kder_len[m[K' [[01;35m[KCWE-457[m[K] [[01;35m[K-Wanalyzer-use-of-uninitialized-value[m[K]
+  552 |               [01;35m[Kasn1_write_value (asn1_element, test->par1, der, der_len)[m[K;
+      |               [01;35m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+  '[01m[Kmain[m[K': events 1-5
+  470 |   int errorCounter = 0, testCounter = 0, [01;36m[Kder_len[m[K;
+      |                                          [01;36m[K^~~~~~~[m[K
+      |                                          [01;36m[K|[m[K
+      |                                          [01;36m[K(1)[m[K region created on stack here
+      |                                          [01;36m[K(2)[m[K capacity: 4 bytes
+......
+  503 |   if [01;36m[K([m[Kresult != ASN1_SUCCESS)
+      |      [01;36m[K~[m[K                                    
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(3)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kresult == 0[m[K')...[01;36m[K ─>─┐[m[K
+      |                                                              [01;36m[K│[m[K
+......
+      |                                                              [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────────────────┘[m[K
+  510 |[01;36m[K│[m[K  [01;36m[Kif[m[K (1)
+      |[01;36m[K│[m[K  [01;36m[K~~[m[K                                      
+      |[01;36m[K│[m[K  [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(4)[m[K ...to here
+......
+  515 |   if [01;36m[K([m[Kout == NULL)
+      |      [01;36m[K~[m[K                                    
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(5)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kout[m[K' is non-NULL)...[01;36m[K ─>─┐[m[K
+      |                                                                  [01;36m[K│[m[K
+  '[01m[Kmain[m[K': event 6
+      |                                                                  [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────────────────────┘[m[K
+  515 |[01;36m[K│[m[K  if [01;36m[K([m[Kout == NULL)
+      |[01;36m[K│[m[K     [01;36m[K^[m[K
+      |[01;36m[K│[m[K     [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K────>[m[K[01;36m[K(6)[m[K ...to here
+  '[01m[Kmain[m[K': events 7-11
+  529 |   while (test->action [01;36m[K![m[K= ACT_NULL)
+      |                       [01;36m[K^[m[K
+      |                       [01;36m[K|[m[K
+      |                       [01;36m[K(7)[m[K following '[01m[Ktrue[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                         [01;36m[K│[m[K
+      |                                                         [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────────────────┘[m[K
+  530 |[01;36m[K│[m[K    {
+  531 |[01;36m[K│[m[K      [01;36m[KtestCounter[m[K++;
+      |[01;36m[K│[m[K      [01;36m[K~~~~~~~~~~~[m[K      
+      |[01;36m[K│[m[K      [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─────>[m[K[01;36m[K(8)[m[K ...to here
+......
+  550 |           if [01;36m[K([m[K(test->par2) && (!strcmp ("DER", test->par2)))
+      |              [01;36m[K~[m[K         
+      |              [01;36m[K|[m[K
+      |              [01;36m[K(9)[m[K following '[01m[Ktrue[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                [01;36m[K│[m[K
+      |                                                [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K───────────────────────────────────────────────┘[m[K
+  551 |[01;36m[K│[m[K            [01;36m[Kresult[m[K =
+      |[01;36m[K│[m[K            [01;36m[K~~~~~~[m[K     
+      |[01;36m[K│[m[K            [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K───────────>[m[K[01;36m[K(10)[m[K ...to here
+  552 |               [01;36m[Kasn1_write_value (asn1_element, test->par1, der, der_len)[m[K;
+      |               [01;36m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+      |               [01;36m[K|[m[K
+      |               [01;36m[K(11)[m[K ⚠️  use of uninitialized value '[01m[Kder_len[m[K' here
+[01m[KTest_tree.c:588:20:[m[K [01;35m[Kwarning: [m[Kuse of uninitialized value '[01m[Kder_len[m[K' [[01;35m[KCWE-457[m[K] [[01;35m[K-Wanalyzer-use-of-uninitialized-value[m[K]
+  588 |           result = [01;35m[Kasn1_der_decoding (&asn1_element, der, der_len,[m[K
+      |                    [01;35m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+  589 | [01;35m[K                                      errorDescription)[m[K;
+      |                                       [01;35m[K~~~~~~~~~~~~~~~~~[m[K
+  '[01m[Kmain[m[K': events 1-5
+  470 |   int errorCounter = 0, testCounter = 0, [01;36m[Kder_len[m[K;
+      |                                          [01;36m[K^~~~~~~[m[K
+      |                                          [01;36m[K|[m[K
+      |                                          [01;36m[K(1)[m[K region created on stack here
+      |                                          [01;36m[K(2)[m[K capacity: 4 bytes
+......
+  503 |   if [01;36m[K([m[Kresult != ASN1_SUCCESS)
+      |      [01;36m[K~[m[K                                    
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(3)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kresult == 0[m[K')...[01;36m[K ─>─┐[m[K
+      |                                                              [01;36m[K│[m[K
+......
+      |                                                              [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────────────────┘[m[K
+  510 |[01;36m[K│[m[K  [01;36m[Kif[m[K (1)
+      |[01;36m[K│[m[K  [01;36m[K~~[m[K                                      
+      |[01;36m[K│[m[K  [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(4)[m[K ...to here
+......
+  515 |   if [01;36m[K([m[Kout == NULL)
+      |      [01;36m[K~[m[K                                    
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(5)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kout[m[K' is non-NULL)...[01;36m[K ─>─┐[m[K
+      |                                                                  [01;36m[K│[m[K
+  '[01m[Kmain[m[K': event 6
+      |                                                                  [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────────────────────┘[m[K
+  515 |[01;36m[K│[m[K  if [01;36m[K([m[Kout == NULL)
+      |[01;36m[K│[m[K     [01;36m[K^[m[K
+      |[01;36m[K│[m[K     [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K────>[m[K[01;36m[K(6)[m[K ...to here
+  '[01m[Kmain[m[K': events 7-9
+  529 |   while (test->action [01;36m[K![m[K= ACT_NULL)
+      |                       [01;36m[K^[m[K
+      |                       [01;36m[K|[m[K
+      |                       [01;36m[K(7)[m[K following '[01m[Ktrue[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                         [01;36m[K│[m[K
+      |                                                         [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────────────────┘[m[K
+  530 |[01;36m[K│[m[K    {
+  531 |[01;36m[K│[m[K      [01;36m[KtestCounter[m[K++;
+      |[01;36m[K│[m[K      [01;36m[K~~~~~~~~~~~[m[K      
+      |[01;36m[K│[m[K      [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─────>[m[K[01;36m[K(8)[m[K ...to here
+......
+  588 |           result = [01;36m[Kasn1_der_decoding (&asn1_element, der, der_len,[m[K
+      |                    [01;36m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+      |                    [01;36m[K|[m[K
+      |                    [01;36m[K(9)[m[K ⚠️  use of uninitialized value '[01m[Kder_len[m[K' here
+  589 | [01;36m[K                                      errorDescription)[m[K;
+      |                                       [01;36m[K~~~~~~~~~~~~~~~~~[m[K
+[01m[KTest_tree.c:593:13:[m[K [01;35m[Kwarning: [m[Kuse of uninitialized value '[01m[Kder_len[m[K' [[01;35m[KCWE-457[m[K] [[01;35m[K-Wanalyzer-use-of-uninitialized-value[m[K]
+  593 |             [01;35m[Kasn1_der_decoding_element (&asn1_element, test->par1, der,[m[K
+      |             [01;35m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+  594 | [01;35m[K                                       der_len, errorDescription)[m[K;
+      |                                        [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+  '[01m[Kmain[m[K': events 1-5
+  470 |   int errorCounter = 0, testCounter = 0, [01;36m[Kder_len[m[K;
+      |                                          [01;36m[K^~~~~~~[m[K
+      |                                          [01;36m[K|[m[K
+      |                                          [01;36m[K(1)[m[K region created on stack here
+      |                                          [01;36m[K(2)[m[K capacity: 4 bytes
+......
+  503 |   if [01;36m[K([m[Kresult != ASN1_SUCCESS)
+      |      [01;36m[K~[m[K                                    
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(3)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kresult == 0[m[K')...[01;36m[K ─>─┐[m[K
+      |                                                              [01;36m[K│[m[K
+......
+      |                                                              [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────────────────┘[m[K
+  510 |[01;36m[K│[m[K  [01;36m[Kif[m[K (1)
+      |[01;36m[K│[m[K  [01;36m[K~~[m[K                                      
+      |[01;36m[K│[m[K  [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(4)[m[K ...to here
+......
+  515 |   if [01;36m[K([m[Kout == NULL)
+      |      [01;36m[K~[m[K                                    
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(5)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kout[m[K' is non-NULL)...[01;36m[K ─>─┐[m[K
+      |                                                                  [01;36m[K│[m[K
+  '[01m[Kmain[m[K': event 6
+      |                                                                  [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────────────────────┘[m[K
+  515 |[01;36m[K│[m[K  if [01;36m[K([m[Kout == NULL)
+      |[01;36m[K│[m[K     [01;36m[K^[m[K
+      |[01;36m[K│[m[K     [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K────>[m[K[01;36m[K(6)[m[K ...to here
+  '[01m[Kmain[m[K': events 7-9
+  529 |   while (test->action [01;36m[K![m[K= ACT_NULL)
+      |                       [01;36m[K^[m[K
+      |                       [01;36m[K|[m[K
+      |                       [01;36m[K(7)[m[K following '[01m[Ktrue[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                         [01;36m[K│[m[K
+      |                                                         [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────────────────┘[m[K
+  530 |[01;36m[K│[m[K    {
+  531 |[01;36m[K│[m[K      [01;36m[KtestCounter[m[K++;
+      |[01;36m[K│[m[K      [01;36m[K~~~~~~~~~~~[m[K      
+      |[01;36m[K│[m[K      [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─────>[m[K[01;36m[K(8)[m[K ...to here
+......
+  593 |             [01;36m[Kasn1_der_decoding_element (&asn1_element, test->par1, der,[m[K
+      |             [01;36m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+      |             [01;36m[K|[m[K
+      |             [01;36m[K(9)[m[K ⚠️  use of uninitialized value '[01m[Kder_len[m[K' here
+  594 | [01;36m[K                                       der_len, errorDescription)[m[K;
+      |                                        [01;36m[K~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[KTest_tree.c:598:13:[m[K [01;35m[Kwarning: [m[Kuse of uninitialized value '[01m[Kder_len[m[K' [[01;35m[KCWE-457[m[K] [[01;35m[K-Wanalyzer-use-of-uninitialized-value[m[K]
+  598 |             [01;35m[Kasn1_der_decoding_startEnd (asn1_element, der, der_len,[m[K
+      |             [01;35m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+  599 | [01;35m[K                                        test->par1, &start, &end)[m[K;
+      |                                         [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+  '[01m[Kmain[m[K': events 1-5
+  470 |   int errorCounter = 0, testCounter = 0, [01;36m[Kder_len[m[K;
+      |                                          [01;36m[K^~~~~~~[m[K
+      |                                          [01;36m[K|[m[K
+      |                                          [01;36m[K(1)[m[K region created on stack here
+      |                                          [01;36m[K(2)[m[K capacity: 4 bytes
+......
+  503 |   if [01;36m[K([m[Kresult != ASN1_SUCCESS)
+      |      [01;36m[K~[m[K                                    
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(3)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kresult == 0[m[K')...[01;36m[K ─>─┐[m[K
+      |                                                              [01;36m[K│[m[K
+......
+      |                                                              [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────────────────┘[m[K
+  510 |[01;36m[K│[m[K  [01;36m[Kif[m[K (1)
+      |[01;36m[K│[m[K  [01;36m[K~~[m[K                                      
+      |[01;36m[K│[m[K  [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(4)[m[K ...to here
+......
+  515 |   if [01;36m[K([m[Kout == NULL)
+      |      [01;36m[K~[m[K                                    
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(5)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kout[m[K' is non-NULL)...[01;36m[K ─>─┐[m[K
+      |                                                                  [01;36m[K│[m[K
+  '[01m[Kmain[m[K': event 6
+      |                                                                  [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────────────────────┘[m[K
+  515 |[01;36m[K│[m[K  if [01;36m[K([m[Kout == NULL)
+      |[01;36m[K│[m[K     [01;36m[K^[m[K
+      |[01;36m[K│[m[K     [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K────>[m[K[01;36m[K(6)[m[K ...to here
+  '[01m[Kmain[m[K': events 7-9
+  529 |   while (test->action [01;36m[K![m[K= ACT_NULL)
+      |                       [01;36m[K^[m[K
+      |                       [01;36m[K|[m[K
+      |                       [01;36m[K(7)[m[K following '[01m[Ktrue[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                         [01;36m[K│[m[K
+      |                                                         [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────────────────┘[m[K
+  530 |[01;36m[K│[m[K    {
+  531 |[01;36m[K│[m[K      [01;36m[KtestCounter[m[K++;
+      |[01;36m[K│[m[K      [01;36m[K~~~~~~~~~~~[m[K      
+      |[01;36m[K│[m[K      [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─────>[m[K[01;36m[K(8)[m[K ...to here
+......
+  598 |             [01;36m[Kasn1_der_decoding_startEnd (asn1_element, der, der_len,[m[K
+      |             [01;36m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+      |             [01;36m[K|[m[K
+      |             [01;36m[K(9)[m[K ⚠️  use of uninitialized value '[01m[Kder_len[m[K' here
+  599 | [01;36m[K                                        test->par1, &start, &end)[m[K;
+      |                                         [01;36m[K~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[KTest_tree.c:624:15:[m[K [01;35m[Kwarning: [m[Kuse of uninitialized value '[01m[Kder_len[m[K' [[01;35m[KCWE-457[m[K] [[01;35m[K-Wanalyzer-use-of-uninitialized-value[m[K]
+  624 |               [01;35m[Kprintf ("DER encoding len:%i\n", der_len)[m[K;
+      |               [01;35m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+  '[01m[Kmain[m[K': events 1-5
+  470 |   int errorCounter = 0, testCounter = 0, [01;36m[Kder_len[m[K;
+      |                                          [01;36m[K^~~~~~~[m[K
+      |                                          [01;36m[K|[m[K
+      |                                          [01;36m[K(1)[m[K region created on stack here
+      |                                          [01;36m[K(2)[m[K capacity: 4 bytes
+......
+  503 |   if [01;36m[K([m[Kresult != ASN1_SUCCESS)
+      |      [01;36m[K~[m[K                                    
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(3)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kresult == 0[m[K')...[01;36m[K ─>─┐[m[K
+      |                                                              [01;36m[K│[m[K
+......
+      |                                                              [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────────────────┘[m[K
+  510 |[01;36m[K│[m[K  [01;36m[Kif[m[K (1)
+      |[01;36m[K│[m[K  [01;36m[K~~[m[K                                      
+      |[01;36m[K│[m[K  [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(4)[m[K ...to here
+......
+  515 |   if [01;36m[K([m[Kout == NULL)
+      |      [01;36m[K~[m[K                                    
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(5)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kout[m[K' is non-NULL)...[01;36m[K ─>─┐[m[K
+      |                                                                  [01;36m[K│[m[K
+  '[01m[Kmain[m[K': event 6
+      |                                                                  [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────────────────────┘[m[K
+  515 |[01;36m[K│[m[K  if [01;36m[K([m[Kout == NULL)
+      |[01;36m[K│[m[K     [01;36m[K^[m[K
+      |[01;36m[K│[m[K     [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K────>[m[K[01;36m[K(6)[m[K ...to here
+  '[01m[Kmain[m[K': events 7-11
+  529 |   while (test->action [01;36m[K![m[K= ACT_NULL)
+      |                       [01;36m[K^[m[K
+      |                       [01;36m[K|[m[K
+      |                       [01;36m[K(7)[m[K following '[01m[Ktrue[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                         [01;36m[K│[m[K
+      |                                                         [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────────────────┘[m[K
+  530 |[01;36m[K│[m[K    {
+  531 |[01;36m[K│[m[K      [01;36m[KtestCounter[m[K++;
+      |[01;36m[K│[m[K      [01;36m[K~~~~~~~~~~~[m[K      
+      |[01;36m[K│[m[K      [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─────>[m[K[01;36m[K(8)[m[K ...to here
+......
+  622 |           if [01;36m[K([m[Kverbose)
+      |              [01;36m[K~[m[K         
+      |              [01;36m[K|[m[K
+      |              [01;36m[K(9)[m[K following '[01m[Ktrue[m[K' branch (when '[01m[Kverbose != 0[m[K')...[01;36m[K ─>─┐[m[K
+      |                                                                      [01;36m[K│[m[K
+      |                                                                      [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────────────────────────┘[m[K
+  623 |[01;36m[K│[m[K            {
+  624 |[01;36m[K│[m[K              [01;36m[Kprintf[m[K[01;36m[K ("DER encoding len:%i\n", der_len)[m[K;
+      |[01;36m[K│[m[K              [01;36m[K~~~~~~[m[K[01;36m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+      |[01;36m[K│[m[K              [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─────────────>[m[K[01;36m[K(10)[m[K ...to here
+      |               [01;36m[K(11)[m[K ⚠️  use of uninitialized value '[01m[Kder_len[m[K' here
+[01m[KTest_tree.c:687:58:[m[K [01;35m[Kwarning: [m[Kuse of uninitialized value '[01m[KvalueLen[m[K' [[01;35m[KCWE-457[m[K] [[01;35m[K-Wanalyzer-use-of-uninitialized-value[m[K]
+  687 |           if ((result != test->errorNumber) || [01;35m[K(valueLen != test->par3)[m[K)
+      |                                                [01;35m[K~~~~~~~~~~^~~~~~~~~~~~~~[m[K
+  '[01m[Kmain[m[K': events 1-5
+  472 |   int [01;36m[KvalueLen[m[K, tag = 0, class = 0;
+      |       [01;36m[K^~~~~~~~[m[K
+      |       [01;36m[K|[m[K
+      |       [01;36m[K(1)[m[K region created on stack here
+      |       [01;36m[K(2)[m[K capacity: 4 bytes
+......
+  503 |   if [01;36m[K([m[Kresult != ASN1_SUCCESS)
+      |      [01;36m[K~[m[K 
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(3)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kresult == 0[m[K')...[01;36m[K ─>─┐[m[K
+      |                                                              [01;36m[K│[m[K
+......
+      |                                                              [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────────────────┘[m[K
+  510 |[01;36m[K│[m[K  [01;36m[Kif[m[K (1)
+      |[01;36m[K│[m[K  [01;36m[K~~[m[K   
+      |[01;36m[K│[m[K  [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(4)[m[K ...to here
+......
+  515 |   if [01;36m[K([m[Kout == NULL)
+      |      [01;36m[K~[m[K 
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(5)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kout[m[K' is non-NULL)...[01;36m[K ─>─┐[m[K
+      |                                                                  [01;36m[K│[m[K
+  '[01m[Kmain[m[K': event 6
+      |                                                                  [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────────────────────┘[m[K
+  515 |[01;36m[K│[m[K  if [01;36m[K([m[Kout == NULL)
+      |[01;36m[K│[m[K     [01;36m[K^[m[K
+      |[01;36m[K│[m[K     [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K────>[m[K[01;36m[K(6)[m[K ...to here
+  '[01m[Kmain[m[K': events 7-11
+  529 |   while (test->action [01;36m[K![m[K= ACT_NULL)
+      |                       [01;36m[K^[m[K
+      |                       [01;36m[K|[m[K
+      |                       [01;36m[K(7)[m[K following '[01m[Ktrue[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                         [01;36m[K│[m[K
+      |                                                         [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────────────────┘[m[K
+  530 |[01;36m[K│[m[K    {
+  531 |[01;36m[K│[m[K      [01;36m[KtestCounter[m[K++;
+      |[01;36m[K│[m[K      [01;36m[K~~~~~~~~~~~[m[K      
+      |[01;36m[K│[m[K      [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─────>[m[K[01;36m[K(8)[m[K ...to here
+......
+  646 |       [01;36m[Kswitch[m[K (test->action)
+      |       [01;36m[K~~~~~~[m[K           
+      |       [01;36m[K|[m[K
+      |       [01;36m[K(9)[m[K following '[01m[Kcase 12:, case 17:[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                       [01;36m[K│[m[K
+......
+      |                                                       [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K──────────────────────────────────────────────────────┘[m[K
+  685 |[01;36m[K│[m[K        [01;36m[Kcase[m[K ACT_NUMBER_OF_ELEMENTS:
+      |[01;36m[K│[m[K        [01;36m[K~~~~[m[K           
+      |[01;36m[K│[m[K        [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K───────>[m[K[01;36m[K(10)[m[K ...to here
+  686 |         case ACT_READ_LENGTH:
+  687 |           if [01;36m[K([m[K(result != test->errorNumber) || (valueLen != test->par3))
+      |              [01;36m[K~[m[K         
+      |              [01;36m[K|[m[K
+      |              [01;36m[K(11)[m[K following '[01m[Kfalse[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                  [01;36m[K│[m[K
+  '[01m[Kmain[m[K': event 12
+      |                                                  [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────┘[m[K
+  687 |[01;36m[K│[m[K          if ((result != test->errorNumber) || (valueLen != [01;36m[Ktest->par3[m[K))
+      |[01;36m[K│[m[K                                                            [01;36m[K~~~~^~~~~~[m[K
+      |[01;36m[K│[m[K                                                                [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K───────────────────────────────────────────────────────────────>[m[K[01;36m[K(12)[m[K ...to here
+  '[01m[Kmain[m[K': event 13
+  687 |           if ((result != test->errorNumber) || [01;36m[K(valueLen != test->par3)[m[K)
+      |                                                [01;36m[K~~~~~~~~~~^~~~~~~~~~~~~~[m[K
+      |                                                          [01;36m[K|[m[K
+      |                                                          [01;36m[K(13)[m[K ⚠️  use of uninitialized value '[01m[KvalueLen[m[K' here
+[01m[KTest_tree.c:694:15:[m[K [01;35m[Kwarning: [m[Kuse of uninitialized value '[01m[KvalueLen[m[K' [[01;35m[KCWE-457[m[K] [[01;35m[K-Wanalyzer-use-of-uninitialized-value[m[K]
+  694 |               [01;35m[Kprintf ("  Error detected: %s - %d\n\n", asn1_strerror (result),[m[K
+      |               [01;35m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+  695 | [01;35m[K                      valueLen)[m[K;
+      |                       [01;35m[K~~~~~~~~~[m[K
+  '[01m[Kmain[m[K': events 1-5
+  472 |   int [01;36m[KvalueLen[m[K, tag = 0, class = 0;
+      |       [01;36m[K^~~~~~~~[m[K
+      |       [01;36m[K|[m[K
+      |       [01;36m[K(1)[m[K region created on stack here
+      |       [01;36m[K(2)[m[K capacity: 4 bytes
+......
+  503 |   if [01;36m[K([m[Kresult != ASN1_SUCCESS)
+      |      [01;36m[K~[m[K 
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(3)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kresult == 0[m[K')...[01;36m[K ─>─┐[m[K
+      |                                                              [01;36m[K│[m[K
+......
+      |                                                              [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────────────────┘[m[K
+  510 |[01;36m[K│[m[K  [01;36m[Kif[m[K (1)
+      |[01;36m[K│[m[K  [01;36m[K~~[m[K   
+      |[01;36m[K│[m[K  [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(4)[m[K ...to here
+......
+  515 |   if [01;36m[K([m[Kout == NULL)
+      |      [01;36m[K~[m[K 
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(5)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kout[m[K' is non-NULL)...[01;36m[K ─>─┐[m[K
+      |                                                                  [01;36m[K│[m[K
+  '[01m[Kmain[m[K': event 6
+      |                                                                  [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────────────────────┘[m[K
+  515 |[01;36m[K│[m[K  if [01;36m[K([m[Kout == NULL)
+      |[01;36m[K│[m[K     [01;36m[K^[m[K
+      |[01;36m[K│[m[K     [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K────>[m[K[01;36m[K(6)[m[K ...to here
+  '[01m[Kmain[m[K': events 7-13
+  529 |   while (test->action [01;36m[K![m[K= ACT_NULL)
+      |                       [01;36m[K^[m[K
+      |                       [01;36m[K|[m[K
+      |                       [01;36m[K(7)[m[K following '[01m[Ktrue[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                         [01;36m[K│[m[K
+      |                                                         [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────────────────┘[m[K
+  530 |[01;36m[K│[m[K    {
+  531 |[01;36m[K│[m[K      [01;36m[KtestCounter[m[K++;
+      |[01;36m[K│[m[K      [01;36m[K~~~~~~~~~~~[m[K      
+      |[01;36m[K│[m[K      [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─────>[m[K[01;36m[K(8)[m[K ...to here
+......
+  646 |       [01;36m[Kswitch[m[K (test->action)
+      |       [01;36m[K~~~~~~[m[K           
+      |       [01;36m[K|[m[K
+      |       [01;36m[K(9)[m[K following '[01m[Kcase 12:, case 17:[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                       [01;36m[K│[m[K
+......
+      |                                                       [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K──────────────────────────────────────────────────────┘[m[K
+  685 |[01;36m[K│[m[K        [01;36m[Kcase[m[K ACT_NUMBER_OF_ELEMENTS:
+      |[01;36m[K│[m[K        [01;36m[K~~~~[m[K           
+      |[01;36m[K│[m[K        [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K───────>[m[K[01;36m[K(10)[m[K ...to here
+  686 |         case ACT_READ_LENGTH:
+  687 |           if [01;36m[K([m[K(result != test->errorNumber) || (valueLen != test->par3))
+      |              [01;36m[K~[m[K         
+      |              [01;36m[K|[m[K
+      |              [01;36m[K(11)[m[K following '[01m[Ktrue[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                 [01;36m[K│[m[K
+      |                                                 [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────────┘[m[K
+  688 |[01;36m[K│[m[K            {
+  689 |[01;36m[K│[m[K              [01;36m[KerrorCounter[m[K++;
+      |[01;36m[K│[m[K              [01;36m[K~~~~~~~~~~~~[m[K
+      |[01;36m[K│[m[K              [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─────────────>[m[K[01;36m[K(12)[m[K ...to here
+......
+  694 |               [01;36m[Kprintf ("  Error detected: %s - %d\n\n", asn1_strerror (result),[m[K
+      |               [01;36m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+      |               [01;36m[K|[m[K
+      |               [01;36m[K(13)[m[K ⚠️  use of uninitialized value '[01m[KvalueLen[m[K' here
+  695 | [01;36m[K                      valueLen)[m[K;
+      |                       [01;36m[K~~~~~~~~~[m[K
+[01m[KTest_tree.c:700:57:[m[K [01;35m[Kwarning: [m[Kuse of uninitialized value '[01m[Kder_len[m[K' [[01;35m[KCWE-457[m[K] [[01;35m[K-Wanalyzer-use-of-uninitialized-value[m[K]
+  700 |           if ((result != test->errorNumber) || [01;35m[K(der_len != test->par3)[m[K)
+      |                                                [01;35m[K~~~~~~~~~^~~~~~~~~~~~~~[m[K
+  '[01m[Kmain[m[K': events 1-5
+  470 |   int errorCounter = 0, testCounter = 0, [01;36m[Kder_len[m[K;
+      |                                          [01;36m[K^~~~~~~[m[K
+      |                                          [01;36m[K|[m[K
+      |                                          [01;36m[K(1)[m[K region created on stack here
+      |                                          [01;36m[K(2)[m[K capacity: 4 bytes
+......
+  503 |   if [01;36m[K([m[Kresult != ASN1_SUCCESS)
+      |      [01;36m[K~[m[K                                    
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(3)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kresult == 0[m[K')...[01;36m[K ─>─┐[m[K
+      |                                                              [01;36m[K│[m[K
+......
+      |                                                              [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────────────────┘[m[K
+  510 |[01;36m[K│[m[K  [01;36m[Kif[m[K (1)
+      |[01;36m[K│[m[K  [01;36m[K~~[m[K                                      
+      |[01;36m[K│[m[K  [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(4)[m[K ...to here
+......
+  515 |   if [01;36m[K([m[Kout == NULL)
+      |      [01;36m[K~[m[K                                    
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(5)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kout[m[K' is non-NULL)...[01;36m[K ─>─┐[m[K
+      |                                                                  [01;36m[K│[m[K
+  '[01m[Kmain[m[K': event 6
+      |                                                                  [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────────────────────┘[m[K
+  515 |[01;36m[K│[m[K  if [01;36m[K([m[Kout == NULL)
+      |[01;36m[K│[m[K     [01;36m[K^[m[K
+      |[01;36m[K│[m[K     [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K────>[m[K[01;36m[K(6)[m[K ...to here
+  '[01m[Kmain[m[K': events 7-11
+  529 |   while (test->action [01;36m[K![m[K= ACT_NULL)
+      |                       [01;36m[K^[m[K
+      |                       [01;36m[K|[m[K
+      |                       [01;36m[K(7)[m[K following '[01m[Ktrue[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                         [01;36m[K│[m[K
+      |                                                         [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────────────────┘[m[K
+  530 |[01;36m[K│[m[K    {
+  531 |[01;36m[K│[m[K      [01;36m[KtestCounter[m[K++;
+      |[01;36m[K│[m[K      [01;36m[K~~~~~~~~~~~[m[K      
+      |[01;36m[K│[m[K      [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─────>[m[K[01;36m[K(8)[m[K ...to here
+......
+  646 |       [01;36m[Kswitch[m[K (test->action)
+      |       [01;36m[K~~~~~~[m[K           
+      |       [01;36m[K|[m[K
+      |       [01;36m[K(9)[m[K following '[01m[Kcase 18:[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                             [01;36m[K│[m[K
+......
+      |                                             [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────┘[m[K
+  699 |[01;36m[K│[m[K        [01;36m[Kcase[m[K ACT_ENCODING_LENGTH:
+      |[01;36m[K│[m[K        [01;36m[K~~~~[m[K           
+      |[01;36m[K│[m[K        [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K───────>[m[K[01;36m[K(10)[m[K ...to here
+  700 |           if [01;36m[K([m[K(result != test->errorNumber) || (der_len != test->par3))
+      |              [01;36m[K~[m[K         
+      |              [01;36m[K|[m[K
+      |              [01;36m[K(11)[m[K following '[01m[Kfalse[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                  [01;36m[K│[m[K
+  '[01m[Kmain[m[K': event 12
+      |                                                  [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────┘[m[K
+  700 |[01;36m[K│[m[K          if ((result != test->errorNumber) || (der_len != [01;36m[Ktest->par3[m[K))
+      |[01;36m[K│[m[K                                                           [01;36m[K~~~~^~~~~~[m[K
+      |[01;36m[K│[m[K                                                               [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K──────────────────────────────────────────────────────────────>[m[K[01;36m[K(12)[m[K ...to here
+  '[01m[Kmain[m[K': event 13
+  700 |           if ((result != test->errorNumber) || [01;36m[K(der_len != test->par3)[m[K)
+      |                                                [01;36m[K~~~~~~~~~^~~~~~~~~~~~~~[m[K
+      |                                                         [01;36m[K|[m[K
+      |                                                         [01;36m[K(13)[m[K ⚠️  use of uninitialized value '[01m[Kder_len[m[K' here
+[01m[KTest_tree.c:707:15:[m[K [01;35m[Kwarning: [m[Kuse of uninitialized value '[01m[Kder_len[m[K' [[01;35m[KCWE-457[m[K] [[01;35m[K-Wanalyzer-use-of-uninitialized-value[m[K]
+  707 |               [01;35m[Kprintf ("  Error detected: %s - %d\n\n", asn1_strerror (result),[m[K
+      |               [01;35m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+  708 | [01;35m[K                      der_len)[m[K;
+      |                       [01;35m[K~~~~~~~~[m[K
+  '[01m[Kmain[m[K': events 1-5
+  470 |   int errorCounter = 0, testCounter = 0, [01;36m[Kder_len[m[K;
+      |                                          [01;36m[K^~~~~~~[m[K
+      |                                          [01;36m[K|[m[K
+      |                                          [01;36m[K(1)[m[K region created on stack here
+      |                                          [01;36m[K(2)[m[K capacity: 4 bytes
+......
+  503 |   if [01;36m[K([m[Kresult != ASN1_SUCCESS)
+      |      [01;36m[K~[m[K                                    
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(3)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kresult == 0[m[K')...[01;36m[K ─>─┐[m[K
+      |                                                              [01;36m[K│[m[K
+......
+      |                                                              [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────────────────┘[m[K
+  510 |[01;36m[K│[m[K  [01;36m[Kif[m[K (1)
+      |[01;36m[K│[m[K  [01;36m[K~~[m[K                                      
+      |[01;36m[K│[m[K  [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(4)[m[K ...to here
+......
+  515 |   if [01;36m[K([m[Kout == NULL)
+      |      [01;36m[K~[m[K                                    
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(5)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kout[m[K' is non-NULL)...[01;36m[K ─>─┐[m[K
+      |                                                                  [01;36m[K│[m[K
+  '[01m[Kmain[m[K': event 6
+      |                                                                  [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────────────────────┘[m[K
+  515 |[01;36m[K│[m[K  if [01;36m[K([m[Kout == NULL)
+      |[01;36m[K│[m[K     [01;36m[K^[m[K
+      |[01;36m[K│[m[K     [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K────>[m[K[01;36m[K(6)[m[K ...to here
+  '[01m[Kmain[m[K': events 7-13
+  529 |   while (test->action [01;36m[K![m[K= ACT_NULL)
+      |                       [01;36m[K^[m[K
+      |                       [01;36m[K|[m[K
+      |                       [01;36m[K(7)[m[K following '[01m[Ktrue[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                         [01;36m[K│[m[K
+      |                                                         [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────────────────┘[m[K
+  530 |[01;36m[K│[m[K    {
+  531 |[01;36m[K│[m[K      [01;36m[KtestCounter[m[K++;
+      |[01;36m[K│[m[K      [01;36m[K~~~~~~~~~~~[m[K      
+      |[01;36m[K│[m[K      [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─────>[m[K[01;36m[K(8)[m[K ...to here
+......
+  646 |       [01;36m[Kswitch[m[K (test->action)
+      |       [01;36m[K~~~~~~[m[K           
+      |       [01;36m[K|[m[K
+      |       [01;36m[K(9)[m[K following '[01m[Kcase 18:[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                             [01;36m[K│[m[K
+......
+      |                                             [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────┘[m[K
+  699 |[01;36m[K│[m[K        [01;36m[Kcase[m[K ACT_ENCODING_LENGTH:
+      |[01;36m[K│[m[K        [01;36m[K~~~~[m[K           
+      |[01;36m[K│[m[K        [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K───────>[m[K[01;36m[K(10)[m[K ...to here
+  700 |           if [01;36m[K([m[K(result != test->errorNumber) || (der_len != test->par3))
+      |              [01;36m[K~[m[K         
+      |              [01;36m[K|[m[K
+      |              [01;36m[K(11)[m[K following '[01m[Ktrue[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                 [01;36m[K│[m[K
+      |                                                 [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────────┘[m[K
+  701 |[01;36m[K│[m[K            {
+  702 |[01;36m[K│[m[K              [01;36m[KerrorCounter[m[K++;
+      |[01;36m[K│[m[K              [01;36m[K~~~~~~~~~~~~[m[K
+      |[01;36m[K│[m[K              [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─────────────>[m[K[01;36m[K(12)[m[K ...to here
+......
+  707 |               [01;36m[Kprintf ("  Error detected: %s - %d\n\n", asn1_strerror (result),[m[K
+      |               [01;36m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+      |               [01;36m[K|[m[K
+      |               [01;36m[K(13)[m[K ⚠️  use of uninitialized value '[01m[Kder_len[m[K' here
+  708 | [01;36m[K                      der_len)[m[K;
+      |                       [01;36m[K~~~~~~~~[m[K
+[01m[KTest_tree.c:729:58:[m[K [01;35m[Kwarning: [m[Kuse of uninitialized value '[01m[Kstart[m[K' [[01;35m[KCWE-457[m[K] [[01;35m[K-Wanalyzer-use-of-uninitialized-value[m[K]
+  729 |               ((!strcmp (test->par2, "START")) && [01;35m[K(start != test->par3)[m[K) ||
+      |                                                   [01;35m[K~~~~~~~^~~~~~~~~~~~~~[m[K
+  '[01m[Kmain[m[K': events 1-5
+  474 |   int [01;36m[Kstart[m[K, end, verbose = 0;
+      |       [01;36m[K^~~~~[m[K
+      |       [01;36m[K|[m[K
+      |       [01;36m[K(1)[m[K region created on stack here
+      |       [01;36m[K(2)[m[K capacity: 4 bytes
+......
+  503 |   if [01;36m[K([m[Kresult != ASN1_SUCCESS)
+      |      [01;36m[K~[m[K 
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(3)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kresult == 0[m[K')...[01;36m[K ─>─┐[m[K
+      |                                                              [01;36m[K│[m[K
+......
+      |                                                              [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────────────────┘[m[K
+  510 |[01;36m[K│[m[K  [01;36m[Kif[m[K (1)
+      |[01;36m[K│[m[K  [01;36m[K~~[m[K   
+      |[01;36m[K│[m[K  [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(4)[m[K ...to here
+......
+  515 |   if [01;36m[K([m[Kout == NULL)
+      |      [01;36m[K~[m[K 
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(5)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kout[m[K' is non-NULL)...[01;36m[K ─>─┐[m[K
+      |                                                                  [01;36m[K│[m[K
+  '[01m[Kmain[m[K': event 6
+      |                                                                  [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────────────────────┘[m[K
+  515 |[01;36m[K│[m[K  if [01;36m[K([m[Kout == NULL)
+      |[01;36m[K│[m[K     [01;36m[K^[m[K
+      |[01;36m[K│[m[K     [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K────>[m[K[01;36m[K(6)[m[K ...to here
+  '[01m[Kmain[m[K': events 7-11
+  529 |   while (test->action [01;36m[K![m[K= ACT_NULL)
+      |                       [01;36m[K^[m[K
+      |                       [01;36m[K|[m[K
+      |                       [01;36m[K(7)[m[K following '[01m[Ktrue[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                         [01;36m[K│[m[K
+      |                                                         [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────────────────┘[m[K
+  530 |[01;36m[K│[m[K    {
+  531 |[01;36m[K│[m[K      [01;36m[KtestCounter[m[K++;
+      |[01;36m[K│[m[K      [01;36m[K~~~~~~~~~~~[m[K      
+      |[01;36m[K│[m[K      [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─────>[m[K[01;36m[K(8)[m[K ...to here
+......
+  728 |           if [01;36m[K([m[K(result != test->errorNumber) ||
+      |              [01;36m[K~[m[K         
+      |              [01;36m[K|[m[K
+      |              [01;36m[K(9)[m[K following '[01m[Kfalse[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                 [01;36m[K│[m[K
+      |                                                 [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────────┘[m[K
+  729 |[01;36m[K│[m[K              ((![01;36m[Kstrcmp (test->par2, "START")[m[K) && [01;36m[K(start != test->par3)[m[K) ||
+      |[01;36m[K│[m[K                 [01;36m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K     [01;36m[K~~~~~~~~~~~~~~~~~~~~~[m[K
+      |[01;36m[K│[m[K                 [01;36m[K|[m[K                                       [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K────────────────>[m[K[01;36m[K(10)[m[K ...to here                         [01;36m[K(11)[m[K ⚠️  use of uninitialized value '[01m[Kstart[m[K' here
+[01m[KTest_tree.c:730:54:[m[K [01;35m[Kwarning: [m[Kuse of uninitialized value '[01m[Kend[m[K' [[01;35m[KCWE-457[m[K] [[01;35m[K-Wanalyzer-use-of-uninitialized-value[m[K]
+  730 |               ((!strcmp (test->par2, "END")) && [01;35m[K(end != test->par3)[m[K))
+      |                                                 [01;35m[K~~~~~^~~~~~~~~~~~~~[m[K
+  '[01m[Kmain[m[K': events 1-5
+  474 |   int start, [01;36m[Kend[m[K, verbose = 0;
+      |              [01;36m[K^~~[m[K
+      |              [01;36m[K|[m[K
+      |              [01;36m[K(1)[m[K region created on stack here
+      |              [01;36m[K(2)[m[K capacity: 4 bytes
+......
+  503 |   if [01;36m[K([m[Kresult != ASN1_SUCCESS)
+      |      [01;36m[K~[m[K        
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(3)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kresult == 0[m[K')...[01;36m[K ─>─┐[m[K
+      |                                                              [01;36m[K│[m[K
+......
+      |                                                              [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────────────────┘[m[K
+  510 |[01;36m[K│[m[K  [01;36m[Kif[m[K (1)
+      |[01;36m[K│[m[K  [01;36m[K~~[m[K          
+      |[01;36m[K│[m[K  [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(4)[m[K ...to here
+......
+  515 |   if [01;36m[K([m[Kout == NULL)
+      |      [01;36m[K~[m[K        
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(5)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kout[m[K' is non-NULL)...[01;36m[K ─>─┐[m[K
+      |                                                                  [01;36m[K│[m[K
+  '[01m[Kmain[m[K': event 6
+      |                                                                  [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────────────────────┘[m[K
+  515 |[01;36m[K│[m[K  if [01;36m[K([m[Kout == NULL)
+      |[01;36m[K│[m[K     [01;36m[K^[m[K
+      |[01;36m[K│[m[K     [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K────>[m[K[01;36m[K(6)[m[K ...to here
+  '[01m[Kmain[m[K': events 7-10
+  529 |   while (test->action [01;36m[K![m[K= ACT_NULL)
+      |                       [01;36m[K^[m[K
+      |                       [01;36m[K|[m[K
+      |                       [01;36m[K(7)[m[K following '[01m[Ktrue[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                         [01;36m[K│[m[K
+      |                                                         [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────────────────┘[m[K
+  530 |[01;36m[K│[m[K    {
+  531 |[01;36m[K│[m[K      [01;36m[KtestCounter[m[K++;
+      |[01;36m[K│[m[K      [01;36m[K~~~~~~~~~~~[m[K      
+      |[01;36m[K│[m[K      [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─────>[m[K[01;36m[K(8)[m[K ...to here
+......
+  728 |           if [01;36m[K([m[K(result != test->errorNumber) ||
+      |              [01;36m[K~[m[K         
+      |              [01;36m[K|[m[K
+      |              [01;36m[K(9)[m[K following '[01m[Kfalse[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                 [01;36m[K│[m[K
+      |                                                 [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────────┘[m[K
+  729 |[01;36m[K│[m[K              ((![01;36m[Kstrcmp (test->par2, "START")[m[K) && (start != test->par3)) ||
+      |[01;36m[K│[m[K                 [01;36m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+      |[01;36m[K│[m[K                 [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K────────────────>[m[K[01;36m[K(10)[m[K ...to here
+  '[01m[Kmain[m[K': events 11-13
+  728 |           if ([01;36m[K(result != test->errorNumber) ||[m[K
+      |               [01;36m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~[m[K
+      |                                             [01;36m[K|[m[K
+      |                                             [01;36m[K(11)[m[K following '[01m[Kfalse[m[K' branch (when the strings are non-equal)...[01;36m[K ─>─┐[m[K
+      |                                                                                                                  [01;36m[K│[m[K
+      |                                                                                                                  [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘[m[K
+  729 |[01;36m[K│[m[K[01;36m[K              ((!strcmp (test->par2, "START")) && (start != test->par3))[m[K ||
+      |[01;36m[K│[m[K              [01;36m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+  730 |[01;36m[K│[m[K              ((![01;36m[Kstrcmp (test->par2, "END")[m[K) && [01;36m[K(end != test->par3)[m[K))
+      |[01;36m[K│[m[K                 [01;36m[K~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K     [01;36m[K~~~~~~~~~~~~~~~~~~~[m[K
+      |[01;36m[K│[m[K                 [01;36m[K|[m[K                                   [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K────────────────>[m[K[01;36m[K(12)[m[K ...to here                     [01;36m[K(13)[m[K ⚠️  use of uninitialized value '[01m[Kend[m[K' here
+[01m[KTest_tree.c:739:15:[m[K [01;35m[Kwarning: [m[Kuse of uninitialized value '[01m[Kend[m[K' [[01;35m[KCWE-457[m[K] [[01;35m[K-Wanalyzer-use-of-uninitialized-value[m[K]
+  739 |               [01;35m[Kprintf ("  Error detected: %s - %d - %d\n\n",[m[K
+      |               [01;35m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+  740 | [01;35m[K                      asn1_strerror (result), start, end)[m[K;
+      |                       [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+  '[01m[Kmain[m[K': events 1-5
+  474 |   int start, [01;36m[Kend[m[K, verbose = 0;
+      |              [01;36m[K^~~[m[K
+      |              [01;36m[K|[m[K
+      |              [01;36m[K(1)[m[K region created on stack here
+      |              [01;36m[K(2)[m[K capacity: 4 bytes
+......
+  503 |   if [01;36m[K([m[Kresult != ASN1_SUCCESS)
+      |      [01;36m[K~[m[K        
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(3)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kresult == 0[m[K')...[01;36m[K ─>─┐[m[K
+      |                                                              [01;36m[K│[m[K
+......
+      |                                                              [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────────────────┘[m[K
+  510 |[01;36m[K│[m[K  [01;36m[Kif[m[K (1)
+      |[01;36m[K│[m[K  [01;36m[K~~[m[K          
+      |[01;36m[K│[m[K  [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(4)[m[K ...to here
+......
+  515 |   if [01;36m[K([m[Kout == NULL)
+      |      [01;36m[K~[m[K        
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(5)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kout[m[K' is non-NULL)...[01;36m[K ─>─┐[m[K
+      |                                                                  [01;36m[K│[m[K
+  '[01m[Kmain[m[K': event 6
+      |                                                                  [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────────────────────┘[m[K
+  515 |[01;36m[K│[m[K  if [01;36m[K([m[Kout == NULL)
+      |[01;36m[K│[m[K     [01;36m[K^[m[K
+      |[01;36m[K│[m[K     [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K────>[m[K[01;36m[K(6)[m[K ...to here
+  '[01m[Kmain[m[K': events 7-9
+  529 |   while (test->action [01;36m[K![m[K= ACT_NULL)
+      |                       [01;36m[K^[m[K
+      |                       [01;36m[K|[m[K
+      |                       [01;36m[K(7)[m[K following '[01m[Ktrue[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                         [01;36m[K│[m[K
+      |                                                         [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────────────────┘[m[K
+  530 |[01;36m[K│[m[K    {
+  531 |[01;36m[K│[m[K      [01;36m[KtestCounter[m[K++;
+      |[01;36m[K│[m[K      [01;36m[K~~~~~~~~~~~[m[K      
+      |[01;36m[K│[m[K      [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─────>[m[K[01;36m[K(8)[m[K ...to here
+......
+  739 |               [01;36m[Kprintf ("  Error detected: %s - %d - %d\n\n",[m[K
+      |               [01;36m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+      |               [01;36m[K|[m[K
+      |               [01;36m[K(9)[m[K ⚠️  use of uninitialized value '[01m[Kend[m[K' here
+  740 | [01;36m[K                      asn1_strerror (result), start, end)[m[K;
+      |                       [01;36m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[KTest_tree.c:769:32:[m[K [01;35m[Kwarning: [m[Kuse of uninitialized value '[01m[KvalueLen[m[K' [[01;35m[KCWE-457[m[K] [[01;35m[K-Wanalyzer-use-of-uninitialized-value[m[K]
+  769 |               if ([01;35m[KvalueLen % 8 == 0[m[K)
+      |                   [01;35m[K~~~~~~~~~~~~~^~~~[m[K
+  '[01m[Kmain[m[K': events 1-5
+  472 |   int [01;36m[KvalueLen[m[K, tag = 0, class = 0;
+      |       [01;36m[K^~~~~~~~[m[K
+      |       [01;36m[K|[m[K
+      |       [01;36m[K(1)[m[K region created on stack here
+      |       [01;36m[K(2)[m[K capacity: 4 bytes
+......
+  503 |   if [01;36m[K([m[Kresult != ASN1_SUCCESS)
+      |      [01;36m[K~[m[K 
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(3)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kresult == 0[m[K')...[01;36m[K ─>─┐[m[K
+      |                                                              [01;36m[K│[m[K
+......
+      |                                                              [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────────────────┘[m[K
+  510 |[01;36m[K│[m[K  [01;36m[Kif[m[K (1)
+      |[01;36m[K│[m[K  [01;36m[K~~[m[K   
+      |[01;36m[K│[m[K  [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(4)[m[K ...to here
+......
+  515 |   if [01;36m[K([m[Kout == NULL)
+      |      [01;36m[K~[m[K 
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(5)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kout[m[K' is non-NULL)...[01;36m[K ─>─┐[m[K
+      |                                                                  [01;36m[K│[m[K
+  '[01m[Kmain[m[K': event 6
+      |                                                                  [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────────────────────┘[m[K
+  515 |[01;36m[K│[m[K  if [01;36m[K([m[Kout == NULL)
+      |[01;36m[K│[m[K     [01;36m[K^[m[K
+      |[01;36m[K│[m[K     [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K────>[m[K[01;36m[K(6)[m[K ...to here
+  '[01m[Kmain[m[K': events 7-13
+  529 |   while (test->action [01;36m[K![m[K= ACT_NULL)
+      |                       [01;36m[K^[m[K
+      |                       [01;36m[K|[m[K
+      |                       [01;36m[K(7)[m[K following '[01m[Ktrue[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                         [01;36m[K│[m[K
+      |                                                         [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────────────────┘[m[K
+  530 |[01;36m[K│[m[K    {
+  531 |[01;36m[K│[m[K      [01;36m[KtestCounter[m[K++;
+      |[01;36m[K│[m[K      [01;36m[K~~~~~~~~~~~[m[K      
+      |[01;36m[K│[m[K      [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─────>[m[K[01;36m[K(8)[m[K ...to here
+......
+  646 |       [01;36m[Kswitch[m[K (test->action)
+      |       [01;36m[K~~~~~~[m[K           
+      |       [01;36m[K|[m[K
+      |       [01;36m[K(9)[m[K following '[01m[Kcase 4:, case 14:, case 19:[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                                [01;36m[K│[m[K
+......
+      |                                                                [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K───────────────────────────────────────────────────────────────┘[m[K
+  764 |[01;36m[K│[m[K        [01;36m[Kcase[m[K ACT_READ:
+      |[01;36m[K│[m[K        [01;36m[K~~~~[m[K           
+      |[01;36m[K│[m[K        [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K───────>[m[K[01;36m[K(10)[m[K ...to here
+......
+  767 |           if [01;36m[K([m[Ktest->action == ACT_READ_BIT)
+      |              [01;36m[K~[m[K         
+      |              [01;36m[K|[m[K
+      |              [01;36m[K(11)[m[K following '[01m[Ktrue[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                 [01;36m[K│[m[K
+      |                                                 [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────────┘[m[K
+  768 |[01;36m[K│[m[K            {
+  769 |[01;36m[K│[m[K              [01;36m[Kif[m[K ([01;36m[KvalueLen % 8 == 0[m[K)
+      |[01;36m[K│[m[K              [01;36m[K~~[m[K  [01;36m[K~~~~~~~~~~~~~~~~~[m[K
+      |[01;36m[K│[m[K              [01;36m[K|[m[K                [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─────────────>[m[K[01;36m[K(12)[m[K ...to here  [01;36m[K(13)[m[K ⚠️  use of uninitialized value '[01m[KvalueLen[m[K' here
+[01m[KTest_tree.c:787:25:[m[K [01;35m[Kwarning: [m[Kuse of uninitialized value '[01m[KvalueLen[m[K' [[01;35m[KCWE-457[m[K] [[01;35m[K-Wanalyzer-use-of-uninitialized-value[m[K]
+  787 |               [01;35m[K(valueLen != test->par3)[m[K || (k == -1))
+      |               [01;35m[K~~~~~~~~~~^~~~~~~~~~~~~~[m[K
+  '[01m[Kmain[m[K': events 1-5
+  472 |   int [01;36m[KvalueLen[m[K, tag = 0, class = 0;
+      |       [01;36m[K^~~~~~~~[m[K
+      |       [01;36m[K|[m[K
+      |       [01;36m[K(1)[m[K region created on stack here
+      |       [01;36m[K(2)[m[K capacity: 4 bytes
+......
+  503 |   if [01;36m[K([m[Kresult != ASN1_SUCCESS)
+      |      [01;36m[K~[m[K 
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(3)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kresult == 0[m[K')...[01;36m[K ─>─┐[m[K
+      |                                                              [01;36m[K│[m[K
+......
+      |                                                              [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────────────────┘[m[K
+  510 |[01;36m[K│[m[K  [01;36m[Kif[m[K (1)
+      |[01;36m[K│[m[K  [01;36m[K~~[m[K   
+      |[01;36m[K│[m[K  [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(4)[m[K ...to here
+......
+  515 |   if [01;36m[K([m[Kout == NULL)
+      |      [01;36m[K~[m[K 
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(5)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kout[m[K' is non-NULL)...[01;36m[K ─>─┐[m[K
+      |                                                                  [01;36m[K│[m[K
+  '[01m[Kmain[m[K': event 6
+      |                                                                  [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────────────────────┘[m[K
+  515 |[01;36m[K│[m[K  if [01;36m[K([m[Kout == NULL)
+      |[01;36m[K│[m[K     [01;36m[K^[m[K
+      |[01;36m[K│[m[K     [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K────>[m[K[01;36m[K(6)[m[K ...to here
+  '[01m[Kmain[m[K': events 7-13
+  529 |   while (test->action [01;36m[K![m[K= ACT_NULL)
+      |                       [01;36m[K^[m[K
+      |                       [01;36m[K|[m[K
+      |                       [01;36m[K(7)[m[K following '[01m[Ktrue[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                         [01;36m[K│[m[K
+      |                                                         [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────────────────┘[m[K
+  530 |[01;36m[K│[m[K    {
+  531 |[01;36m[K│[m[K      [01;36m[KtestCounter[m[K++;
+      |[01;36m[K│[m[K      [01;36m[K~~~~~~~~~~~[m[K      
+      |[01;36m[K│[m[K      [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─────>[m[K[01;36m[K(8)[m[K ...to here
+......
+  646 |       [01;36m[Kswitch[m[K (test->action)
+      |       [01;36m[K~~~~~~[m[K           
+      |       [01;36m[K|[m[K
+      |       [01;36m[K(9)[m[K following '[01m[Kcase 4:, case 14:, case 19:[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                                [01;36m[K│[m[K
+......
+      |                                                                [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K───────────────────────────────────────────────────────────────┘[m[K
+  764 |[01;36m[K│[m[K        [01;36m[Kcase[m[K ACT_READ:
+      |[01;36m[K│[m[K        [01;36m[K~~~~[m[K           
+      |[01;36m[K│[m[K        [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K───────>[m[K[01;36m[K(10)[m[K ...to here
+......
+  767 |           if [01;36m[K([m[Ktest->action == ACT_READ_BIT)
+      |              [01;36m[K~[m[K         
+      |              [01;36m[K|[m[K
+      |              [01;36m[K(11)[m[K following '[01m[Kfalse[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                  [01;36m[K│[m[K
+......
+      |                                                  [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────┘[m[K
+  779 |[01;36m[K│[m[K          [01;36m[Kfor[m[K (k = 0; [01;36m[Kk < class[m[K; k++)
+      |[01;36m[K│[m[K          [01;36m[K~~~[m[K         [01;36m[K~~~~~~~~~[m[K
+      |[01;36m[K│[m[K          [01;36m[K|[m[K             [01;36m[K|[m[K
+      |[01;36m[K│[m[K          [01;36m[K|[m[K             [01;36m[K(13)[m[K following '[01m[Kfalse[m[K' branch...[01;36m[K ─>─┐[m[K
+      |[01;36m[K└[m[K[01;36m[K─────────>[m[K[01;36m[K(12)[m[K ...to here                                   [01;36m[K│[m[K
+      |                                                             [01;36m[K│[m[K
+  '[01m[Kmain[m[K': events 14-16
+      |                                                             [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────────────────────┘[m[K
+  779 |[01;36m[K│[m[K          for (k = 0; [01;36m[Kk < class[m[K; k++)
+      |[01;36m[K│[m[K                      [01;36m[K~~^~~~~~~[m[K
+      |[01;36m[K│[m[K                        [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K───────────────────────>[m[K[01;36m[K(14)[m[K ...to here
+......
+  786 |           if [01;36m[K([m[K(result != test->errorNumber) ||
+      |              [01;36m[K~[m[K           
+      |              [01;36m[K|[m[K
+      |              [01;36m[K(15)[m[K following '[01m[Kfalse[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                  [01;36m[K│[m[K
+      |                                                  [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────┘[m[K
+  787 |[01;36m[K│[m[K              (valueLen != [01;36m[Ktest->par3[m[K) || (k == -1))
+      |[01;36m[K│[m[K                           [01;36m[K~~~~~~~~~~[m[K
+      |[01;36m[K│[m[K                               [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K──────────────────────────────>[m[K[01;36m[K(16)[m[K ...to here
+  '[01m[Kmain[m[K': event 17
+  787 |               [01;36m[K(valueLen != test->par3)[m[K || (k == -1))
+      |               [01;36m[K~~~~~~~~~~^~~~~~~~~~~~~~[m[K
+      |                         [01;36m[K|[m[K
+      |                         [01;36m[K(17)[m[K ⚠️  use of uninitialized value '[01m[KvalueLen[m[K' here
+[01m[KTest_tree.c:796:15:[m[K [01;35m[Kwarning: [m[Kuse of uninitialized value '[01m[KvalueLen[m[K' [[01;35m[KCWE-457[m[K] [[01;35m[K-Wanalyzer-use-of-uninitialized-value[m[K]
+  796 |               [01;35m[Kprintf ("\n  Error detected: %s - %d - ",[m[K
+      |               [01;35m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+  797 | [01;35m[K                      asn1_strerror (result), valueLen)[m[K;
+      |                       [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+  '[01m[Kmain[m[K': events 1-5
+  472 |   int [01;36m[KvalueLen[m[K, tag = 0, class = 0;
+      |       [01;36m[K^~~~~~~~[m[K
+      |       [01;36m[K|[m[K
+      |       [01;36m[K(1)[m[K region created on stack here
+      |       [01;36m[K(2)[m[K capacity: 4 bytes
+......
+  503 |   if [01;36m[K([m[Kresult != ASN1_SUCCESS)
+      |      [01;36m[K~[m[K 
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(3)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kresult == 0[m[K')...[01;36m[K ─>─┐[m[K
+      |                                                              [01;36m[K│[m[K
+......
+      |                                                              [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────────────────┘[m[K
+  510 |[01;36m[K│[m[K  [01;36m[Kif[m[K (1)
+      |[01;36m[K│[m[K  [01;36m[K~~[m[K   
+      |[01;36m[K│[m[K  [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(4)[m[K ...to here
+......
+  515 |   if [01;36m[K([m[Kout == NULL)
+      |      [01;36m[K~[m[K 
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(5)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kout[m[K' is non-NULL)...[01;36m[K ─>─┐[m[K
+      |                                                                  [01;36m[K│[m[K
+  '[01m[Kmain[m[K': event 6
+      |                                                                  [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────────────────────┘[m[K
+  515 |[01;36m[K│[m[K  if [01;36m[K([m[Kout == NULL)
+      |[01;36m[K│[m[K     [01;36m[K^[m[K
+      |[01;36m[K│[m[K     [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K────>[m[K[01;36m[K(6)[m[K ...to here
+  '[01m[Kmain[m[K': events 7-13
+  529 |   while (test->action [01;36m[K![m[K= ACT_NULL)
+      |                       [01;36m[K^[m[K
+      |                       [01;36m[K|[m[K
+      |                       [01;36m[K(7)[m[K following '[01m[Ktrue[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                         [01;36m[K│[m[K
+      |                                                         [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────────────────┘[m[K
+  530 |[01;36m[K│[m[K    {
+  531 |[01;36m[K│[m[K      [01;36m[KtestCounter[m[K++;
+      |[01;36m[K│[m[K      [01;36m[K~~~~~~~~~~~[m[K      
+      |[01;36m[K│[m[K      [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─────>[m[K[01;36m[K(8)[m[K ...to here
+......
+  646 |       [01;36m[Kswitch[m[K (test->action)
+      |       [01;36m[K~~~~~~[m[K           
+      |       [01;36m[K|[m[K
+      |       [01;36m[K(9)[m[K following '[01m[Kcase 4:, case 14:, case 19:[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                                [01;36m[K│[m[K
+......
+      |                                                                [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K───────────────────────────────────────────────────────────────┘[m[K
+  764 |[01;36m[K│[m[K        [01;36m[Kcase[m[K ACT_READ:
+      |[01;36m[K│[m[K        [01;36m[K~~~~[m[K           
+      |[01;36m[K│[m[K        [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K───────>[m[K[01;36m[K(10)[m[K ...to here
+......
+  767 |           if [01;36m[K([m[Ktest->action == ACT_READ_BIT)
+      |              [01;36m[K~[m[K         
+      |              [01;36m[K|[m[K
+      |              [01;36m[K(11)[m[K following '[01m[Kfalse[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                  [01;36m[K│[m[K
+......
+      |                                                  [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────┘[m[K
+  779 |[01;36m[K│[m[K          [01;36m[Kfor[m[K (k = 0; [01;36m[Kk < class[m[K; k++)
+      |[01;36m[K│[m[K          [01;36m[K~~~[m[K         [01;36m[K~~~~~~~~~[m[K
+      |[01;36m[K│[m[K          [01;36m[K|[m[K             [01;36m[K|[m[K
+      |[01;36m[K│[m[K          [01;36m[K|[m[K             [01;36m[K(13)[m[K following '[01m[Kfalse[m[K' branch...[01;36m[K ─>─┐[m[K
+      |[01;36m[K└[m[K[01;36m[K─────────>[m[K[01;36m[K(12)[m[K ...to here                                   [01;36m[K│[m[K
+      |                                                             [01;36m[K│[m[K
+  '[01m[Kmain[m[K': events 14-17
+      |                                                             [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────────────────────┘[m[K
+  779 |[01;36m[K│[m[K          for (k = 0; [01;36m[Kk < class[m[K; k++)
+      |[01;36m[K│[m[K                      [01;36m[K~~^~~~~~~[m[K
+      |[01;36m[K│[m[K                        [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K───────────────────────>[m[K[01;36m[K(14)[m[K ...to here
+......
+  786 |           if [01;36m[K([m[K(result != test->errorNumber) ||
+      |              [01;36m[K~[m[K           
+      |              [01;36m[K|[m[K
+      |              [01;36m[K(15)[m[K following '[01m[Ktrue[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                 [01;36m[K│[m[K
+......
+      |                                                 [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────────┘[m[K
+  789 |[01;36m[K│[m[K              [01;36m[KerrorCounter[m[K++;
+      |[01;36m[K│[m[K              [01;36m[K~~~~~~~~~~~~[m[K
+      |[01;36m[K│[m[K              [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─────────────>[m[K[01;36m[K(16)[m[K ...to here
+......
+  796 |               [01;36m[Kprintf ("\n  Error detected: %s - %d - ",[m[K
+      |               [01;36m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+      |               [01;36m[K|[m[K
+      |               [01;36m[K(17)[m[K ⚠️  use of uninitialized value '[01m[KvalueLen[m[K' here
+  797 | [01;36m[K                      asn1_strerror (result), valueLen)[m[K;
+      |                       [01;36m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+  CCLD     Test_tree
+  CC       Test_encoding.o
+[01m[KTest_encoding.c:34:15:[m[K [01;35m[Kwarning: [m[Kno previous declaration for '[01m[Kdata[m[K' [[01;35m[K-Wmissing-variable-declarations[m[K]
+   34 | unsigned char [01;35m[Kdata[m[K[256];
+      |               [01;35m[K^~~~[m[K
+[01m[KTest_encoding.c:35:5:[m[K [01;35m[Kwarning: [m[Kno previous declaration for '[01m[Kdata_size[m[K' [[01;35m[K-Wmissing-variable-declarations[m[K]
+   35 | int [01;35m[Kdata_size[m[K = sizeof (data);
+      |     [01;35m[K^~~~~~~~~[m[K
+  CCLD     Test_encoding
+  CC       Test_indefinite.o
+  CCLD     Test_indefinite
+  CC       Test_errors.o
+  CCLD     Test_errors
+  CC       Test_simple.o
+  CCLD     Test_simple
+  CC       Test_overflow.o
+  CCLD     Test_overflow
+  CC       Test_strings.o
+  CCLD     Test_strings
+  CC       Test_choice.o
+  CCLD     Test_choice
+  CC       Test_encdec.o
+  CCLD     Test_encdec
+  CC       copynode.o
+  CCLD     copynode
+  CC       coding-decoding2.o
+  CCLD     coding-decoding2
+  CC       strict-der.o
+  CCLD     strict-der
+  CC       Test_choice_ocsp.o
+  CCLD     Test_choice_ocsp
+  CC       ocsp-basic-response.o
+  CCLD     ocsp-basic-response
+  CC       octet-string.o
+  CCLD     octet-string
+  CC       coding-long-oid.o
+[01m[Kcoding-long-oid.c:32:21:[m[K [01;35m[Kwarning: [m[Kno previous declaration for '[01m[Kder_data[m[K' [[01;35m[K-Wmissing-variable-declarations[m[K]
+   32 | const unsigned char [01;35m[Kder_data[m[K[] =
+      |                     [01;35m[K^~~~~~~~[m[K
+[01m[Kcoding-long-oid.c:144:5:[m[K [01;35m[Kwarning: [m[Kno previous declaration for '[01m[Kder_data_size[m[K' [[01;35m[K-Wmissing-variable-declarations[m[K]
+  144 | int [01;35m[Kder_data_size[m[K = sizeof (der_data) - 1;
+      |     [01;35m[K^~~~~~~~~~~~~[m[K
+[01m[Kcoding-long-oid.c:146:6:[m[K [01;35m[Kwarning: [m[Kno previous declaration for '[01m[Knew_data[m[K' [[01;35m[K-Wmissing-variable-declarations[m[K]
+  146 | char [01;35m[Knew_data[m[K[4 * 1024];
+      |      [01;35m[K^~~~~~~~[m[K
+  CCLD     coding-long-oid
+  CC       object-id-decoding.o
+  CCLD     object-id-decoding
+  CC       spc_pe_image_data.o
+  CCLD     spc_pe_image_data
+  CC       setof.o
+[01m[Ksetof.c:47:5:[m[K [01;35m[Kwarning: [m[Kno previous declaration for '[01m[Kdata_size[m[K' [[01;35m[K-Wmissing-variable-declarations[m[K]
+   47 | int [01;35m[Kdata_size[m[K = sizeof (data);
+      |     [01;35m[K^~~~~~~~~[m[K
+  CCLD     setof
+  CC       CVE-2018-1000654.o
+In file included from [01m[KCVE-2018-1000654.c:30[m[K:
+[01m[KCVE-2018-1000654-1_asn1_tab.h:7:24:[m[K [01;35m[Kwarning: [m[Kno previous declaration for '[01m[KCVE_2018_1000654_1_asn1_tab[m[K' [[01;35m[K-Wmissing-variable-declarations[m[K]
+    7 | const asn1_static_node [01;35m[KCVE_2018_1000654_1_asn1_tab[m[K[] = {
+      |                        [01;35m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+In file included from [01m[KCVE-2018-1000654.c:31[m[K:
+[01m[KCVE-2018-1000654-2_asn1_tab.h:7:24:[m[K [01;35m[Kwarning: [m[Kno previous declaration for '[01m[KCVE_2018_1000654_2_asn1_tab[m[K' [[01;35m[K-Wmissing-variable-declarations[m[K]
+    7 | const asn1_static_node [01;35m[KCVE_2018_1000654_2_asn1_tab[m[K[] = {
+      |                        [01;35m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+  CCLD     CVE-2018-1000654
+  CC       reproducers.o
+[01m[Kreproducers.c:38:24:[m[K [01;35m[Kwarning: [m[Kno previous declaration for '[01m[Kendless_asn1_tab[m[K' [[01;35m[K-Wmissing-variable-declarations[m[K]
+   38 | const asn1_static_node [01;35m[Kendless_asn1_tab[m[K[] = {
+      |                        [01;35m[K^~~~~~~~~~~~~~~~[m[K
+[01m[Kreproducers.c:50:24:[m[K [01;35m[Kwarning: [m[Kno previous declaration for '[01m[Ktab[m[K' [[01;35m[K-Wmissing-variable-declarations[m[K]
+   50 | const asn1_static_node [01;35m[Ktab[m[K[] = {
+      |                        [01;35m[K^~~[m[K
+  CCLD     reproducers
+  CC       object-id-encoding.o
+  CCLD     object-id-encoding
+  CC       version.o
+  CCLD     version
+make[4]: Nothing to be done for 'crlf.sh'.
+make[4]: Nothing to be done for 'benchmark.sh'.
+make[4]: Nothing to be done for 'threadsafety.sh'.
+make[4]: Nothing to be done for 'decoding.sh'.
+make[4]: Nothing to be done for 'decoding-invalid-x509.sh'.
+make[4]: Nothing to be done for 'decoding-invalid-pkcs7.sh'.
+make[4]: Nothing to be done for 'coding.sh'.
+make[4]: Nothing to be done for 'parser.sh'.
+make[4]: Leaving directory '/sources/libtasn1-4.21.0/tests'
+make  check-TESTS
+make[4]: Entering directory '/sources/libtasn1-4.21.0/tests'
+make[5]: Entering directory '/sources/libtasn1-4.21.0/tests'
+PASS: Test_parser
+PASS: Test_tree
+PASS: Test_encoding
+PASS: Test_indefinite
+PASS: Test_errors
+PASS: Test_simple
+PASS: Test_overflow
+PASS: Test_strings
+PASS: Test_choice
+PASS: Test_encdec
+PASS: copynode
+PASS: coding-decoding2
+PASS: strict-der
+PASS: Test_choice_ocsp
+PASS: ocsp-basic-response
+PASS: octet-string
+PASS: coding-long-oid
+PASS: object-id-decoding
+PASS: spc_pe_image_data
+PASS: setof
+PASS: CVE-2018-1000654
+PASS: reproducers
+PASS: object-id-encoding
+PASS: version
+PASS: crlf.sh
+PASS: threadsafety.sh
+PASS: decoding.sh
+PASS: decoding-invalid-x509.sh
+PASS: decoding-invalid-pkcs7.sh
+PASS: coding.sh
+PASS: parser.sh
+============================================================================
+Testsuite summary for GNU Libtasn1 4.21.0
+============================================================================
+# TOTAL: 31
+# PASS:  31
+# SKIP:  0
+# XFAIL: 0
+# FAIL:  0
+# XPASS: 0
+# ERROR: 0
+============================================================================
+make[5]: Leaving directory '/sources/libtasn1-4.21.0/tests'
+make[4]: Leaving directory '/sources/libtasn1-4.21.0/tests'
+make[3]: Leaving directory '/sources/libtasn1-4.21.0/tests'
+make[2]: Leaving directory '/sources/libtasn1-4.21.0/tests'
+make[2]: Entering directory '/sources/libtasn1-4.21.0'
+make[2]: Leaving directory '/sources/libtasn1-4.21.0'
+make[1]: Leaving directory '/sources/libtasn1-4.21.0'

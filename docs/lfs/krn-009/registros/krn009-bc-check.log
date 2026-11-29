@@ -1,0 +1,468 @@
+***********************************************************************
+
+Running bc tests...
+
+Running bc decimal...pass
+Skipping bc print test
+Skipping bc parse test
+Running bc lib2...pass
+Running bc print2...pass
+Running bc length...pass
+Running bc scale...pass
+Running bc shift...pass
+Running bc add...pass
+Running bc subtract...pass
+Running bc multiply...pass
+Running bc divide...pass
+Running bc modulus...pass
+Running bc power...pass
+Running bc sqrt...pass
+Running bc trunc...pass
+Running bc places...pass
+Running bc vars...pass
+Running bc boolean...pass
+Running bc comp...pass
+Running bc abs...pass
+Running bc assignments...pass
+Running bc functions...pass
+Running bc scientific...pass
+Running bc engineering...pass
+Running bc globals...pass
+Running bc strings...pass
+Skipping bc strings2 test
+Running bc letters...pass
+Running bc exponent...pass
+Running bc log...pass
+Running bc pi...pass
+Running bc arctangent...pass
+Running bc sine...pass
+Running bc cosine...pass
+Skipping bc bessel test
+Running bc fib...pass
+Running bc arrays...pass
+Running bc misc...pass
+Running bc misc1...pass
+Running bc misc2...pass
+Running bc misc3...pass
+Running bc misc4...pass
+Running bc misc5...pass
+Running bc misc6...pass
+Running bc misc7...pass
+Running bc misc8...pass
+Running bc void...pass
+Running bc rand...pass
+Running bc rand_limits...pass
+Running bc recursive_arrays...pass
+Running bc divmod...pass
+Running bc modexp...pass
+Running bc bitfuncs...pass
+Running bc leadingzero...pass
+Running bc is_number...pass
+Running bc is_string...pass
+Running bc asciify_array...pass
+Running bc line_by_line1...pass
+Running bc line_by_line2...pass
+Running bc line_loop_quit1...pass
+Running bc line_loop_quit2...pass
+Skipping bc script multiply.bc
+Skipping bc script divide.bc
+Skipping bc script subtract.bc
+Skipping bc script add.bc
+Skipping bc script print.bc
+Running bc script print2.bc...pass
+Skipping bc script parse.bc
+Running bc script root.bc...pass
+Running bc script array.bc...pass
+Running bc script array2.bc...pass
+Running bc script atan.bc...pass
+Skipping bc script bessel.bc
+Running bc script functions.bc...pass
+Running bc script globals.bc...pass
+Running bc script len.bc...pass
+Running bc script rand.bc...pass
+Running bc script references.bc...pass
+Running bc script screen.bc...pass
+Skipping bc script strings2.bc
+Running bc script ifs.bc...pass
+Running bc script ifs2.bc...pass
+Running bc script afl1.bc...pass
+Running bc script i2rand.bc...pass
+Running bc command-line error tests...pass
+Running bc errors...pass
+Running bc posix_errors...pass
+Running bc error file 01.txt with clamping...pass
+Running bc error file 01.txt without clamping...pass
+Running bc error file 01.txt through cat with clamping...pass
+Running bc error file 01.txt through cat without clamping...pass
+Running bc error file 02.txt with clamping...pass
+Running bc error file 02.txt without clamping...pass
+Running bc error file 02.txt through cat with clamping...pass
+Running bc error file 02.txt through cat without clamping...pass
+Running bc error file 03.txt with clamping...pass
+Running bc error file 03.txt without clamping...pass
+Running bc error file 03.txt through cat with clamping...pass
+Running bc error file 03.txt through cat without clamping...pass
+Running bc error file 04.txt with clamping...pass
+Running bc error file 04.txt without clamping...pass
+Running bc error file 04.txt through cat with clamping...pass
+Running bc error file 04.txt through cat without clamping...pass
+Running bc error file 05.txt with clamping...pass
+Running bc error file 05.txt without clamping...pass
+Running bc error file 05.txt through cat with clamping...pass
+Running bc error file 05.txt through cat without clamping...pass
+Running bc error file 06.txt with clamping...pass
+Running bc error file 06.txt without clamping...pass
+Running bc error file 06.txt through cat with clamping...pass
+Running bc error file 06.txt through cat without clamping...pass
+Running bc error file 07.txt with clamping...pass
+Running bc error file 07.txt without clamping...pass
+Running bc error file 07.txt through cat with clamping...pass
+Running bc error file 07.txt through cat without clamping...pass
+Running bc error file 08.txt with clamping...pass
+Running bc error file 08.txt without clamping...pass
+Running bc error file 08.txt through cat with clamping...pass
+Running bc error file 08.txt through cat without clamping...pass
+Running bc error file 09.txt with clamping...pass
+Running bc error file 09.txt without clamping...pass
+Running bc error file 09.txt through cat with clamping...pass
+Running bc error file 09.txt through cat without clamping...pass
+Running bc error file 10.txt with clamping...pass
+Running bc error file 10.txt without clamping...pass
+Running bc error file 10.txt through cat with clamping...pass
+Running bc error file 10.txt through cat without clamping...pass
+Running bc error file 11.txt with clamping...pass
+Running bc error file 11.txt without clamping...pass
+Running bc error file 11.txt through cat with clamping...pass
+Running bc error file 11.txt through cat without clamping...pass
+Running bc error file 12.txt with clamping...pass
+Running bc error file 12.txt without clamping...pass
+Running bc error file 12.txt through cat with clamping...pass
+Running bc error file 12.txt through cat without clamping...pass
+Running bc error file 13.txt with clamping...pass
+Running bc error file 13.txt without clamping...pass
+Running bc error file 13.txt through cat with clamping...pass
+Running bc error file 13.txt through cat without clamping...pass
+Running bc error file 14.txt with clamping...pass
+Running bc error file 14.txt without clamping...pass
+Running bc error file 14.txt through cat with clamping...pass
+Running bc error file 14.txt through cat without clamping...pass
+Running bc error file 15.txt with clamping...pass
+Running bc error file 15.txt without clamping...pass
+Running bc error file 15.txt through cat with clamping...pass
+Running bc error file 15.txt through cat without clamping...pass
+Running bc error file 16.txt with clamping...pass
+Running bc error file 16.txt without clamping...pass
+Running bc error file 16.txt through cat with clamping...pass
+Running bc error file 16.txt through cat without clamping...pass
+Running bc error file 17.txt with clamping...pass
+Running bc error file 17.txt without clamping...pass
+Running bc error file 17.txt through cat with clamping...pass
+Running bc error file 17.txt through cat without clamping...pass
+Running bc error file 18.txt with clamping...pass
+Running bc error file 18.txt without clamping...pass
+Running bc error file 18.txt through cat with clamping...pass
+Running bc error file 18.txt through cat without clamping...pass
+Running bc error file 19.txt with clamping...pass
+Running bc error file 19.txt without clamping...pass
+Running bc error file 19.txt through cat with clamping...pass
+Running bc error file 19.txt through cat without clamping...pass
+Running bc error file 20.txt with clamping...pass
+Running bc error file 20.txt without clamping...pass
+Running bc error file 20.txt through cat with clamping...pass
+Running bc error file 20.txt through cat without clamping...pass
+Running bc error file 21.txt with clamping...pass
+Running bc error file 21.txt without clamping...pass
+Running bc error file 21.txt through cat with clamping...pass
+Running bc error file 21.txt through cat without clamping...pass
+Running bc error file 22.txt with clamping...pass
+Running bc error file 22.txt without clamping...pass
+Running bc error file 22.txt through cat with clamping...pass
+Running bc error file 22.txt through cat without clamping...pass
+Running bc error file 23.txt with clamping...pass
+Running bc error file 23.txt without clamping...pass
+Running bc error file 23.txt through cat with clamping...pass
+Running bc error file 23.txt through cat without clamping...pass
+Running bc error file 24.txt with clamping...pass
+Running bc error file 24.txt without clamping...pass
+Running bc error file 24.txt through cat with clamping...pass
+Running bc error file 24.txt through cat without clamping...pass
+Running bc error file 25.txt with clamping...pass
+Running bc error file 25.txt without clamping...pass
+Running bc error file 25.txt through cat with clamping...pass
+Running bc error file 25.txt through cat without clamping...pass
+Running bc error file 26.txt with clamping...pass
+Running bc error file 26.txt without clamping...pass
+Running bc error file 26.txt through cat with clamping...pass
+Running bc error file 26.txt through cat without clamping...pass
+Running bc error file 27.txt with clamping...pass
+Running bc error file 27.txt without clamping...pass
+Running bc error file 27.txt through cat with clamping...pass
+Running bc error file 27.txt through cat without clamping...pass
+Running bc error file 28.txt with clamping...pass
+Running bc error file 28.txt without clamping...pass
+Running bc error file 28.txt through cat with clamping...pass
+Running bc error file 28.txt through cat without clamping...pass
+Running bc error file 29.txt with clamping...pass
+Running bc error file 29.txt without clamping...pass
+Running bc error file 29.txt through cat with clamping...pass
+Running bc error file 29.txt through cat without clamping...pass
+Running bc error file 30.txt with clamping...pass
+Running bc error file 30.txt without clamping...pass
+Running bc error file 30.txt through cat with clamping...pass
+Running bc error file 30.txt through cat without clamping...pass
+Running bc error file 31.txt with clamping...pass
+Running bc error file 31.txt without clamping...pass
+Running bc error file 31.txt through cat with clamping...pass
+Running bc error file 31.txt through cat without clamping...pass
+Running bc error file 32.txt with clamping...pass
+Running bc error file 32.txt without clamping...pass
+Running bc error file 32.txt through cat with clamping...pass
+Running bc error file 32.txt through cat without clamping...pass
+Running bc error file 33.txt with clamping...pass
+Running bc error file 33.txt without clamping...pass
+Running bc error file 33.txt through cat with clamping...pass
+Running bc error file 33.txt through cat without clamping...pass
+Running bc error file 34.txt with clamping...pass
+Running bc error file 34.txt without clamping...pass
+Running bc error file 34.txt through cat with clamping...pass
+Running bc error file 34.txt through cat without clamping...pass
+Running bc error file 35.txt with clamping...pass
+Running bc error file 35.txt without clamping...pass
+Running bc error file 35.txt through cat with clamping...pass
+Running bc error file 35.txt through cat without clamping...pass
+Running bc error file 36.txt with clamping...pass
+Running bc error file 36.txt without clamping...pass
+Running bc error file 36.txt through cat with clamping...pass
+Running bc error file 36.txt through cat without clamping...pass
+Running bc error file 37.txt with clamping...pass
+Running bc error file 37.txt without clamping...pass
+Running bc error file 37.txt through cat with clamping...pass
+Running bc error file 37.txt through cat without clamping...pass
+Running bc error file 38.txt with clamping...pass
+Running bc error file 38.txt without clamping...pass
+Running bc error file 38.txt through cat with clamping...pass
+Running bc error file 38.txt through cat without clamping...pass
+Running bc stdin tests...pass
+Running bc read...pass
+Running bc read multiple...pass
+Running bc read errors...pass
+Running bc empty read...pass
+Running bc read EOF...pass
+
+Running bc quit test...pass
+Running bc environment var tests...pass
+Running keyword redefinition test...pass
+Running multiline comment expression file test...pass
+Running multiline comment expression file error test...pass
+Running multiline string expression file test...pass
+Running multiline string expression file error test...pass
+Running bc line length tests...pass
+Running bc arg tests...pass
+Running bc builtin variable arg tests...pass
+Running bc directory test...pass
+Running bc binary file test...pass
+Running bc binary stdin test...pass
+Running bc limits tests...pass
+
+All bc tests passed.
+
+***********************************************************************
+Warning: ./tests/bc/scripts/timeconst.bc does not exist
+Skipping...
+***********************************************************************
+
+Running dc tests...
+
+Running dc decimal...pass
+Running dc length...pass
+Running dc stack_len...pass
+Running dc exec_stack_len...pass
+Running dc add...pass
+Running dc subtract...pass
+Running dc multiply...pass
+Running dc divide...pass
+Running dc modulus...pass
+Running dc divmod...pass
+Running dc power...pass
+Running dc sqrt...pass
+Running dc modexp...pass
+Running dc boolean...pass
+Running dc negate...pass
+Running dc trunc...pass
+Running dc places...pass
+Running dc shift...pass
+Running dc abs...pass
+Running dc scientific...pass
+Running dc engineering...pass
+Running dc vars...pass
+Running dc misc...pass
+Running dc misc1...pass
+Running dc strings...pass
+Running dc rand...pass
+Running dc is_number...pass
+Running dc is_string...pass
+Skipping dc script prime.dc
+Running dc script asciify.dc...pass
+Running dc script stream.dc...pass
+Running dc script array.dc...pass
+Running dc script else.dc...pass
+Running dc script factorial.dc...pass
+Running dc script loop.dc...pass
+Running dc script quit.dc...pass
+Running dc script weird.dc...pass
+Running dc script no_clamp.dc...pass
+Running dc command-line error tests...pass
+Running dc errors...pass
+Running dc error file 01.txt with clamping...pass
+Running dc error file 01.txt without clamping...pass
+Running dc error file 01.txt through cat with clamping...pass
+Running dc error file 01.txt through cat without clamping...pass
+Running dc error file 02.txt with clamping...pass
+Running dc error file 02.txt without clamping...pass
+Running dc error file 02.txt through cat with clamping...pass
+Running dc error file 02.txt through cat without clamping...pass
+Running dc error file 03.txt with clamping...pass
+Running dc error file 03.txt without clamping...pass
+Running dc error file 03.txt through cat with clamping...pass
+Running dc error file 03.txt through cat without clamping...pass
+Running dc error file 04.txt with clamping...pass
+Running dc error file 04.txt without clamping...pass
+Running dc error file 04.txt through cat with clamping...pass
+Running dc error file 04.txt through cat without clamping...pass
+Running dc error file 05.txt with clamping...pass
+Running dc error file 05.txt without clamping...pass
+Running dc error file 05.txt through cat with clamping...pass
+Running dc error file 05.txt through cat without clamping...pass
+Running dc error file 06.txt with clamping...pass
+Running dc error file 06.txt without clamping...pass
+Running dc error file 06.txt through cat with clamping...pass
+Running dc error file 06.txt through cat without clamping...pass
+Running dc error file 07.txt with clamping...pass
+Running dc error file 07.txt without clamping...pass
+Running dc error file 07.txt through cat with clamping...pass
+Running dc error file 07.txt through cat without clamping...pass
+Running dc error file 08.txt with clamping...pass
+Running dc error file 08.txt without clamping...pass
+Running dc error file 08.txt through cat with clamping...pass
+Running dc error file 08.txt through cat without clamping...pass
+Running dc error file 09.txt with clamping...pass
+Running dc error file 09.txt without clamping...pass
+Running dc error file 09.txt through cat with clamping...pass
+Running dc error file 09.txt through cat without clamping...pass
+Running dc error file 10.txt with clamping...pass
+Running dc error file 10.txt without clamping...pass
+Running dc error file 10.txt through cat with clamping...pass
+Running dc error file 10.txt through cat without clamping...pass
+Running dc error file 11.txt with clamping...pass
+Running dc error file 11.txt without clamping...pass
+Running dc error file 11.txt through cat with clamping...pass
+Running dc error file 11.txt through cat without clamping...pass
+Running dc error file 12.txt with clamping...pass
+Running dc error file 12.txt without clamping...pass
+Running dc error file 12.txt through cat with clamping...pass
+Running dc error file 12.txt through cat without clamping...pass
+Running dc error file 13.txt with clamping...pass
+Running dc error file 13.txt without clamping...pass
+Running dc error file 13.txt through cat with clamping...pass
+Running dc error file 13.txt through cat without clamping...pass
+Running dc error file 14.txt with clamping...pass
+Running dc error file 14.txt without clamping...pass
+Running dc error file 14.txt through cat with clamping...pass
+Running dc error file 14.txt through cat without clamping...pass
+Running dc error file 15.txt with clamping...pass
+Running dc error file 15.txt without clamping...pass
+Running dc error file 15.txt through cat with clamping...pass
+Running dc error file 15.txt through cat without clamping...pass
+Running dc error file 16.txt with clamping...pass
+Running dc error file 16.txt without clamping...pass
+Running dc error file 16.txt through cat with clamping...pass
+Running dc error file 16.txt through cat without clamping...pass
+Running dc error file 17.txt with clamping...pass
+Running dc error file 17.txt without clamping...pass
+Running dc error file 17.txt through cat with clamping...pass
+Running dc error file 17.txt through cat without clamping...pass
+Running dc error file 18.txt with clamping...pass
+Running dc error file 18.txt without clamping...pass
+Running dc error file 18.txt through cat with clamping...pass
+Running dc error file 18.txt through cat without clamping...pass
+Running dc error file 19.txt with clamping...pass
+Running dc error file 19.txt without clamping...pass
+Running dc error file 19.txt through cat with clamping...pass
+Running dc error file 19.txt through cat without clamping...pass
+Running dc error file 20.txt with clamping...pass
+Running dc error file 20.txt without clamping...pass
+Running dc error file 20.txt through cat with clamping...pass
+Running dc error file 20.txt through cat without clamping...pass
+Running dc error file 21.txt with clamping...pass
+Running dc error file 21.txt without clamping...pass
+Running dc error file 21.txt through cat with clamping...pass
+Running dc error file 21.txt through cat without clamping...pass
+Running dc error file 22.txt with clamping...pass
+Running dc error file 22.txt without clamping...pass
+Running dc error file 22.txt through cat with clamping...pass
+Running dc error file 22.txt through cat without clamping...pass
+Running dc error file 23.txt with clamping...pass
+Running dc error file 23.txt without clamping...pass
+Running dc error file 23.txt through cat with clamping...pass
+Running dc error file 23.txt through cat without clamping...pass
+Running dc error file 24.txt with clamping...pass
+Running dc error file 24.txt without clamping...pass
+Running dc error file 24.txt through cat with clamping...pass
+Running dc error file 24.txt through cat without clamping...pass
+Running dc error file 25.txt with clamping...pass
+Running dc error file 25.txt without clamping...pass
+Running dc error file 25.txt through cat with clamping...pass
+Running dc error file 25.txt through cat without clamping...pass
+Running dc error file 26.txt with clamping...pass
+Running dc error file 26.txt without clamping...pass
+Running dc error file 26.txt through cat with clamping...pass
+Running dc error file 26.txt through cat without clamping...pass
+Running dc error file 27.txt with clamping...pass
+Running dc error file 27.txt without clamping...pass
+Running dc error file 27.txt through cat with clamping...pass
+Running dc error file 27.txt through cat without clamping...pass
+Running dc error file 28.txt with clamping...pass
+Running dc error file 28.txt without clamping...pass
+Running dc error file 28.txt through cat with clamping...pass
+Running dc error file 28.txt through cat without clamping...pass
+Running dc error file 29.txt with clamping...pass
+Running dc error file 29.txt without clamping...pass
+Running dc error file 29.txt through cat with clamping...pass
+Running dc error file 29.txt through cat without clamping...pass
+Running dc error file 30.txt with clamping...pass
+Running dc error file 30.txt without clamping...pass
+Running dc error file 30.txt through cat with clamping...pass
+Running dc error file 30.txt through cat without clamping...pass
+Running dc error file 31.txt with clamping...pass
+Running dc error file 31.txt without clamping...pass
+Running dc error file 31.txt through cat with clamping...pass
+Running dc error file 31.txt through cat without clamping...pass
+Running dc error file 32.txt with clamping...pass
+Running dc error file 32.txt without clamping...pass
+Running dc error file 32.txt through cat with clamping...pass
+Running dc error file 32.txt through cat without clamping...pass
+Running dc error file 33.txt with clamping...pass
+Running dc error file 33.txt without clamping...pass
+Running dc error file 33.txt through cat with clamping...pass
+Running dc error file 33.txt through cat without clamping...pass
+Running dc stdin tests...pass
+Running dc read...pass
+Running dc read multiple...pass
+Running dc read errors...pass
+Running dc empty read...pass
+Running dc read EOF...pass
+
+Running dc quit test...pass
+Running dc environment var tests...pass
+Running dc Easter script...pass
+Running dc extended register command tests...pass
+Running dc line length tests...pass
+Running dc arg tests...pass
+Running dc builtin variable arg tests...pass
+Running dc directory test...pass
+Running dc binary file test...pass
+Running dc binary stdin test...pass
+
+All dc tests passed.
+
+***********************************************************************

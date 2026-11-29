@@ -1,0 +1,99 @@
+cd checks && make 
+make[1]: Entering directory '/sources/m4-1.4.21/checks'
+make[1]: Nothing to be done for 'all'.
+make[1]: Leaving directory '/sources/m4-1.4.21/checks'
+make  all-recursive
+make[1]: Entering directory '/sources/m4-1.4.21'
+Making all in .
+make[2]: Entering directory '/sources/m4-1.4.21'
+make[2]: Nothing to be done for 'all-am'.
+make[2]: Leaving directory '/sources/m4-1.4.21'
+Making all in examples
+make[2]: Entering directory '/sources/m4-1.4.21/examples'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/sources/m4-1.4.21/examples'
+Making all in lib
+make[2]: Entering directory '/sources/m4-1.4.21/lib'
+make  all-am
+make[3]: Entering directory '/sources/m4-1.4.21/lib'
+make[3]: Leaving directory '/sources/m4-1.4.21/lib'
+make[2]: Leaving directory '/sources/m4-1.4.21/lib'
+Making all in src
+make[2]: Entering directory '/sources/m4-1.4.21/src'
+  CC       eval.o
+  CC       format.o
+  CC       freeze.o
+  CC       input.o
+  CC       macro.o
+  CC       output.o
+  CC       path.o
+  CC       symtab.o
+  CCLD     m4
+make[2]: Leaving directory '/sources/m4-1.4.21/src'
+Making all in doc
+make[2]: Entering directory '/sources/m4-1.4.21/doc'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/sources/m4-1.4.21/doc'
+Making all in checks
+make[2]: Entering directory '/sources/m4-1.4.21/checks'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/sources/m4-1.4.21/checks'
+Making all in po
+make[2]: Entering directory '/sources/m4-1.4.21/po'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/sources/m4-1.4.21/po'
+Making all in tests
+make[2]: Entering directory '/sources/m4-1.4.21/tests'
+  GEN      arpa/inet.h
+  GEN      ctype.h
+  GEN      sys/ioctl.h
+  GEN      sys/select.h
+  GEN      sys/socket.h
+  GEN      sys/time.h
+  GEN      sys/uio.h
+## ---------------------------------------------------- ##
+## ------------------- Gnulib tests ------------------- ##
+## You can ignore compiler warnings in this directory.  ##
+## ---------------------------------------------------- ##
+make  all-recursive
+make[3]: Entering directory '/sources/m4-1.4.21/tests'
+Making all in .
+make[4]: Entering directory '/sources/m4-1.4.21/tests'
+  CC       locale.o
+  CC       arpa_inet.o
+  CC       gl_array_list.o
+  CC       gl_array_oset.o
+  CC       btoc32.o
+  CC       c-strcasestr.o
+  CC       c-strncasecmp.o
+  CC       c32tob.o
+  CC       findprog.o
+  CC       freopen.o
+  CC       imaxtostr.o
+  CC       inttostr.o
+  CC       offtostr.o
+  CC       uinttostr.o
+  CC       umaxtostr.o
+  CC       ioctl.o
+  CC       nanosleep.o
+  CC       pthread-rwlock.o
+  CC       pthread_sigmask.o
+  CC       read-file.o
+  CC       sockets.o
+  CC       str_endswith.o
+  CC       str_startswith.o
+  CC       sys_socket.o
+  CC       glthread/thread.o
+  CC       time.o
+  CC       vma-iter.o
+  CC       xconcat-filename.o
+  CC       xgetcwd.o
+  CC       strerror_r.o
+  CC       test-localcharset.o
+  AR       libtests.a
+  CCLD     current-locale
+  CCLD     test-localcharset
+make[4]: Leaving directory '/sources/m4-1.4.21/tests'
+make[3]: Leaving directory '/sources/m4-1.4.21/tests'
+make[2]: Leaving directory '/sources/m4-1.4.21/tests'
+make[1]: Leaving directory '/sources/m4-1.4.21'

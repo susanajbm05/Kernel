@@ -1,0 +1,49 @@
+make  all-recursive
+make[1]: Entering directory '/sources/findutils-4.11.0'
+Making all in gl
+make[2]: Entering directory '/sources/findutils-4.11.0/gl'
+Making all in lib
+make[3]: Entering directory '/sources/findutils-4.11.0/gl/lib'
+make  all-recursive
+make[4]: Entering directory '/sources/findutils-4.11.0/gl/lib'
+make[5]: Entering directory '/sources/findutils-4.11.0/gl/lib'
+make[5]: Nothing to be done for 'all-am'.
+make[5]: Leaving directory '/sources/findutils-4.11.0/gl/lib'
+make[4]: Leaving directory '/sources/findutils-4.11.0/gl/lib'
+make[3]: Leaving directory '/sources/findutils-4.11.0/gl/lib'
+make[3]: Entering directory '/sources/findutils-4.11.0/gl'
+make[3]: Nothing to be done for 'all-am'.
+make[3]: Leaving directory '/sources/findutils-4.11.0/gl'
+make[2]: Leaving directory '/sources/findutils-4.11.0/gl'
+Making all in build-aux
+make[2]: Entering directory '/sources/findutils-4.11.0/build-aux'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/sources/findutils-4.11.0/build-aux'
+Making all in lib
+make[2]: Entering directory '/sources/findutils-4.11.0/lib'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/sources/findutils-4.11.0/lib'
+Making all in find
+make[2]: Entering directory '/sources/findutils-4.11.0/find'
+Making all in .
+make[3]: Entering directory '/sources/findutils-4.11.0/find'
+  CCLD     find
+/usr/lib/gcc/x86_64-lfs-linux-gnu/16.2.0/../../../../x86_64-lfs-linux-gnu/bin/ld: libfindtools.a(pred.o): in function `match_lname':
+/sources/findutils-4.11.0/find/pred.c:523:(.text+0x27b): undefined reference to `rpl_fnmatch'
+/usr/lib/gcc/x86_64-lfs-linux-gnu/16.2.0/../../../../x86_64-lfs-linux-gnu/bin/ld: libfindtools.a(pred.o): in function `pred_name_common':
+/sources/findutils-4.11.0/find/pred.c:465:(.text+0xc36): undefined reference to `rpl_fnmatch'
+/usr/lib/gcc/x86_64-lfs-linux-gnu/16.2.0/../../../../x86_64-lfs-linux-gnu/bin/ld: libfindtools.a(pred.o): in function `pred_ipath':
+/sources/findutils-4.11.0/find/pred.c:492:(.text+0xca1): undefined reference to `rpl_fnmatch'
+/usr/lib/gcc/x86_64-lfs-linux-gnu/16.2.0/../../../../x86_64-lfs-linux-gnu/bin/ld: libfindtools.a(pred.o): in function `pred_name_common':
+/sources/findutils-4.11.0/find/pred.c:465:(.text+0xdc3): undefined reference to `rpl_fnmatch'
+/usr/lib/gcc/x86_64-lfs-linux-gnu/16.2.0/../../../../x86_64-lfs-linux-gnu/bin/ld: libfindtools.a(pred.o): in function `pred_path':
+/sources/findutils-4.11.0/find/pred.c:714:(.text+0xfae): undefined reference to `rpl_fnmatch'
+/usr/lib/gcc/x86_64-lfs-linux-gnu/16.2.0/../../../../x86_64-lfs-linux-gnu/bin/ld: libfindtools.a(pred.o):/sources/findutils-4.11.0/find/pred.c:1136: more undefined references to `rpl_fnmatch' follow
+collect2: error: ld returned 1 exit status
+make[3]: *** [Makefile:2727: find] Error 1
+make[3]: Leaving directory '/sources/findutils-4.11.0/find'
+make[2]: *** [Makefile:2821: all-recursive] Error 1
+make[2]: Leaving directory '/sources/findutils-4.11.0/find'
+make[1]: *** [Makefile:3032: all-recursive] Error 1
+make[1]: Leaving directory '/sources/findutils-4.11.0'
+make: *** [Makefile:2925: all] Error 2

@@ -1,0 +1,19 @@
+Making check in gl/lib
+make[1]: Entering directory '/sources/libpipeline-1.5.8/gl/lib'
+make  check-recursive
+make[2]: Entering directory '/sources/libpipeline-1.5.8/gl/lib'
+make[3]: Entering directory '/sources/libpipeline-1.5.8/gl/lib'
+make[3]: Nothing to be done for 'check-am'.
+make[3]: Leaving directory '/sources/libpipeline-1.5.8/gl/lib'
+make[2]: Leaving directory '/sources/libpipeline-1.5.8/gl/lib'
+make[1]: Leaving directory '/sources/libpipeline-1.5.8/gl/lib'
+Making check in lib
+make[1]: Entering directory '/sources/libpipeline-1.5.8/lib'
+make[1]: Nothing to be done for 'check'.
+make[1]: Leaving directory '/sources/libpipeline-1.5.8/lib'
+Making check in man
+make[1]: Entering directory '/sources/libpipeline-1.5.8/man'
+make[1]: Nothing to be done for 'check'.
+make[1]: Leaving directory '/sources/libpipeline-1.5.8/man'
+make[1]: Entering directory '/sources/libpipeline-1.5.8'
+make[1]: Leaving directory '/sources/libpipeline-1.5.8'

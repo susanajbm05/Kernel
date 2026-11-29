@@ -1,0 +1,261 @@
+Making install in src
+make[1]: Entering directory '/sources/kbd-2.10.0/src'
+Making install in libcommon
+make[2]: Entering directory '/sources/kbd-2.10.0/src/libcommon'
+make[3]: Entering directory '/sources/kbd-2.10.0/src/libcommon'
+make[3]: Nothing to be done for 'install-exec-am'.
+make[3]: Nothing to be done for 'install-data-am'.
+make[3]: Leaving directory '/sources/kbd-2.10.0/src/libcommon'
+make[2]: Leaving directory '/sources/kbd-2.10.0/src/libcommon'
+Making install in libkbdfile
+make[2]: Entering directory '/sources/kbd-2.10.0/src/libkbdfile'
+make[3]: Entering directory '/sources/kbd-2.10.0/src/libkbdfile'
+make[3]: Leaving directory '/sources/kbd-2.10.0/src/libkbdfile'
+make[2]: Leaving directory '/sources/kbd-2.10.0/src/libkbdfile'
+Making install in libkfont
+make[2]: Entering directory '/sources/kbd-2.10.0/src/libkfont'
+make[3]: Entering directory '/sources/kbd-2.10.0/src/libkfont'
+make[3]: Leaving directory '/sources/kbd-2.10.0/src/libkfont'
+make[2]: Leaving directory '/sources/kbd-2.10.0/src/libkfont'
+Making install in libkeymap
+make[2]: Entering directory '/sources/kbd-2.10.0/src/libkeymap'
+make  install-am
+make[3]: Entering directory '/sources/kbd-2.10.0/src/libkeymap'
+make[4]: Entering directory '/sources/kbd-2.10.0/src/libkeymap'
+make[4]: Leaving directory '/sources/kbd-2.10.0/src/libkeymap'
+make[3]: Leaving directory '/sources/kbd-2.10.0/src/libkeymap'
+make[2]: Leaving directory '/sources/kbd-2.10.0/src/libkeymap'
+Making install in vlock
+make[2]: Entering directory '/sources/kbd-2.10.0/src/vlock'
+make[3]: Entering directory '/sources/kbd-2.10.0/src/vlock'
+make[3]: Nothing to be done for 'install-data-am'.
+make[3]: Leaving directory '/sources/kbd-2.10.0/src/vlock'
+make[2]: Leaving directory '/sources/kbd-2.10.0/src/vlock'
+make[2]: Entering directory '/sources/kbd-2.10.0/src'
+make[3]: Entering directory '/sources/kbd-2.10.0/src'
+ /usr/bin/mkdir -p '/usr/bin'
+  /bin/sh ../libtool   --mode=install /usr/bin/install -c mapscrn loadunimap dumpkeys loadkeys showkey setfont showconsolefont setleds setmetamode kbd_mode psfxtable fgconsole kbdrate chvt deallocvt openvt kbdinfo setvtrgb getkeycodes setkeycodes resizecons setlogcons setvesablank getunimap clrunimap outpsfheader setpalette screendump spawn_console spawn_login '/usr/bin'
+libtool: install: /usr/bin/install -c mapscrn /usr/bin/mapscrn
+libtool: install: /usr/bin/install -c loadunimap /usr/bin/loadunimap
+libtool: install: /usr/bin/install -c dumpkeys /usr/bin/dumpkeys
+libtool: install: /usr/bin/install -c loadkeys /usr/bin/loadkeys
+libtool: install: /usr/bin/install -c showkey /usr/bin/showkey
+libtool: install: /usr/bin/install -c setfont /usr/bin/setfont
+libtool: install: /usr/bin/install -c showconsolefont /usr/bin/showconsolefont
+libtool: install: /usr/bin/install -c setleds /usr/bin/setleds
+libtool: install: /usr/bin/install -c setmetamode /usr/bin/setmetamode
+libtool: install: /usr/bin/install -c kbd_mode /usr/bin/kbd_mode
+libtool: install: /usr/bin/install -c psfxtable /usr/bin/psfxtable
+libtool: install: /usr/bin/install -c fgconsole /usr/bin/fgconsole
+libtool: install: /usr/bin/install -c kbdrate /usr/bin/kbdrate
+libtool: install: /usr/bin/install -c chvt /usr/bin/chvt
+libtool: install: /usr/bin/install -c deallocvt /usr/bin/deallocvt
+libtool: install: /usr/bin/install -c openvt /usr/bin/openvt
+libtool: install: /usr/bin/install -c kbdinfo /usr/bin/kbdinfo
+libtool: install: /usr/bin/install -c setvtrgb /usr/bin/setvtrgb
+libtool: install: /usr/bin/install -c getkeycodes /usr/bin/getkeycodes
+libtool: install: /usr/bin/install -c setkeycodes /usr/bin/setkeycodes
+libtool: install: /usr/bin/install -c resizecons /usr/bin/resizecons
+libtool: install: /usr/bin/install -c setlogcons /usr/bin/setlogcons
+libtool: install: /usr/bin/install -c setvesablank /usr/bin/setvesablank
+libtool: install: /usr/bin/install -c getunimap /usr/bin/getunimap
+libtool: install: /usr/bin/install -c clrunimap /usr/bin/clrunimap
+libtool: install: /usr/bin/install -c outpsfheader /usr/bin/outpsfheader
+libtool: install: /usr/bin/install -c setpalette /usr/bin/setpalette
+libtool: install: /usr/bin/install -c screendump /usr/bin/screendump
+libtool: install: /usr/bin/install -c spawn_console /usr/bin/spawn_console
+libtool: install: /usr/bin/install -c spawn_login /usr/bin/spawn_login
+ /usr/bin/mkdir -p '/usr/bin'
+ /usr/bin/install -c unicode_start unicode_stop '/usr/bin'
+make  install-exec-hook
+make[4]: Entering directory '/sources/kbd-2.10.0/src'
+for i in psfaddtable psfgettable psfstriptable; do \
+	rm -f /usr/bin/$i; \
+	ln -s psfxtable /usr/bin/$i || exit $?; \
+done
+make[4]: Leaving directory '/sources/kbd-2.10.0/src'
+make[3]: Nothing to be done for 'install-data-am'.
+make[3]: Leaving directory '/sources/kbd-2.10.0/src'
+make[2]: Leaving directory '/sources/kbd-2.10.0/src'
+make[1]: Leaving directory '/sources/kbd-2.10.0/src'
+Making install in data
+make[1]: Entering directory '/sources/kbd-2.10.0/data'
+make[2]: Entering directory '/sources/kbd-2.10.0/data'
+make[2]: Nothing to be done for 'install-exec-am'.
+make  install-data-hook
+make[3]: Entering directory '/sources/kbd-2.10.0/data'
+mkdir -p -m 755 -- /usr/share/keymaps
+cp -dPR -- keymaps_Z/* /usr/share/keymaps/
+cd "/usr/share/keymaps"; \
+  for f in i386/mk_modmap README */README */*/README; do ! test -e "$f" || rm -f -- "$f"; done
+rm -f /usr/share/keymaps/ppc
+ln -s mac /usr/share/keymaps/ppc
+mkdir -p -m 755 -- /usr/share/consolefonts
+cp -dPR -- consolefonts_Z/* /usr/share/consolefonts/
+mkdir -p -m 755 -- /usr/share/consolefonts/partialfonts
+cp -dPR -- partialfonts_Z/* /usr/share/consolefonts/partialfonts/
+mkdir -p -m 755 -- /usr/share/consoletrans
+cp -dPR -- ./consoletrans/* /usr/share/consoletrans/
+mkdir -p -m 755 -- /usr/share/unimaps
+cp -dPR -- ./unimaps/* /usr/share/unimaps/
+make[3]: Leaving directory '/sources/kbd-2.10.0/data'
+make[2]: Leaving directory '/sources/kbd-2.10.0/data'
+make[1]: Leaving directory '/sources/kbd-2.10.0/data'
+Making install in po
+make[1]: Entering directory '/sources/kbd-2.10.0/po'
+installing ar.gmo as /usr/share/locale/ar/LC_MESSAGES/kbd.mo
+installing cs.gmo as /usr/share/locale/cs/LC_MESSAGES/kbd.mo
+installing da.gmo as /usr/share/locale/da/LC_MESSAGES/kbd.mo
+installing de.gmo as /usr/share/locale/de/LC_MESSAGES/kbd.mo
+installing el.gmo as /usr/share/locale/el/LC_MESSAGES/kbd.mo
+installing eo.gmo as /usr/share/locale/eo/LC_MESSAGES/kbd.mo
+installing es.gmo as /usr/share/locale/es/LC_MESSAGES/kbd.mo
+installing fr.gmo as /usr/share/locale/fr/LC_MESSAGES/kbd.mo
+installing hu.gmo as /usr/share/locale/hu/LC_MESSAGES/kbd.mo
+installing id.gmo as /usr/share/locale/id/LC_MESSAGES/kbd.mo
+installing it.gmo as /usr/share/locale/it/LC_MESSAGES/kbd.mo
+installing ka.gmo as /usr/share/locale/ka/LC_MESSAGES/kbd.mo
+installing kk.gmo as /usr/share/locale/kk/LC_MESSAGES/kbd.mo
+installing nl.gmo as /usr/share/locale/nl/LC_MESSAGES/kbd.mo
+installing pl.gmo as /usr/share/locale/pl/LC_MESSAGES/kbd.mo
+installing pt.gmo as /usr/share/locale/pt/LC_MESSAGES/kbd.mo
+installing pt_BR.gmo as /usr/share/locale/pt_BR/LC_MESSAGES/kbd.mo
+installing ro.gmo as /usr/share/locale/ro/LC_MESSAGES/kbd.mo
+installing ru.gmo as /usr/share/locale/ru/LC_MESSAGES/kbd.mo
+installing sq.gmo as /usr/share/locale/sq/LC_MESSAGES/kbd.mo
+installing sr.gmo as /usr/share/locale/sr/LC_MESSAGES/kbd.mo
+installing sv.gmo as /usr/share/locale/sv/LC_MESSAGES/kbd.mo
+installing tr.gmo as /usr/share/locale/tr/LC_MESSAGES/kbd.mo
+installing uk.gmo as /usr/share/locale/uk/LC_MESSAGES/kbd.mo
+installing vi.gmo as /usr/share/locale/vi/LC_MESSAGES/kbd.mo
+installing zh_CN.gmo as /usr/share/locale/zh_CN/LC_MESSAGES/kbd.mo
+if test "kbd" = "gettext-tools"; then \
+  /usr/bin/mkdir -p /usr/share/gettext/po; \
+  for file in Makefile.in.in remove-potcdate.sin quot.sed boldquot.sed en@quot.header en@boldquot.header insert-header.sin Rules-quot   Makevars.template; do \
+    /usr/bin/install -c -m 644 ./$file \
+		    /usr/share/gettext/po/$file; \
+  done; \
+  for file in Makevars; do \
+    rm -f /usr/share/gettext/po/$file; \
+  done; \
+else \
+  : ; \
+fi
+make[1]: Leaving directory '/sources/kbd-2.10.0/po'
+Making install in docs
+make[1]: Entering directory '/sources/kbd-2.10.0/docs'
+Making install in man
+make[2]: Entering directory '/sources/kbd-2.10.0/docs/man'
+Making install in man1
+make[3]: Entering directory '/sources/kbd-2.10.0/docs/man/man1'
+make[4]: Entering directory '/sources/kbd-2.10.0/docs/man/man1'
+make[4]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/usr/share/man/man1'
+ /usr/bin/install -c -m 644 chvt.1 deallocvt.1 fgconsole.1 kbd_mode.1 openvt.1 psfaddtable.1 psfgettable.1 psfstriptable.1 psfxtable.1 setleds.1 setmetamode.1 showkey.1 unicode_start.1 unicode_stop.1 kbdinfo.1 dumpkeys.1 loadkeys.1 '/usr/share/man/man1'
+make[4]: Leaving directory '/sources/kbd-2.10.0/docs/man/man1'
+make[3]: Leaving directory '/sources/kbd-2.10.0/docs/man/man1'
+Making install in man5
+make[3]: Entering directory '/sources/kbd-2.10.0/docs/man/man5'
+make[4]: Entering directory '/sources/kbd-2.10.0/docs/man/man5'
+make[4]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/usr/share/man/man5'
+ /usr/bin/install -c -m 644 keymaps.5 '/usr/share/man/man5'
+make[4]: Leaving directory '/sources/kbd-2.10.0/docs/man/man5'
+make[3]: Leaving directory '/sources/kbd-2.10.0/docs/man/man5'
+Making install in man8
+make[3]: Entering directory '/sources/kbd-2.10.0/docs/man/man8'
+make[4]: Entering directory '/sources/kbd-2.10.0/docs/man/man8'
+make[4]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/usr/share/man/man8'
+ /usr/bin/install -c -m 644 getkeycodes.8 kbdrate.8 resizecons.8 setkeycodes.8 showconsolefont.8 setvtrgb.8 loadunimap.8 mapscrn.8 setfont.8 '/usr/share/man/man8'
+make[4]: Leaving directory '/sources/kbd-2.10.0/docs/man/man8'
+make[3]: Leaving directory '/sources/kbd-2.10.0/docs/man/man8'
+Making install in man1misc
+make[3]: Entering directory '/sources/kbd-2.10.0/docs/man/man1misc'
+make[4]: Entering directory '/sources/kbd-2.10.0/docs/man/man1misc'
+make[4]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/usr/share/man/man1'
+ /usr/bin/install -c -m 644 codepage.1 screendump.1 splitfont.1 '/usr/share/man/man1'
+make[4]: Leaving directory '/sources/kbd-2.10.0/docs/man/man1misc'
+make[3]: Leaving directory '/sources/kbd-2.10.0/docs/man/man1misc'
+Making install in man8misc
+make[3]: Entering directory '/sources/kbd-2.10.0/docs/man/man8misc'
+make[4]: Entering directory '/sources/kbd-2.10.0/docs/man/man8misc'
+make[4]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/usr/share/man/man8'
+ /usr/bin/install -c -m 644 clrunimap.8 getunimap.8 mk_modmap.8 setlogcons.8 setvesablank.8 vcstime.8 '/usr/share/man/man8'
+make[4]: Leaving directory '/sources/kbd-2.10.0/docs/man/man8misc'
+make[3]: Leaving directory '/sources/kbd-2.10.0/docs/man/man8misc'
+make[3]: Entering directory '/sources/kbd-2.10.0/docs/man'
+make[4]: Entering directory '/sources/kbd-2.10.0/docs/man'
+make[4]: Nothing to be done for 'install-exec-am'.
+make[4]: Nothing to be done for 'install-data-am'.
+make[4]: Leaving directory '/sources/kbd-2.10.0/docs/man'
+make[3]: Leaving directory '/sources/kbd-2.10.0/docs/man'
+make[2]: Leaving directory '/sources/kbd-2.10.0/docs/man'
+Making install in reference
+make[2]: Entering directory '/sources/kbd-2.10.0/docs/reference'
+make[3]: Entering directory '/sources/kbd-2.10.0/docs/reference'
+make[4]: Entering directory '/sources/kbd-2.10.0/docs/reference'
+make[4]: Nothing to be done for 'install-exec-am'.
+make[4]: Nothing to be done for 'install-data-am'.
+make[4]: Leaving directory '/sources/kbd-2.10.0/docs/reference'
+make[3]: Leaving directory '/sources/kbd-2.10.0/docs/reference'
+make[2]: Leaving directory '/sources/kbd-2.10.0/docs/reference'
+make[2]: Entering directory '/sources/kbd-2.10.0/docs'
+make[3]: Entering directory '/sources/kbd-2.10.0/docs'
+make[3]: Nothing to be done for 'install-exec-am'.
+make[3]: Nothing to be done for 'install-data-am'.
+make[3]: Leaving directory '/sources/kbd-2.10.0/docs'
+make[2]: Leaving directory '/sources/kbd-2.10.0/docs'
+make[1]: Leaving directory '/sources/kbd-2.10.0/docs'
+Making install in tests
+make[1]: Entering directory '/sources/kbd-2.10.0/tests'
+Making install in helpers
+make[2]: Entering directory '/sources/kbd-2.10.0/tests/helpers'
+make[3]: Entering directory '/sources/kbd-2.10.0/tests/helpers'
+make[3]: Nothing to be done for 'install-exec-am'.
+make[3]: Nothing to be done for 'install-data-am'.
+make[3]: Leaving directory '/sources/kbd-2.10.0/tests/helpers'
+make[2]: Leaving directory '/sources/kbd-2.10.0/tests/helpers'
+Making install in libcommon
+make[2]: Entering directory '/sources/kbd-2.10.0/tests/libcommon'
+make[3]: Entering directory '/sources/kbd-2.10.0/tests/libcommon'
+make[3]: Nothing to be done for 'install-exec-am'.
+make[3]: Nothing to be done for 'install-data-am'.
+make[3]: Leaving directory '/sources/kbd-2.10.0/tests/libcommon'
+make[2]: Leaving directory '/sources/kbd-2.10.0/tests/libcommon'
+Making install in libkfont
+make[2]: Entering directory '/sources/kbd-2.10.0/tests/libkfont'
+make[3]: Entering directory '/sources/kbd-2.10.0/tests/libkfont'
+make[3]: Nothing to be done for 'install-exec-am'.
+make[3]: Nothing to be done for 'install-data-am'.
+make[3]: Leaving directory '/sources/kbd-2.10.0/tests/libkfont'
+make[2]: Leaving directory '/sources/kbd-2.10.0/tests/libkfont'
+Making install in libkbdfile
+make[2]: Entering directory '/sources/kbd-2.10.0/tests/libkbdfile'
+make[3]: Entering directory '/sources/kbd-2.10.0/tests/libkbdfile'
+make[3]: Nothing to be done for 'install-exec-am'.
+make[3]: Nothing to be done for 'install-data-am'.
+make[3]: Leaving directory '/sources/kbd-2.10.0/tests/libkbdfile'
+make[2]: Leaving directory '/sources/kbd-2.10.0/tests/libkbdfile'
+Making install in libkeymap
+make[2]: Entering directory '/sources/kbd-2.10.0/tests/libkeymap'
+make[3]: Entering directory '/sources/kbd-2.10.0/tests/libkeymap'
+make[3]: Nothing to be done for 'install-exec-am'.
+make[3]: Nothing to be done for 'install-data-am'.
+make[3]: Leaving directory '/sources/kbd-2.10.0/tests/libkeymap'
+make[2]: Leaving directory '/sources/kbd-2.10.0/tests/libkeymap'
+make[2]: Entering directory '/sources/kbd-2.10.0/tests'
+make[3]: Entering directory '/sources/kbd-2.10.0/tests'
+make[3]: Nothing to be done for 'install-exec-am'.
+make[3]: Nothing to be done for 'install-data-am'.
+make[3]: Leaving directory '/sources/kbd-2.10.0/tests'
+make[2]: Leaving directory '/sources/kbd-2.10.0/tests'
+make[1]: Leaving directory '/sources/kbd-2.10.0/tests'
+make[1]: Entering directory '/sources/kbd-2.10.0'
+make[2]: Entering directory '/sources/kbd-2.10.0'
+make[2]: Nothing to be done for 'install-exec-am'.
+make[2]: Nothing to be done for 'install-data-am'.
+make[2]: Leaving directory '/sources/kbd-2.10.0'
+make[1]: Leaving directory '/sources/kbd-2.10.0'

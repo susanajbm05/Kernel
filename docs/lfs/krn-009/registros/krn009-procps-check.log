@@ -1,0 +1,378 @@
+  CC       src/tests/test_strutils.o
+  CCLD     src/tests/test_strutils
+  CC       src/tests/test_fileutils.o
+  CCLD     src/tests/test_fileutils
+  CC       src/tests/test_process.o
+  CCLD     src/tests/test_process
+  CC       src/tests/test_strtod_nol.o
+  CCLD     src/tests/test_strtod_nol
+  CC       src/tests/test_shm.o
+  CCLD     src/tests/test_shm
+  CC       library/tests/test_Itemtables.o
+
+  CC       library/capname.lo
+  CCLD     library/libproc2.la
+  CCLD     library/tests/test_Itemtables
+  CC       library/tests/test_escape.o
+  CCLD     library/tests/test_escape
+  CC       library/tests/test_pids.o
+  CCLD     library/tests/test_pids
+  CC       library/tests/test_uptime.o
+  CCLD     library/tests/test_uptime
+  CC       library/tests/test_sysinfo.o
+  CCLD     library/tests/test_sysinfo
+  CC       library/tests/test_version.o
+  CCLD     library/tests/test_version
+  CC       library/tests/test_namespace.o
+  CCLD     library/tests/test_namespace
+  CCLD     src/ps/pscommand
+  CCLD     src/free
+  CCLD     src/pgrep
+  CCLD     src/pkill
+  CCLD     src/pmap
+  CCLD     src/tload
+  CCLD     src/uptime
+  CCLD     src/vmstat
+  CCLD     src/pidwait
+  CCLD     src/pidof
+  CCLD     src/w
+  CCLD     src/top/top
+  CCLD     src/slabtop
+  CCLD     src/hugetop
+make  check-recursive
+make[1]: Entering directory '/sources/procps-ng-4.0.7'
+Making check in local
+make[2]: Entering directory '/sources/procps-ng-4.0.7/local'
+make[2]: Nothing to be done for 'check'.
+make[2]: Leaving directory '/sources/procps-ng-4.0.7/local'
+Making check in po-man
+make[2]: Entering directory '/sources/procps-ng-4.0.7/po-man'
+make[2]: Nothing to be done for 'check'.
+make[2]: Leaving directory '/sources/procps-ng-4.0.7/po-man'
+Making check in po
+make[2]: Entering directory '/sources/procps-ng-4.0.7/po'
+make[2]: Nothing to be done for 'check'.
+make[2]: Leaving directory '/sources/procps-ng-4.0.7/po'
+Making check in testsuite
+make[2]: Entering directory '/sources/procps-ng-4.0.7/testsuite'
+make  check-DEJAGNU
+make[3]: Entering directory '/sources/procps-ng-4.0.7/testsuite'
+  GEN      site.exp
+srcdir='.'; export srcdir; \
+EXPECT=expect; export EXPECT; \
+if /bin/sh -c "runtest --version" > /dev/null 2>&1; then \
+  exit_status=0; l='pmap slabtop hugetop sysctl  w free lib pgrep pkill ps pwdx uptime vmstat'; for tool in $l; do \
+    if runtest --tool $tool --srcdir $srcdir  ; \
+    then :; else exit_status=1; fi; \
+  done; \
+else echo "WARNING: could not find 'runtest'" 1>&2; :;\
+fi; \
+exit $exit_status
+WARNING: Couldn't find tool init file
+Test run by root on Sun Nov 29 04:34:21 2026
+Native configuration is x86_64-pc-linux-gnu
+
+		=== pmap tests ===
+
+Schedule of variations:
+    unix
+
+Running target unix
+Using /usr/share/dejagnu/baseboards/unix.exp as board description file for target.
+Using /usr/share/dejagnu/config/unix.exp as generic interface file for target.
+Using /sources/procps-ng-4.0.7/testsuite/config/unix.exp as tool-and-target-specific interface file.
+Running /sources/procps-ng-4.0.7/testsuite/pmap.test/pmap.exp ...
+
+		=== pmap Summary ===
+
+# of expected passes		15
+# of unsupported tests		2
+/sources/procps-ng-4.0.7/src/pmap version 4.0.7
+
+WARNING: Couldn't find tool init file
+Test run by root on Sun Nov 29 04:34:21 2026
+Native configuration is x86_64-pc-linux-gnu
+
+		=== slabtop tests ===
+
+Schedule of variations:
+    unix
+
+Running target unix
+Using /usr/share/dejagnu/baseboards/unix.exp as board description file for target.
+Using /usr/share/dejagnu/config/unix.exp as generic interface file for target.
+Using /sources/procps-ng-4.0.7/testsuite/config/unix.exp as tool-and-target-specific interface file.
+Running /sources/procps-ng-4.0.7/testsuite/slabtop.test/slabtop.exp ...
+
+		=== slabtop Summary ===
+
+# of expected passes		10
+WARNING: Couldn't find tool init file
+Test run by root on Sun Nov 29 04:34:22 2026
+Native configuration is x86_64-pc-linux-gnu
+
+		=== hugetop tests ===
+
+Schedule of variations:
+    unix
+
+Running target unix
+Using /usr/share/dejagnu/baseboards/unix.exp as board description file for target.
+Using /usr/share/dejagnu/config/unix.exp as generic interface file for target.
+Using /sources/procps-ng-4.0.7/testsuite/config/unix.exp as tool-and-target-specific interface file.
+Running /sources/procps-ng-4.0.7/testsuite/hugetop.test/hugetop.exp ...
+
+		=== hugetop Summary ===
+
+# of expected passes		2
+# of unsupported tests		1
+WARNING: Couldn't find tool init file
+Test run by root on Sun Nov 29 04:34:22 2026
+Native configuration is x86_64-pc-linux-gnu
+
+		=== sysctl tests ===
+
+Schedule of variations:
+    unix
+
+Running target unix
+Using /usr/share/dejagnu/baseboards/unix.exp as board description file for target.
+Using /usr/share/dejagnu/config/unix.exp as generic interface file for target.
+Using /sources/procps-ng-4.0.7/testsuite/config/unix.exp as tool-and-target-specific interface file.
+Running /sources/procps-ng-4.0.7/testsuite/sysctl.test/sysctl_read.exp ...
+
+		=== sysctl Summary ===
+
+# of expected passes		6
+# of unsupported tests		1
+/sources/procps-ng-4.0.7/src/sysctl version 4.0.7
+
+WARNING: Couldn't find tool init file
+Test run by root on Sun Nov 29 04:34:22 2026
+Native configuration is x86_64-pc-linux-gnu
+
+		=== w tests ===
+
+Schedule of variations:
+    unix
+
+Running target unix
+Using /usr/share/dejagnu/baseboards/unix.exp as board description file for target.
+Using /usr/share/dejagnu/config/unix.exp as generic interface file for target.
+Using /sources/procps-ng-4.0.7/testsuite/config/unix.exp as tool-and-target-specific interface file.
+Running /sources/procps-ng-4.0.7/testsuite/w.test/w.exp ...
+
+		=== w Summary ===
+
+# of expected passes		11
+/sources/procps-ng-4.0.7/src/w version 4.0.7
+
+WARNING: Couldn't find tool init file
+Test run by root on Sun Nov 29 04:34:23 2026
+Native configuration is x86_64-pc-linux-gnu
+
+		=== free tests ===
+
+Schedule of variations:
+    unix
+
+Running target unix
+Using /usr/share/dejagnu/baseboards/unix.exp as board description file for target.
+Using /usr/share/dejagnu/config/unix.exp as generic interface file for target.
+Using /sources/procps-ng-4.0.7/testsuite/config/unix.exp as tool-and-target-specific interface file.
+Running /sources/procps-ng-4.0.7/testsuite/free.test/free.exp ...
+
+		=== free Summary ===
+
+# of expected passes		15
+/sources/procps-ng-4.0.7/src/free version 4.0.7
+
+WARNING: Couldn't find tool init file
+Test run by root on Sun Nov 29 04:34:24 2026
+Native configuration is x86_64-pc-linux-gnu
+
+		=== lib tests ===
+
+Schedule of variations:
+    unix
+
+Running target unix
+Using /usr/share/dejagnu/baseboards/unix.exp as board description file for target.
+Using /usr/share/dejagnu/config/unix.exp as generic interface file for target.
+Using /sources/procps-ng-4.0.7/testsuite/config/unix.exp as tool-and-target-specific interface file.
+Running /sources/procps-ng-4.0.7/testsuite/lib.test/fileutils.exp ...
+Running /sources/procps-ng-4.0.7/testsuite/lib.test/strutils.exp ...
+
+		=== lib Summary ===
+
+# of expected passes		8
+WARNING: Couldn't find tool init file
+Test run by root on Sun Nov 29 04:34:25 2026
+Native configuration is x86_64-pc-linux-gnu
+
+		=== pgrep tests ===
+
+Schedule of variations:
+    unix
+
+Running target unix
+Using /usr/share/dejagnu/baseboards/unix.exp as board description file for target.
+Using /usr/share/dejagnu/config/unix.exp as generic interface file for target.
+Using /sources/procps-ng-4.0.7/testsuite/config/unix.exp as tool-and-target-specific interface file.
+Running /sources/procps-ng-4.0.7/testsuite/pgrep.test/pgrep.exp ...
+WARNING: No TTY found
+
+		=== pgrep Summary ===
+
+# of expected passes		34
+# of untested testcases		2
+# of unsupported tests		2
+/sources/procps-ng-4.0.7/src/pgrep version 4.0.7
+
+WARNING: Couldn't find tool init file
+Test run by root on Sun Nov 29 04:34:27 2026
+Native configuration is x86_64-pc-linux-gnu
+
+		=== pkill tests ===
+
+Schedule of variations:
+    unix
+
+Running target unix
+Using /usr/share/dejagnu/baseboards/unix.exp as board description file for target.
+Using /usr/share/dejagnu/config/unix.exp as generic interface file for target.
+Using /sources/procps-ng-4.0.7/testsuite/config/unix.exp as tool-and-target-specific interface file.
+Running /sources/procps-ng-4.0.7/testsuite/pkill.test/pkill.exp ...
+WARNING: No TTY found
+
+		=== pkill Summary ===
+
+# of expected passes		7
+/sources/procps-ng-4.0.7/src/pkill version 4.0.7
+
+WARNING: Couldn't find tool init file
+Test run by root on Sun Nov 29 04:34:27 2026
+Native configuration is x86_64-pc-linux-gnu
+
+		=== ps tests ===
+
+Schedule of variations:
+    unix
+
+Running target unix
+Using /usr/share/dejagnu/baseboards/unix.exp as board description file for target.
+Using /usr/share/dejagnu/config/unix.exp as generic interface file for target.
+Using /sources/procps-ng-4.0.7/testsuite/config/unix.exp as tool-and-target-specific interface file.
+Running /sources/procps-ng-4.0.7/testsuite/ps.test/ps_hugetlb.exp ...
+Running /sources/procps-ng-4.0.7/testsuite/ps.test/ps_output.exp ...
+Running /sources/procps-ng-4.0.7/testsuite/ps.test/ps_personality.exp ...
+Running /sources/procps-ng-4.0.7/testsuite/ps.test/ps_sched_batch.exp ...
+
+		=== ps Summary ===
+
+# of expected passes		25
+# of unsupported tests		1
+WARNING: Couldn't find tool init file
+Test run by root on Sun Nov 29 04:34:29 2026
+Native configuration is x86_64-pc-linux-gnu
+
+		=== pwdx tests ===
+
+Schedule of variations:
+    unix
+
+Running target unix
+Using /usr/share/dejagnu/baseboards/unix.exp as board description file for target.
+Using /usr/share/dejagnu/config/unix.exp as generic interface file for target.
+Using /sources/procps-ng-4.0.7/testsuite/config/unix.exp as tool-and-target-specific interface file.
+Running /sources/procps-ng-4.0.7/testsuite/pwdx.test/pwdx.exp ...
+
+		=== pwdx Summary ===
+
+# of expected passes		3
+/sources/procps-ng-4.0.7/src/pwdx version 4.0.7
+
+WARNING: Couldn't find tool init file
+Test run by root on Sun Nov 29 04:34:29 2026
+Native configuration is x86_64-pc-linux-gnu
+
+		=== uptime tests ===
+
+Schedule of variations:
+    unix
+
+Running target unix
+Using /usr/share/dejagnu/baseboards/unix.exp as board description file for target.
+Using /usr/share/dejagnu/config/unix.exp as generic interface file for target.
+Using /sources/procps-ng-4.0.7/testsuite/config/unix.exp as tool-and-target-specific interface file.
+Running /sources/procps-ng-4.0.7/testsuite/uptime.test/uptime.exp ...
+
+		=== uptime Summary ===
+
+# of expected passes		4
+/sources/procps-ng-4.0.7/src/uptime version 4.0.7
+
+WARNING: Couldn't find tool init file
+Test run by root on Sun Nov 29 04:34:29 2026
+Native configuration is x86_64-pc-linux-gnu
+
+		=== vmstat tests ===
+
+Schedule of variations:
+    unix
+
+Running target unix
+Using /usr/share/dejagnu/baseboards/unix.exp as board description file for target.
+Using /usr/share/dejagnu/config/unix.exp as generic interface file for target.
+Using /sources/procps-ng-4.0.7/testsuite/config/unix.exp as tool-and-target-specific interface file.
+Running /sources/procps-ng-4.0.7/testsuite/vmstat.test/vmstat.exp ...
+
+		=== vmstat Summary ===
+
+# of expected passes		4
+# of unsupported tests		1
+/sources/procps-ng-4.0.7/src/vmstat version 4.0.7
+
+make[3]: Leaving directory '/sources/procps-ng-4.0.7/testsuite'
+make[2]: Leaving directory '/sources/procps-ng-4.0.7/testsuite'
+make[2]: Entering directory '/sources/procps-ng-4.0.7'
+make  src/tests/test_strutils src/tests/test_fileutils src/tests/test_process src/tests/test_strtod_nol src/tests/test_shm library/tests/test_Itemtables library/tests/test_escape library/tests/test_pids library/tests/test_uptime library/tests/test_sysinfo library/tests/test_version library/tests/test_namespace
+make[3]: Entering directory '/sources/procps-ng-4.0.7'
+make[3]: 'src/tests/test_fileutils' is up to date.
+make[3]: 'src/tests/test_process' is up to date.
+make[3]: 'src/tests/test_strtod_nol' is up to date.
+make[3]: 'src/tests/test_shm' is up to date.
+make[3]: 'library/tests/test_Itemtables' is up to date.
+make[3]: 'library/tests/test_escape' is up to date.
+make[3]: 'library/tests/test_pids' is up to date.
+make[3]: 'library/tests/test_uptime' is up to date.
+make[3]: 'library/tests/test_sysinfo' is up to date.
+make[3]: 'library/tests/test_version' is up to date.
+make[3]: 'library/tests/test_namespace' is up to date.
+make[3]: Leaving directory '/sources/procps-ng-4.0.7'
+make  check-TESTS
+make[3]: Entering directory '/sources/procps-ng-4.0.7'
+make[4]: Entering directory '/sources/procps-ng-4.0.7'
+PASS: library/tests/test_escape
+PASS: library/tests/test_pids
+PASS: library/tests/test_uptime
+PASS: library/tests/test_sysinfo
+PASS: library/tests/test_version
+PASS: library/tests/test_namespace
+PASS: src/tests/test_fileutils
+PASS: src/tests/test_strtod_nol
+============================================================================
+Testsuite summary for procps-ng 4.0.7
+============================================================================
+# TOTAL: 8
+# PASS:  8
+# SKIP:  0
+# XFAIL: 0
+# FAIL:  0
+# XPASS: 0
+# ERROR: 0
+============================================================================
+make[4]: Leaving directory '/sources/procps-ng-4.0.7'
+make[3]: Leaving directory '/sources/procps-ng-4.0.7'
+make[2]: Leaving directory '/sources/procps-ng-4.0.7'
+make[1]: Leaving directory '/sources/procps-ng-4.0.7'

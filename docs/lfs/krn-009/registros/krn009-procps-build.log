@@ -1,0 +1,111 @@
+make  all-recursive
+make[1]: Entering directory '/sources/procps-ng-4.0.7'
+Making all in local
+make[2]: Entering directory '/sources/procps-ng-4.0.7/local'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/sources/procps-ng-4.0.7/local'
+Making all in po-man
+make[2]: Entering directory '/sources/procps-ng-4.0.7/po-man'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/sources/procps-ng-4.0.7/po-man'
+Making all in po
+make[2]: Entering directory '/sources/procps-ng-4.0.7/po'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/sources/procps-ng-4.0.7/po'
+Making all in testsuite
+make[2]: Entering directory '/sources/procps-ng-4.0.7/testsuite'
+  CC       ps.test/test-schedbatch.o
+  CC       ps.test/test-hugetlb.o
+  CC       ps.test/test-zombie.o
+  CCLD     test-schedbatch
+  CCLD     test-hugetlb
+  CCLD     test-zombie
+make[2]: Leaving directory '/sources/procps-ng-4.0.7/testsuite'
+make[2]: Entering directory '/sources/procps-ng-4.0.7'
+  CC       local/units.o
+  CC       local/src_watch-strutils.o
+  CC       local/src_watch-fileutils.o
+  CC       local/src_watch-signals.o
+  CC       local/src_top_top-fileutils.o
+  CC       local/src_top_top-signals.o
+  CC       local/src_top_top-strutils.o
+  CC       src/slabtop-slabtop.o
+  CC       local/src_slabtop-strutils.o
+  CC       local/src_slabtop-fileutils.o
+  CC       local/src_slabtop-units.o
+  CC       src/hugetop-hugetop.o
+  CC       local/src_hugetop-strutils.o
+  CC       local/src_hugetop-fileutils.o
+  CC       local/src_hugetop-units.o
+  CC       src/sysctl.o
+  CC       local/procio.o
+  CC       src/ps/display.o
+  CC       src/ps/global.o
+src/ps/global.c: In function 'set_personality':
+src/ps/global.c:375:9: warning: assignment discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  375 |   found = bsearch(&findme, personality_table, personality_table_count,
+      |         ^
+  CC       src/ps/help.o
+  CC       src/ps/output.o
+  CC       src/ps/parser.o
+src/ps/parser.c: In function 'parse_gnu_option':
+src/ps/parser.c:866:9: warning: assignment discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  866 |   found = bsearch(&findme, gnu_table, gnu_table_count,
+      |         ^
+  CC       src/ps/select.o
+  CC       src/ps/sortformat.o
+  CC       src/ps/stacktrace.o
+  CC       local/fileutils.o
+  CC       local/signals.o
+  CC       local/strutils.o
+  CC       library/capname.lo
+  CC       library/devname.lo
+  CC       library/diskstats.lo
+  CC       library/escape.lo
+  CC       library/meminfo.lo
+  CC       library/namespace.lo
+  CC       library/numa.lo
+  CC       library/pids.lo
+  CC       library/pwcache.lo
+  CC       library/readproc.lo
+  CC       library/signames.lo
+  CC       library/slabinfo.lo
+  CC       library/sort.lo
+  CC       library/stat.lo
+  CC       library/sysinfo.lo
+  CC       library/uptime.lo
+  CC       library/version.lo
+  CC       library/vmstat.lo
+  CC       library/wchan.lo
+  CC       src/free.o
+  CC       src/pgrep.o
+  CC       src/pmap.o
+  CC       src/pwdx.o
+  CC       src/tload.o
+  CC       src/uptime.o
+  CC       src/vmstat.o
+  CC       src/pidof.o
+  CC       src/w.o
+  CC       src/watch-watch.o
+  CC       src/top/top-top.o
+  CC       src/top/top-top_nls.o
+  CCLD     src/sysctl
+  CCLD     library/libproc2.la
+  CCLD     src/pwdx
+  CCLD     src/tload
+  CCLD     src/uptime
+  CCLD     src/vmstat
+  CCLD     src/pidwait
+  CCLD     src/pidof
+  CCLD     src/w
+  CCLD     src/watch
+  CCLD     src/slabtop
+  CCLD     src/hugetop
+  CCLD     src/ps/pscommand
+  CCLD     src/free
+  CCLD     src/pgrep
+  CCLD     src/pkill
+  CCLD     src/pmap
+  CCLD     src/top/top
+make[2]: Leaving directory '/sources/procps-ng-4.0.7'
+make[1]: Leaving directory '/sources/procps-ng-4.0.7'

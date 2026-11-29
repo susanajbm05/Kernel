@@ -1,0 +1,439 @@
+ninja: Entering directory `build'
+[1/431] Generating 'p11-kit/virtual-ffi-generated.h.p/pkcs11.json'
+[2/431] Generating 'p11-kit/virtual-fixed-wrappers.h.p/pkcs11.json'
+[3/431] Generating 'p11-kit/virtual-base-generated.h.p/pkcs11.json'
+[4/431] Generating 'p11-kit/virtual-stack-generated.h.p/pkcs11.json'
+[5/431] Generating p11-kit/generate virtual-ffi-generated.h with a custom command
+[6/431] Generating p11-kit/generate virtual-fixed-wrappers.h with a custom command
+[7/431] Generating p11-kit/generate virtual-fixed-closures.h with a custom command
+[8/431] Generating p11-kit/generate virtual-stack-generated.h with a custom command
+[9/431] Generating 'p11-kit/proxy-generated.h.p/pkcs11.json'
+[10/431] Generating p11-kit/generate virtual-base-generated.h with a custom command
+[11/431] Compiling C object common/libp11-common.a.p/argv.c.o
+[12/431] Compiling C object common/libp11-common.a.p/array.c.o
+[13/431] Compiling C object common/libp11-common.a.p/base64.c.o
+[14/431] Compiling C object common/libp11-common.a.p/buffer.c.o
+[15/431] Compiling C object common/libp11-common.a.p/attrs.c.o
+[16/431] Compiling C object common/libp11-common.a.p/compat.c.o
+[17/431] Compiling C object common/libp11-common.a.p/debug.c.o
+[18/431] Compiling C object common/libp11-common.a.p/constants.c.o
+[19/431] Compiling C object common/libp11-common.a.p/hash.c.o
+[20/431] Compiling C object common/libp11-common.a.p/dict.c.o
+[21/431] Compiling C object common/libp11-common.a.p/hex.c.o
+[22/431] Compiling C object common/libp11-common.a.p/lexer.c.o
+[23/431] Compiling C object common/libp11-common.a.p/message.c.o
+[24/431] Compiling C object common/libp11-common.a.p/pem.c.o
+[25/431] Compiling C object common/libp11-common.a.p/path.c.o
+[26/431] Compiling C object common/libp11-common.a.p/runtime.c.o
+[27/431] Compiling C object common/libp11-common.a.p/url.c.o
+[28/431] Compiling C object common/libp11-common.a.p/vsock.c.o
+[29/431] Compiling C object common/libp11-library.a.p/library.c.o
+[30/431] Compiling C object p11-kit/libp11-kit-internal.a.p/conf.c.o
+[31/431] Compiling C object p11-kit/libp11-kit-internal.a.p/filter.c.o
+[32/431] Compiling C object p11-kit/libp11-kit-internal.a.p/rpc-transport.c.o
+[33/431] Compiling C object p11-kit/libp11-kit-internal.a.p/log.c.o
+[34/431] Compiling C object p11-kit/libp11-kit-internal.a.p/rpc-message.c.o
+[35/431] Compiling C object p11-kit/libp11-kit-internal.a.p/rpc-client.c.o
+[36/431] Generating p11-kit/generate proxy-generated.h with a custom command
+[37/431] Linking static target common/libp11-common.a
+[38/431] Linking static target common/libp11-library.a
+[39/431] Generating common/basic.asn.h with a custom command
+Done.
+[40/431] Generating common/pkix.asn.h with a custom command
+Done.
+[41/431] Generating common/openssl.asn.h with a custom command
+Done.
+[42/431] Compiling C object p11-kit/libp11-kit.so.0.4.11.p/iter.c.o
+[43/431] Compiling C object p11-kit/libp11-kit.so.0.4.11.p/messages.c.o
+[44/431] Compiling C object p11-kit/libp11-kit.so.0.4.11.p/modules.c.o
+[45/431] Compiling C object p11-kit/libp11-kit.so.0.4.11.p/pin.c.o
+[46/431] Compiling C object p11-kit/libp11-kit.so.0.4.11.p/proxy.c.o
+[47/431] Compiling C object p11-kit/libp11-kit.so.0.4.11.p/proxy-init.c.o
+[48/431] Compiling C object p11-kit/libp11-kit.so.0.4.11.p/rpc-server.c.o
+[49/431] Compiling C object p11-kit/libp11-kit.so.0.4.11.p/uri.c.o
+[50/431] Compiling C object p11-kit/libp11-kit.so.0.4.11.p/util.c.o
+[51/431] Compiling C object common/libp11-test.a.p/mock.c.o
+[52/431] Compiling C object common/libp11-test.a.p/test.c.o
+[53/431] Compiling C object common/libp11-tool.a.p/options.c.o
+[54/431] Compiling C object common/libp11-tool.a.p/print.c.o
+[55/431] Compiling C object common/libp11-tool.a.p/unix-peer.c.o
+[56/431] Compiling C object common/libp11-tool.a.p/readpassphrase.c.o
+[57/431] Compiling C object common/libp11-asn1.a.p/asn1.c.o
+[58/431] Compiling C object common/libp11-asn1.a.p/oid.c.o
+[59/431] Compiling C object common/libp11-asn1.a.p/persist.c.o
+[60/431] Compiling C object p11-kit/libp11-kit-testable.a.p/conf.c.o
+[61/431] Compiling C object p11-kit/libp11-kit-testable.a.p/log.c.o
+[62/431] Compiling C object p11-kit/libp11-kit-testable.a.p/filter.c.o
+[63/431] Compiling C object p11-kit/libp11-kit-testable.a.p/rpc-transport.c.o
+[64/431] Compiling C object p11-kit/libp11-kit-testable.a.p/rpc-message.c.o
+[65/431] Compiling C object p11-kit/libp11-kit-testable.a.p/rpc-client.c.o
+[66/431] Compiling C object p11-kit/libp11-kit-internal.a.p/virtual.c.o
+[67/431] Linking static target p11-kit/libp11-kit-internal.a
+[68/431] Linking target p11-kit/libp11-kit.so.0.4.11
+[69/431] Compiling C object p11-kit/libp11-kit-testable.a.p/iter.c.o
+[70/431] Compiling C object p11-kit/libp11-kit-testable.a.p/messages.c.o
+[71/431] Compiling C object p11-kit/libp11-kit-testable.a.p/modules.c.o
+[72/431] Compiling C object p11-kit/libp11-kit-testable.a.p/pin.c.o
+[73/431] Compiling C object p11-kit/libp11-kit-testable.a.p/proxy.c.o
+[74/431] Compiling C object p11-kit/libp11-kit-testable.a.p/proxy-init.c.o
+[75/431] Compiling C object p11-kit/libp11-kit-testable.a.p/rpc-server.c.o
+[76/431] Compiling C object p11-kit/libp11-kit-testable.a.p/uri.c.o
+[77/431] Compiling C object p11-kit/libp11-kit-testable.a.p/util.c.o
+[78/431] Generating 'p11-kit/libp11-kit-pkcs11-gnu.a.p/pkcs11-gnu-iter.h'
+[79/431] Generating 'p11-kit/libp11-kit-pkcs11-gnu.a.p/pkcs11-gnu-pin.h'
+[80/431] Generating 'p11-kit/libp11-kit-pkcs11-gnu.a.p/pkcs11-gnu-uri.h'
+[81/431] Compiling C object trust/liblibtrust-data.a.p/utf8.c.o
+[82/431] Compiling C object trust/liblibtrust-data.a.p/x509.c.o
+[83/431] Compiling C object trust/liblibtrust-testable.a.p/builder.c.o
+[84/431] Compiling C object trust/liblibtrust-testable.a.p/digest.c.o
+[85/431] Compiling C object trust/liblibtrust-testable.a.p/index.c.o
+[86/431] Compiling C object trust/liblibtrust-testable.a.p/parser.c.o
+[87/431] Compiling C object trust/liblibtrust-testable.a.p/module.c.o
+[88/431] Compiling C object trust/liblibtrust-testable.a.p/save.c.o
+[89/431] Compiling C object trust/liblibtrust-testable.a.p/session.c.o
+[90/431] Compiling C object trust/liblibtrust-testable.a.p/token.c.o
+[91/431] Compiling C object trust/liblibtrust-test.a.p/test-trust.c.o
+[92/431] Compiling C object trust/liblibtrust-test.a.p/digest.c.o
+[93/431] Linking static target common/libp11-test.a
+[94/431] Linking static target common/libp11-tool.a
+[95/431] Linking static target common/libp11-asn1.a
+[96/431] Compiling C object common/test-tests.p/test-tests.c.o
+[97/431] Compiling C object common/test-compat.p/test-compat.c.o
+[98/431] Compiling C object common/test-hash.p/test-hash.c.o
+[99/431] Compiling C object common/test-dict.p/test-dict.c.o
+[100/431] Compiling C object common/test-array.p/test-array.c.o
+[101/431] Compiling C object common/test-hex.p/test-hex.c.o
+[102/431] Compiling C object common/test-constants.p/test-constants.c.o
+[103/431] Compiling C object common/test-attrs.p/test-attrs.c.o
+[104/431] Compiling C object common/test-buffer.p/test-buffer.c.o
+[105/431] Compiling C object common/test-url.p/test-url.c.o
+[106/431] Compiling C object common/test-path.p/test-path.c.o
+[107/431] Compiling C object common/test-lexer.p/test-lexer.c.o
+[108/431] Compiling C object common/test-message.p/test-message.c.o
+[109/431] Compiling C object common/test-argv.p/test-argv.c.o
+[110/431] Compiling C object common/test-runtime.p/test-runtime.c.o
+[111/431] Compiling C object common/test-asn1.p/test-asn1.c.o
+[112/431] Compiling C object common/test-oid.p/test-oid.c.o
+[113/431] Compiling C object common/frob-getauxval.p/frob-getauxval.c.o
+[114/431] Compiling C object common/frob-getenv.p/frob-getenv.c.o
+[115/431] Compiling C object common/frob-getprogname.p/frob-getprogname.c.o
+[116/431] Generating symbol file p11-kit/libp11-kit.so.0.4.11.p/libp11-kit.so.0.4.11.symbols
+[117/431] Compiling C object p11-kit/p11-kit-client.so.p/client.c.o
+[118/431] Compiling C object p11-kit/p11-kit-client.so.p/client-init.c.o
+[119/431] Compiling C object p11-kit/p11-kit.p/add-profile.c.o
+[120/431] Compiling C object p11-kit/p11-kit.p/delete-object.c.o
+[121/431] Compiling C object p11-kit/p11-kit.p/delete-profile.c.o
+[122/431] Compiling C object p11-kit/p11-kit.p/export-object.c.o
+[123/431] Compiling C object p11-kit/p11-kit.p/generate-keypair.c.o
+[124/431] Compiling C object p11-kit/p11-kit.p/import-object.c.o
+[125/431] Compiling C object p11-kit/p11-kit.p/list-objects.c.o
+[126/431] Compiling C object p11-kit/p11-kit.p/list-profiles.c.o
+[127/431] Compiling C object p11-kit/p11-kit.p/list-mechanisms.c.o
+[128/431] Compiling C object p11-kit/p11-kit.p/list-tokens.c.o
+[129/431] Compiling C object p11-kit/p11-kit.p/lists.c.o
+[130/431] Compiling C object p11-kit/p11-kit.p/p11-kit.c.o
+[131/431] Compiling C object p11-kit/p11-kit.p/print-config.c.o
+[132/431] Compiling C object p11-kit/p11-kit.p/tool.c.o
+[133/431] Compiling C object p11-kit/p11-kit.p/tty.c.o
+[134/431] Compiling C object p11-kit/p11-kit-testable.p/add-profile.c.o
+[135/431] Compiling C object p11-kit/p11-kit-testable.p/delete-object.c.o
+[136/431] Compiling C object p11-kit/p11-kit-testable.p/delete-profile.c.o
+[137/431] Compiling C object p11-kit/p11-kit-testable.p/export-object.c.o
+[138/431] Compiling C object p11-kit/p11-kit-testable.p/generate-keypair.c.o
+[139/431] Compiling C object p11-kit/p11-kit-testable.p/import-object.c.o
+[140/431] Compiling C object p11-kit/p11-kit-testable.p/list-objects.c.o
+[141/431] Compiling C object p11-kit/p11-kit-testable.p/list-profiles.c.o
+[142/431] Compiling C object p11-kit/p11-kit-testable.p/list-mechanisms.c.o
+[143/431] Compiling C object p11-kit/p11-kit-testable.p/list-tokens.c.o
+[144/431] Compiling C object p11-kit/p11-kit-testable.p/lists.c.o
+[145/431] Compiling C object p11-kit/p11-kit-testable.p/p11-kit.c.o
+[146/431] Compiling C object p11-kit/p11-kit-testable.p/print-config.c.o
+[147/431] Compiling C object p11-kit/p11-kit-testable.p/tool.c.o
+[148/431] Compiling C object p11-kit/p11-kit-testable.p/tty.c.o
+[149/431] Compiling C object p11-kit/libp11-kit-testable.a.p/virtual.c.o
+[150/431] Linking static target p11-kit/libp11-kit-testable.a
+[151/431] Compiling C object p11-kit/p11-kit-remote.p/remote.c.o
+[152/431] Compiling C object p11-kit/p11-kit-remote-testable.p/remote.c.o
+[153/431] Compiling C object p11-kit/p11-kit-server.p/server.c.o
+[154/431] Compiling C object p11-kit/libp11-kit-pkcs11-gnu.a.p/pkcs11-gnu.c.o
+[155/431] Compiling C object p11-kit/p11-kit-server-testable.p/server.c.o
+[156/431] Compiling C object p11-kit/test-progname.p/test-progname.c.o
+[157/431] Compiling C object p11-kit/test-util.p/test-util.c.o
+[158/431] Compiling C object p11-kit/test-conf.p/test-conf.c.o
+[159/431] Compiling C object p11-kit/test-pin.p/test-pin.c.o
+[160/431] Compiling C object p11-kit/test-init.p/test-init.c.o
+[161/431] Compiling C object p11-kit/test-uri.p/test-uri.c.o
+[162/431] Compiling C object p11-kit/test-modules.p/test-modules.c.o
+[163/431] Compiling C object p11-kit/test-deprecated.p/test-deprecated.c.o
+[164/431] Compiling C object p11-kit/test-proxy.p/test-proxy.c.o
+[165/431] Compiling C object p11-kit/test-proxy3.p/test-proxy3.c.o
+[166/431] Compiling C object p11-kit/test-iter.p/test-iter.c.o
+[167/431] Compiling C object p11-kit/test-rpc.p/test-rpc.c.o
+[168/431] Compiling C object p11-kit/test-virtual.p/test-virtual.c.o
+[169/431] Compiling C object p11-kit/test-rpc-message.p/test-rpc-message.c.o
+[170/431] Compiling C object p11-kit/test-managed.p/test-managed.c.o
+[171/431] Compiling C object p11-kit/test-log.p/test-log.c.o
+[172/431] Compiling C object p11-kit/test-filter.p/test-filter.c.o
+[173/431] Compiling C object p11-kit/test-log3.p/test-log3.c.o
+[174/431] Compiling C object p11-kit/test-transport.p/test-transport.c.o
+[175/431] Compiling C object p11-kit/test-version.p/test-version.c.o
+[176/431] Compiling C object p11-kit/test-server.p/test-server.c.o
+[177/431] Compiling C object p11-kit/print-messages.p/print-messages.c.o
+[178/431] Compiling C object p11-kit/frob-setuid.p/frob-setuid.c.o
+[179/431] Compiling C object p11-kit/mock-one.so.p/mock-module-ep.c.o
+[180/431] Compiling C object p11-kit/mock-v3-one.so.p/mock-module-v3-ep.c.o
+[181/431] Compiling C object p11-kit/mock-two.so.p/mock-module-ep2.c.o
+[182/431] Compiling C object p11-kit/test-transport3.p/test-transport3.c.o
+[183/431] Compiling C object p11-kit/mock-v3-two.so.p/mock-module-v3-ep2.c.o
+[184/431] Compiling C object p11-kit/mock-three.so.p/mock-module-ep.c.o
+[185/431] Compiling C object p11-kit/mock-four.so.p/mock-module-ep.c.o
+[186/431] Compiling C object p11-kit/mock-v3-four.so.p/mock-module-v3-ep.c.o
+[187/431] Compiling C object p11-kit/mock-five.so.p/mock-module-ep3.c.o
+[188/431] Compiling C object p11-kit/mock-seven.so.p/mock-module-ep5.c.o
+[189/431] Compiling C object p11-kit/mock-eight.so.p/mock-module-ep6.c.o
+[190/431] Compiling C object p11-kit/mock-nine.so.p/mock-module-ep7.c.o
+[191/431] Compiling C object p11-kit/mock-ten.so.p/mock-module-ep8.c.o
+[192/431] Compiling C object p11-kit/mock-eleven.so.p/mock-module-ep9.c.o
+[193/431] Compiling C object p11-kit/mock-twelve.so.p/mock-module-ep10.c.o
+[194/431] Compiling C object p11-kit/mock-fourteen.so.p/mock-module-ep12.c.o
+[195/431] Compiling C object p11-kit/mock-thirteen.so.p/mock-module-ep11.c.o
+[196/431] Linking static target trust/liblibtrust-data.a
+[197/431] Compiling C object p11-kit/mock-six.so.p/mock-module-ep4.c.o
+[198/431] Compiling C object trust/p11-kit-trust.so.p/digest.c.o
+[199/431] Compiling C object trust/p11-kit-trust.so.p/builder.c.o
+[200/431] Compiling C object trust/p11-kit-trust.so.p/parser.c.o
+[201/431] Compiling C object trust/p11-kit-trust.so.p/index.c.o
+[202/431] Compiling C object trust/p11-kit-trust.so.p/save.c.o
+[203/431] Compiling C object trust/p11-kit-trust.so.p/session.c.o
+[204/431] Compiling C object trust/p11-kit-trust.so.p/module.c.o
+[205/431] Compiling C object trust/p11-kit-trust.so.p/module-init.c.o
+[206/431] Linking static target trust/liblibtrust-testable.a
+[207/431] Compiling C object trust/p11-kit-trust.so.p/token.c.o
+[208/431] Compiling C object trust/trust.p/check-format.c.o
+[209/431] Compiling C object trust/trust.p/anchor.c.o
+[210/431] Compiling C object trust/trust.p/parser.c.o
+[211/431] Compiling C object trust/trust.p/dump.c.o
+[212/431] Compiling C object trust/trust.p/digest.c.o
+[213/431] Compiling C object trust/trust.p/extract.c.o
+[214/431] Compiling C object trust/trust.p/enumerate.c.o
+[215/431] Compiling C object trust/trust.p/extract-edk2.c.o
+[216/431] Compiling C object trust/trust.p/extract-jks.c.o
+[217/431] Compiling C object trust/trust.p/extract-pem.c.o
+[218/431] Compiling C object trust/trust.p/extract-cer.c.o
+[219/431] Compiling C object trust/trust.p/extract-openssl.c.o
+[220/431] Compiling C object trust/trust.p/list.c.o
+../trust/list.c: In function 'list_iterate':
+../trust/list.c:96:26: warning: variable 'object' set but not used [-Wunused-but-set-variable=]
+   96 |         CK_OBJECT_HANDLE object;
+      |                          ^~~~~~
+[221/431] Compiling C object trust/trust.p/trust.c.o
+[222/431] Linking static target trust/liblibtrust-test.a
+[223/431] Compiling C object trust/trust.p/save.c.o
+[224/431] Compiling C object trust/test-digest.p/test-digest.c.o
+[225/431] Compiling C object trust/test-base64.p/test-base64.c.o
+[226/431] Compiling C object trust/test-pem.p/test-pem.c.o
+[227/431] Compiling C object trust/test-utf8.p/test-utf8.c.o
+[228/431] Compiling C object trust/test-x509.p/test-x509.c.o
+[229/431] Compiling C object trust/test-persist.p/test-persist.c.o
+[230/431] Compiling C object trust/test-parser.p/test-parser.c.o
+[231/431] Compiling C object trust/test-index.p/test-index.c.o
+[232/431] Compiling C object trust/test-token.p/test-token.c.o
+[233/431] Compiling C object trust/test-builder.p/test-builder.c.o
+[234/431] Compiling C object trust/test-save.p/test-save.c.o
+[235/431] Compiling C object trust/test-module.p/test-module.c.o
+[236/431] Compiling C object trust/test-enumerate.p/test-enumerate.c.o
+[237/431] Compiling C object trust/test-cer.p/test-cer.c.o
+[238/431] Compiling C object trust/test-bundle.p/test-bundle.c.o
+[239/431] Compiling C object trust/test-edk2.p/test-edk2.c.o
+[240/431] Compiling C object trust/test-openssl.p/test-openssl.c.o
+[241/431] Compiling C object trust/frob-pow.p/frob-pow.c.o
+[242/431] Compiling C object trust/frob-token.p/frob-token.c.o
+[243/431] Compiling C object trust/frob-nss-trust.p/frob-nss-trust.c.o
+[244/431] Compiling C object trust/frob-cert.p/frob-cert.c.o
+[245/431] Compiling C object trust/test-jks.p/test-jks.c.o
+[246/431] Compiling C object trust/frob-bc.p/frob-bc.c.o
+[247/431] Compiling C object trust/frob-eku.p/frob-eku.c.o
+[248/431] Compiling C object trust/frob-ku.p/frob-ku.c.o
+[249/431] Compiling C object trust/frob-ext.p/frob-ext.c.o
+[250/431] Compiling C object trust/frob-oid.p/frob-oid.c.o
+[251/431] Compiling C object fuzz/conf_fuzzer.p/main.c.o
+[252/431] Compiling C object fuzz/conf_fuzzer.p/conf_fuzzer.c.o
+[253/431] Compiling C object fuzz/rpc_fuzzer.p/main.c.o
+[254/431] Compiling C object fuzz/rpc_fuzzer.p/rpc_fuzzer.c.o
+[255/431] Compiling C object fuzz/uri_fuzzer.p/main.c.o
+[256/431] Compiling C object fuzz/uri_fuzzer.p/uri_fuzzer.c.o
+[257/431] Compiling C object fuzz/persist_fuzzer.p/persist_fuzzer.c.o
+[258/431] Compiling C object fuzz/persist_fuzzer.p/main.c.o
+[259/431] Linking target common/test-tests
+[260/431] Linking target common/test-compat
+[261/431] Linking target common/test-hash
+[262/431] Linking target common/test-dict
+[263/431] Linking target common/test-array
+[264/431] Linking target common/test-hex
+[265/431] Linking target common/test-constants
+[266/431] Linking target common/test-attrs
+[267/431] Linking target common/test-buffer
+[268/431] Linking target common/test-url
+[269/431] Linking target common/test-path
+[270/431] Linking target common/test-lexer
+[271/431] Linking target common/test-message
+[272/431] Linking target common/test-argv
+[273/431] Linking target common/test-runtime
+[274/431] Linking target common/test-asn1
+[275/431] Linking target common/test-oid
+[276/431] Linking target common/frob-getauxval
+[277/431] Linking target common/frob-getprogname
+[278/431] Linking target common/frob-getenv
+[279/431] Linking target p11-kit/p11-kit
+[280/431] Linking target p11-kit/p11-kit-client.so
+[281/431] Linking target p11-kit/p11-kit-remote
+[282/431] Linking target p11-kit/p11-kit-testable
+[283/431] Linking target p11-kit/p11-kit-server
+[284/431] Linking target p11-kit/p11-kit-remote-testable
+[285/431] Linking static target p11-kit/libp11-kit-pkcs11-gnu.a
+[286/431] Linking target p11-kit/test-progname
+[287/431] Linking target p11-kit/p11-kit-server-testable
+[288/431] Linking target p11-kit/test-conf
+[289/431] Linking target p11-kit/test-util
+[290/431] Linking target p11-kit/test-pin
+[291/431] Linking target p11-kit/test-uri
+[292/431] Linking target p11-kit/test-init
+[293/431] Linking target p11-kit/test-modules
+[294/431] Linking target p11-kit/test-deprecated
+[295/431] Linking target p11-kit/test-proxy
+[296/431] Linking target p11-kit/test-proxy3
+[297/431] Linking target p11-kit/test-iter
+[298/431] Linking target p11-kit/test-rpc
+[299/431] Linking target p11-kit/test-rpc-message
+[300/431] Linking target p11-kit/test-virtual
+[301/431] Linking target p11-kit/test-managed
+[302/431] Linking target p11-kit/test-log
+[303/431] Linking target p11-kit/test-log3
+[304/431] Linking target p11-kit/test-filter
+[305/431] Linking target p11-kit/test-transport
+[306/431] Linking target p11-kit/test-transport3
+[307/431] Linking target p11-kit/test-version
+[308/431] Linking target p11-kit/test-server
+[309/431] Linking target p11-kit/print-messages
+[310/431] Linking target p11-kit/mock-one.so
+[311/431] Linking target p11-kit/frob-setuid
+[312/431] Linking target p11-kit/mock-v3-one.so
+[313/431] Linking target p11-kit/mock-two.so
+[314/431] Linking target p11-kit/mock-v3-two.so
+[315/431] Linking target p11-kit/mock-three.so
+[316/431] Linking target p11-kit/mock-four.so
+[317/431] Linking target p11-kit/mock-v3-four.so
+[318/431] Linking target p11-kit/mock-five.so
+[319/431] Linking target p11-kit/mock-seven.so
+[320/431] Linking target p11-kit/mock-eight.so
+[321/431] Linking target p11-kit/mock-ten.so
+[322/431] Linking target p11-kit/mock-nine.so
+[323/431] Linking target p11-kit/mock-eleven.so
+[324/431] Linking target p11-kit/mock-twelve.so
+[325/431] Linking target p11-kit/mock-thirteen.so
+[326/431] Linking target p11-kit/mock-fourteen.so
+[327/431] Linking target p11-kit/mock-six.so
+[328/431] Linking target trust/p11-kit-trust.so
+[329/431] Linking target trust/trust
+[330/431] Linking target trust/test-digest
+[331/431] Linking target trust/test-base64
+[332/431] Linking target trust/test-pem
+[333/431] Linking target trust/test-utf8
+[334/431] Linking target trust/test-x509
+[335/431] Linking target trust/test-persist
+[336/431] Linking target trust/test-index
+[337/431] Linking target trust/test-parser
+[338/431] Linking target trust/test-builder
+[339/431] Linking target trust/test-token
+[340/431] Linking target trust/test-module
+[341/431] Linking target trust/test-save
+[342/431] Linking target trust/test-enumerate
+[343/431] Linking target trust/test-cer
+[344/431] Linking target trust/test-bundle
+[345/431] Linking target trust/test-openssl
+[346/431] Linking target trust/test-edk2
+[347/431] Linking target trust/test-jks
+[348/431] Linking target trust/frob-pow
+[349/431] Linking target trust/frob-token
+[350/431] Linking target trust/frob-nss-trust
+[351/431] Linking target trust/frob-cert
+[352/431] Linking target trust/frob-bc
+[353/431] Linking target trust/frob-ku
+[354/431] Linking target trust/frob-eku
+[355/431] Linking target trust/frob-ext
+[356/431] Linking target trust/frob-oid
+[357/431] Building translation po/as/LC_MESSAGES/p11-kit-as.mo
+[358/431] Building translation po/ar/LC_MESSAGES/p11-kit-ar.mo
+[359/431] Building translation po/ast/LC_MESSAGES/p11-kit-ast.mo
+[360/431] Building translation po/az/LC_MESSAGES/p11-kit-az.mo
+[361/431] Building translation po/bn_IN/LC_MESSAGES/p11-kit-bn_IN.mo
+[362/431] Building translation po/bg/LC_MESSAGES/p11-kit-bg.mo
+[363/431] Building translation po/ca@valencia/LC_MESSAGES/p11-kit-ca@valencia.mo
+[364/431] Building translation po/ca/LC_MESSAGES/p11-kit-ca.mo
+[365/431] Building translation po/cs/LC_MESSAGES/p11-kit-cs.mo
+[366/431] Building translation po/cy/LC_MESSAGES/p11-kit-cy.mo
+[367/431] Building translation po/da/LC_MESSAGES/p11-kit-da.mo
+[368/431] Building translation po/de/LC_MESSAGES/p11-kit-de.mo
+[369/431] Building translation po/el/LC_MESSAGES/p11-kit-el.mo
+[370/431] Building translation po/eo/LC_MESSAGES/p11-kit-eo.mo
+[371/431] Building translation po/en_GB/LC_MESSAGES/p11-kit-en_GB.mo
+[372/431] Building translation po/et/LC_MESSAGES/p11-kit-et.mo
+[373/431] Building translation po/es/LC_MESSAGES/p11-kit-es.mo
+[374/431] Building translation po/eu/LC_MESSAGES/p11-kit-eu.mo
+[375/431] Building translation po/fa/LC_MESSAGES/p11-kit-fa.mo
+[376/431] Building translation po/fi/LC_MESSAGES/p11-kit-fi.mo
+[377/431] Building translation po/fo/LC_MESSAGES/p11-kit-fo.mo
+[378/431] Building translation po/fr/LC_MESSAGES/p11-kit-fr.mo
+[379/431] Building translation po/fur/LC_MESSAGES/p11-kit-fur.mo
+[380/431] Building translation po/ga/LC_MESSAGES/p11-kit-ga.mo
+[381/431] Building translation po/gl/LC_MESSAGES/p11-kit-gl.mo
+[382/431] Building translation po/he/LC_MESSAGES/p11-kit-he.mo
+[383/431] Building translation po/gu/LC_MESSAGES/p11-kit-gu.mo
+[384/431] Building translation po/hi/LC_MESSAGES/p11-kit-hi.mo
+[385/431] Building translation po/hr/LC_MESSAGES/p11-kit-hr.mo
+[386/431] Building translation po/ia/LC_MESSAGES/p11-kit-ia.mo
+[387/431] Building translation po/hu/LC_MESSAGES/p11-kit-hu.mo
+[388/431] Building translation po/it/LC_MESSAGES/p11-kit-it.mo
+[389/431] Building translation po/id/LC_MESSAGES/p11-kit-id.mo
+[390/431] Building translation po/ja/LC_MESSAGES/p11-kit-ja.mo
+[391/431] Building translation po/ka/LC_MESSAGES/p11-kit-ka.mo
+[392/431] Building translation po/kk/LC_MESSAGES/p11-kit-kk.mo
+[393/431] Building translation po/kn/LC_MESSAGES/p11-kit-kn.mo
+[394/431] Building translation po/lt/LC_MESSAGES/p11-kit-lt.mo
+[395/431] Building translation po/ko/LC_MESSAGES/p11-kit-ko.mo
+[396/431] Building translation po/lv/LC_MESSAGES/p11-kit-lv.mo
+[397/431] Building translation po/ml/LC_MESSAGES/p11-kit-ml.mo
+[398/431] Building translation po/ms/LC_MESSAGES/p11-kit-ms.mo
+[399/431] Building translation po/mr/LC_MESSAGES/p11-kit-mr.mo
+[400/431] Building translation po/nb/LC_MESSAGES/p11-kit-nb.mo
+[401/431] Building translation po/nl/LC_MESSAGES/p11-kit-nl.mo
+[402/431] Building translation po/nn/LC_MESSAGES/p11-kit-nn.mo
+[403/431] Building translation po/oc/LC_MESSAGES/p11-kit-oc.mo
+[404/431] Building translation po/or/LC_MESSAGES/p11-kit-or.mo
+[405/431] Building translation po/pa/LC_MESSAGES/p11-kit-pa.mo
+[406/431] Building translation po/pl/LC_MESSAGES/p11-kit-pl.mo
+[407/431] Building translation po/pt/LC_MESSAGES/p11-kit-pt.mo
+[408/431] Building translation po/pt_BR/LC_MESSAGES/p11-kit-pt_BR.mo
+[409/431] Building translation po/ro/LC_MESSAGES/p11-kit-ro.mo
+[410/431] Building translation po/ru/LC_MESSAGES/p11-kit-ru.mo
+[411/431] Building translation po/si/LC_MESSAGES/p11-kit-si.mo
+[412/431] Building translation po/sk/LC_MESSAGES/p11-kit-sk.mo
+[413/431] Building translation po/sl/LC_MESSAGES/p11-kit-sl.mo
+[414/431] Building translation po/sq/LC_MESSAGES/p11-kit-sq.mo
+[415/431] Building translation po/sr/LC_MESSAGES/p11-kit-sr.mo
+[416/431] Building translation po/sr@latin/LC_MESSAGES/p11-kit-sr@latin.mo
+[417/431] Building translation po/sv/LC_MESSAGES/p11-kit-sv.mo
+[418/431] Building translation po/ta/LC_MESSAGES/p11-kit-ta.mo
+[419/431] Building translation po/te/LC_MESSAGES/p11-kit-te.mo
+[420/431] Building translation po/th/LC_MESSAGES/p11-kit-th.mo
+[421/431] Building translation po/tr/LC_MESSAGES/p11-kit-tr.mo
+[422/431] Building translation po/uk/LC_MESSAGES/p11-kit-uk.mo
+[423/431] Building translation po/vi/LC_MESSAGES/p11-kit-vi.mo
+[424/431] Building translation po/wa/LC_MESSAGES/p11-kit-wa.mo
+[425/431] Building translation po/zh_CN/LC_MESSAGES/p11-kit-zh_CN.mo
+[426/431] Building translation po/zh_HK/LC_MESSAGES/p11-kit-zh_HK.mo
+[427/431] Building translation po/zh_TW/LC_MESSAGES/p11-kit-zh_TW.mo
+[428/431] Linking target fuzz/conf_fuzzer
+[429/431] Linking target fuzz/uri_fuzzer
+[430/431] Linking target fuzz/rpc_fuzzer
+[431/431] Linking target fuzz/persist_fuzzer

@@ -1,0 +1,200 @@
+Installing libtcl8.6.so to /usr/lib/
+Installing tclsh as /usr/bin/tclsh8.6
+Installing tclConfig.sh to /usr/lib/
+Installing tclooConfig.sh to /usr/lib/
+Installing libtclstub8.6.a to /usr/lib/
+Installing pkg-config file to /usr/lib/pkgconfig/
+Making directory /usr/lib/tcl8.6
+Making directory /usr/lib/tcl8.6/../tcl8
+Making directory /usr/lib/tcl8.6/opt0.4
+Making directory /usr/lib/tcl8.6/http1.0
+Making directory /usr/lib/tcl8.6/encoding
+Making directory /usr/lib/tcl8.6/../tcl8/8.5
+Making directory /usr/lib/tcl8.6/../tcl8/8.6
+Making directory /usr/lib/tcl8.6/../tcl8/8.6/platform
+Installing library files to /usr/lib/tcl8.6/
+Installing package http1.0 files to /usr/lib/tcl8.6/http1.0/
+Installing package http 2.9.9 as a Tcl Module
+Installing package opt0.4 files to /usr/lib/tcl8.6/opt0.4/
+Installing package msgcat 1.6.1 as a Tcl Module
+Installing package tcltest 2.5.11 as a Tcl Module
+Installing package platform 1.1.0 as a Tcl Module
+Installing package platform::shell 1.1.4 as a Tcl Module
+Installing encoding files to /usr/lib/tcl8.6/encoding/
+Making directory /usr/lib/tcl8.6/msgs
+Installing message catalog files to /usr/lib/tcl8.6/msgs/
+Making directory /usr/lib/tcl8.6/tzdata
+Installing time zone files to /usr/lib/tcl8.6/tzdata/
+Installing header files to /usr/include/
+Making directory /usr/share/man/mann
+Installing and cross-linking top-level (.1) docs to /usr/share/man/man1/
+Installing and cross-linking C API (.3) docs to /usr/share/man/man3/
+Installing and cross-linking command (.n) docs to /usr/share/man/mann/
+Configuring package 'itcl4.3.7'
+Configuring package 'sqlite3.53.0'
+Configuring package 'tdbc1.1.13'
+Configuring package 'tdbcmysql1.1.13'
+Configuring package 'tdbcodbc1.1.13'
+Configuring package 'tdbcpostgres1.1.13'
+Configuring package 'tdbcsqlite3-1.1.13'
+Configuring package 'thread2.8.13'
+Building package 'itcl4.3.7'
+make[1]: Entering directory '/sources/tcl8.6.18/unix/pkgs/itcl4.3.7'
+make[1]: Nothing to be done for 'all'.
+make[1]: Leaving directory '/sources/tcl8.6.18/unix/pkgs/itcl4.3.7'
+Building package 'sqlite3.53.0'
+make[1]: Entering directory '/sources/tcl8.6.18/unix/pkgs/sqlite3.53.0'
+If you have documentation to create, place the commands to
+build the docs in the 'doc:' target.  For example:
+        xml2nroff sample.xml > sample.n
+        xml2html sample.xml > sample.html
+make[1]: Leaving directory '/sources/tcl8.6.18/unix/pkgs/sqlite3.53.0'
+Building package 'tdbc1.1.13'
+make[1]: Entering directory '/sources/tcl8.6.18/unix/pkgs/tdbc1.1.13'
+make[1]: Nothing to be done for 'all'.
+make[1]: Leaving directory '/sources/tcl8.6.18/unix/pkgs/tdbc1.1.13'
+Building package 'tdbcmysql1.1.13'
+make[1]: Entering directory '/sources/tcl8.6.18/unix/pkgs/tdbcmysql1.1.13'
+make[1]: Nothing to be done for 'all'.
+make[1]: Leaving directory '/sources/tcl8.6.18/unix/pkgs/tdbcmysql1.1.13'
+Building package 'tdbcodbc1.1.13'
+make[1]: Entering directory '/sources/tcl8.6.18/unix/pkgs/tdbcodbc1.1.13'
+make[1]: Nothing to be done for 'all'.
+make[1]: Leaving directory '/sources/tcl8.6.18/unix/pkgs/tdbcodbc1.1.13'
+Building package 'tdbcpostgres1.1.13'
+make[1]: Entering directory '/sources/tcl8.6.18/unix/pkgs/tdbcpostgres1.1.13'
+make[1]: Nothing to be done for 'all'.
+make[1]: Leaving directory '/sources/tcl8.6.18/unix/pkgs/tdbcpostgres1.1.13'
+Building package 'tdbcsqlite3-1.1.13'
+make[1]: Entering directory '/sources/tcl8.6.18/unix/pkgs/tdbcsqlite3-1.1.13'
+make[1]: Nothing to be done for 'all'.
+make[1]: Leaving directory '/sources/tcl8.6.18/unix/pkgs/tdbcsqlite3-1.1.13'
+Building package 'thread2.8.13'
+make[1]: Entering directory '/sources/tcl8.6.18/unix/pkgs/thread2.8.13'
+make[1]: Nothing to be done for 'all'.
+make[1]: Leaving directory '/sources/tcl8.6.18/unix/pkgs/thread2.8.13'
+Installing package 'itcl4.3.7'
+make[1]: Entering directory '/sources/tcl8.6.18/unix/pkgs/itcl4.3.7'
+ /bin/sh /sources/tcl8.6.18/pkgs/itcl4.3.7/tclconfig/install-sh -c  -m 644 libitcl4.3.7.so /usr/lib/itcl4.3.7/libitcl4.3.7.so
+ /bin/sh /sources/tcl8.6.18/pkgs/itcl4.3.7/tclconfig/install-sh -c  -m 644 libitclstub4.3.7.a /usr/lib/itcl4.3.7/libitclstub4.3.7.a
+ Install itcl.tcl /usr/lib/itcl4.3.7/itcl.tcl
+ Install itclWidget.tcl /usr/lib/itcl4.3.7/itclWidget.tcl
+ Install itclHullCmds.tcl /usr/lib/itcl4.3.7/itclHullCmds.tcl
+ Install pkgIndex.tcl /usr/lib/itcl4.3.7
+/bin/sh /sources/tcl8.6.18/pkgs/itcl4.3.7/tclconfig/install-sh -c  -m 644 itclConfig.sh "/usr/lib/itcl4.3.7"
+Installing header files in /usr/include
+Installing /sources/tcl8.6.18/pkgs/itcl4.3.7/generic/itcl.h
+Installing /sources/tcl8.6.18/pkgs/itcl4.3.7/generic/itclDecls.h
+Installing /sources/tcl8.6.18/pkgs/itcl4.3.7/generic/itclInt.h
+Installing /sources/tcl8.6.18/pkgs/itcl4.3.7/generic/itclMigrate2TclCore.h
+Installing /sources/tcl8.6.18/pkgs/itcl4.3.7/generic/itclTclIntStubsFcn.h
+Installing /sources/tcl8.6.18/pkgs/itcl4.3.7/generic/itcl2TclOO.h
+Installing /sources/tcl8.6.18/pkgs/itcl4.3.7/generic/itclIntDecls.h
+Installing documentation in /usr/share/man
+Installing body.n
+Installing class.n
+Installing code.n
+Installing configbody.n
+Installing delete.n
+Installing ensemble.n
+Installing find.n
+Installing is.n
+Installing itcl.n
+Installing itclcomponent.n
+Installing itcldelegate.n
+Installing itclextendedclass.n
+Installing itcloption.n
+Installing itclvars.n
+Installing itclwidget.n
+Installing local.n
+Installing scope.n
+make[1]: Leaving directory '/sources/tcl8.6.18/unix/pkgs/itcl4.3.7'
+Installing package 'sqlite3.53.0'
+make[1]: Entering directory '/sources/tcl8.6.18/unix/pkgs/sqlite3.53.0'
+If you have documentation to create, place the commands to
+build the docs in the 'doc:' target.  For example:
+        xml2nroff sample.xml > sample.n
+        xml2html sample.xml > sample.html
+ /bin/sh /sources/tcl8.6.18/pkgs/sqlite3.53.0/tclconfig/install-sh -c  -m 644 libsqlite3.53.0.so /usr/lib/sqlite3.53.0/libsqlite3.53.0.so
+ Install pkgIndex.tcl /usr/lib/sqlite3.53.0
+/bin/sh /sources/tcl8.6.18/pkgs/sqlite3.53.0/tclconfig/install-sh -c  -m 755 /sources/tcl8.6.18/pkgs/sqlite3.53.0/compat/sqlite3/spaceanal.tcl "/usr/bin/sqlite3_analyzer"
+Installing header files in /usr/include
+Installing documentation in /usr/share/man
+Installing /sources/tcl8.6.18/pkgs/sqlite3.53.0/doc/sqlite3.n
+make[1]: Leaving directory '/sources/tcl8.6.18/unix/pkgs/sqlite3.53.0'
+Installing package 'tdbc1.1.13'
+make[1]: Entering directory '/sources/tcl8.6.18/unix/pkgs/tdbc1.1.13'
+ /bin/sh /sources/tcl8.6.18/pkgs/tdbc1.1.13/tclconfig/install-sh -c  -m 644 libtdbc1.1.13.so /usr/lib/tdbc1.1.13/libtdbc1.1.13.so
+ /bin/sh /sources/tcl8.6.18/pkgs/tdbc1.1.13/tclconfig/install-sh -c  -m 644 libtdbcstub1.1.13.a /usr/lib/tdbc1.1.13/libtdbcstub1.1.13.a
+ Install tdbc.tcl /usr/lib/tdbc1.1.13/tdbc.tcl
+ Install pkgIndex.tcl /usr/lib/tdbc1.1.13
+ Install tdbcConfig.sh /usr/lib/tdbc1.1.13
+Installing header files in /usr/include
+Installing /sources/tcl8.6.18/pkgs/tdbc1.1.13/generic/tdbc.h
+Installing /sources/tcl8.6.18/pkgs/tdbc1.1.13/generic/tdbcInt.h
+Installing /sources/tcl8.6.18/pkgs/tdbc1.1.13/generic/tdbcDecls.h
+Installing documentation in /usr/share/man
+Installing /sources/tcl8.6.18/pkgs/tdbc1.1.13/doc/Tdbc_Init.3
+Installing /sources/tcl8.6.18/pkgs/tdbc1.1.13/doc/tdbc.n
+Installing /sources/tcl8.6.18/pkgs/tdbc1.1.13/doc/tdbc_connection.n
+Installing /sources/tcl8.6.18/pkgs/tdbc1.1.13/doc/tdbc_mapSqlState.n
+Installing /sources/tcl8.6.18/pkgs/tdbc1.1.13/doc/tdbc_resultset.n
+Installing /sources/tcl8.6.18/pkgs/tdbc1.1.13/doc/tdbc_statement.n
+Installing /sources/tcl8.6.18/pkgs/tdbc1.1.13/doc/tdbc_tokenize.n
+make[1]: Leaving directory '/sources/tcl8.6.18/unix/pkgs/tdbc1.1.13'
+Installing package 'tdbcmysql1.1.13'
+make[1]: Entering directory '/sources/tcl8.6.18/unix/pkgs/tdbcmysql1.1.13'
+ /bin/sh /sources/tcl8.6.18/pkgs/tdbcmysql1.1.13/tclconfig/install-sh -c  -m 644 libtdbcmysql1.1.13.so /usr/lib/tdbcmysql1.1.13/libtdbcmysql1.1.13.so
+ Install tdbcmysql.tcl /usr/lib/tdbcmysql1.1.13/tdbcmysql.tcl
+ Install pkgIndex.tcl /usr/lib/tdbcmysql1.1.13
+Installing header files in /usr/include
+Installing /sources/tcl8.6.18/pkgs/tdbcmysql1.1.13/generic/fakemysql.h
+Installing /sources/tcl8.6.18/pkgs/tdbcmysql1.1.13/generic/mysqlStubs.h
+Installing documentation in /usr/share/man
+Installing /sources/tcl8.6.18/pkgs/tdbcmysql1.1.13/doc/tdbc_mysql.n
+make[1]: Leaving directory '/sources/tcl8.6.18/unix/pkgs/tdbcmysql1.1.13'
+Installing package 'tdbcodbc1.1.13'
+make[1]: Entering directory '/sources/tcl8.6.18/unix/pkgs/tdbcodbc1.1.13'
+ /bin/sh /sources/tcl8.6.18/pkgs/tdbcodbc1.1.13/tclconfig/install-sh -c  -m 644 libtdbcodbc1.1.13.so /usr/lib/tdbcodbc1.1.13/libtdbcodbc1.1.13.so
+ Install tdbcodbc.tcl /usr/lib/tdbcodbc1.1.13/tdbcodbc.tcl
+ Install pkgIndex.tcl /usr/lib/tdbcodbc1.1.13
+Installing header files in /usr/include
+Installing /sources/tcl8.6.18/pkgs/tdbcodbc1.1.13/generic/fakesql.h
+Installing /sources/tcl8.6.18/pkgs/tdbcodbc1.1.13/generic/odbcStubs.h
+Installing documentation in /usr/share/man
+Installing /sources/tcl8.6.18/pkgs/tdbcodbc1.1.13/doc/tdbc_odbc.n
+make[1]: Leaving directory '/sources/tcl8.6.18/unix/pkgs/tdbcodbc1.1.13'
+Installing package 'tdbcpostgres1.1.13'
+make[1]: Entering directory '/sources/tcl8.6.18/unix/pkgs/tdbcpostgres1.1.13'
+ /bin/sh /sources/tcl8.6.18/pkgs/tdbcpostgres1.1.13/tclconfig/install-sh -c  -m 644 libtdbcpostgres1.1.13.so /usr/lib/tdbcpostgres1.1.13/libtdbcpostgres1.1.13.so
+ Install tdbcpostgres.tcl /usr/lib/tdbcpostgres1.1.13/tdbcpostgres.tcl
+ Install pkgIndex.tcl /usr/lib/tdbcpostgres1.1.13
+Installing header files in /usr/include
+Installing /sources/tcl8.6.18/pkgs/tdbcpostgres1.1.13/generic/fakepq.h
+Installing /sources/tcl8.6.18/pkgs/tdbcpostgres1.1.13/generic/pqStubs.h
+Installing documentation in /usr/share/man
+Installing /sources/tcl8.6.18/pkgs/tdbcpostgres1.1.13/doc/tdbc_postgres.n
+make[1]: Leaving directory '/sources/tcl8.6.18/unix/pkgs/tdbcpostgres1.1.13'
+Installing package 'tdbcsqlite3-1.1.13'
+make[1]: Entering directory '/sources/tcl8.6.18/unix/pkgs/tdbcsqlite3-1.1.13'
+/bin/sh /sources/tcl8.6.18/pkgs/tdbcsqlite3-1.1.13/tclconfig/install-sh -c  -m 644 /sources/tcl8.6.18/pkgs/tdbcsqlite3-1.1.13/library/tdbcsqlite3.tcl \
+    /usr/lib/tcl8/8.6/`echo tdbcsqlite3 | sed s=tdbc=tdbc/=`-1.1.13.tm
+/bin/sh /sources/tcl8.6.18/pkgs/tdbcsqlite3-1.1.13/tclconfig/install-sh -c  -m 644 /sources/tcl8.6.18/pkgs/tdbcsqlite3-1.1.13/manifest.uuid \
+    /usr/lib/tcl8/8.6/`echo tdbcsqlite3 | sed s=tdbc=tdbc/=`-1.1.13.uuid
+Installing documentation in /usr/share/man
+Installing /sources/tcl8.6.18/pkgs/tdbcsqlite3-1.1.13/doc/tdbc_sqlite3.n
+make[1]: Leaving directory '/sources/tcl8.6.18/unix/pkgs/tdbcsqlite3-1.1.13'
+Installing package 'thread2.8.13'
+make[1]: Entering directory '/sources/tcl8.6.18/unix/pkgs/thread2.8.13'
+ /bin/sh /sources/tcl8.6.18/pkgs/thread2.8.13/tclconfig/install-sh -c  -m 644 libthread2.8.13.so /usr/lib/thread2.8.13/libthread2.8.13.so
+ : /usr/lib/thread2.8.13/libthread2.8.13.so
+ Install ttrace.tcl /usr/lib/thread2.8.13/ttrace.tcl
+ Install pkgIndex.tcl /usr/lib/thread2.8.13
+Installing header files in /usr/include
+Installing /sources/tcl8.6.18/pkgs/thread2.8.13/generic/tclThread.h
+Installing documentation in /usr/share/man
+Installing /sources/tcl8.6.18/pkgs/thread2.8.13/doc/man/thread.n
+Installing /sources/tcl8.6.18/pkgs/thread2.8.13/doc/man/tpool.n
+Installing /sources/tcl8.6.18/pkgs/thread2.8.13/doc/man/tsv.n
+Installing /sources/tcl8.6.18/pkgs/thread2.8.13/doc/man/ttrace.n
+make[1]: Leaving directory '/sources/tcl8.6.18/unix/pkgs/thread2.8.13'

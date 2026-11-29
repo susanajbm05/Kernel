@@ -1,0 +1,197 @@
+[1/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-address.c.o
+[2/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-bus.c.o
+[3/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-auth.c.o
+[4/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-credentials.c.o
+[5/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-errors.c.o
+[6/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-keyring.c.o
+[7/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-marshal-byteswap.c.o
+[8/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-marshal-header.c.o
+[9/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-connection.c.o
+[10/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-marshal-validate.c.o
+[11/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-marshal-recursive.c.o
+../dbus/dbus-marshal-recursive.c: In function '_dbus_type_reader_recurse':
+../dbus/dbus-marshal-recursive.c:1034:11: warning: potential null pointer dereference [-Wnull-dereference]
+ 1034 |   (* klass->recurse) (sub, reader);
+      |      ~~~~~^~~~~~~~~
+../dbus/dbus-marshal-recursive.c:1034:11: warning: potential null pointer dereference [-Wnull-dereference]
+../dbus/dbus-marshal-recursive.c:1034:11: warning: potential null pointer dereference [-Wnull-dereference]
+[12/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-misc.c.o
+[13/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-message.c.o
+[14/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-nonce.c.o
+[15/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-pending-call.c.o
+[16/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-object-tree.c.o
+[17/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-resources.c.o
+[18/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-server-debug-pipe.c.o
+[19/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-server-socket.c.o
+[20/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-server.c.o
+[21/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-signature.c.o
+[22/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-syntax.c.o
+[23/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-threads.c.o
+[24/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-sha.c.o
+[25/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-timeout.c.o
+[26/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-transport-socket.c.o
+[27/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-transport.c.o
+[28/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-uuidgen.c.o
+[29/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-server-unix.c.o
+[30/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-watch.c.o
+[31/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-file.c.o
+[32/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-dataslot.c.o
+[33/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-internals.c.o
+[34/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-hash.c.o
+[35/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-list.c.o
+[36/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-memory.c.o
+[37/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-marshal-basic.c.o
+[38/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-pipe.c.o
+[39/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-mempool.c.o
+[40/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-sysdeps.c.o
+[41/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-file-unix.c.o
+[42/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-pipe-unix.c.o
+[43/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-sysdeps-pthread.c.o
+[44/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-string.c.o
+[45/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-transport-unix.c.o
+[46/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-userdb.c.o
+[47/172] Compiling C object dbus/libdbus-internal.a.p/dbus-asv-util.c.o
+[48/172] Compiling C object dbus/libdbus-internal.a.p/dbus-mainloop.c.o
+[49/172] Compiling C object dbus/libdbus-internal.a.p/dbus-message-util.c.o
+[50/172] Compiling C object dbus/libdbus-1.so.3.38.3.p/dbus-sysdeps-unix.c.o
+[51/172] Compiling C object dbus/libdbus-internal.a.p/dbus-pollable-set-poll.c.o
+[52/172] Linking target dbus/libdbus-1.so.3.38.3
+[53/172] Compiling C object dbus/libdbus-internal.a.p/dbus-pollable-set.c.o
+[54/172] Compiling C object dbus/libdbus-internal.a.p/dbus-string-util.c.o
+[55/172] Compiling C object dbus/libdbus-internal.a.p/dbus-shell.c.o
+[56/172] Compiling C object dbus/libdbus-internal.a.p/dbus-sysdeps-util.c.o
+[57/172] Compiling C object dbus/libdbus-internal.a.p/dbus-userdb-util.c.o
+[58/172] Compiling C object dbus/libdbus-internal.a.p/dbus-sysdeps-util-unix.c.o
+[59/172] Compiling C object dbus/libdbus-internal.a.p/dbus-pollable-set-epoll.c.o
+[60/172] Compiling C object dbus/libdbus-internal.a.p/dbus-spawn-unix.c.o
+[61/172] Compiling C object bus/libdbus-daemon-internal.a.p/apparmor.c.o
+[62/172] Compiling C object bus/libdbus-daemon-internal.a.p/audit.c.o
+[63/172] Compiling C object bus/libdbus-daemon-internal.a.p/activation.c.o
+[64/172] Compiling C object bus/libdbus-daemon-internal.a.p/config-loader-expat.c.o
+[65/172] Compiling C object bus/libdbus-daemon-internal.a.p/bus.c.o
+[66/172] Compiling C object bus/libdbus-daemon-internal.a.p/config-parser-common.c.o
+[67/172] Compiling C object bus/libdbus-daemon-internal.a.p/config-parser.c.o
+[68/172] Compiling C object bus/libdbus-daemon-internal.a.p/connection.c.o
+[69/172] Compiling C object bus/libdbus-daemon-internal.a.p/dispatch.c.o
+[70/172] Compiling C object bus/libdbus-daemon-internal.a.p/desktop-file.c.o
+[71/172] Compiling C object bus/libdbus-daemon-internal.a.p/expirelist.c.o
+[72/172] Compiling C object bus/libdbus-daemon-internal.a.p/policy.c.o
+[73/172] Compiling C object bus/libdbus-daemon-internal.a.p/driver.c.o
+[74/172] Compiling C object bus/libdbus-daemon-internal.a.p/selinux.c.o
+[75/172] Compiling C object bus/libdbus-daemon-internal.a.p/services.c.o
+../bus/services.c: In function 'bus_service_swap_owner':
+../bus/services.c:1089:17: warning: potential null pointer dereference [-Wnull-dereference]
+ 1089 |       new_owner = (BusOwner *)link->data;
+      |       ~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+../bus/services.c: In function 'bus_service_remove_owner':
+../bus/services.c:1158:18: warning: potential null pointer dereference [-Wnull-dereference]
+ 1158 |       temp_owner = (BusOwner *)link->data;
+      |       ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+../bus/services.c:1158:18: warning: potential null pointer dereference [-Wnull-dereference]
+../bus/services.c:1188:17: warning: potential null pointer dereference [-Wnull-dereference]
+ 1188 |       new_owner = (BusOwner *)link->data;
+      |       ~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+[76/172] Compiling C object bus/libdbus-daemon-internal.a.p/stats.c.o
+[77/172] Compiling C object bus/libdbus-daemon-internal.a.p/test.c.o
+[78/172] Compiling C object bus/libdbus-daemon-internal.a.p/utils.c.o
+[79/172] Compiling C object bus/libdbus-daemon-internal.a.p/signals.c.o
+[80/172] Compiling C object bus/libdbus-daemon-internal.a.p/dir-watch-inotify.c.o
+[81/172] Compiling C object bus/liblaunch-helper-internal.a.p/config-loader-expat.c.o
+[82/172] Compiling C object bus/liblaunch-helper-internal.a.p/config-parser-common.c.o
+[83/172] Compiling C object bus/liblaunch-helper-internal.a.p/config-parser-trivial.c.o
+[84/172] Compiling C object bus/liblaunch-helper-internal.a.p/utils.c.o
+[85/172] Compiling C object test/libdbus-testutils.a.p/disable-crash-handling.c.o
+[86/172] Compiling C object bus/liblaunch-helper-internal.a.p/desktop-file.c.o
+[87/172] Generating symbol file dbus/libdbus-1.so.3.38.3.p/libdbus-1.so.3.38.3.symbols
+[88/172] Linking static target dbus/libdbus-internal.a
+[89/172] Compiling C object test/libdbus-testutils.a.p/test-utils.c.o
+[90/172] Linking static target bus/libdbus-daemon-internal.a
+[91/172] Linking static target bus/liblaunch-helper-internal.a
+[92/172] Compiling C object bus/dbus-daemon-launch-helper.p/activation-helper.c.o
+[93/172] Compiling C object bus/dbus-daemon.p/main.c.o
+[94/172] Compiling C object bus/dbus-daemon-launch-helper.p/activation-helper-bin.c.o
+[95/172] Compiling C object tools/dbus-cleanup-sockets.p/dbus-cleanup-sockets.c.o
+[96/172] Compiling C object tools/dbus-launch.p/dbus-launch-x11.c.o
+[97/172] Compiling C object tools/dbus-launch.p/tool-common.c.o
+[98/172] Compiling C object tools/dbus-launch.p/dbus-launch.c.o
+[99/172] Compiling C object tools/dbus-monitor.p/dbus-monitor.c.o
+[100/172] Compiling C object tools/dbus-monitor.p/tool-common.c.o
+[101/172] Compiling C object tools/dbus-run-session.p/dbus-run-session.c.o
+[102/172] Compiling C object tools/dbus-run-session.p/tool-common.c.o
+[103/172] Compiling C object tools/dbus-monitor.p/dbus-print-message.c.o
+[104/172] Compiling C object tools/dbus-send.p/dbus-send.c.o
+../tools/dbus-send.c: In function 'main':
+../tools/dbus-send.c:511:16: warning: assignment discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  511 |       last_dot = strrchr (name, '.');
+      |                ^
+../tools/dbus-send.c:547:16: warning: assignment discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  547 |       last_dot = strrchr (name, '.');
+      |                ^
+[105/172] Compiling C object tools/dbus-send.p/tool-common.c.o
+[106/172] Compiling C object tools/dbus-test-tool.p/dbus-echo.c.o
+[107/172] Compiling C object tools/dbus-send.p/dbus-print-message.c.o
+[108/172] Compiling C object tools/dbus-test-tool.p/test-tool.c.o
+[109/172] Compiling C object tools/dbus-test-tool.p/tool-common.c.o
+[110/172] Compiling C object tools/dbus-test-tool.p/dbus-spam.c.o
+[111/172] Compiling C object tools/dbus-update-activation-environment.p/tool-common.c.o
+[112/172] Compiling C object tools/dbus-update-activation-environment.p/dbus-update-activation-environment.c.o
+[113/172] Linking static target test/libdbus-testutils.a
+[114/172] Compiling C object test/test-exit.p/test-exit.c.o
+[115/172] Compiling C object tools/dbus-uuidgen.p/dbus-uuidgen.c.o
+[116/172] Compiling C object test/test-names.p/test-names.c.o
+[117/172] Compiling C object test/test-privserver.p/test-privserver.c.o
+[118/172] Compiling C object test/test-segfault.p/test-segfault.c.o
+[119/172] Compiling C object test/test-segfault.p/disable-crash-handling.c.o
+[120/172] Compiling C object test/test-sleep-forever.p/test-sleep-forever.c.o
+[121/172] Compiling C object test/test-shell-service.p/test-shell-service.c.o
+[122/172] Compiling C object test/test-spawn.p/spawn-test.c.o
+[123/172] Compiling C object test/test-service.p/test-service.c.o
+[124/172] Compiling C object test/launch-helper-for-tests.p/bus_launch-helper-for-tests.c.o
+[125/172] Compiling C object test/test-atomic.p/internals_atomic.c.o
+[126/172] Compiling C object test/test-misc-internals.p/internals_address.c.o
+[127/172] Compiling C object test/test-misc-internals.p/internals_dbus-auth-script.c.o
+[128/172] Compiling C object test/test-misc-internals.p/internals_dbus-auth-util.c.o
+[129/172] Compiling C object test/test-hash.p/internals_hash.c.o
+[130/172] Compiling C object test/test-misc-internals.p/internals_dbus-credentials-util.c.o
+[131/172] Compiling C object test/test-misc-internals.p/internals_dbus-marshal-byteswap-util.c.o
+[132/172] Compiling C object test/test-misc-internals.p/internals_dbus-marshal-recursive-util.c.o
+[133/172] Compiling C object test/test-misc-internals.p/internals_dbus-marshal-validate-util.c.o
+[134/172] Compiling C object test/test-misc-internals.p/internals_dbus-string-util.c.o
+[135/172] Compiling C object test/test-misc-internals.p/internals_dbus-sysdeps-util.c.o
+[136/172] Compiling C object test/test-misc-internals.p/internals_mempool.c.o
+[137/172] Compiling C object test/test-misc-internals.p/internals_sha.c.o
+[138/172] Compiling C object test/test-shell.p/shell-test.c.o
+[139/172] Compiling C object test/test-strings.p/internals_strings.c.o
+[140/172] Compiling C object test/test-printf.p/internals_printf.c.o
+[141/172] Compiling C object test/test-misc-internals.p/internals_misc-internals.c.o
+[142/172] Compiling C object test/manual-backtrace.p/manual-backtrace.c.o
+[143/172] Compiling C object test/manual-tcp.p/manual-tcp.c.o
+[144/172] Compiling C object test/manual-dir-iter.p/manual-dir-iter.c.o
+[145/172] Linking target bus/dbus-daemon-launch-helper
+[146/172] Linking target bus/dbus-daemon
+[147/172] Linking target tools/dbus-cleanup-sockets
+[148/172] Linking target tools/dbus-monitor
+[149/172] Linking target tools/dbus-launch
+[150/172] Linking target tools/dbus-send
+[151/172] Linking target tools/dbus-run-session
+[152/172] Linking target tools/dbus-update-activation-environment
+[153/172] Linking target tools/dbus-test-tool
+[154/172] Linking target tools/dbus-uuidgen
+[155/172] Linking target test/test-exit
+[156/172] Linking target test/test-privserver
+[157/172] Linking target test/test-names
+[158/172] Linking target test/test-segfault
+[159/172] Linking target test/test-shell-service
+[160/172] Linking target test/test-sleep-forever
+[161/172] Linking target test/test-service
+[162/172] Linking target test/test-spawn
+[163/172] Linking target test/test-atomic
+[164/172] Linking target test/launch-helper-for-tests
+[165/172] Linking target test/test-hash
+[166/172] Linking target test/test-misc-internals
+[167/172] Linking target test/test-shell
+[168/172] Linking target test/test-strings
+[169/172] Linking target test/test-printf
+[170/172] Linking target test/manual-backtrace
+[171/172] Linking target test/manual-tcp
+[172/172] Linking target test/manual-dir-iter
