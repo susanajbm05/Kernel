@@ -1,0 +1,352 @@
+  GEN      public-submodule-commit
+make  check-recursive
+make[1]: Entering directory '/sources/libtool-2.6.2'
+Making check in .
+make[2]: Entering directory '/sources/libtool-2.6.2'
+make  check-local
+make[3]: Entering directory '/sources/libtool-2.6.2'
+## ----------------------------- ##
+## GNU Libtool 2.6.2 test suite. ##
+## ----------------------------- ##
+
+Functions shared with configure and libtool.
+
+  1: func_munge_path_list works                      ok
+
+Libtoolize operation.
+
+  2: libtoolize macro installation                   ok
+  3: libtoolize macro directory mismatch error       ok
+  4: multiple AC_CONFIG_MACRO_DIRS invocation        ok
+  5: multiple AC_CONFIG_MACRO_DIRS directories       ok
+  6: libtoolize ACLOCAL_AMFLAGS extraction           ok
+  7: libtoolize macro serial update                  ok
+  8: libtoolize config files serial update           ok
+  9: diagnose missing LT_CONFIG_LTDL_DIR             ok
+ 10: copy ltdl.m4 with shared macro directory        ok
+ 11: correctly parse LTDL_INIT from configure.ac     ok
+ 12: diagnose missing LTDL_INIT invocation           ok
+ 13: upgrading verbatim style aclocal.m4             expected failure (libtoolize.at:702)
+ 14: verbatim aclocal.m4 w/o AC_CONFIG_MACRO_DIRS    expected failure (libtoolize.at:793)
+ 15: nonrecursive ltdl with AC_CONFIG_MACRO_DIRS     ok
+ 16: subproject ltdl with unconventional layout      ok
+ 17: Subproject ltdl without GNU M4                  ok
+ 18: LIBTOOLIZE_OPTIONS                              ok
+ 19: cleanup old installation                        ok
+
+Basic libtool operation.
+
+ 20: check help output                               ok
+ 21: diagnose no mode specified                      ok
+ 22: quote shell meta-characters in filenames        ok
+ 23: transform source suffices                       ok
+ 24: check link mode operation                       ok
+ 25: check objectlist file operation                 ok
+ 26: test LT_SUPPORTED_TAG interface                 ok
+ 27: test silencing warnings                         ok
+
+Linking and loading.
+
+ 28: link against a preloaded static library         expected failure (demo.at:385)
+ 29: build and dynamically load a module             expected failure (demo.at:402)
+ 30: preload static and dynamic module               expected failure (demo.at:419)
+ 31: deplibs_check_method                            expected failure (demo.at:468)
+ 32: disable fast install                            expected failure (demo.at:483)
+ 33: force PIC objects                               expected failure (demo.at:501)
+ 34: force PIC objects (old option name)             expected failure (demo.at:511)
+ 35: force non-PIC objects                           skipped (demo.at:523)
+ 36: hardcoding library path                         expected failure (demo.at:622)
+ 37: binary relinking at install time                expected failure (demo.at:734)
+ 38: uninstalled libraries have priority             expected failure (demo.at:805)
+ 39: linking with long file names                    expected failure (demo.at:992)
+ 40: override pic_flag at configure time             expected failure (pic_flag.at:49)
+ 41: test --enable-pic                               expected failure (with-pic.at:28)
+
+Convenience libraries.
+
+ 42: build and link against a static library         expected failure (cdemo.at:137)
+ 43: build and link against a dynamic library        expected failure (cdemo.at:152)
+ 44: build both static and dynamic                   expected failure (cdemo.at:167)
+ 45: allow_undefined_flag                            expected failure (cdemo.at:182)
+ 46: C convenience archives                          ok
+ 47: C++ convenience archives                        ok
+ 48: F77 convenience archives                        skipped (convenience.at:108)
+ 49: FC convenience archives                         skipped (convenience.at:168)
+ 50: Java convenience archives                       skipped (convenience.at:228)
+
+Library interdependencies.
+
+ 51: static library interdependencies                expected failure (depdemo.at:287)
+ 52: shared library interdependencies                expected failure (depdemo.at:304)
+ 53: shared and static interdependencies             expected failure (depdemo.at:321)
+ 54: disable fast install                            expected failure (depdemo.at:338)
+ 55: binary relinking at install time                expected failure (depdemo.at:357)
+
+Testing libtool functions.
+
+ 56: standard command line options                   ok
+ 57: mode short-hands                                ok
+ 58: debug tracing                                   ok
+ 59: duplicate members in archive tests              ok
+ 60: duplicate convenience archive names             ok
+ 61: preserve duplicate convenience deps             ok
+ 62: passing CC flags through libtool                ok
+ 63: passing CXX flags through libtool               ok
+ 64: passing OBJC flags through libtool              skipped (flags.at:21)
+ 65: passing OBJCXX flags through libtool            skipped (flags.at:21)
+ 66: passing F77 flags through libtool               skipped (flags.at:21)
+ 67: passing FC flags through libtool                skipped (flags.at:21)
+ 68: passing GCJ flags through libtool               skipped (flags.at:21)
+ 69: passing ML64 flags through libtool              skipped (flags.at:21)
+ 70: inherited_linker_flags                          ok
+ 71: Link order test                                 ok
+ 72: Link order of deplibs                           ok
+ 73: Link order slimcc test                          skipped (slimcc.at:30)
+ 74: Failure tests                                   ok
+ 75: shlibpath_overrides_runpath                     ok
+ 76: Runpath in libtool library files                ok
+ 77: static linking flags for programs               ok
+ 78: ccache -all-static                              ok
+ 79: Export test                                     ok
+ 80: export from a DLL with a .def file              skipped (export-def.at:32)
+ 81: sys_lib_search_path                             ok
+ 82: sys_lib_search_path on w32                      skipped (search-path.at:81)
+ 83: indirect convenience                            ok
+ 84: indirect uninstalled                            ok
+ 85: static library contains static library          ok
+ 86: both of -o prog and -o prog$EXEEXT work         skipped (exeext.at:26)
+ 87: execute mode                                    ok
+ 88: bindir basic lib test                           ok
+ 89: bindir install tests                            ok
+ 90: cwrapper for uninstalled executables            ok
+ 91: cwrapper string length                          skipped (cwrapper.at:187)
+ 92: cwrapper and installed shared libraries         ok
+ 93: shared linking deplibs by libN.so name          expected failure (deplib-path.at:83)
+ 94: deplib in subdir                                ok
+ 95: inferred tag                                    ok
+ 96: CXX inferred tag                                ok
+ 97: OBJC inferred tag                               skipped (infer-tag.at:57)
+ 98: OBJCXX inferred tag                             skipped (infer-tag.at:91)
+ 99: F77 inferred tag                                skipped (infer-tag.at:122)
+100: FC inferred tag                                 skipped (infer-tag.at:136)
+101: GCJ inferred tag                                skipped (infer-tag.at:150)
+102: ML64 inferred tag                               skipped (infer-tag.at:166)
+103: Unsupported compiler inferred tag check         expected failure (infer-tag.at:196)
+104: localized compiler messages                     skipped (localization.at:57)
+105: nocase library search                           skipped (nocase.at:28)
+106: Install tests                                   ok
+107: versioning                                      ok
+108: Test libtool-next-version script                expected failure (versioning_script.at:230)
+
+DESTDIR tests
+
+109: Simple DESTDIR install                          ok
+110: DESTDIR with in-package deplibs                 ok
+111: trailing slash in destination                   expected failure (destdir.at:173)
+
+Support for older m4 interface.
+
+112: AM_PROG_LIBTOOL                                 ok
+113: AC_WITH_LTDL                                    expected failure (old-m4-iface.at:158)
+114: AC_CONFIG_MACRO_DIR                             ok
+
+Libtool subdir-objects support.
+
+115: C subdir-objects                                expected failure (am-subdir.at:76)
+116: C++ subdir-objects                              expected failure (am-subdir.at:144)
+
+Libltdl functionality.
+
+117: lt_dlexit unloading libs                        ok
+118: lt_dlopenadvise library loading                 ok
+119: lt_dlopen error messages                        expected failure (lt_dlopen.at:99)
+120: lt_dlopen archive                               ok
+121: lt_dlopenext error messages                     ok
+122: libdir of installed modules                     ok
+123: ltdl API                                        skipped (ltdl-api.at:29)
+124: dlloader API                                    ok
+125: loadlibrary error messages                      skipped (loadlibrary.at:247)
+126: syntax of .la files                             expected failure (lalib-syntax.at:130)
+127: resident modules                                ok
+128: SList functionality                             ok
+129: enforced lib prefix                             ok
+
+Dynamic ltdl runtime loading.
+
+130: dynamically ltdl preload static modules         expected failure (mdemo.at:626)
+131: dynamically ltdl load a shared module           expected failure (mdemo.at:643)
+132: ltdl load shared and static modules             expected failure (mdemo.at:660)
+133: ltdl dryrun                                     expected failure (mdemo.at:677)
+134: link with library that loads ltdl modules       expected failure (mdemo.at:838)
+
+Standalone Libltdl.
+
+135: compiling softlinked libltdl                    expected failure (standalone.at:34)
+136: compiling copied libltdl                        expected failure (standalone.at:50)
+137: installable libltdl                             expected failure (standalone.at:68)
+138: linking libltdl without autotools               expected failure (standalone.at:85)
+
+Subproject Libltdl.
+
+139: compiling softlinked libltdl                    expected failure (subproject.at:59)
+140: compiling copied libltdl                        expected failure (subproject.at:75)
+141: installable libltdl                             expected failure (subproject.at:93)
+142: linking libltdl without autotools               expected failure (subproject.at:112)
+
+Nonrecursive Automake Libltdl.
+
+143: compiling softlinked libltdl                    expected failure (nonrecursive.at:88)
+144: compiling copied libltdl                        expected failure (nonrecursive.at:112)
+145: installable libltdl                             expected failure (nonrecursive.at:138)
+
+Recursive Automake Libltdl.
+
+146: compiling softlinked libltdl                    expected failure (recursive.at:66)
+147: compiling copied libltdl                        expected failure (recursive.at:86)
+148: installable libltdl                             expected failure (recursive.at:108)
+
+C++ language support.
+
+149: static library                                  expected failure (tagdemo.at:332)
+150: shared library                                  expected failure (tagdemo.at:347)
+151: shared and static together                      expected failure (tagdemo.at:362)
+152: allow_undefined_flag                            expected failure (tagdemo.at:377)
+
+C++ template tests.
+
+153: simple template test                            ok
+154: template test with subdirs                      ok
+
+Constructors.
+
+155: C++ static constructors                         ok
+156: C++ exception handling                          ok
+
+libtool script generation.
+
+157: config.status                                   expected failure (early-libtool.at:107)
+158: config.lt                                       expected failure (early-libtool.at:214)
+
+Libtool usage in GCC
+
+159: AC_NO_EXECUTABLES                               expected failure (no-executables.at:74)
+
+Detecting identical deplibs.
+
+160: build tree relpaths                             expected failure (deplibs-ident.at:66)
+
+configure interface to libltdl.
+
+161: installable libltdl                             expected failure (configure-iface.at:142)
+162: --with-ltdl-include/lib                         expected failure (configure-iface.at:176)
+163: --with-included-ltdl                            expected failure (configure-iface.at:280)
+164: convenience libltdl                             expected failure (configure-iface.at:319)
+
+F77 language support.
+
+165: static library                                  skipped (f77demo.at:306)
+166: shared library                                  skipped (f77demo.at:329)
+167: shared and static together                      skipped (f77demo.at:352)
+
+Fortran language support.
+
+168: static library                                  skipped (fcdemo.at:320)
+169: shared library                                  skipped (fcdemo.at:343)
+170: shared and static together                      skipped (fcdemo.at:366)
+
+Mac OS X tests
+
+171: darwin fat compile                              skipped (darwin.at:40)
+172: darwin concurrent library extraction            ok
+173: darwin gdb debug information                    skipped (darwin.at:154)
+174: darwin ld warnings changing configure results   expected failure (darwin.at:225)
+175: darwin can lt_dlopen .dylib and .so files       skipped (darwin.at:249)
+
+Windows tests.
+
+176: dumpbin -symbols section hiding                 skipped (dumpbin-symbols.at:39)
+177: deplibs without file command                    ok
+
+sysroot tests
+
+178: -L=.../lib -l                                   skipped (sysroot.at:201)
+179: -L SYSROOT/.../lib -l                           skipped (sysroot.at:202)
+180: SYSROOT/.../*.la                                skipped (sysroot.at:203)
+
+Testing bug 62343:
+
+181: Use -no-canonical-prefixes flag                 ok
+
+Testing bug 71489:
+
+182: Local version of program with local library     expected failure (bug_71489.at:174)
+183: Local version of program with external library  expected failure (bug_71489.at:418)
+
+Testing bug 42313:
+
+184: verify no autoscan AC_PROG_RANLIB warning       expected failure (bug_42313.at:37)
+185: check AC_PROG_RANLIB declaration has warning    expected failure (bug_42313.at:59)
+
+Libtool stress test.
+
+186: Link option thorough search test                ok
+187: Run tests with low max_cmd_len                  ok
+
+## ------------- ##
+## Test results. ##
+## ------------- ##
+
+149 tests behaved as expected.
+38 tests were skipped.
+make[3]: Leaving directory '/sources/libtool-2.6.2'
+make[2]: Leaving directory '/sources/libtool-2.6.2'
+Making check in gnulib-tests
+make[2]: Entering directory '/sources/libtool-2.6.2/gnulib-tests'
+make  check-recursive
+make[3]: Entering directory '/sources/libtool-2.6.2/gnulib-tests'
+Making check in .
+make[4]: Entering directory '/sources/libtool-2.6.2/gnulib-tests'
+## ---------------------------------------------------------------------- ##
+## ---------------------------- Gnulib tests ---------------------------- ##
+## Please report test failures in this directory to <bug-gnulib@gnu.org>. ##
+## ---------------------------------------------------------------------- ##
+make  
+make[5]: Entering directory '/sources/libtool-2.6.2/gnulib-tests'
+## ---------------------------------------------------- ##
+## ------------------- Gnulib tests ------------------- ##
+## You can ignore compiler warnings in this directory.  ##
+## ---------------------------------------------------- ##
+make  all-recursive
+make[6]: Entering directory '/sources/libtool-2.6.2/gnulib-tests'
+Making all in .
+make[7]: Entering directory '/sources/libtool-2.6.2/gnulib-tests'
+make[7]: Nothing to be done for 'all-am'.
+make[7]: Leaving directory '/sources/libtool-2.6.2/gnulib-tests'
+make[6]: Leaving directory '/sources/libtool-2.6.2/gnulib-tests'
+make[5]: Leaving directory '/sources/libtool-2.6.2/gnulib-tests'
+make  check-TESTS
+make[5]: Entering directory '/sources/libtool-2.6.2/gnulib-tests'
+make[6]: Entering directory '/sources/libtool-2.6.2/gnulib-tests'
+PASS: test-funclib-quote.sh
+PASS: test-option-parser.sh
+PASS: test-init.sh
+PASS: test-update-copyright.sh
+SKIP: test-vc-list-files-git.sh
+SKIP: test-vc-list-files-cvs.sh
+============================================================================
+Testsuite summary for GNU Libtool 2.6.2
+============================================================================
+# TOTAL: 6
+# PASS:  4
+# SKIP:  2
+# XFAIL: 0
+# FAIL:  0
+# XPASS: 0
+# ERROR: 0
+============================================================================
+make[6]: Leaving directory '/sources/libtool-2.6.2/gnulib-tests'
+make[5]: Leaving directory '/sources/libtool-2.6.2/gnulib-tests'
+make[4]: Leaving directory '/sources/libtool-2.6.2/gnulib-tests'
+make[3]: Leaving directory '/sources/libtool-2.6.2/gnulib-tests'
+make[2]: Leaving directory '/sources/libtool-2.6.2/gnulib-tests'
+make[1]: Leaving directory '/sources/libtool-2.6.2'

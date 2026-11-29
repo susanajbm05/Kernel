@@ -1,0 +1,34 @@
+chmod 755 make-ca
+chmod 755 help2man
+LC_ALL=C ./help2man -s 8 -N ./make-ca -i include.h2m -o make-ca.8
+install -vdm755 /usr/sbin
+install -vm755  make-ca /usr/sbin
+'make-ca' -> '/usr/sbin/make-ca'
+install -vdm755 /usr/libexec/make-ca
+install: creating directory '/usr/libexec/make-ca'
+install -vm700  copy-trust-modifications /usr/libexec/make-ca
+'copy-trust-modifications' -> '/usr/libexec/make-ca/copy-trust-modifications'
+install -vdm755 /usr/share/man/man8
+install -vm644 make-ca.8 /usr/share/man/man8
+'make-ca.8' -> '/usr/share/man/man8/make-ca.8'
+if test -x /usr/sbin/systemctl -o -x /usr/bin/systemctl; then \
+    if test -d /usr/lib/systemd/system; then \
+        install -vdm755 /usr/lib/systemd/system; \
+        install -vm644  systemd/* /usr/lib/systemd/system; \
+    elif test -d /lib/systemd/system; then \
+        install -vdm755 /lib/systemd/system; \
+        install -vm644  systemd/* /lib/systemd/system; \
+    fi; \
+fi
+'systemd/update-pki.service' -> '/usr/lib/systemd/system/update-pki.service'
+'systemd/update-pki.timer' -> '/usr/lib/systemd/system/update-pki.timer'
+install -vdm755 /etc/make-ca
+install: creating directory '/etc/make-ca'
+install -vm644 make-ca.conf.dist /etc/make-ca
+'make-ca.conf.dist' -> '/etc/make-ca/make-ca.conf.dist'
+install -vdm755 /etc/make-ca
+install -vm644  CS.txt /etc/make-ca
+'CS.txt' -> '/etc/make-ca/CS.txt'
+install -vdm755 /etc/make-ca
+install -vm644 ISRG_Root_X1.pem /etc/make-ca
+'ISRG_Root_X1.pem' -> '/etc/make-ca/ISRG_Root_X1.pem'

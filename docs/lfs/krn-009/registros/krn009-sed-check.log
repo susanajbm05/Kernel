@@ -1,0 +1,918 @@
+  GEN      public-submodule-commit
+make  check-recursive
+make[1]: Entering directory '/sources/sed-4.10'
+Making check in po
+make[2]: Entering directory '/sources/sed-4.10/po'
+make[2]: Nothing to be done for 'check'.
+make[2]: Leaving directory '/sources/sed-4.10/po'
+Making check in .
+make[2]: Entering directory '/sources/sed-4.10'
+make  testsuite/get-mb-cur-max testsuite/test-mbrtowc
+make[3]: Entering directory '/sources/sed-4.10'
+  CC       testsuite/get-mb-cur-max.o
+  CCLD     testsuite/get-mb-cur-max
+  CC       testsuite/test-mbrtowc.o
+  CCLD     testsuite/test-mbrtowc
+make[3]: Leaving directory '/sources/sed-4.10'
+make  check-TESTS
+make[3]: Entering directory '/sources/sed-4.10'
+make[4]: Entering directory '/sources/sed-4.10'
+PASS: testsuite/misc.pl
+PASS: testsuite/backref-anchor.sh
+PASS: testsuite/bre-star-star.sh
+PASS: testsuite/debug-label.sh
+bug80573.sh: skipped test: requires a working valgrind
+SKIP: testsuite/bug80573.sh
+bug32082.sh: skipped test: requires a working valgrind
+SKIP: testsuite/bug32082.sh
+PASS: testsuite/bug32271-1.sh
+bug32271-2.sh: skipped test: requires a working valgrind
+SKIP: testsuite/bug32271-2.sh
+PASS: testsuite/cmd-l.sh
+PASS: testsuite/cmd-0r.sh
+PASS: testsuite/cmd-R.sh
+PASS: testsuite/colon-with-no-label.sh
+PASS: testsuite/comment-n.sh
+PASS: testsuite/compile-errors.sh
+PASS: testsuite/compile-tests.sh
+PASS: testsuite/convert-number.sh
+PASS: testsuite/command-endings.sh
+PASS: testsuite/debug.pl
+PASS: testsuite/execute-tests.sh
+PASS: testsuite/help-version.sh
+PASS: testsuite/in-place-hyphen.sh
+PASS: testsuite/in-place-suffix-backup.sh
+inplace-selinux.sh: skipped test: this system lacks SELinux support
+SKIP: testsuite/inplace-selinux.sh
+invalid-mb-seq-UMR.sh: skipped test: requires a working valgrind
+SKIP: testsuite/invalid-mb-seq-UMR.sh
+mb-bad-delim.sh: skipped test: en_US.UTF-8 locale not found
+SKIP: testsuite/mb-bad-delim.sh
+mb-charclass-non-utf8.sh: skipped test: ja_JP shift-jis locale not found
+SKIP: testsuite/mb-charclass-non-utf8.sh
+mb-match-slash.sh: skipped test: en_US.UTF-8 locale not found
+SKIP: testsuite/mb-match-slash.sh
+mb-y-translate.sh: skipped test: en_US.UTF-8 locale not found
+SKIP: testsuite/mb-y-translate.sh
+PASS: testsuite/missing-filename.sh
+newline-dfa-bug.sh: skipped test: requires a working valgrind
+SKIP: testsuite/newline-dfa-bug.sh
+PASS: testsuite/normalize-text.sh
+PASS: testsuite/nulldata.sh
+obinary.sh: skipped test: platform does not enable O_TEXT by default
+SKIP: testsuite/obinary.sh
+panic-tests.sh: skipped test: directory is still writable
+SKIP: testsuite/panic-tests.sh
+PASS: testsuite/posix-backslash-warn.sh
+PASS: testsuite/posix-bracket-esc.sh
+PASS: testsuite/posix-char-class.sh
+PASS: testsuite/posix-mode-addr.sh
+PASS: testsuite/posix-mode-bad-ref.sh
+PASS: testsuite/posix-mode-ERE.sh
+PASS: testsuite/posix-mode-s.sh
+PASS: testsuite/posix-mode-N.sh
+PASS: testsuite/range-overlap.sh
+PASS: testsuite/read-error-stale-errno.sh
+PASS: testsuite/recursive-escape-c.sh
+PASS: testsuite/regex-errors.sh
+regex-max-int.sh: skipped test: very expensive: disabled by default
+SKIP: testsuite/regex-max-int.sh
+PASS: testsuite/sandbox.sh
+PASS: testsuite/stdin-prog.sh
+PASS: testsuite/subst-options.sh
+subst-mb-incomplete.sh: skipped test: en_US.UTF-8 locale not found
+SKIP: testsuite/subst-mb-incomplete.sh
+PASS: testsuite/subst-replacement.sh
+PASS: testsuite/temp-file-cleanup.sh
+title-case.sh: skipped test: el_GR.iso88597 locale not found
+SKIP: testsuite/title-case.sh
+PASS: testsuite/unbuffered.sh
+PASS: testsuite/follow-symlinks.sh
+PASS: testsuite/follow-symlinks-stdin.sh
+PASS: testsuite/8bit.sh
+PASS: testsuite/8to7.sh
+badenc.sh: skipped test: en_US.UTF-8 locale not found
+SKIP: testsuite/badenc.sh
+PASS: testsuite/binary.sh
+PASS: testsuite/bsd-wrapper.sh
+PASS: testsuite/dc.sh
+PASS: testsuite/distrib.sh
+PASS: testsuite/eval.sh
+PASS: testsuite/help.sh
+PASS: testsuite/inplace-hold.sh
+PASS: testsuite/mac-mf.sh
+PASS: testsuite/madding.sh
+PASS: testsuite/newjis.sh
+PASS: testsuite/stdin.sh
+utf8-ru.sh: skipped test: ru_RU.UTF-8 locale not found
+SKIP: testsuite/utf8-ru.sh
+PASS: testsuite/uniq.sh
+word-delim.sh: skipped test: en_US.UTF-8 locale not found
+SKIP: testsuite/word-delim.sh
+PASS: testsuite/xemacs.sh
+============================================================================
+Testsuite summary for GNU sed 4.10
+============================================================================
+# TOTAL: 75
+# PASS:  57
+# SKIP:  18
+# XFAIL: 0
+# FAIL:  0
+# XPASS: 0
+# ERROR: 0
+============================================================================
+make[4]: Leaving directory '/sources/sed-4.10'
+make[3]: Leaving directory '/sources/sed-4.10'
+make[2]: Leaving directory '/sources/sed-4.10'
+Making check in gnulib-tests
+make[2]: Entering directory '/sources/sed-4.10/gnulib-tests'
+make  check-recursive
+make[3]: Entering directory '/sources/sed-4.10/gnulib-tests'
+Making check in .
+make[4]: Entering directory '/sources/sed-4.10/gnulib-tests'
+## ---------------------------------------------------------------------- ##
+## ---------------------------- Gnulib tests ---------------------------- ##
+## Please report test failures in this directory to <bug-gnulib@gnu.org>. ##
+## ---------------------------------------------------------------------- ##
+make  test-accept test-set-mode-acl test-copy-acl test-sameacls test-alignasof test-alloca-opt test-arpa_inet-h test-assert test-binary-io test-bind test-bool test-btoc32 test-btowc test-c-ctype test-c-strcasecmp test-c-strcasestr test-c-strncasecmp test-c32isprint test-c32isspace test-c32rtomb test-c32rtomb-w32 test-c32tolower test-c32toupper test-calloc-gnu test-calloc-posix test-canonicalize-lgpl test-chdir test-cloexec test-close test-connect test-ctype-h test-dfa-match-aux test-dirent-h test-dirfd test-dup2 test-environ test-errno-h test-error test-fcntl-h test-fcntl test-fdopen test-fflush test-fflush2 test-fgetc test-file-has-acl test-float-h test-fopen-gnu test-fopen test-fpurge test-fputc test-fread test-freading test-free test-frexp test-frexpl test-fseek test-fseeko test-fseeko3 test-fseeko4 test-fseterr test-fstat test-ftell test-ftell3 test-ftello test-ftello3 test-ftello4 test-ftruncate test-fwrite test-fwriting test-getcwd-lgpl test-getdelim test-getdtablesize test-getopt-gnu test-getopt-posix test-getprogname test-getrandom test-gettext-h test-gettimeofday test-dynarray test-scratch-buffer test-hard-locale test-ignore-value test-inet_pton test-intprops test-inttypes-h test-ioctl test-isblank test-isnand-nolibm test-isnanf-nolibm test-isnanl-nolibm test-iswblank test-iswctype test-iswdigit test-iswpunct test-iswxdigit test-langinfo-h test-largefile test-limits-h test-link test-listen test-locale-h test-localeconv test-localeconv-mt test-localename test-lseek test-lstat test-malloc-gnu test-malloc-posix test-malloca test-math-h test-mbrtoc32-regular test-mbrtoc32 test-mbrtoc32-w32 test-mbrtowc test-mbrtowc-w32 test-mbsinit test-memchr test-memrchr test-memset_explicit test-mkdir test-mkfifo test-nanosleep test-netinet_in-h test-nl_langinfo1 test-nl_langinfo2 test-nl_langinfo-mt test-once1 test-once2 test-open test-pathmax test-perror test-perror2 test-pipe test-pselect test-pthread-cond test-pthread test-pthread-mutex test-pthread-mutex-type test-pthread-once1 test-pthread-once2 test-pthread-rwlock test-pthread-thread test-pthread_sigmask1 test-pthread_sigmask2 test-putenv test-quotearg-simple test-raise test-random test-random-mt test-random_r test-rawmemchr test-read-file test-readlink test-realloc-posix test-reallocarray test-regex test-rename test-rmdir test-sched-h test-select test-select-fd test-select-stdin test-selinux-context-h test-selinux-label-h test-selinux-selinux-h test-setenv test-setlocale_null test-setlocale_null-mt-one test-setlocale_null-mt-all test-setlocale_null-unlocked test-setlocale1 test-setlocale2 test-setlocale-w32 test-setsockopt test-signal-h test-signbit test-sigprocmask test-sleep test-sockets test-stat test-stat-time test-stdckdint-h test-stdcountof-h test-stddef-h test-stdint-h test-stdio-h test-stdlib-h test-str_endswith test-str_startswith test-strerror test-strerror_r test-string-h test-strncpy test-strnul test-strtoimax test-strtoll test-strverscmp test-symlink test-sys_ioctl-h test-sys_random-h test-sys_select-h test-sys_socket-h test-sys_stat-h test-sys_time-h test-sys_types-h test-sys_uio-h test-thread_self test-thread_create test-time-h test-time test-trunc1 test-trunc2 test-truncl test-uchar-h test-unicase-h test-uc_tolower test-uc_toupper test-unictype-h test-ctype_print test-ctype_space test-uninorm-h test-unistd-h test-unsetenv test-verify test-version-etc test-wchar-h test-wcrtomb test-wcrtomb-w32 test-wctype-h test-wctype test-windows-mutex-type test-windows-recmutex-type test-windows-timedmutex-type test-windows-timedrecmutex-type test-xalloc-die libtests.a
+make[5]: Entering directory '/sources/sed-4.10/gnulib-tests'
+  CC       test-accept.o
+  CCLD     test-accept
+  CC       test-set-mode-acl.o
+  CCLD     test-set-mode-acl
+  CC       test-copy-acl.o
+  CCLD     test-copy-acl
+  CC       test-sameacls.o
+  CCLD     test-sameacls
+  CC       test-alignasof.o
+  CCLD     test-alignasof
+  CC       test-alloca-opt.o
+  CCLD     test-alloca-opt
+  CC       test-arpa_inet-h.o
+  CCLD     test-arpa_inet-h
+  CC       test-assert.o
+  CCLD     test-assert
+  CC       test-binary-io.o
+  CCLD     test-binary-io
+  CC       test-bind.o
+  CCLD     test-bind
+  CC       test-bool.o
+  CCLD     test-bool
+  CC       test-btoc32.o
+  CCLD     test-btoc32
+  CC       test-btowc.o
+  CCLD     test-btowc
+  CC       test-c-ctype.o
+  CCLD     test-c-ctype
+  CC       test-c-strcasecmp.o
+  CCLD     test-c-strcasecmp
+  CC       test-c-strcasestr.o
+  CCLD     test-c-strcasestr
+  CC       test-c-strncasecmp.o
+  CCLD     test-c-strncasecmp
+  CC       test-c32isprint.o
+  CCLD     test-c32isprint
+  CC       test-c32isspace.o
+  CCLD     test-c32isspace
+  CC       test-c32rtomb.o
+  CCLD     test-c32rtomb
+  CC       test-c32rtomb-w32.o
+  CCLD     test-c32rtomb-w32
+  CC       test-c32tolower.o
+  CCLD     test-c32tolower
+  CC       test-c32toupper.o
+  CCLD     test-c32toupper
+  CC       test-calloc-gnu.o
+  CCLD     test-calloc-gnu
+  CC       test-calloc-posix.o
+  CCLD     test-calloc-posix
+  CC       test-canonicalize-lgpl.o
+  CCLD     test-canonicalize-lgpl
+  CC       test-chdir.o
+  CCLD     test-chdir
+  CC       test-cloexec.o
+  CCLD     test-cloexec
+  CC       test-close.o
+  CCLD     test-close
+  CC       test-connect.o
+  CCLD     test-connect
+  CC       test-ctype-h.o
+  CCLD     test-ctype-h
+  CC       test-dfa-match-aux.o
+  CCLD     test-dfa-match-aux
+  CC       test-dirent-h.o
+  CCLD     test-dirent-h
+  CC       test-dirfd.o
+  CCLD     test-dirfd
+  CC       test-dup2.o
+  CCLD     test-dup2
+  CC       test-environ.o
+  CCLD     test-environ
+  CC       test-errno-h.o
+  CCLD     test-errno-h
+  CC       test-error.o
+  CCLD     test-error
+  CC       test-fcntl-h.o
+  CCLD     test-fcntl-h
+  CC       test-fcntl.o
+  CCLD     test-fcntl
+  CC       test-fdopen.o
+  CCLD     test-fdopen
+  CC       test-fflush.o
+  CCLD     test-fflush
+  CC       test-fflush2.o
+  CCLD     test-fflush2
+  CC       test-fgetc.o
+  CCLD     test-fgetc
+  CC       test-file-has-acl.o
+  CCLD     test-file-has-acl
+  CC       test-float-h.o
+  CCLD     test-float-h
+  CC       test-fopen-gnu.o
+  CCLD     test-fopen-gnu
+  CC       test-fopen.o
+  CCLD     test-fopen
+  CC       test-fpurge.o
+  CCLD     test-fpurge
+  CC       test-fputc.o
+  CCLD     test-fputc
+  CC       test-fread.o
+  CCLD     test-fread
+  CC       test-freading.o
+  CCLD     test-freading
+  CC       test-free.o
+  CCLD     test-free
+  CC       test-frexp.o
+  CC       randomd.o
+  CCLD     test-frexp
+  CC       test-frexpl.o
+  CC       randoml.o
+  CCLD     test-frexpl
+  CC       test-fseek.o
+  CCLD     test-fseek
+  CC       test-fseeko.o
+  CCLD     test-fseeko
+  CC       test-fseeko3.o
+  CCLD     test-fseeko3
+  CC       test-fseeko4.o
+  CCLD     test-fseeko4
+  CC       test-fseterr.o
+  CCLD     test-fseterr
+  CC       test-fstat.o
+  CCLD     test-fstat
+  CC       test-ftell.o
+  CCLD     test-ftell
+  CC       test-ftell3.o
+  CCLD     test-ftell3
+  CC       test-ftello.o
+  CCLD     test-ftello
+  CC       test-ftello3.o
+  CCLD     test-ftello3
+  CC       test-ftello4.o
+  CCLD     test-ftello4
+  CC       test-ftruncate.o
+  CCLD     test-ftruncate
+  CC       test-fwrite.o
+  CCLD     test-fwrite
+  CC       test-fwriting.o
+  CCLD     test-fwriting
+  CC       test-getcwd-lgpl.o
+  CCLD     test-getcwd-lgpl
+  CC       test-getdelim.o
+  CCLD     test-getdelim
+  CC       test-getdtablesize.o
+  CCLD     test-getdtablesize
+  CC       test-getopt-gnu.o
+  CCLD     test-getopt-gnu
+  CC       test-getopt-posix.o
+  CCLD     test-getopt-posix
+  CC       test-getprogname.o
+  CCLD     test-getprogname
+  CC       test-getrandom.o
+  CCLD     test-getrandom
+  CC       test-gettext-h.o
+  CCLD     test-gettext-h
+  CC       test-gettimeofday.o
+  CCLD     test-gettimeofday
+  CC       test-dynarray.o
+  CCLD     test-dynarray
+  CC       test-scratch-buffer.o
+  CCLD     test-scratch-buffer
+  CC       test-hard-locale.o
+  CCLD     test-hard-locale
+  CC       test-ignore-value.o
+  CCLD     test-ignore-value
+  CC       test-inet_pton.o
+  CCLD     test-inet_pton
+  CC       test-intprops.o
+  CCLD     test-intprops
+  CC       test-inttypes-h.o
+  CCLD     test-inttypes-h
+  CC       test-ioctl.o
+  CCLD     test-ioctl
+  CC       test-isblank.o
+  CCLD     test-isblank
+  CC       test-isnand-nolibm.o
+  CCLD     test-isnand-nolibm
+  CC       test-isnanf-nolibm.o
+  CCLD     test-isnanf-nolibm
+  CC       test-isnanl-nolibm.o
+  CCLD     test-isnanl-nolibm
+  CC       test-iswblank.o
+  CCLD     test-iswblank
+  CC       test-iswctype.o
+  CCLD     test-iswctype
+  CC       test-iswdigit.o
+  CCLD     test-iswdigit
+  CC       test-iswpunct.o
+  CCLD     test-iswpunct
+  CC       test-iswxdigit.o
+  CCLD     test-iswxdigit
+  CC       test-langinfo-h.o
+  CCLD     test-langinfo-h
+  CC       test-largefile.o
+  CCLD     test-largefile
+  CC       test-limits-h.o
+  CCLD     test-limits-h
+  CC       test-link.o
+  CCLD     test-link
+  CC       test-listen.o
+  CCLD     test-listen
+  CC       test-locale-h.o
+  CCLD     test-locale-h
+  CC       test-localeconv.o
+  CCLD     test-localeconv
+  CC       test-localeconv-mt.o
+  CCLD     test-localeconv-mt
+  CC       test-localename.o
+  CCLD     test-localename
+  CC       test-lseek.o
+  CCLD     test-lseek
+  CC       test-lstat.o
+  CCLD     test-lstat
+  CC       test-malloc-gnu.o
+  CCLD     test-malloc-gnu
+  CC       test-malloc-posix.o
+  CCLD     test-malloc-posix
+  CC       test-malloca.o
+  CCLD     test-malloca
+  CC       test-math-h.o
+  CCLD     test-math-h
+  CC       test-mbrtoc32-regular.o
+  CCLD     test-mbrtoc32-regular
+  CC       test-mbrtoc32.o
+  CCLD     test-mbrtoc32
+  CC       test-mbrtoc32-w32.o
+  CCLD     test-mbrtoc32-w32
+  CC       test-mbrtowc.o
+  CCLD     test-mbrtowc
+  CC       test-mbrtowc-w32.o
+  CCLD     test-mbrtowc-w32
+  CC       test-mbsinit.o
+  CCLD     test-mbsinit
+  CC       test-memchr.o
+  CCLD     test-memchr
+  CC       test-memrchr.o
+  CCLD     test-memrchr
+  CC       test-memset_explicit.o
+  CCLD     test-memset_explicit
+  CC       test-mkdir.o
+  CCLD     test-mkdir
+  CC       test-mkfifo.o
+  CCLD     test-mkfifo
+  CC       test-nanosleep.o
+  CCLD     test-nanosleep
+  CC       test-netinet_in-h.o
+  CCLD     test-netinet_in-h
+  CC       test-nl_langinfo1.o
+  CCLD     test-nl_langinfo1
+  CC       test-nl_langinfo2.o
+  CCLD     test-nl_langinfo2
+  CC       test-nl_langinfo-mt.o
+  CCLD     test-nl_langinfo-mt
+  CC       test-once.o
+  CCLD     test-once1
+  CCLD     test-once2
+  CC       test-open.o
+  CCLD     test-open
+  CC       test-pathmax.o
+  CCLD     test-pathmax
+  CC       test-perror.o
+  CCLD     test-perror
+  CC       test-perror2.o
+  CCLD     test-perror2
+  CC       test-pipe.o
+  CCLD     test-pipe
+  CC       test-pselect.o
+  CCLD     test-pselect
+  CC       test-pthread-cond.o
+  CCLD     test-pthread-cond
+  CC       test-pthread.o
+  CCLD     test-pthread
+  CC       test-pthread-mutex.o
+  CCLD     test-pthread-mutex
+  CC       test-pthread-mutex-type.o
+  CCLD     test-pthread-mutex-type
+  CC       test-pthread-once1.o
+  CCLD     test-pthread-once1
+  CC       test-pthread-once2.o
+  CCLD     test-pthread-once2
+  CC       test-pthread-rwlock.o
+  CCLD     test-pthread-rwlock
+  CC       test-pthread-thread.o
+  CCLD     test-pthread-thread
+  CC       test-pthread_sigmask1.o
+  CCLD     test-pthread_sigmask1
+  CC       test-pthread_sigmask2.o
+  CCLD     test-pthread_sigmask2
+  CC       test-putenv.o
+  CCLD     test-putenv
+  CC       test-quotearg-simple.o
+  CCLD     test-quotearg-simple
+  CC       test-raise.o
+  CCLD     test-raise
+  CC       test-random.o
+  CCLD     test-random
+  CC       test-random-mt.o
+  CCLD     test-random-mt
+  CC       test-random_r.o
+  CCLD     test-random_r
+  CC       test-rawmemchr.o
+  CCLD     test-rawmemchr
+  CC       test-read-file.o
+  CCLD     test-read-file
+  CC       test-readlink.o
+  CCLD     test-readlink
+  CC       test-realloc-posix.o
+  CCLD     test-realloc-posix
+  CC       test-reallocarray.o
+  CCLD     test-reallocarray
+  CC       test-regex.o
+  CCLD     test-regex
+  CC       test-rename.o
+  CCLD     test-rename
+  CC       test-rmdir.o
+  CCLD     test-rmdir
+  CC       test-sched-h.o
+  CCLD     test-sched-h
+  CC       test-select.o
+  CCLD     test-select
+  CC       test-select-fd.o
+  CCLD     test-select-fd
+  CC       test-select-stdin.o
+  CCLD     test-select-stdin
+  CC       test-selinux-context-h.o
+  CCLD     test-selinux-context-h
+  CC       test-selinux-label-h.o
+  CCLD     test-selinux-label-h
+  CC       test-selinux-selinux-h.o
+  CCLD     test-selinux-selinux-h
+  CC       test-setenv.o
+  CCLD     test-setenv
+  CC       test-setlocale_null.o
+  CCLD     test-setlocale_null
+  CC       test-setlocale_null-mt-one.o
+  CCLD     test-setlocale_null-mt-one
+  CC       test-setlocale_null-mt-all.o
+  CCLD     test-setlocale_null-mt-all
+  CC       test-setlocale_null-unlocked.o
+  CCLD     test-setlocale_null-unlocked
+  CC       test-setlocale1.o
+  CCLD     test-setlocale1
+  CC       test-setlocale2.o
+  CCLD     test-setlocale2
+  CC       test-setlocale-w32.o
+  CCLD     test-setlocale-w32
+  CC       test-setsockopt.o
+  CCLD     test-setsockopt
+  CC       test-signal-h.o
+  CCLD     test-signal-h
+  CC       test-signbit.o
+  CCLD     test-signbit
+  CC       test-sigprocmask.o
+  CCLD     test-sigprocmask
+  CC       test-sleep.o
+  CCLD     test-sleep
+  CC       test-sockets.o
+  CCLD     test-sockets
+  CC       test-stat.o
+  CCLD     test-stat
+  CC       test-stat-time.o
+  CCLD     test-stat-time
+  CC       test-stdckdint-h.o
+  CCLD     test-stdckdint-h
+  CC       test-stdcountof-h.o
+  CCLD     test-stdcountof-h
+  CC       test-stddef-h.o
+  CCLD     test-stddef-h
+  CC       test-stdint-h.o
+  CCLD     test-stdint-h
+  CC       test-stdio-h.o
+  CCLD     test-stdio-h
+  CC       test-stdlib-h.o
+  CCLD     test-stdlib-h
+  CC       test-str_endswith.o
+  CCLD     test-str_endswith
+  CC       test-str_startswith.o
+  CCLD     test-str_startswith
+  CC       test-strerror.o
+  CCLD     test-strerror
+  CC       test-strerror_r.o
+  CCLD     test-strerror_r
+  CC       test-string-h.o
+  CCLD     test-string-h
+  CC       test-strncpy.o
+  CCLD     test-strncpy
+  CC       test-strnul.o
+  CCLD     test-strnul
+  CC       test-strtoimax.o
+  CCLD     test-strtoimax
+  CC       test-strtoll.o
+  CCLD     test-strtoll
+  CC       test-strverscmp.o
+  CCLD     test-strverscmp
+  CC       test-symlink.o
+  CCLD     test-symlink
+  CC       test-sys_ioctl-h.o
+  CCLD     test-sys_ioctl-h
+  CC       test-sys_random-h.o
+  CCLD     test-sys_random-h
+  CC       test-sys_select-h.o
+  CCLD     test-sys_select-h
+  CC       test-sys_socket-h.o
+  CCLD     test-sys_socket-h
+  CC       test-sys_stat-h.o
+  CCLD     test-sys_stat-h
+  CC       test-sys_time-h.o
+  CCLD     test-sys_time-h
+  CC       test-sys_types-h.o
+  CCLD     test-sys_types-h
+  CC       test-sys_uio-h.o
+  CCLD     test-sys_uio-h
+  CC       test-thread_self.o
+  CCLD     test-thread_self
+  CC       test-thread_create.o
+  CCLD     test-thread_create
+  CC       test-time-h.o
+  CCLD     test-time-h
+  CC       test-time.o
+  CCLD     test-time
+  CC       test-trunc1.o
+  CCLD     test-trunc1
+  CC       test-trunc2.o
+  CCLD     test-trunc2
+  CC       test-truncl.o
+  CCLD     test-truncl
+  CC       test-uchar-h.o
+  CCLD     test-uchar-h
+  CC       unicase/test-unicase-h.o
+  CCLD     test-unicase-h
+  CC       unicase/test-uc_tolower.o
+  CCLD     test-uc_tolower
+  CC       unicase/test-uc_toupper.o
+  CCLD     test-uc_toupper
+  CC       unictype/test-unictype-h.o
+  CCLD     test-unictype-h
+  CC       unictype/test-ctype_print.o
+  CCLD     test-ctype_print
+  CC       unictype/test-ctype_space.o
+  CCLD     test-ctype_space
+  CC       uninorm/test-uninorm-h.o
+  CCLD     test-uninorm-h
+  CC       test-unistd-h.o
+  CCLD     test-unistd-h
+  CC       test-unsetenv.o
+  CCLD     test-unsetenv
+  CC       test-verify.o
+  CCLD     test-verify
+  CC       test-version-etc.o
+  CCLD     test-version-etc
+  CC       test-wchar-h.o
+  CCLD     test-wchar-h
+  CC       test-wcrtomb.o
+  CCLD     test-wcrtomb
+  CC       test-wcrtomb-w32.o
+  CCLD     test-wcrtomb-w32
+  CC       test-wctype-h.o
+  CCLD     test-wctype-h
+  CC       test-wctype.o
+  CCLD     test-wctype
+  CC       test-windows-mutex-type.o
+  CCLD     test-windows-mutex-type
+  CC       test-windows-recmutex-type.o
+  CCLD     test-windows-recmutex-type
+  CC       test-windows-timedmutex-type.o
+  CCLD     test-windows-timedmutex-type
+  CC       test-windows-timedrecmutex-type.o
+  CCLD     test-windows-timedrecmutex-type
+  CC       test-xalloc-die.o
+  CCLD     test-xalloc-die
+make[5]: 'libtests.a' is up to date.
+make[5]: Leaving directory '/sources/sed-4.10/gnulib-tests'
+make  check-TESTS
+make[5]: Entering directory '/sources/sed-4.10/gnulib-tests'
+make[6]: Entering directory '/sources/sed-4.10/gnulib-tests'
+PASS: test-accept
+PASS: test-set-mode-acl.sh
+PASS: test-set-mode-acl-1.sh
+PASS: test-set-mode-acl-2.sh
+PASS: test-copy-acl.sh
+PASS: test-copy-acl-1.sh
+PASS: test-copy-acl-2.sh
+PASS: test-alignasof
+PASS: test-alloca-opt
+PASS: test-arpa_inet-h
+PASS: test-assert
+PASS: test-binary-io.sh
+PASS: test-bind
+PASS: test-bool
+PASS: test-btoc32-1.sh
+SKIP: test-btoc32-2.sh
+SKIP: test-btoc32-3.sh
+PASS: test-btowc-1.sh
+SKIP: test-btowc-2.sh
+SKIP: test-btowc-3.sh
+PASS: test-c-ctype
+PASS: test-c-strcasecmp.sh
+PASS: test-c-strcasestr
+PASS: test-c-strncasecmp.sh
+PASS: test-c32isprint.sh
+PASS: test-c32isspace.sh
+PASS: test-c32rtomb.sh
+SKIP: test-c32rtomb-w32-2.sh
+SKIP: test-c32rtomb-w32-3.sh
+SKIP: test-c32rtomb-w32-4.sh
+SKIP: test-c32rtomb-w32-5.sh
+SKIP: test-c32rtomb-w32-6.sh
+SKIP: test-c32rtomb-w32-7.sh
+SKIP: test-c32rtomb-w32-8.sh
+PASS: test-c32tolower.sh
+PASS: test-c32toupper.sh
+PASS: test-calloc-gnu
+PASS: test-calloc-posix
+PASS: test-canonicalize-lgpl
+PASS: test-chdir
+PASS: test-cloexec
+PASS: test-close
+PASS: test-connect
+PASS: test-ctype-h
+PASS: test-dfa-invalid-char-class.sh
+PASS: test-dfa-invalid-merge.sh
+PASS: test-dfa-match.sh
+PASS: test-dirent-h
+PASS: test-dirfd
+PASS: test-dup2
+PASS: test-environ
+PASS: test-errno-h
+PASS: test-error.sh
+PASS: test-fcntl-h
+PASS: test-fcntl
+PASS: test-fdopen
+PASS: test-fflush
+PASS: test-fflush2.sh
+PASS: test-fgetc
+PASS: test-file-has-acl.sh
+PASS: test-file-has-acl-1.sh
+PASS: test-file-has-acl-2.sh
+PASS: test-float-h
+PASS: test-fopen-gnu
+PASS: test-fopen
+PASS: test-fpurge
+PASS: test-fputc
+PASS: test-fread
+PASS: test-freading
+PASS: test-free
+PASS: test-frexp
+PASS: test-frexpl
+PASS: test-fseek.sh
+PASS: test-fseek2.sh
+PASS: test-fseeko.sh
+PASS: test-fseeko2.sh
+PASS: test-fseeko3.sh
+PASS: test-fseeko4.sh
+PASS: test-fseterr
+PASS: test-fstat
+PASS: test-ftell.sh
+PASS: test-ftell2.sh
+PASS: test-ftell3
+PASS: test-ftello.sh
+PASS: test-ftello2.sh
+PASS: test-ftello3
+PASS: test-ftello4.sh
+PASS: test-ftruncate.sh
+PASS: test-fwrite
+PASS: test-fwriting
+PASS: test-getcwd-lgpl
+PASS: test-getdelim
+PASS: test-getdtablesize
+PASS: test-getopt-gnu
+PASS: test-getopt-posix
+PASS: test-getprogname
+PASS: test-getrandom
+PASS: test-gettext-h
+PASS: test-gettimeofday
+PASS: test-dynarray
+PASS: test-scratch-buffer
+PASS: test-hard-locale
+PASS: test-ignore-value
+PASS: test-inet_pton
+PASS: test-intprops
+PASS: test-inttypes-h
+PASS: test-ioctl
+PASS: test-isblank
+PASS: test-isnand-nolibm
+PASS: test-isnanf-nolibm
+PASS: test-isnanl-nolibm
+PASS: test-iswblank
+PASS: test-iswctype
+PASS: test-iswdigit.sh
+PASS: test-iswpunct.sh
+PASS: test-iswxdigit.sh
+PASS: test-langinfo-h
+PASS: test-largefile
+PASS: test-limits-h
+PASS: test-link
+PASS: test-listen
+PASS: test-locale-h
+PASS: test-localeconv
+SKIP: test-localeconv-mt
+PASS: test-localename
+PASS: test-lseek.sh
+PASS: test-lstat
+PASS: test-malloc-gnu
+PASS: test-malloc-posix
+PASS: test-malloca
+PASS: test-math-h
+SKIP: test-mbrtoc32-regular
+PASS: test-mbrtoc32-1.sh
+SKIP: test-mbrtoc32-2.sh
+SKIP: test-mbrtoc32-3.sh
+SKIP: test-mbrtoc32-4.sh
+SKIP: test-mbrtoc32-5.sh
+SKIP: test-mbrtoc32-w32-2.sh
+SKIP: test-mbrtoc32-w32-3.sh
+SKIP: test-mbrtoc32-w32-4.sh
+SKIP: test-mbrtoc32-w32-5.sh
+SKIP: test-mbrtoc32-w32-6.sh
+SKIP: test-mbrtoc32-w32-7.sh
+SKIP: test-mbrtoc32-w32-8.sh
+PASS: test-mbrtowc-1.sh
+SKIP: test-mbrtowc-2.sh
+SKIP: test-mbrtowc-3.sh
+SKIP: test-mbrtowc-4.sh
+SKIP: test-mbrtowc-5.sh
+SKIP: test-mbrtowc-w32-2.sh
+SKIP: test-mbrtowc-w32-3.sh
+SKIP: test-mbrtowc-w32-4.sh
+SKIP: test-mbrtowc-w32-5.sh
+SKIP: test-mbrtowc-w32-6.sh
+SKIP: test-mbrtowc-w32-7.sh
+SKIP: test-mbrtowc-w32-8.sh
+SKIP: test-mbsinit.sh
+PASS: test-memchr
+PASS: test-memrchr
+PASS: test-memset_explicit
+PASS: test-mkdir
+PASS: test-mkfifo
+PASS: test-nanosleep
+PASS: test-netinet_in-h
+PASS: test-nl_langinfo1.sh
+SKIP: test-nl_langinfo2.sh
+SKIP: test-nl_langinfo-mt
+PASS: test-once1
+PASS: test-once2
+PASS: test-open
+PASS: test-pathmax
+PASS: test-perror.sh
+PASS: test-perror2
+PASS: test-pipe
+PASS: test-pselect
+SKIP: test-pthread-cond
+PASS: test-pthread
+SKIP: test-pthread-mutex
+PASS: test-pthread-mutex-type
+PASS: test-pthread-once1
+SKIP: test-pthread-once2
+SKIP: test-pthread-rwlock
+PASS: test-pthread-thread
+PASS: test-pthread_sigmask1
+SKIP: test-pthread_sigmask2
+PASS: test-putenv
+PASS: test-quotearg-simple
+PASS: test-raise
+PASS: test-random
+SKIP: test-random-mt
+PASS: test-random_r
+PASS: test-rawmemchr
+PASS: test-read-file
+PASS: test-readlink
+PASS: test-realloc-posix
+PASS: test-reallocarray
+PASS: test-regex
+PASS: test-rename
+PASS: test-rmdir
+PASS: test-sched-h
+PASS: test-select
+PASS: test-select-in.sh
+PASS: test-select-out.sh
+PASS: test-selinux-context-h
+PASS: test-selinux-label-h
+PASS: test-selinux-selinux-h
+PASS: test-setenv
+PASS: test-setlocale_null
+SKIP: test-setlocale_null-mt-one
+SKIP: test-setlocale_null-mt-all
+PASS: test-setlocale_null-unlocked
+SKIP: test-setlocale1.sh
+PASS: test-setlocale2.sh
+SKIP: test-setlocale-w32
+PASS: test-setsockopt
+PASS: test-signal-h
+PASS: test-signbit
+PASS: test-sigprocmask
+PASS: test-sleep
+PASS: test-sockets
+PASS: test-stat
+PASS: test-stat-time
+PASS: test-stdckdint-h
+PASS: test-stdcountof-h
+PASS: test-stddef-h
+PASS: test-stdint-h
+PASS: test-stdio-h
+PASS: test-stdlib-h
+PASS: test-str_endswith
+PASS: test-str_startswith
+PASS: test-strerror
+PASS: test-strerror_r
+PASS: test-string-h
+PASS: test-strncpy
+PASS: test-strnul
+PASS: test-strtoimax
+PASS: test-strtoll
+PASS: test-strverscmp
+PASS: test-symlink
+PASS: test-sys_ioctl-h
+PASS: test-sys_random-h
+PASS: test-sys_select-h
+PASS: test-sys_socket-h
+PASS: test-sys_stat-h
+PASS: test-sys_time-h
+PASS: test-sys_types-h
+PASS: test-sys_uio-h
+PASS: test-init.sh
+PASS: test-thread_self
+SKIP: test-thread_create
+PASS: test-time-h
+PASS: test-time
+PASS: test-trunc1
+PASS: test-trunc2
+PASS: test-truncl
+PASS: test-uchar-h
+PASS: test-unicase-h
+PASS: test-uc_tolower
+PASS: test-uc_toupper
+PASS: test-unictype-h
+PASS: test-ctype_print
+PASS: test-ctype_space
+PASS: test-uninorm-h
+PASS: test-unistd-h
+PASS: test-unsetenv
+PASS: test-update-copyright.sh
+SKIP: test-vc-list-files-git.sh
+SKIP: test-vc-list-files-cvs.sh
+PASS: test-verify
+PASS: test-verify.sh
+PASS: test-version-etc.sh
+PASS: test-wchar-h
+PASS: test-wcrtomb.sh
+SKIP: test-wcrtomb-w32-2.sh
+SKIP: test-wcrtomb-w32-3.sh
+SKIP: test-wcrtomb-w32-4.sh
+SKIP: test-wcrtomb-w32-5.sh
+SKIP: test-wcrtomb-w32-6.sh
+SKIP: test-wcrtomb-w32-7.sh
+SKIP: test-wcrtomb-w32-8.sh
+PASS: test-wctype-h
+PASS: test-wctype
+SKIP: test-windows-mutex-type
+SKIP: test-windows-recmutex-type
+SKIP: test-windows-timedmutex-type
+SKIP: test-windows-timedrecmutex-type
+PASS: test-xalloc-die.sh
+============================================================================
+Testsuite summary for GNU sed 4.10
+============================================================================
+# TOTAL: 287
+# PASS:  225
+# SKIP:  62
+# XFAIL: 0
+# FAIL:  0
+# XPASS: 0
+# ERROR: 0
+============================================================================
+make[6]: Leaving directory '/sources/sed-4.10/gnulib-tests'
+make[5]: Leaving directory '/sources/sed-4.10/gnulib-tests'
+make[4]: Leaving directory '/sources/sed-4.10/gnulib-tests'
+make[3]: Leaving directory '/sources/sed-4.10/gnulib-tests'
+make[2]: Leaving directory '/sources/sed-4.10/gnulib-tests'
+make[1]: Leaving directory '/sources/sed-4.10'

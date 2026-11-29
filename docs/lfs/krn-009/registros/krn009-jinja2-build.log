@@ -1,0 +1,9 @@
+Processing ./sources/jinja2-3.1.6.tar.gz
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: Jinja2
+  Building wheel for Jinja2 (pyproject.toml): started
+  Building wheel for Jinja2 (pyproject.toml): finished with status 'done'
+  Created wheel for Jinja2: filename=jinja2-3.1.6-py3-none-any.whl size=134908 sha256=493d18d84d698203e26a1b5067cdc1b601c3b55e59a34a86b51434e2e75c86fe
+  Stored in directory: /tmp/pip-ephem-wheel-cache-5ph_xjzv/wheels/4e/63/ce/cb513fb9d802ee1a10f77cb5432b23577591dec30495d66cd0
+Successfully built Jinja2

@@ -1,0 +1,155 @@
+Informe: /home/julia-barahona/kernel/docs/lfs/krn-009/evidencia-20261126-101043.txt
+
+========== 1. IDENTIFICACION DE PARTICION ==========
+UUID esperado: 35aff4c3-b09a-4f70-ba0c-ee1608655e6d
+UUID actual:   35aff4c3-b09a-4f70-ba0c-ee1608655e6d
+Dispositivo:   /dev/sdb1
+
+========== 2. MONTAJE DE SOLO LECTURA ==========
+Montaje realizado por el script.
+TARGET             SOURCE    FSTYPE OPTIONS
+/mnt/lfs-krn009-ro /dev/sdb1 ext4   ro,relatime,norecovery
+Filesystem     Type  Size  Used Avail Use% Mounted on
+/dev/sdb1      ext4   28G   15G   13G  55% /mnt/lfs-krn009-ro
+
+========== 3. DIRECTORIOS PRINCIPALES ==========
+[OK]       /bin
+[FALTA]    /boot
+[FALTA]    /dev
+[OK]       /etc
+[FALTA]    /home
+[OK]       /lib
+[OK]       /lib64
+[OK]       /mnt
+[FALTA]    /opt
+[FALTA]    /proc
+[FALTA]    /root
+[FALTA]    /run
+[OK]       /sbin
+[OK]       /sources
+[FALTA]    /sys
+[OK]       /tmp
+[OK]       /tools
+[OK]       /usr
+[OK]       /var
+
+========== 4. ENLACES SIMBOLICOS ==========
+lrwxrwxrwx 1 root root 7 Nov  5 00:50 /mnt/lfs-krn009-ro/bin -> usr/bin
+lrwxrwxrwx 1 root root 8 Nov  5 00:50 /mnt/lfs-krn009-ro/sbin -> usr/sbin
+lrwxrwxrwx 1 root root 7 Nov  5 00:50 /mnt/lfs-krn009-ro/lib -> usr/lib
+drwxr-xr-x 2 1001 1001 4096 Nov 17 21:30 /mnt/lfs-krn009-ro/lib64
+
+========== 5. EJECUTABLES ==========
+/usr/bin: 204 ejecutables
+/usr/sbin: 5 ejecutables
+/tools/bin: 34 ejecutables
+
+========== 6. HERRAMIENTAS ==========
+bash               SI
+sh                 SI
+gcc                SI
+g++                SI
+ld                 SI
+as                 SI
+ar                 SI
+make               SI
+bison              SI
+ls                 SI
+cp                 SI
+mv                 SI
+grep               SI
+sed                SI
+awk                SI
+tar                SI
+gzip               SI
+xz                 SI
+chroot             SI
+systemctl          NO
+dbus-daemon        NO
+udevadm            NO
+ip                 NO
+lsblk              NO
+fdisk              NO
+mkfs.ext4          NO
+useradd            NO
+passwd             NO
+grub-install       NO
+depmod             NO
+modprobe           NO
+
+========== 7. BIBLIOTECAS ==========
+l /mnt/lfs-krn009-ro/usr/lib/libncursesw.so.6 -> libncursesw.so.6.5
+f /mnt/lfs-krn009-ro/usr/lib/libc.so.6 -> 
+l /mnt/lfs-krn009-ro/usr/lib/libncursesw.so -> libncursesw.so.6
+f /mnt/lfs-krn009-ro/usr/lib/libm.so.6 -> 
+f /mnt/lfs-krn009-ro/usr/lib/libstdc++.so.6.0.36-gdb.py -> 
+l /mnt/lfs-krn009-ro/usr/lib/libncurses.so -> libncursesw.so
+l /mnt/lfs-krn009-ro/usr/lib/libstdc++.so.6 -> libstdc++.so.6.0.36
+f /mnt/lfs-krn009-ro/usr/lib/libc.so -> 
+f /mnt/lfs-krn009-ro/usr/lib/libgcc_s.so.1 -> 
+f /mnt/lfs-krn009-ro/usr/lib/libncursesw.so.6.5 -> 
+l /mnt/lfs-krn009-ro/usr/lib/libstdc++.so -> libstdc++.so.6.0.36
+f /mnt/lfs-krn009-ro/usr/lib/libgcc_s.so -> 
+f /mnt/lfs-krn009-ro/usr/lib/libstdc++.so.6.0.36 -> 
+f /mnt/lfs-krn009-ro/usr/lib/libm.so -> 
+
+========== 8. ENLAZADOR DINAMICO ==========
+lrwxrwxrwx 1 root root 31 Nov 17 21:30 /mnt/lfs-krn009-ro/lib64/ld-linux-x86-64.so.2 -> ../usr/lib/ld-linux-x86-64.so.2
+/mnt/lfs-krn009-ro/usr/lib/ld-linux-x86-64.so.2
+
+========== 9. COMPONENTES DEL KERNEL ==========
+[FALTA] /boot
+[FALTA] /lib/modules
+[FALTA] /usr/src
+[OK] /sources/linux-7.1.8
+
+========== 10. SYSTEMD, DBUS Y UDEV ==========
+[FALTA] /usr/lib/systemd
+[FALTA] /usr/lib/dbus-1
+[FALTA] /usr/share/dbus-1
+[FALTA] /usr/bin/systemctl
+[FALTA] /usr/bin/dbus-daemon
+[FALTA] /usr/bin/udevadm
+[FALTA] /usr/lib/udev
+
+========== 11. FUENTES ==========
+Directorios de fuentes: 20
+Archivos descargados:   109
+bash-5.3
+binutils-2.47
+bison-3.8.2
+coreutils-9.11
+diffutils-3.12
+file-5.48
+findutils-4.11.0
+gawk-5.4.1
+gcc-16.2.0
+glibc-2.44
+grep-3.12
+gzip-1.14
+linux-7.1.8
+m4-1.4.21
+make-4.4.1
+ncurses-6.5
+patch-2.7.6
+sed-4.9
+tar-1.35
+xz-5.8.1
+
+========== 12. CONFIGURACION ==========
+/mnt/lfs-krn009-ro/etc/rpc
+
+========== 13. RESUMEN ==========
+Particion inspeccionada: /dev/sdb1
+UUID: 35aff4c3-b09a-4f70-ba0c-ee1608655e6d
+Punto de montaje: /mnt/lfs-krn009-ro
+Opciones: ro,relatime,norecovery
+Fuentes extraidas: 20
+Archivos descargados: 109
+
+Diagnostico finalizado.
+Informe guardado en: /home/julia-barahona/kernel/docs/lfs/krn-009/evidencia-20261126-101043.txt
+
+========== LIMPIEZA ==========
+Desmontando el sistema LFS...
+Desmontaje correcto.

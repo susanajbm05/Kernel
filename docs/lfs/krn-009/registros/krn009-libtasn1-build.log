@@ -1,0 +1,1391 @@
+make  all-recursive
+make[1]: Entering directory '/sources/libtasn1-4.21.0'
+Making all in lib
+make[2]: Entering directory '/sources/libtasn1-4.21.0/lib'
+Making all in gl
+make[3]: Entering directory '/sources/libtasn1-4.21.0/lib/gl'
+  GEN      fcntl.h
+  GEN      limits.h
+  GEN      stdckdint.h
+  GEN      stddef.h
+  GEN      stdlib.h
+  GEN      string.h
+  GEN      sys/types.h
+  GEN      unistd.h
+make  all-recursive
+make[4]: Entering directory '/sources/libtasn1-4.21.0/lib/gl'
+make[5]: Entering directory '/sources/libtasn1-4.21.0/lib/gl'
+  CC       libgnu_la-c-ctype.lo
+  CC       libgnu_la-realloc.lo
+  CC       libgnu_la-stdlib.lo
+  CC       libgnu_la-unistd.lo
+  CCLD     libgnu.la
+make[5]: Leaving directory '/sources/libtasn1-4.21.0/lib/gl'
+make[4]: Leaving directory '/sources/libtasn1-4.21.0/lib/gl'
+make[3]: Leaving directory '/sources/libtasn1-4.21.0/lib/gl'
+make[3]: Entering directory '/sources/libtasn1-4.21.0/lib'
+  CC       ASN1.lo
+  CC       coding.lo
+[01m[KASN1.c:75:25:[m[K [01;35m[Kwarning: [m[Kno previous declaration for '[01m[K_asn1_yychar[m[K' [[01;35m[K-Wmissing-variable-declarations[m[K]
+   75 | #define yychar          [01;35m[K_asn1_yychar[m[K
+      |                         [01;35m[K^~~~~~~~~~~~[m[K
+[01m[KASN1.c:1589:5:[m[K [01;36m[Knote: [m[Kin expansion of macro '[01m[Kyychar[m[K'
+ 1589 | int [01;36m[Kyychar[m[K;
+      |     [01;36m[K^~~~~~[m[K
+[01m[KASN1.c:73:25:[m[K [01;35m[Kwarning: [m[Kno previous declaration for '[01m[K_asn1_yynerrs[m[K' [[01;35m[K-Wmissing-variable-declarations[m[K]
+   73 | #define yynerrs         [01;35m[K_asn1_yynerrs[m[K
+      |                         [01;35m[K^~~~~~~~~~~~~[m[K
+[01m[KASN1.c:1594:5:[m[K [01;36m[Knote: [m[Kin expansion of macro '[01m[Kyynerrs[m[K'
+ 1594 | int [01;36m[Kyynerrs[m[K;
+      |     [01;36m[K^~~~~~~[m[K
+[01m[Kcoding.c:[m[K In function '[01m[K_asn1_insert_tag_der[m[K':
+[01m[Kcoding.c:756:5:[m[K [01;35m[Kwarning: [m[Kuse of uninitialized value '[01m[K&tag_der[m[K' [[01;35m[KCWE-457[m[K] [[01;35m[K-Wanalyzer-use-of-uninitialized-value[m[K]
+  756 |     [01;35m[Kmemcpy (der + *counter, tag_der, tag_len)[m[K;
+      |     [01;35m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+  '[01m[Kasn1_der_coding[m[K': events 1-10
+    [01;36m[K│[m[K
+    [01;36m[K│[m[K 1075 | [01;36m[Kasn1_der_coding[m[K (asn1_node_const element, const char *name, void *ider,
+    [01;36m[K│[m[K      | [01;36m[K^~~~~~~~~~~~~~~[m[K
+    [01;36m[K│[m[K      | [01;36m[K|[m[K
+    [01;36m[K│[m[K      | [01;36m[K(1)[m[K entry to '[01m[Kasn1_der_coding[m[K'
+    [01;36m[K│[m[K......
+    [01;36m[K│[m[K 1089 |   if [01;36m[K([m[Knode == NULL)
+    [01;36m[K│[m[K      |      [01;36m[K~[m[K
+    [01;36m[K│[m[K      |      [01;36m[K|[m[K
+    [01;36m[K│[m[K      |      [01;36m[K(2)[m[K following '[01m[Kfalse[m[K' branch...[01;36m[K ─>─┐[m[K
+    [01;36m[K│[m[K      |                                         [01;36m[K│[m[K
+    [01;36m[K│[m[K......
+    [01;36m[K│[m[K      |                                         [01;36m[K│[m[K
+    [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────┘[m[K
+    [01;36m[K│[m[K 1096 |[01;36m[K│[m[K  [01;36m[Knode[m[K = _asn1_copy_structure3 (node);
+    [01;36m[K│[m[K      |[01;36m[K│[m[K  [01;36m[K~~~~[m[K
+    [01;36m[K│[m[K      |[01;36m[K│[m[K  [01;36m[K|[m[K
+    [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(3)[m[K ...to here
+    [01;36m[K│[m[K 1097 |   if [01;36m[K([m[Knode == NULL)
+    [01;36m[K│[m[K      |      [01;36m[K~[m[K
+    [01;36m[K│[m[K      |      [01;36m[K|[m[K
+    [01;36m[K│[m[K      |      [01;36m[K(4)[m[K following '[01m[Kfalse[m[K' branch...[01;36m[K ─>─┐[m[K
+    [01;36m[K│[m[K      |                                         [01;36m[K│[m[K
+    [01;36m[K│[m[K......
+    [01;36m[K│[m[K      |                                         [01;36m[K│[m[K
+    [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────┘[m[K
+    [01;36m[K│[m[K 1100 |[01;36m[K│[m[K  [01;36m[Kmax_len[m[K = *len;
+    [01;36m[K│[m[K      |[01;36m[K│[m[K  [01;36m[K~~~~~~~[m[K
+    [01;36m[K│[m[K      |[01;36m[K│[m[K  [01;36m[K|[m[K
+    [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(5)[m[K ...to here
+    [01;36m[K│[m[K 1101 | 
+    [01;36m[K│[m[K 1102 |   if [01;36m[K([m[Kder == NULL && max_len > 0)
+    [01;36m[K│[m[K      |      [01;36m[K~[m[K
+    [01;36m[K│[m[K      |      [01;36m[K|[m[K
+    [01;36m[K│[m[K      |      [01;36m[K(6)[m[K following '[01m[Kfalse[m[K' branch...[01;36m[K ─>─┐[m[K
+    [01;36m[K│[m[K      |                                         [01;36m[K│[m[K
+    [01;36m[K│[m[K......
+    [01;36m[K│[m[K      |                                         [01;36m[K│[m[K
+    [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────┘[m[K
+    [01;36m[K│[m[K 1108 |[01;36m[K│[m[K  [01;36m[Kcounter[m[K = 0;
+    [01;36m[K│[m[K      |[01;36m[K│[m[K  [01;36m[K~~~~~~~[m[K
+    [01;36m[K│[m[K      |[01;36m[K│[m[K  [01;36m[K|[m[K
+    [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(7)[m[K ...to here
+    [01;36m[K│[m[K......
+    [01;36m[K│[m[K 1117 |       if [01;36m[K([m[Kmove != UP)
+    [01;36m[K│[m[K      |          [01;36m[K~[m[K
+    [01;36m[K│[m[K      |          [01;36m[K|[m[K
+    [01;36m[K│[m[K      |          [01;36m[K(8)[m[K following '[01m[Ktrue[m[K' branch (when '[01m[Kmove != 1[m[K')...[01;36m[K ─>─┐[m[K
+    [01;36m[K│[m[K      |                                                               [01;36m[K│[m[K
+    [01;36m[K│[m[K      |                                                               [01;36m[K│[m[K
+    [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K──────────────────────────────────────────────────────────────┘[m[K
+    [01;36m[K│[m[K 1118 |[01;36m[K│[m[K        {
+    [01;36m[K│[m[K 1119 |[01;36m[K│[m[K          [01;36m[Kp[m[K->start = counter;
+    [01;36m[K│[m[K      |[01;36m[K│[m[K          [01;36m[K~[m[K
+    [01;36m[K│[m[K      |[01;36m[K│[m[K          [01;36m[K|[m[K
+    [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K─────────>[m[K[01;36m[K(9)[m[K ...to here
+    [01;36m[K│[m[K 1120 |           err = [01;36m[K_asn1_insert_tag_der (p, der, &counter, &max_len)[m[K;
+    [01;36m[K│[m[K      |                 [01;36m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+    [01;36m[K│[m[K      |                 [01;36m[K|[m[K
+    [01;36m[K│[m[K      |                 [01;36m[K(10)[m[K calling '[01m[K_asn1_insert_tag_der[m[K' from '[01m[Kasn1_der_coding[m[K'
+    [01;36m[K│[m[K
+    [01;36m[K└──> [m[K'[01m[K_asn1_insert_tag_der[m[K': events 11-14
+           [01;36m[K│[m[K
+           [01;36m[K│[m[K  664 | [01;36m[K_asn1_insert_tag_der[m[K (asn1_node node, unsigned char *der, int *counter,
+           [01;36m[K│[m[K      | [01;36m[K^~~~~~~~~~~~~~~~~~~~[m[K
+           [01;36m[K│[m[K      | [01;36m[K|[m[K
+           [01;36m[K│[m[K      | [01;36m[K(11)[m[K entry to '[01m[K_asn1_insert_tag_der[m[K'
+           [01;36m[K│[m[K......
+           [01;36m[K│[m[K  672 |   unsigned char [01;36m[Ktag_der[m[K[ASN1_MAX_TAG_SIZE];
+           [01;36m[K│[m[K      |                 [01;36m[K~~~~~~~[m[K
+           [01;36m[K│[m[K      |                 [01;36m[K|[m[K
+           [01;36m[K│[m[K      |                 [01;36m[K(12)[m[K region created on stack here
+           [01;36m[K│[m[K      |                 [01;36m[K(13)[m[K capacity: 4 bytes
+           [01;36m[K│[m[K......
+           [01;36m[K│[m[K  738 |       [01;36m[Kswitch[m[K (type)
+           [01;36m[K│[m[K      |       [01;36m[K~~~~~~[m[K
+           [01;36m[K│[m[K      |       [01;36m[K|[m[K
+           [01;36m[K│[m[K      |       [01;36m[K(14)[m[K following '[01m[Kcase 3 ... 7:, case 11 ... 12:, case 14 ... 15:, case 20 ... 21:, case 27 ... 37:[m[K' branch...[01;36m[K ─>─┐[m[K
+           [01;36m[K│[m[K      |                                                                                                                       [01;36m[K│[m[K
+           [01;36m[K│[m[K
+         '[01m[K_asn1_insert_tag_der[m[K': event 15
+           [01;36m[K│[m[K
+           [01;36m[K│[m[K[01m[Kint.h:69:9:[m[K
+           [01;36m[K│[m[K      |                                                                                                                       [01;36m[K│[m[K
+           [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘[m[K
+           [01;36m[K│[m[K   69 |[01;36m[K│[m[K        [01;36m[Kcase[m[K ASN1_ETYPE_NULL: \
+           [01;36m[K│[m[K      |[01;36m[K│[m[K        [01;36m[K^~~~[m[K
+           [01;36m[K│[m[K      |[01;36m[K│[m[K        [01;36m[K|[m[K
+           [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K───────>[m[K[01;36m[K(15)[m[K ...to here
+[01m[Kcoding.c:740:9:[m[K [01;36m[Knote: [m[Kin expansion of macro '[01m[KCASE_HANDLED_ETYPES[m[K'
+           [01;36m[K│[m[K  740 |         [01;36m[KCASE_HANDLED_ETYPES[m[K:
+           [01;36m[K│[m[K      |         [01;36m[K^~~~~~~~~~~~~~~~~~~[m[K
+           [01;36m[K│[m[K
+         '[01m[K_asn1_insert_tag_der[m[K': event 16
+           [01;36m[K│[m[K
+           [01;36m[K│[m[K  741 |           [01;36m[K_asn1_tag_der (_asn1_tags[type].class, _asn1_tags[type].tag,[m[K
+           [01;36m[K│[m[K      |           [01;36m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+           [01;36m[K│[m[K      |           [01;36m[K|[m[K
+           [01;36m[K│[m[K      |           [01;36m[K(16)[m[K calling '[01m[K_asn1_tag_der[m[K' from '[01m[K_asn1_insert_tag_der[m[K'
+           [01;36m[K│[m[K  742 | [01;36m[K                         tag_der, &tag_len)[m[K;
+           [01;36m[K│[m[K      |                          [01;36m[K~~~~~~~~~~~~~~~~~~[m[K
+           [01;36m[K│[m[K
+           [01;36m[K└──> [m[K'[01m[K_asn1_tag_der[m[K': events 17-19
+                  [01;36m[K│[m[K
+                  [01;36m[K│[m[K  121 | [01;36m[K_asn1_tag_der[m[K (unsigned char class, unsigned int tag_value,
+                  [01;36m[K│[m[K      | [01;36m[K^~~~~~~~~~~~~[m[K
+                  [01;36m[K│[m[K      | [01;36m[K|[m[K
+                  [01;36m[K│[m[K      | [01;36m[K(17)[m[K entry to '[01m[K_asn1_tag_der[m[K'
+                  [01;36m[K│[m[K......
+                  [01;36m[K│[m[K  127 |   if [01;36m[K([m[Ktag_value < 31)
+                  [01;36m[K│[m[K      |      [01;36m[K~[m[K
+                  [01;36m[K│[m[K      |      [01;36m[K|[m[K
+                  [01;36m[K│[m[K      |      [01;36m[K(18)[m[K following '[01m[Ktrue[m[K' branch (when '[01m[Ktag_value <= 30[m[K')...[01;36m[K ─>─┐[m[K
+                  [01;36m[K│[m[K      |                                                                  [01;36m[K│[m[K
+                  [01;36m[K│[m[K......
+                  [01;36m[K│[m[K      |                                                                  [01;36m[K│[m[K
+                  [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────────────────────┘[m[K
+                  [01;36m[K│[m[K  130 |[01;36m[K│[m[K      [01;36m[Kans[m[K[0] = (class & 0xE0) + ((unsigned char) (tag_value & 0x1F));
+                  [01;36m[K│[m[K      |[01;36m[K│[m[K      [01;36m[K~~~[m[K
+                  [01;36m[K│[m[K      |[01;36m[K│[m[K      [01;36m[K|[m[K
+                  [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K─────>[m[K[01;36m[K(19)[m[K ...to here
+                  [01;36m[K│[m[K
+           [01;36m[K<──────┘[m[K
+           [01;36m[K│[m[K
+         '[01m[K_asn1_insert_tag_der[m[K': events 20-23
+           [01;36m[K│[m[K
+           [01;36m[K│[m[K  741 |           [01;36m[K_asn1_tag_der (_asn1_tags[type].class, _asn1_tags[type].tag,[m[K
+           [01;36m[K│[m[K      |           [01;36m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+           [01;36m[K│[m[K      |           [01;36m[K|[m[K
+           [01;36m[K│[m[K      |           [01;36m[K(20)[m[K returning to '[01m[K_asn1_insert_tag_der[m[K' from '[01m[K_asn1_tag_der[m[K'
+           [01;36m[K│[m[K  742 | [01;36m[K                         tag_der, &tag_len)[m[K;
+           [01;36m[K│[m[K      |                          [01;36m[K~~~~~~~~~~~~~~~~~~[m[K
+           [01;36m[K│[m[K......
+           [01;36m[K│[m[K  755 |   if [01;36m[K([m[Kder && *max_len >= 0)
+           [01;36m[K│[m[K      |      [01;36m[K~[m[K     
+           [01;36m[K│[m[K      |      [01;36m[K|[m[K
+           [01;36m[K│[m[K      |      [01;36m[K(21)[m[K following '[01m[Ktrue[m[K' branch...[01;36m[K ─>─┐[m[K
+           [01;36m[K│[m[K      |                                         [01;36m[K│[m[K
+           [01;36m[K│[m[K      |                                         [01;36m[K│[m[K
+           [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────┘[m[K
+           [01;36m[K│[m[K  756 |[01;36m[K│[m[K    [01;36m[Kmemcpy[m[K[01;36m[K (der + *counter, tag_der, tag_len)[m[K;
+           [01;36m[K│[m[K      |[01;36m[K│[m[K    [01;36m[K~~~~~~[m[K[01;36m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+           [01;36m[K│[m[K      |[01;36m[K│[m[K    [01;36m[K|[m[K
+           [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K───>[m[K[01;36m[K(22)[m[K ...to here
+           [01;36m[K│[m[K      |     [01;36m[K(23)[m[K ⚠️  use of uninitialized value '[01m[K&tag_der[m[K' here
+           [01;36m[K│[m[K
+  CC       decoding.lo
+[01m[KASN1.c:[m[K In function '[01m[K_asn1_yyparse[m[K':
+[01m[KASN1.c:754:7:[m[K [01;35m[Kwarning: [m[Kuse of uninitialized value '[01m[Kyyss[m[K' [[01;35m[KCWE-457[m[K] [[01;35m[K-Wanalyzer-use-of-uninitialized-value[m[K]
+  754 |       [01;35m[K__builtin_memcpy (Dst, Src, YY_CAST (YYSIZE_T, (Count)) * sizeof (*(Src)))[m[K
+      |       [01;35m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[KASN1.c:739:9:[m[K [01;36m[Knote: [m[Kin expansion of macro '[01m[KYYCOPY[m[K'
+  739 |         [01;36m[KYYCOPY[m[K (&yyptr->Stack_alloc, Stack, yysize);                    \
+      |         [01;36m[K^~~~~~[m[K
+[01m[KASN1.c:1715:9:[m[K [01;36m[Knote: [m[Kin expansion of macro '[01m[KYYSTACK_RELOCATE[m[K'
+ 1715 |         [01;36m[KYYSTACK_RELOCATE[m[K (yyss_alloc, yyss);
+      |         [01;36m[K^~~~~~~~~~~~~~~~[m[K
+  '[01m[Kasn1_parser2array[m[K': events 1-3
+    [01;36m[K│[m[K
+    [01;36m[K│[m[K[01m[KASN1.y:788:1:[m[K
+    [01;36m[K│[m[K  788 | [01;36m[Kasn1_parser2array[m[K (const char *inputFileName, const char *outputFileName,
+    [01;36m[K│[m[K      | [01;36m[K^~~~~~~~~~~~~~~~~[m[K
+    [01;36m[K│[m[K      | [01;36m[K|[m[K
+    [01;36m[K│[m[K      | [01;36m[K(1)[m[K entry to '[01m[Kasn1_parser2array[m[K'
+    [01;36m[K│[m[K......
+    [01;36m[K│[m[K  802 |   if [01;36m[K([m[Kfile_asn1 == NULL)
+    [01;36m[K│[m[K      |      [01;36m[K~[m[K
+    [01;36m[K│[m[K      |      [01;36m[K|[m[K
+    [01;36m[K│[m[K      |      [01;36m[K(2)[m[K following '[01m[Kfalse[m[K' branch...[01;36m[K ─>─┐[m[K
+    [01;36m[K│[m[K      |                                         [01;36m[K│[m[K
+    [01;36m[K│[m[K......
+    [01;36m[K│[m[K      |                                         [01;36m[K│[m[K
+    [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────┘[m[K
+    [01;36m[K│[m[K  808 |[01;36m[K│[m[K  [01;36m[Kresult_parse[m[K = ASN1_SUCCESS;
+    [01;36m[K│[m[K      |[01;36m[K│[m[K  [01;36m[K~~~~~~~~~~~~[m[K
+    [01;36m[K│[m[K      |[01;36m[K│[m[K  [01;36m[K|[m[K
+    [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(3)[m[K ...to here
+    [01;36m[K│[m[K
+  '[01m[Kasn1_parser2array[m[K': event 4
+    [01;36m[K│[m[K
+    [01;36m[K│[m[K[01m[KASN1.c:69:25:[m[K
+    [01;36m[K│[m[K   69 | #define yyparse         _asn1_yyparse
+[01m[KASN1.y:811:3:[m[K [01;36m[Knote: [m[Kin expansion of macro '[01m[Kyyparse[m[K'
+    [01;36m[K│[m[K  811 |   [01;36m[Kyyparse[m[K ();
+    [01;36m[K│[m[K      |   [01;36m[K^~~~~~~[m[K
+    [01;36m[K│[m[K
+    [01;36m[K└──> [m[K'[01m[K_asn1_yyparse[m[K': event 5
+           [01;36m[K│[m[K
+           [01;36m[K│[m[K[01m[KASN1.c:69:25:[m[K
+           [01;36m[K│[m[K   69 | #define yyparse         [01;36m[K_asn1_yyparse[m[K
+           [01;36m[K│[m[K      |                         [01;36m[K^~~~~~~~~~~~~[m[K
+           [01;36m[K│[m[K      |                         [01;36m[K|[m[K
+           [01;36m[K│[m[K      |                         [01;36m[K(5)[m[K entry to '[01m[K_asn1_yyparse[m[K'
+[01m[KASN1.c:1604:1:[m[K [01;36m[Knote: [m[Kin expansion of macro '[01m[Kyyparse[m[K'
+           [01;36m[K│[m[K 1604 | [01;36m[Kyyparse[m[K (void)
+           [01;36m[K│[m[K      | [01;36m[K^~~~~~~[m[K
+           [01;36m[K│[m[K
+         '[01m[K_asn1_yyparse[m[K': events 6-8
+           [01;36m[K│[m[K
+           [01;36m[K│[m[K 1617 |     yy_state_t [01;36m[Kyyssa[m[K[YYINITDEPTH];
+           [01;36m[K│[m[K      |                [01;36m[K^~~~~[m[K
+           [01;36m[K│[m[K      |                [01;36m[K|[m[K
+           [01;36m[K│[m[K      |                [01;36m[K(6)[m[K region created on stack here
+           [01;36m[K│[m[K      |                [01;36m[K(7)[m[K capacity: 200 bytes
+           [01;36m[K│[m[K......
+           [01;36m[K│[m[K 1673 |   if [01;36m[K([m[Kyyss + yystacksize - 1 <= yyssp)
+           [01;36m[K│[m[K      |      [01;36m[K~[m[K          
+           [01;36m[K│[m[K      |      [01;36m[K|[m[K
+           [01;36m[K│[m[K      |      [01;36m[K(8)[m[K following '[01m[Ktrue[m[K' branch...[01;36m[K ─>─┐[m[K
+           [01;36m[K│[m[K      |                                        [01;36m[K│[m[K
+           [01;36m[K│[m[K
+         '[01m[K_asn1_yyparse[m[K': event 9
+           [01;36m[K│[m[K
+           [01;36m[K│[m[K      |                                        [01;36m[K│[m[K
+           [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K───────────────────────────────────────┘[m[K
+           [01;36m[K│[m[K  523 |[01;36m[K│[m[K#  define YYPTRDIFF_T [01;36m[K__PTRDIFF_TYPE__[m[K
+           [01;36m[K│[m[K      |[01;36m[K│[m[K                      [01;36m[K^~~~~~~~~~~~~~~~[m[K
+           [01;36m[K│[m[K      |[01;36m[K│[m[K                      [01;36m[K|[m[K
+           [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K─────────────────────>[m[K[01;36m[K(9)[m[K ...to here
+[01m[KASN1.c:1679:7:[m[K [01;36m[Knote: [m[Kin expansion of macro '[01m[KYYPTRDIFF_T[m[K'
+           [01;36m[K│[m[K 1679 |       [01;36m[KYYPTRDIFF_T[m[K yysize = yyssp - yyss + 1;
+           [01;36m[K│[m[K      |       [01;36m[K^~~~~~~~~~~[m[K
+           [01;36m[K│[m[K
+         '[01m[K_asn1_yyparse[m[K': events 10-12
+           [01;36m[K│[m[K
+           [01;36m[K│[m[K 1702 |       if [01;36m[K([m[KYYMAXDEPTH <= yystacksize)
+           [01;36m[K│[m[K      |          [01;36m[K^[m[K
+           [01;36m[K│[m[K      |          [01;36m[K|[m[K
+           [01;36m[K│[m[K      |          [01;36m[K(10)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kyystacksize <= 9999[m[K')...[01;36m[K ─>─┐[m[K
+           [01;36m[K│[m[K      |                                                                           [01;36m[K│[m[K
+           [01;36m[K│[m[K      |                                                                           [01;36m[K│[m[K
+           [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K──────────────────────────────────────────────────────────────────────────┘[m[K
+           [01;36m[K│[m[K 1703 |[01;36m[K│[m[K        YYNOMEM;
+           [01;36m[K│[m[K 1704 |[01;36m[K│[m[K      [01;36m[Kyystacksize[m[K *= 2;
+           [01;36m[K│[m[K      |[01;36m[K│[m[K      [01;36m[K~~~~~~~~~~~[m[K
+           [01;36m[K│[m[K      |[01;36m[K│[m[K      [01;36m[K|[m[K
+           [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K─────>[m[K[01;36m[K(11)[m[K ...to here
+           [01;36m[K│[m[K......
+           [01;36m[K│[m[K 1713 |         if [01;36m[K([m[K! yyptr)
+           [01;36m[K│[m[K      |            [01;36m[K~[m[K
+           [01;36m[K│[m[K      |            [01;36m[K|[m[K
+           [01;36m[K│[m[K      |            [01;36m[K(12)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kyyptr[m[K' is non-NULL)...[01;36m[K ─>─┐[m[K
+           [01;36m[K│[m[K      |                                                                           [01;36m[K│[m[K
+           [01;36m[K│[m[K
+         '[01m[K_asn1_yyparse[m[K': event 13
+           [01;36m[K│[m[K
+           [01;36m[K│[m[K      |                                                                           [01;36m[K│[m[K
+           [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K──────────────────────────────────────────────────────────────────────────┘[m[K
+           [01;36m[K│[m[K  736 |[01;36m[K│[m[K    [01;36m[Kdo[m[K                                                                  \
+           [01;36m[K│[m[K      |[01;36m[K│[m[K    [01;36m[K^~[m[K
+           [01;36m[K│[m[K      |[01;36m[K│[m[K    [01;36m[K|[m[K
+           [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K───>[m[K[01;36m[K(13)[m[K ...to here
+[01m[KASN1.c:1715:9:[m[K [01;36m[Knote: [m[Kin expansion of macro '[01m[KYYSTACK_RELOCATE[m[K'
+           [01;36m[K│[m[K 1715 |         [01;36m[KYYSTACK_RELOCATE[m[K (yyss_alloc, yyss);
+           [01;36m[K│[m[K      |         [01;36m[K^~~~~~~~~~~~~~~~[m[K
+           [01;36m[K│[m[K
+         '[01m[K_asn1_yyparse[m[K': event 14
+           [01;36m[K│[m[K
+           [01;36m[K│[m[K  754 |       [01;36m[K__builtin_memcpy (Dst, Src, YY_CAST (YYSIZE_T, (Count)) * sizeof (*(Src)))[m[K
+           [01;36m[K│[m[K      |       [01;36m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+           [01;36m[K│[m[K      |       [01;36m[K|[m[K
+           [01;36m[K│[m[K      |       [01;36m[K(14)[m[K ⚠️  use of uninitialized value '[01m[Kyyss[m[K' here
+[01m[KASN1.c:739:9:[m[K [01;36m[Knote: [m[Kin expansion of macro '[01m[KYYCOPY[m[K'
+           [01;36m[K│[m[K  739 |         [01;36m[KYYCOPY[m[K (&yyptr->Stack_alloc, Stack, yysize);                    \
+           [01;36m[K│[m[K      |         [01;36m[K^~~~~~[m[K
+[01m[KASN1.c:1715:9:[m[K [01;36m[Knote: [m[Kin expansion of macro '[01m[KYYSTACK_RELOCATE[m[K'
+           [01;36m[K│[m[K 1715 |         [01;36m[KYYSTACK_RELOCATE[m[K (yyss_alloc, yyss);
+           [01;36m[K│[m[K      |         [01;36m[K^~~~~~~~~~~~~~~~[m[K
+           [01;36m[K│[m[K
+[01m[KASN1.c:1842:9:[m[K [01;35m[Kwarning: [m[Kuse of uninitialized value '[01m[K*<unknown>[m[K' [[01;35m[KCWE-457[m[K] [[01;35m[K-Wanalyzer-use-of-uninitialized-value[m[K]
+ 1842 |   [01;35m[Kyyval = yyvsp[1-yylen][m[K;
+      |   [01;35m[K~~~~~~^~~~~~~~~~~~~~~~[m[K
+  '[01m[Kasn1_parser2array[m[K': events 1-3
+    [01;36m[K│[m[K
+    [01;36m[K│[m[K[01m[KASN1.y:788:1:[m[K
+    [01;36m[K│[m[K  788 | [01;36m[Kasn1_parser2array[m[K (const char *inputFileName, const char *outputFileName,
+    [01;36m[K│[m[K      | [01;36m[K^~~~~~~~~~~~~~~~~[m[K
+    [01;36m[K│[m[K      | [01;36m[K|[m[K
+    [01;36m[K│[m[K      | [01;36m[K(1)[m[K entry to '[01m[Kasn1_parser2array[m[K'
+    [01;36m[K│[m[K......
+    [01;36m[K│[m[K  802 |   if [01;36m[K([m[Kfile_asn1 == NULL)
+    [01;36m[K│[m[K      |      [01;36m[K~[m[K
+    [01;36m[K│[m[K      |      [01;36m[K|[m[K
+    [01;36m[K│[m[K      |      [01;36m[K(2)[m[K following '[01m[Kfalse[m[K' branch...[01;36m[K ─>─┐[m[K
+    [01;36m[K│[m[K      |                                         [01;36m[K│[m[K
+    [01;36m[K│[m[K......
+    [01;36m[K│[m[K      |                                         [01;36m[K│[m[K
+    [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────┘[m[K
+    [01;36m[K│[m[K  808 |[01;36m[K│[m[K  [01;36m[Kresult_parse[m[K = ASN1_SUCCESS;
+    [01;36m[K│[m[K      |[01;36m[K│[m[K  [01;36m[K~~~~~~~~~~~~[m[K
+    [01;36m[K│[m[K      |[01;36m[K│[m[K  [01;36m[K|[m[K
+    [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(3)[m[K ...to here
+    [01;36m[K│[m[K
+  '[01m[Kasn1_parser2array[m[K': event 4
+    [01;36m[K│[m[K
+    [01;36m[K│[m[K[01m[KASN1.c:69:25:[m[K
+    [01;36m[K│[m[K   69 | #define yyparse         _asn1_yyparse
+[01m[KASN1.y:811:3:[m[K [01;36m[Knote: [m[Kin expansion of macro '[01m[Kyyparse[m[K'
+    [01;36m[K│[m[K  811 |   [01;36m[Kyyparse[m[K ();
+    [01;36m[K│[m[K      |   [01;36m[K^~~~~~~[m[K
+    [01;36m[K│[m[K
+    [01;36m[K└──> [m[K'[01m[K_asn1_yyparse[m[K': event 5
+           [01;36m[K│[m[K
+           [01;36m[K│[m[K[01m[KASN1.c:69:25:[m[K
+           [01;36m[K│[m[K   69 | #define yyparse         [01;36m[K_asn1_yyparse[m[K
+           [01;36m[K│[m[K      |                         [01;36m[K^~~~~~~~~~~~~[m[K
+           [01;36m[K│[m[K      |                         [01;36m[K|[m[K
+           [01;36m[K│[m[K      |                         [01;36m[K(5)[m[K entry to '[01m[K_asn1_yyparse[m[K'
+[01m[KASN1.c:1604:1:[m[K [01;36m[Knote: [m[Kin expansion of macro '[01m[Kyyparse[m[K'
+           [01;36m[K│[m[K 1604 | [01;36m[Kyyparse[m[K (void)
+           [01;36m[K│[m[K      | [01;36m[K^~~~~~~[m[K
+           [01;36m[K│[m[K
+         '[01m[K_asn1_yyparse[m[K': events 6-7
+           [01;36m[K│[m[K
+           [01;36m[K│[m[K 1622 |     YYSTYPE [01;36m[Kyyvsa[m[K[YYINITDEPTH];
+           [01;36m[K│[m[K      |             [01;36m[K^~~~~[m[K
+           [01;36m[K│[m[K      |             [01;36m[K|[m[K
+           [01;36m[K│[m[K      |             [01;36m[K(6)[m[K region created on stack here
+           [01;36m[K│[m[K......
+           [01;36m[K│[m[K 1673 |   if [01;36m[K([m[Kyyss + yystacksize - 1 <= yyssp)
+           [01;36m[K│[m[K      |      [01;36m[K~[m[K       
+           [01;36m[K│[m[K      |      [01;36m[K|[m[K
+           [01;36m[K│[m[K      |      [01;36m[K(7)[m[K following '[01m[Kfalse[m[K' branch...[01;36m[K ─>─┐[m[K
+           [01;36m[K│[m[K      |                                         [01;36m[K│[m[K
+           [01;36m[K│[m[K
+         '[01m[K_asn1_yyparse[m[K': events 8-13
+           [01;36m[K│[m[K
+           [01;36m[K│[m[K      |                                         [01;36m[K│[m[K
+           [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────┘[m[K
+           [01;36m[K│[m[K 1673 |[01;36m[K│[m[K  if [01;36m[K([m[Kyyss + yystacksize - 1 <= yyssp)
+           [01;36m[K│[m[K      |[01;36m[K│[m[K     [01;36m[K^[m[K
+           [01;36m[K│[m[K      |[01;36m[K│[m[K     [01;36m[K|[m[K
+           [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K────>[m[K[01;36m[K(8)[m[K ...to here
+           [01;36m[K│[m[K......
+           [01;36m[K│[m[K 1737 |   if [01;36m[K([m[Kyystate == YYFINAL)
+           [01;36m[K│[m[K      |      [01;36m[K~[m[K
+           [01;36m[K│[m[K      |      [01;36m[K|[m[K
+           [01;36m[K│[m[K      |      [01;36m[K(9)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kyystate != 5[m[K')...[01;36m[K ─>─┐[m[K
+           [01;36m[K│[m[K      |                                                               [01;36m[K│[m[K
+           [01;36m[K│[m[K......
+           [01;36m[K│[m[K      |                                                               [01;36m[K│[m[K
+           [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K──────────────────────────────────────────────────────────────┘[m[K
+           [01;36m[K│[m[K 1740 |[01;36m[K│[m[K  [01;36m[Kgoto[m[K yybackup;
+           [01;36m[K│[m[K      |[01;36m[K│[m[K  [01;36m[K~~~~[m[K
+           [01;36m[K│[m[K      |[01;36m[K│[m[K  [01;36m[K|[m[K
+           [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(10)[m[K ...to here
+           [01;36m[K│[m[K......
+           [01;36m[K│[m[K 1752 |   if [01;36m[K([m[Kyypact_value_is_default (yyn))
+           [01;36m[K│[m[K      |      [01;36m[K~[m[K
+           [01;36m[K│[m[K      |      [01;36m[K|[m[K
+           [01;36m[K│[m[K      |      [01;36m[K(11)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kyyn != -140[m[K')...[01;36m[K ─>─┐[m[K
+           [01;36m[K│[m[K      |                                                               [01;36m[K│[m[K
+           [01;36m[K│[m[K......
+           [01;36m[K│[m[K      |                                                               [01;36m[K│[m[K
+           [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K──────────────────────────────────────────────────────────────┘[m[K
+           [01;36m[K│[m[K 1758 |[01;36m[K│[m[K  [01;36m[Kif[m[K [01;36m[K([m[Kyychar == _ASN1_YYEMPTY)
+           [01;36m[K│[m[K      |[01;36m[K│[m[K  [01;36m[K~~[m[K [01;36m[K~[m[K
+           [01;36m[K│[m[K      |[01;36m[K│[m[K  [01;36m[K|[m[K  [01;36m[K|[m[K
+           [01;36m[K│[m[K      |[01;36m[K│[m[K  [01;36m[K|[m[K  [01;36m[K(13)[m[K following '[01m[Ktrue[m[K' branch...[01;36m[K ─>─┐[m[K
+           [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(12)[m[K ...to here                       [01;36m[K│[m[K
+           [01;36m[K│[m[K      |                                         [01;36m[K│[m[K
+           [01;36m[K│[m[K
+         '[01m[K_asn1_yyparse[m[K': event 14
+           [01;36m[K│[m[K
+           [01;36m[K│[m[K      |                                         [01;36m[K│[m[K
+           [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────┘[m[K
+           [01;36m[K│[m[K 1274 |[01;36m[K│[m[K# define YYDPRINTF(Args) [01;36m[K([m[K(void) 0)
+           [01;36m[K│[m[K      |[01;36m[K│[m[K                         [01;36m[K^[m[K
+           [01;36m[K│[m[K      |[01;36m[K│[m[K                         [01;36m[K|[m[K
+           [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K────────────────────────>[m[K[01;36m[K(14)[m[K ...to here
+[01m[KASN1.c:1760:7:[m[K [01;36m[Knote: [m[Kin expansion of macro '[01m[KYYDPRINTF[m[K'
+           [01;36m[K│[m[K 1760 |       [01;36m[KYYDPRINTF[m[K ((stderr, "Reading a token\n"));
+           [01;36m[K│[m[K      |       [01;36m[K^~~~~~~~~[m[K
+           [01;36m[K│[m[K
+         '[01m[K_asn1_yyparse[m[K': events 15-21
+           [01;36m[K│[m[K
+           [01;36m[K│[m[K 1770 |   else if [01;36m[K([m[Kyychar == _ASN1_YYerror)
+           [01;36m[K│[m[K      |           [01;36m[K^[m[K
+           [01;36m[K│[m[K      |           [01;36m[K|[m[K
+           [01;36m[K│[m[K      |           [01;36m[K(15)[m[K following '[01m[Kfalse[m[K' branch...[01;36m[K ─>─┐[m[K
+           [01;36m[K│[m[K      |                                               [01;36m[K│[m[K
+           [01;36m[K│[m[K......
+           [01;36m[K│[m[K      |                                               [01;36m[K│[m[K
+           [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K──────────────────────────────────────────────┘[m[K
+           [01;36m[K│[m[K 1782 |[01;36m[K│[m[K      [01;36m[Kyytoken[m[K = YYTRANSLATE (yychar);
+           [01;36m[K│[m[K      |[01;36m[K│[m[K      [01;36m[K~~~~~~~[m[K
+           [01;36m[K│[m[K      |[01;36m[K│[m[K      [01;36m[K|[m[K
+           [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K─────>[m[K[01;36m[K(16)[m[K ...to here
+           [01;36m[K│[m[K......
+           [01;36m[K│[m[K 1789 |   if [01;36m[K([m[Kyyn < 0 || YYLAST < yyn || yycheck[yyn] != yytoken)
+           [01;36m[K│[m[K      |      [01;36m[K~[m[K     
+           [01;36m[K│[m[K      |      [01;36m[K|[m[K
+           [01;36m[K│[m[K      |      [01;36m[K(17)[m[K following '[01m[Kfalse[m[K' branch...[01;36m[K ─>─┐[m[K
+           [01;36m[K│[m[K      |                                          [01;36m[K│[m[K
+           [01;36m[K│[m[K      |                                          [01;36m[K│[m[K
+           [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────┘[m[K
+           [01;36m[K│[m[K 1790 |[01;36m[K│[m[K    goto yydefault;
+           [01;36m[K│[m[K 1791 |[01;36m[K│[m[K  [01;36m[Kyyn[m[K = yytable[yyn];
+           [01;36m[K│[m[K      |[01;36m[K│[m[K  [01;36m[K~~~[m[K      
+           [01;36m[K│[m[K      |[01;36m[K│[m[K  [01;36m[K|[m[K
+           [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(18)[m[K ...to here
+           [01;36m[K│[m[K 1792 |   if [01;36m[K([m[Kyyn <= 0)
+           [01;36m[K│[m[K      |      [01;36m[K~[m[K     
+           [01;36m[K│[m[K      |      [01;36m[K|[m[K
+           [01;36m[K│[m[K      |      [01;36m[K(19)[m[K following '[01m[Ktrue[m[K' branch (when '[01m[Kyyn <= 0[m[K')...[01;36m[K ─>─┐[m[K
+           [01;36m[K│[m[K      |                                                           [01;36m[K│[m[K
+           [01;36m[K│[m[K      |                                                           [01;36m[K│[m[K
+           [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K──────────────────────────────────────────────────────────┘[m[K
+           [01;36m[K│[m[K 1793 |[01;36m[K│[m[K    {
+           [01;36m[K│[m[K 1794 |[01;36m[K│[m[K      [01;36m[Kif[m[K (yytable_value_is_error (yyn))
+           [01;36m[K│[m[K      |[01;36m[K│[m[K      [01;36m[K~~[m[K   
+           [01;36m[K│[m[K      |[01;36m[K│[m[K      [01;36m[K|[m[K
+           [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K─────>[m[K[01;36m[K(20)[m[K ...to here
+           [01;36m[K│[m[K......
+           [01;36m[K│[m[K 1842 |   [01;36m[Kyyval = yyvsp[1-yylen][m[K;
+           [01;36m[K│[m[K      |   [01;36m[K~~~~~~~~~~~~~~~~~~~~~~[m[K
+           [01;36m[K│[m[K      |         [01;36m[K|[m[K
+           [01;36m[K│[m[K      |         [01;36m[K(21)[m[K ⚠️  use of uninitialized value '[01m[K*<unknown>[m[K' here
+           [01;36m[K│[m[K
+In function '[01m[K_asn1_yyerror[m[K',
+    inlined from '[01m[K_asn1_yyerror[m[K' at [01m[KASN1.y:910:1[m[K,
+    inlined from '[01m[K_asn1_yyparse[m[K' at [01m[KASN1.c:2801:9[m[K:
+[01m[KASN1.y:918:17:[m[K [01;35m[Kwarning: [m[K'[01m[K%s[m[K' directive output may be truncated writing up to 127 bytes into a region of size 117 [[01;35m[K-Wformat-truncation=[m[K]
+  918 |                 [01;32m[K"%s:%u: Error: %s near '%s'"[m[K, file_name,
+      |                 [01;32m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[KASN1.y:917:7:[m[K [01;36m[Knote: [m[K'[01m[Ksnprintf[m[K' output 20 or more bytes (assuming 147) into a destination of size 128
+  917 |       [01;36m[Ksnprintf (last_error, sizeof(last_error),[m[K
+      |       [01;36m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+  918 | [01;36m[K                "%s:%u: Error: %s near '%s'", file_name,[m[K
+      |                 [01;36m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+  919 | [01;36m[K                line_number, s, last_token)[m[K;
+      |                 [01;36m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+  CC       element.lo
+[01m[Kelement.c:[m[K In function '[01m[Kasn1_write_value[m[K':
+[01m[Kelement.c:472:21:[m[K [01;35m[Kwarning: [m[Kuse of uninitialized value '[01m[K*value_temp[m[K' [[01;35m[KCWE-457[m[K] [[01;35m[K-Wanalyzer-use-of-uninitialized-value[m[K]
+  472 |       if ([01;35m[Kvalue_temp[0][m[K & 0x80)
+      |           [01;35m[K~~~~~~~~~~^~~[m[K
+  '[01m[Kasn1_write_value[m[K': events 1-13
+    [01;36m[K│[m[K
+    [01;36m[K│[m[K  345 | [01;36m[Kasn1_write_value[m[K (asn1_node node_root, const char *name,
+    [01;36m[K│[m[K      | [01;36m[K^~~~~~~~~~~~~~~~[m[K
+    [01;36m[K│[m[K      | [01;36m[K|[m[K
+    [01;36m[K│[m[K      | [01;36m[K(1)[m[K entry to '[01m[Kasn1_write_value[m[K'
+    [01;36m[K│[m[K......
+    [01;36m[K│[m[K  356 |   if [01;36m[K([m[Knode == NULL)
+    [01;36m[K│[m[K      |      [01;36m[K~[m[K
+    [01;36m[K│[m[K      |      [01;36m[K|[m[K
+    [01;36m[K│[m[K      |      [01;36m[K(2)[m[K following '[01m[Kfalse[m[K' branch...[01;36m[K ─>─┐[m[K
+    [01;36m[K│[m[K      |                                         [01;36m[K│[m[K
+    [01;36m[K│[m[K......
+    [01;36m[K│[m[K      |                                         [01;36m[K│[m[K
+    [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────┘[m[K
+    [01;36m[K│[m[K  359 |[01;36m[K│[m[K  [01;36m[Kif[m[K ((node->type & CONST_OPTION) && (value == NULL) && (len == 0))
+    [01;36m[K│[m[K      |[01;36m[K│[m[K  [01;36m[K~~[m[K
+    [01;36m[K│[m[K      |[01;36m[K│[m[K  [01;36m[K|[m[K
+    [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(3)[m[K ...to here
+    [01;36m[K│[m[K......
+    [01;36m[K│[m[K  382 |   if [01;36m[K([m[Kvalue == NULL)
+    [01;36m[K│[m[K      |      [01;36m[K~[m[K
+    [01;36m[K│[m[K      |      [01;36m[K|[m[K
+    [01;36m[K│[m[K      |      [01;36m[K(4)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kivalue[m[K' is non-NULL)...[01;36m[K ─>─┐[m[K
+    [01;36m[K│[m[K      |                                                                     [01;36m[K│[m[K
+    [01;36m[K│[m[K......
+    [01;36m[K│[m[K      |                                                                     [01;36m[K│[m[K
+    [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────────────────────────────┘[m[K
+    [01;36m[K│[m[K  387 |[01;36m[K│[m[K  [01;36m[Kswitch[m[K (type)
+    [01;36m[K│[m[K      |[01;36m[K│[m[K  [01;36m[K~~~~~~[m[K
+    [01;36m[K│[m[K      |[01;36m[K│[m[K  [01;36m[K|[m[K
+    [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(5)[m[K ...to here
+    [01;36m[K│[m[K      |   [01;36m[K(6)[m[K following '[01m[Kcase 3:, case 21:[m[K' branch...[01;36m[K ─>─┐[m[K
+    [01;36m[K│[m[K      |                                                  [01;36m[K│[m[K
+    [01;36m[K│[m[K......
+    [01;36m[K│[m[K      |                                                  [01;36m[K│[m[K
+    [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────┘[m[K
+    [01;36m[K│[m[K  423 |[01;36m[K│[m[K    [01;36m[Kcase[m[K ASN1_ETYPE_INTEGER:
+    [01;36m[K│[m[K      |[01;36m[K│[m[K    [01;36m[K~~~~[m[K
+    [01;36m[K│[m[K      |[01;36m[K│[m[K    [01;36m[K|[m[K
+    [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K───>[m[K[01;36m[K(7)[m[K ...to here
+    [01;36m[K│[m[K  424 |     case ASN1_ETYPE_ENUMERATED:
+    [01;36m[K│[m[K  425 |       if [01;36m[K([m[Klen == 0)
+    [01;36m[K│[m[K      |          [01;36m[K~[m[K
+    [01;36m[K│[m[K      |          [01;36m[K|[m[K
+    [01;36m[K│[m[K      |          [01;36m[K(8)[m[K following '[01m[Ktrue[m[K' branch...[01;36m[K ─>─┐[m[K
+    [01;36m[K│[m[K      |                                            [01;36m[K│[m[K
+    [01;36m[K│[m[K      |                                            [01;36m[K│[m[K
+    [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K───────────────────────────────────────────┘[m[K
+    [01;36m[K│[m[K  426 |[01;36m[K│[m[K        {
+    [01;36m[K│[m[K  427 |[01;36m[K│[m[K          [01;36m[Kif[m[K ((c_isdigit (value[0])) || (value[0] == '-'))
+    [01;36m[K│[m[K      |[01;36m[K│[m[K          [01;36m[K~~[m[K
+    [01;36m[K│[m[K      |[01;36m[K│[m[K          [01;36m[K|[m[K
+    [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K─────────>[m[K[01;36m[K(9)[m[K ...to here
+    [01;36m[K│[m[K  428 |             {
+    [01;36m[K│[m[K  429 |               value_temp = [01;36m[Kmalloc (SIZEOF_UNSIGNED_LONG_INT)[m[K;
+    [01;36m[K│[m[K      |                            [01;36m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+    [01;36m[K│[m[K      |                            [01;36m[K|[m[K
+    [01;36m[K│[m[K      |                            [01;36m[K(10)[m[K region created on heap here
+    [01;36m[K│[m[K  430 |               if [01;36m[K([m[Kvalue_temp == NULL)
+    [01;36m[K│[m[K      |                  [01;36m[K~[m[K
+    [01;36m[K│[m[K      |                  [01;36m[K|[m[K
+    [01;36m[K│[m[K      |                  [01;36m[K(11)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kvalue_temp[m[K' is non-NULL)...[01;36m[K ─>─┐[m[K
+    [01;36m[K│[m[K      |                                                                                      [01;36m[K│[m[K
+    [01;36m[K│[m[K......
+    [01;36m[K│[m[K      |                                                                                      [01;36m[K│[m[K
+    [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────────────────────────────────────────┘[m[K
+    [01;36m[K│[m[K  433 |[01;36m[K│[m[K              [01;36m[K_asn1_convert_integer[m[K[01;36m[K (value, value_temp,[m[K
+    [01;36m[K│[m[K      |[01;36m[K│[m[K              [01;36m[K~~~~~~~~~~~~~~~~~~~~~[m[K[01;36m[K~~~~~~~~~~~~~~~~~~~~[m[K
+    [01;36m[K│[m[K      |[01;36m[K│[m[K              [01;36m[K|[m[K
+    [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K─────────────>[m[K[01;36m[K(12)[m[K ...to here
+    [01;36m[K│[m[K      |               [01;36m[K(13)[m[K calling '[01m[K_asn1_convert_integer[m[K' from '[01m[Kasn1_write_value[m[K'
+    [01;36m[K│[m[K  434 | [01;36m[K                                     SIZEOF_UNSIGNED_LONG_INT, &len)[m[K;
+    [01;36m[K│[m[K      |                                      [01;36m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+    [01;36m[K│[m[K
+    [01;36m[K└──> [m[K'[01m[K_asn1_convert_integer[m[K': event 14
+           [01;36m[K│[m[K
+           [01;36m[K│[m[K   81 | [01;36m[K_asn1_convert_integer[m[K (const unsigned char *value, unsigned char *value_out,
+           [01;36m[K│[m[K      | [01;36m[K^~~~~~~~~~~~~~~~~~~~~[m[K
+           [01;36m[K│[m[K      | [01;36m[K|[m[K
+           [01;36m[K│[m[K      | [01;36m[K(14)[m[K entry to '[01m[K_asn1_convert_integer[m[K'
+           [01;36m[K│[m[K
+         '[01m[K_asn1_convert_integer[m[K': events 15-16
+           [01;36m[K│[m[K
+           [01;36m[K│[m[K   91 |   for (k = 0; k < SIZEOF_UNSIGNED_LONG_INT; k++)
+           [01;36m[K│[m[K   92 |     {
+           [01;36m[K│[m[K   93 |       [01;36m[Kval[m[K[SIZEOF_UNSIGNED_LONG_INT - k - 1] = (valtmp >> (8 * k)) & 0xFF;
+           [01;36m[K│[m[K      |       [01;36m[K~~~[m[K        
+           [01;36m[K│[m[K      |       [01;36m[K|[m[K
+           [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K─────>[m[K[01;36m[K(16)[m[K ...to here
+           [01;36m[K│[m[K
+         '[01m[K_asn1_convert_integer[m[K': events 17-21
+           [01;36m[K│[m[K
+           [01;36m[K│[m[K   91 |   for (k = 0; k < SIZEOF_UNSIGNED_LONG_INT; k++)
+           [01;36m[K│[m[K   92 |     {
+           [01;36m[K│[m[K   93 |       [01;36m[Kval[m[K[SIZEOF_UNSIGNED_LONG_INT - k - 1] = (valtmp >> (8 * k)) & 0xFF;
+           [01;36m[K│[m[K      |       [01;36m[K~~~[m[K        
+           [01;36m[K│[m[K      |       [01;36m[K|[m[K
+           [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K─────>[m[K[01;36m[K(18)[m[K ...to here
+           [01;36m[K│[m[K......
+           [01;36m[K│[m[K  101 |   for (k = 0; [01;36m[Kk < SIZEOF_UNSIGNED_LONG_INT - 1[m[K; k++)
+           [01;36m[K│[m[K      |               [01;36m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+           [01;36m[K│[m[K      |                 [01;36m[K|[m[K
+           [01;36m[K│[m[K      |                 [01;36m[K(19)[m[K following '[01m[Ktrue[m[K' branch (when '[01m[Kk != 7[m[K')...[01;36m[K ─>─┐[m[K
+           [01;36m[K│[m[K      |                                                                    [01;36m[K│[m[K
+           [01;36m[K│[m[K      |                                                                    [01;36m[K│[m[K
+           [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K───────────────────────────────────────────────────────────────────┘[m[K
+           [01;36m[K│[m[K  102 |[01;36m[K│[m[K    {
+           [01;36m[K│[m[K  103 |[01;36m[K│[m[K      [01;36m[Kif[m[K (negative && (val[k] != 0xFF))
+           [01;36m[K│[m[K      |[01;36m[K│[m[K      [01;36m[K~~[m[K         
+           [01;36m[K│[m[K      |[01;36m[K│[m[K      [01;36m[K|[m[K
+           [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K─────>[m[K[01;36m[K(20)[m[K ...to here
+           [01;36m[K│[m[K......
+           [01;36m[K│[m[K  109 |   if [01;36m[K([m[K(negative && !(val[k] & 0x80)) || (!negative && (val[k] & 0x80)))
+           [01;36m[K│[m[K      |      [01;36m[K~[m[K           
+           [01;36m[K│[m[K      |      [01;36m[K|[m[K
+           [01;36m[K│[m[K      |      [01;36m[K(21)[m[K following '[01m[Ktrue[m[K' branch (when '[01m[Knegative != 0[m[K')...[01;36m[K ─>─┐[m[K
+           [01;36m[K│[m[K      |                                                                [01;36m[K│[m[K
+           [01;36m[K│[m[K
+         '[01m[K_asn1_convert_integer[m[K': event 22
+           [01;36m[K│[m[K
+           [01;36m[K│[m[K      |                                                                [01;36m[K│[m[K
+           [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K───────────────────────────────────────────────────────────────┘[m[K
+           [01;36m[K│[m[K  109 |[01;36m[K│[m[K  if ((negative && !([01;36m[Kval[k][m[K & 0x80)) || (!negative && (val[k] & 0x80)))
+           [01;36m[K│[m[K      |[01;36m[K│[m[K                     [01;36m[K~~~^~~[m[K
+           [01;36m[K│[m[K      |[01;36m[K│[m[K                        [01;36m[K|[m[K
+           [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K───────────────────────>[m[K[01;36m[K(22)[m[K ...to here
+           [01;36m[K│[m[K
+    [01;36m[K<──────┘[m[K
+    [01;36m[K│[m[K
+  '[01m[Kasn1_write_value[m[K': events 23-24
+    [01;36m[K│[m[K
+    [01;36m[K│[m[K  433 |               [01;36m[K_asn1_convert_integer (value, value_temp,[m[K
+    [01;36m[K│[m[K      |               [01;36m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+    [01;36m[K│[m[K      |               [01;36m[K|[m[K
+    [01;36m[K│[m[K      |               [01;36m[K(23)[m[K returning to '[01m[Kasn1_write_value[m[K' from '[01m[K_asn1_convert_integer[m[K'
+    [01;36m[K│[m[K  434 | [01;36m[K                                     SIZEOF_UNSIGNED_LONG_INT, &len)[m[K;
+    [01;36m[K│[m[K      |                                      [01;36m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+    [01;36m[K│[m[K......
+    [01;36m[K│[m[K  472 |       if ([01;36m[Kvalue_temp[0][m[K & 0x80)
+    [01;36m[K│[m[K      |           [01;36m[K~~~~~~~~~~~~~[m[K
+    [01;36m[K│[m[K      |                     [01;36m[K|[m[K
+    [01;36m[K│[m[K      |                     [01;36m[K(24)[m[K ⚠️  use of uninitialized value '[01m[K*value_temp[m[K' here
+    [01;36m[K│[m[K
+  CC       errors.lo
+  CC       gstr.lo
+  CC       parser_aux.lo
+  CC       structure.lo
+[01m[Kparser_aux.c:32:6:[m[K [01;35m[Kwarning: [m[Kno previous declaration for '[01m[K_asn1_identifierMissing[m[K' [[01;35m[K-Wmissing-variable-declarations[m[K]
+   32 | char [01;35m[K_asn1_identifierMissing[m[K[ASN1_MAX_NAME_SIZE + 1];   /* identifier name not found */
+      |      [01;35m[K^~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[Kparser_aux.c:[m[K In function '[01m[Kasn1_find_node[m[K':
+[01m[Kparser_aux.c:148:13:[m[K [01;35m[Kwarning: [m[Kassignment discards '[01m[Kconst[m[K' qualifier from pointer target type [[01;35m[K-Wdiscarded-qualifiers[m[K]
+  148 |       n_end [01;35m[K=[m[K strchr (n_start, '.');    /* search the first dot */
+      |             [01;35m[K^[m[K
+[01m[Kparser_aux.c:189:13:[m[K [01;35m[Kwarning: [m[Kassignment discards '[01m[Kconst[m[K' qualifier from pointer target type [[01;35m[K-Wdiscarded-qualifiers[m[K]
+  189 |       n_end [01;35m[K=[m[K strchr (n_start, '.');    /* search the next dot */
+      |             [01;35m[K^[m[K
+[01m[Kparser_aux.c:[m[K In function '[01m[K_asn1_set_default_tag[m[K':
+[01m[Kparser_aux.c:1171:11:[m[K [01;35m[Kwarning: [m[Kinfinite loop [[01;35m[KCWE-835[m[K] [[01;35m[K-Wanalyzer-infinite-loop[m[K]
+ 1171 |           [01;35m[Kwhile[m[K (1)
+      |           [01;35m[K^~~~~[m[K
+  '[01m[K_asn1_set_default_tag[m[K': events 1-2
+    [01;36m[K│[m[K
+    [01;36m[K│[m[K 1171 |           [01;36m[Kwhile[m[K (1)
+    [01;36m[K│[m[K      |           [01;36m[K^~~~~[m[K
+    [01;36m[K│[m[K      |           [01;36m[K|[m[K
+    [01;36m[K│[m[K      |           [01;36m[K(1)[m[K ⚠️  infinite loop here
+    [01;36m[K│[m[K 1172 |             {
+    [01;36m[K│[m[K 1173 |               p = [01;36m[K_[m[Kasn1_find_up (p);
+    [01;36m[K│[m[K      |                   [01;36m[K~[m[K
+    [01;36m[K│[m[K      |                   [01;36m[K|[m[K
+    [01;36m[K│[m[K      |                   [01;36m[K(2)[m[K inlined call to '[01m[K_asn1_find_up[m[K' from '[01m[K_asn1_set_default_tag[m[K'
+    [01;36m[K│[m[K
+    [01;36m[K└──> [m[K'[01m[K_asn1_find_up[m[K': event 3
+           [01;36m[K│[m[K
+           [01;36m[K│[m[K  537 |   if [01;36m[K([m[Knode == NULL)
+           [01;36m[K│[m[K      |      [01;36m[K^[m[K
+           [01;36m[K│[m[K      |      [01;36m[K|[m[K
+           [01;36m[K│[m[K      |      [01;36m[K(3)[m[K when '[01m[Kp[m[K' is NULL: always following '[01m[Ktrue[m[K' branch...[01;36m[K ─>─┐[m[K
+           [01;36m[K│[m[K      |                                                                 [01;36m[K│[m[K
+           [01;36m[K│[m[K
+    [01;36m[K<──────┘[m[K
+    [01;36m[K│[m[K
+  '[01m[K_asn1_set_default_tag[m[K': events 4-7
+    [01;36m[K│[m[K
+    [01;36m[K│[m[K      |                                                                 [01;36m[K│[m[K
+    [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────────────────────────┘[m[K
+    [01;36m[K│[m[K 1173 |[01;36m[K│[m[K              p = [01;36m[K_asn1_find_up (p)[m[K;
+    [01;36m[K│[m[K      |[01;36m[K│[m[K                  [01;36m[K^~~~~~~~~~~~~~~~~[m[K
+    [01;36m[K│[m[K      |[01;36m[K│[m[K                  [01;36m[K|[m[K
+    [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K─────────────────>[m[K[01;36m[K(4)[m[K ...to here
+    [01;36m[K│[m[K 1174 |               if [01;36m[K([m[Kp == node)
+    [01;36m[K│[m[K      |                  [01;36m[K~[m[K 
+    [01;36m[K│[m[K      |                  [01;36m[K|[m[K
+    [01;36m[K│[m[K      |                  [01;36m[K(5)[m[K if it ever follows '[01m[Kfalse[m[K' branch, it will always do so...[01;36m[K ─>─┐[m[K
+    [01;36m[K│[m[K      |                                                                                    [01;36m[K│[m[K
+    [01;36m[K│[m[K......
+    [01;36m[K│[m[K      |                                                                                    [01;36m[K│[m[K
+    [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K───────────────────────────────────────────────────────────────────────────────────┘[m[K
+    [01;36m[K│[m[K 1179 |[01;36m[K│[m[K              [01;36m[Kif[m[K [01;36m[K([m[Kp && p->right)
+    [01;36m[K│[m[K      |[01;36m[K│[m[K              [01;36m[K~~[m[K [01;36m[K~[m[K 
+    [01;36m[K│[m[K      |[01;36m[K│[m[K              [01;36m[K|[m[K  [01;36m[K|[m[K
+    [01;36m[K│[m[K      |[01;36m[K│[m[K              [01;36m[K|[m[K  [01;36m[K(7)[m[K if it ever follows '[01m[Kfalse[m[K' branch, it will always do so...[01;36m[K ─>─┐[m[K
+    [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K─────────────>[m[K[01;36m[K(6)[m[K ...to here                                                       [01;36m[K│[m[K
+    [01;36m[K│[m[K      |                                                                                    [01;36m[K│[m[K
+    [01;36m[K│[m[K
+  '[01m[K_asn1_set_default_tag[m[K': event 8
+    [01;36m[K│[m[K
+    [01;36m[K│[m[K      |                                                                                    [01;36m[K│[m[K
+    [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K───────────────────────────────────────────────────────────────────────────────────┘[m[K
+    [01;36m[K│[m[K 1179 |[01;36m[K│[m[K              if [01;36m[K([m[Kp && p->right)
+    [01;36m[K│[m[K      |[01;36m[K│[m[K                 [01;36m[K^[m[K
+    [01;36m[K│[m[K      |[01;36m[K│[m[K                 [01;36m[K|[m[K
+    [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K────────────────>[m[K[01;36m[K(8)[m[K ...to here
+    [01;36m[K│[m[K
+  '[01m[K_asn1_set_default_tag[m[K': event 9
+    [01;36m[K│[m[K
+    [01;36m[K│[m[K[01m[Kcc1:[m[K
+    [01;36m[K│[m[K [01;36m[K(9)[m[K: looping back...
+    [01;36m[K│[m[K
+  '[01m[K_asn1_set_default_tag[m[K': event 10
+    [01;36m[K│[m[K
+    [01;36m[K│[m[K[01m[Kcc1:[m[K
+    [01;36m[K│[m[K [01;36m[K(10)[m[K: ...to here
+    [01;36m[K│[m[K
+[01m[Kstructure.c:[m[K In function '[01m[K_asn1_copy_structure3[m[K':
+[01m[Kstructure.c:458:22:[m[K [01;35m[Kwarning: [m[Kdereference of NULL '[01m[Kp_d[m[K' [[01;35m[KCWE-476[m[K] [[01;35m[K-Wanalyzer-null-dereference[m[K]
+  458 |           [01;35m[Kp_d->start = p_s->start[m[K;
+      |           [01;35m[K~~~~~~~~~~~^~~~~~~~~~~~[m[K
+  '[01m[Kasn1_dup_node[m[K': events 1-2
+    [01;36m[K│[m[K
+    [01;36m[K│[m[K 1234 | [01;36m[Kasn1_dup_node[m[K (asn1_node_const src, const char *src_name)
+    [01;36m[K│[m[K      | [01;36m[K^~~~~~~~~~~~~[m[K
+    [01;36m[K│[m[K      | [01;36m[K|[m[K
+    [01;36m[K│[m[K      | [01;36m[K(1)[m[K entry to '[01m[Kasn1_dup_node[m[K'
+    [01;36m[K│[m[K 1235 | {
+    [01;36m[K│[m[K 1236 |   return [01;36m[K_asn1_copy_structure2 (src, src_name)[m[K;
+    [01;36m[K│[m[K      |          [01;36m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+    [01;36m[K│[m[K      |          [01;36m[K|[m[K
+    [01;36m[K│[m[K      |          [01;36m[K(2)[m[K calling '[01m[K_asn1_copy_structure2[m[K' from '[01m[Kasn1_dup_node[m[K'
+    [01;36m[K│[m[K
+    [01;36m[K└──> [m[K'[01m[K_asn1_copy_structure2[m[K': events 3-4
+           [01;36m[K│[m[K
+           [01;36m[K│[m[K  495 | [01;36m[K_asn1_copy_structure2[m[K (asn1_node_const root, const char *source_name)
+           [01;36m[K│[m[K      | [01;36m[K^~~~~~~~~~~~~~~~~~~~~[m[K
+           [01;36m[K│[m[K      | [01;36m[K|[m[K
+           [01;36m[K│[m[K      | [01;36m[K(3)[m[K entry to '[01m[K_asn1_copy_structure2[m[K'
+           [01;36m[K│[m[K......
+           [01;36m[K│[m[K  501 |   return [01;36m[K_asn1_copy_structure3 (source_node)[m[K;
+           [01;36m[K│[m[K      |          [01;36m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+           [01;36m[K│[m[K      |          [01;36m[K|[m[K
+           [01;36m[K│[m[K      |          [01;36m[K(4)[m[K calling '[01m[K_asn1_copy_structure3[m[K' from '[01m[K_asn1_copy_structure2[m[K'
+           [01;36m[K│[m[K
+           [01;36m[K└──> [m[K'[01m[K_asn1_copy_structure3[m[K': events 5-8
+                  [01;36m[K│[m[K
+                  [01;36m[K│[m[K  424 | [01;36m[K_asn1_copy_structure3[m[K (asn1_node_const source_node)
+                  [01;36m[K│[m[K      | [01;36m[K^~~~~~~~~~~~~~~~~~~~~[m[K
+                  [01;36m[K│[m[K      | [01;36m[K|[m[K
+                  [01;36m[K│[m[K      | [01;36m[K(5)[m[K entry to '[01m[K_asn1_copy_structure3[m[K'
+                  [01;36m[K│[m[K......
+                  [01;36m[K│[m[K  430 |   if [01;36m[K([m[Ksource_node == NULL)
+                  [01;36m[K│[m[K      |      [01;36m[K~[m[K
+                  [01;36m[K│[m[K      |      [01;36m[K|[m[K
+                  [01;36m[K│[m[K      |      [01;36m[K(6)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Ksource_node[m[K' is non-NULL)...[01;36m[K ─>─┐[m[K
+                  [01;36m[K│[m[K      |                                                                          [01;36m[K│[m[K
+                  [01;36m[K│[m[K......
+                  [01;36m[K│[m[K      |                                                                          [01;36m[K│[m[K
+                  [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────────────────────────────┘[m[K
+                  [01;36m[K│[m[K  433 |[01;36m[K│[m[K  [01;36m[Kdest_node[m[K = [01;36m[K_asn1_add_single_node (source_node->type)[m[K;
+                  [01;36m[K│[m[K      |[01;36m[K│[m[K  [01;36m[K~~~~~~~~~[m[K   [01;36m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+                  [01;36m[K│[m[K      |[01;36m[K│[m[K  [01;36m[K|[m[K           [01;36m[K|[m[K
+                  [01;36m[K│[m[K      |[01;36m[K│[m[K  [01;36m[K|[m[K           [01;36m[K(8)[m[K calling '[01m[K_asn1_add_single_node[m[K' from '[01m[K_asn1_copy_structure3[m[K'
+                  [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(7)[m[K ...to here
+                  [01;36m[K│[m[K
+                  [01;36m[K└──> [m[K'[01m[K_asn1_add_single_node[m[K': events 9-11
+                         [01;36m[K│[m[K
+                         [01;36m[K│[m[K   51 | [01;36m[K_asn1_add_single_node[m[K (unsigned int type)
+                         [01;36m[K│[m[K      | [01;36m[K^~~~~~~~~~~~~~~~~~~~~[m[K
+                         [01;36m[K│[m[K      | [01;36m[K|[m[K
+                         [01;36m[K│[m[K      | [01;36m[K(9)[m[K entry to '[01m[K_asn1_add_single_node[m[K'
+                         [01;36m[K│[m[K......
+                         [01;36m[K│[m[K   56 |   if [01;36m[K([m[Kpunt == NULL)
+                         [01;36m[K│[m[K      |      [01;36m[K~[m[K
+                         [01;36m[K│[m[K      |      [01;36m[K|[m[K
+                         [01;36m[K│[m[K      |      [01;36m[K(10)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kpunt[m[K' is non-NULL)...[01;36m[K ─>─┐[m[K
+                         [01;36m[K│[m[K      |                                                                    [01;36m[K│[m[K
+                         [01;36m[K│[m[K......
+                         [01;36m[K│[m[K      |                                                                    [01;36m[K│[m[K
+                         [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K───────────────────────────────────────────────────────────────────┘[m[K
+                         [01;36m[K│[m[K   59 |[01;36m[K│[m[K  [01;36m[Kpunt[m[K->type = type;
+                         [01;36m[K│[m[K      |[01;36m[K│[m[K  [01;36m[K~~~~[m[K
+                         [01;36m[K│[m[K      |[01;36m[K│[m[K  [01;36m[K|[m[K
+                         [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(11)[m[K ...to here
+                         [01;36m[K│[m[K
+                  [01;36m[K<──────┘[m[K
+                  [01;36m[K│[m[K
+                '[01m[K_asn1_copy_structure3[m[K': events 12-13
+                  [01;36m[K│[m[K
+                  [01;36m[K│[m[K  433 |   dest_node = [01;36m[K_asn1_add_single_node (source_node->type)[m[K;
+                  [01;36m[K│[m[K      |               [01;36m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+                  [01;36m[K│[m[K      |               [01;36m[K|[m[K
+                  [01;36m[K│[m[K      |               [01;36m[K(12)[m[K returning to '[01m[K_asn1_copy_structure3[m[K' from '[01m[K_asn1_add_single_node[m[K'
+                  [01;36m[K│[m[K  434 |   if [01;36m[K([m[Kdest_node == NULL)
+                  [01;36m[K│[m[K      |      [01;36m[K~[m[K         
+                  [01;36m[K│[m[K      |      [01;36m[K|[m[K
+                  [01;36m[K│[m[K      |      [01;36m[K(13)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kdest_node[m[K' is non-NULL)...[01;36m[K ─>─┐[m[K
+                  [01;36m[K│[m[K      |                                                                         [01;36m[K│[m[K
+                  [01;36m[K│[m[K
+                '[01m[K_asn1_copy_structure3[m[K': events 14-21
+                  [01;36m[K│[m[K
+                  [01;36m[K│[m[K      |                                                                         [01;36m[K│[m[K
+                  [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────────────────────────────────┘[m[K
+                  [01;36m[K│[m[K  434 |[01;36m[K│[m[K  if [01;36m[K([m[Kdest_node == NULL)
+                  [01;36m[K│[m[K      |[01;36m[K│[m[K     [01;36m[K^[m[K
+                  [01;36m[K│[m[K      |[01;36m[K│[m[K     [01;36m[K|[m[K
+                  [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K────>[m[K[01;36m[K(14)[m[K ...to here
+                  [01;36m[K│[m[K......
+                  [01;36m[K│[m[K  444 |       if [01;36m[K([m[Kmove != UP)
+                  [01;36m[K│[m[K      |          [01;36m[K~[m[K
+                  [01;36m[K│[m[K      |          [01;36m[K|[m[K
+                  [01;36m[K│[m[K      |          [01;36m[K(15)[m[K following '[01m[Ktrue[m[K' branch (when '[01m[Kmove != 1[m[K')...[01;36m[K ─>─┐[m[K
+                  [01;36m[K│[m[K      |                                                                [01;36m[K│[m[K
+                  [01;36m[K│[m[K      |                                                                [01;36m[K│[m[K
+                  [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K───────────────────────────────────────────────────────────────┘[m[K
+                  [01;36m[K│[m[K  445 |[01;36m[K│[m[K        {
+                  [01;36m[K│[m[K  446 |[01;36m[K│[m[K          [01;36m[Kif[m[K (p_s->name[0] != 0)
+                  [01;36m[K│[m[K      |[01;36m[K│[m[K          [01;36m[K~~[m[K
+                  [01;36m[K│[m[K      |[01;36m[K│[m[K          [01;36m[K|[m[K
+                  [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K─────────>[m[K[01;36m[K(16)[m[K ...to here
+                  [01;36m[K│[m[K  447 |             _asn1_cpy_name (p_d, p_s);
+                  [01;36m[K│[m[K  448 |           if [01;36m[K([m[Kp_s->value)
+                  [01;36m[K│[m[K      |              [01;36m[K~[m[K
+                  [01;36m[K│[m[K      |              [01;36m[K|[m[K
+                  [01;36m[K│[m[K      |              [01;36m[K(17)[m[K following '[01m[Ktrue[m[K' branch...[01;36m[K ─>─┐[m[K
+                  [01;36m[K│[m[K      |                                                 [01;36m[K│[m[K
+                  [01;36m[K│[m[K      |                                                 [01;36m[K│[m[K
+                  [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────────┘[m[K
+                  [01;36m[K│[m[K  449 |[01;36m[K│[m[K            [01;36m[K_asn1_set_value[m[K (p_d, p_s->value, p_s->value_len);
+                  [01;36m[K│[m[K      |[01;36m[K│[m[K            [01;36m[K~~~~~~~~~~~~~~~[m[K
+                  [01;36m[K│[m[K      |[01;36m[K│[m[K            [01;36m[K|[m[K
+                  [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K───────────>[m[K[01;36m[K(18)[m[K ...to here
+                  [01;36m[K│[m[K  450 |           if [01;36m[K([m[Kp_s->down)
+                  [01;36m[K│[m[K      |              [01;36m[K~[m[K
+                  [01;36m[K│[m[K      |              [01;36m[K|[m[K
+                  [01;36m[K│[m[K      |              [01;36m[K(19)[m[K following '[01m[Ktrue[m[K' branch...[01;36m[K ─>─┐[m[K
+                  [01;36m[K│[m[K      |                                                 [01;36m[K│[m[K
+                  [01;36m[K│[m[K      |                                                 [01;36m[K│[m[K
+                  [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────────┘[m[K
+                  [01;36m[K│[m[K  451 |[01;36m[K│[m[K            {
+                  [01;36m[K│[m[K  452 |[01;36m[K│[m[K              [01;36m[Kp_s[m[K = p_s->down;
+                  [01;36m[K│[m[K      |[01;36m[K│[m[K              [01;36m[K~~~[m[K
+                  [01;36m[K│[m[K      |[01;36m[K│[m[K              [01;36m[K|[m[K
+                  [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K─────────────>[m[K[01;36m[K(20)[m[K ...to here
+                  [01;36m[K│[m[K  453 |               p_d_prev = p_d;
+                  [01;36m[K│[m[K  454 |               p_d = [01;36m[K_asn1_add_single_node (p_s->type)[m[K;
+                  [01;36m[K│[m[K      |                     [01;36m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+                  [01;36m[K│[m[K      |                     [01;36m[K|[m[K
+                  [01;36m[K│[m[K      |                     [01;36m[K(21)[m[K calling '[01m[K_asn1_add_single_node[m[K' from '[01m[K_asn1_copy_structure3[m[K'
+                  [01;36m[K│[m[K
+                  [01;36m[K└──> [m[K'[01m[K_asn1_add_single_node[m[K': events 22-25
+                         [01;36m[K│[m[K
+                         [01;36m[K│[m[K   51 | [01;36m[K_asn1_add_single_node[m[K (unsigned int type)
+                         [01;36m[K│[m[K      | [01;36m[K^~~~~~~~~~~~~~~~~~~~~[m[K
+                         [01;36m[K│[m[K      | [01;36m[K|[m[K
+                         [01;36m[K│[m[K      | [01;36m[K(22)[m[K entry to '[01m[K_asn1_add_single_node[m[K'
+                         [01;36m[K│[m[K......
+                         [01;36m[K│[m[K   55 |   punt = [01;36m[Kcalloc (1, sizeof (struct asn1_node_st))[m[K;
+                         [01;36m[K│[m[K      |          [01;36m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+                         [01;36m[K│[m[K      |          [01;36m[K|[m[K
+                         [01;36m[K│[m[K      |          [01;36m[K(23)[m[K allocated here
+                         [01;36m[K│[m[K   56 |   if [01;36m[K([m[Kpunt == NULL)
+                         [01;36m[K│[m[K      |      [01;36m[K~[m[K
+                         [01;36m[K│[m[K      |      [01;36m[K|[m[K
+                         [01;36m[K│[m[K      |      [01;36m[K(24)[m[K assuming '[01m[Kpunt[m[K' is NULL
+                         [01;36m[K│[m[K      |      [01;36m[K(25)[m[K following '[01m[Ktrue[m[K' branch (when '[01m[Kpunt[m[K' is NULL)...[01;36m[K ─>─┐[m[K
+                         [01;36m[K│[m[K      |                                                               [01;36m[K│[m[K
+                         [01;36m[K│[m[K
+                       '[01m[K_asn1_add_single_node[m[K': event 26
+                         [01;36m[K│[m[K
+                         [01;36m[K│[m[K      |                                                               [01;36m[K│[m[K
+                         [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K──────────────────────────────────────────────────────────────┘[m[K
+                         [01;36m[K│[m[K   56 |[01;36m[K│[m[K  if [01;36m[K([m[Kpunt == NULL)
+                         [01;36m[K│[m[K      |[01;36m[K│[m[K     [01;36m[K^[m[K
+                         [01;36m[K│[m[K      |[01;36m[K│[m[K     [01;36m[K|[m[K
+                         [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K────>[m[K[01;36m[K(26)[m[K ...to here
+                         [01;36m[K│[m[K
+                  [01;36m[K<──────┘[m[K
+                  [01;36m[K│[m[K
+                '[01m[K_asn1_copy_structure3[m[K': events 27-28
+                  [01;36m[K│[m[K
+                  [01;36m[K│[m[K  454 |               p_d = [01;36m[K_asn1_add_single_node (p_s->type)[m[K;
+                  [01;36m[K│[m[K      |                     [01;36m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+                  [01;36m[K│[m[K      |                     [01;36m[K|[m[K
+                  [01;36m[K│[m[K      |                     [01;36m[K(27)[m[K return of NULL to '[01m[K_asn1_copy_structure3[m[K' from '[01m[K_asn1_add_single_node[m[K'
+                  [01;36m[K│[m[K  455 |               [01;36m[K_[m[Kasn1_set_down (p_d_prev, p_d);
+                  [01;36m[K│[m[K      |               [01;36m[K~[m[K      
+                  [01;36m[K│[m[K      |               [01;36m[K|[m[K
+                  [01;36m[K│[m[K      |               [01;36m[K(28)[m[K inlined call to '[01m[K_asn1_set_down[m[K' from '[01m[K_asn1_copy_structure3[m[K'
+                  [01;36m[K│[m[K
+                  [01;36m[K└──> [m[K'[01m[K_asn1_set_down[m[K': events 29-31
+                         [01;36m[K│[m[K
+                         [01;36m[K│[m[K[01m[Kparser_aux.h:112:6:[m[K
+                         [01;36m[K│[m[K  112 |   if [01;36m[K([m[Knode == NULL)
+                         [01;36m[K│[m[K      |      [01;36m[K^[m[K
+                         [01;36m[K│[m[K      |      [01;36m[K|[m[K
+                         [01;36m[K│[m[K      |      [01;36m[K(29)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kp_d[m[K' is non-NULL)...[01;36m[K ─>─┐[m[K
+                         [01;36m[K│[m[K      |                                                                   [01;36m[K│[m[K
+                         [01;36m[K│[m[K      |                                                                   [01;36m[K│[m[K
+                         [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K──────────────────────────────────────────────────────────────────┘[m[K
+                         [01;36m[K│[m[K  113 |[01;36m[K│[m[K    return node;
+                         [01;36m[K│[m[K  114 |[01;36m[K│[m[K  [01;36m[Knode[m[K->down = down;
+                         [01;36m[K│[m[K      |[01;36m[K│[m[K  [01;36m[K~~~~[m[K
+                         [01;36m[K│[m[K      |[01;36m[K│[m[K  [01;36m[K|[m[K
+                         [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(30)[m[K ...to here
+                         [01;36m[K│[m[K  115 |   if [01;36m[K([m[Kdown)
+                         [01;36m[K│[m[K      |      [01;36m[K~[m[K
+                         [01;36m[K│[m[K      |      [01;36m[K|[m[K
+                         [01;36m[K│[m[K      |      [01;36m[K(31)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kp_d[m[K' is NULL)...[01;36m[K ─>─┐[m[K
+                         [01;36m[K│[m[K      |                                                               [01;36m[K│[m[K
+                         [01;36m[K│[m[K
+                  [01;36m[K<──────┘[m[K
+                  [01;36m[K│[m[K
+                '[01m[K_asn1_copy_structure3[m[K': events 32-33
+                  [01;36m[K│[m[K
+                  [01;36m[K│[m[K[01m[Kstructure.c:455:15:[m[K
+                  [01;36m[K│[m[K      |                                                               [01;36m[K│[m[K
+                  [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K──────────────────────────────────────────────────────────────┘[m[K
+                  [01;36m[K│[m[K  455 |[01;36m[K│[m[K              [01;36m[K_asn1_set_down (p_d_prev, p_d)[m[K;
+                  [01;36m[K│[m[K      |[01;36m[K│[m[K              [01;36m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+                  [01;36m[K│[m[K      |[01;36m[K│[m[K              [01;36m[K|[m[K
+                  [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K─────────────>[m[K[01;36m[K(32)[m[K ...to here
+                  [01;36m[K│[m[K......
+                  [01;36m[K│[m[K  480 |   while ([01;36m[Kp_s != source_node[m[K);
+                  [01;36m[K│[m[K      |          [01;36m[K~~~~~~~~~~~~~~~~~~[m[K
+                  [01;36m[K│[m[K      |              [01;36m[K|[m[K
+                  [01;36m[K│[m[K      |              [01;36m[K(33)[m[K following '[01m[Ktrue[m[K' branch (when '[01m[Kp_s != source_node[m[K')...[01;36m[K ─>─┐[m[K
+                  [01;36m[K│[m[K      |                                                                             [01;36m[K│[m[K
+                  [01;36m[K│[m[K
+                '[01m[K_asn1_copy_structure3[m[K': events 34-43
+                  [01;36m[K│[m[K
+                  [01;36m[K│[m[K      |                                                                             [01;36m[K│[m[K
+                  [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────────────────────────────────────┘[m[K
+                  [01;36m[K│[m[K  444 |[01;36m[K│[m[K      if [01;36m[K([m[Kmove != UP)
+                  [01;36m[K│[m[K      |[01;36m[K│[m[K         [01;36m[K~[m[K    
+                  [01;36m[K│[m[K      |[01;36m[K│[m[K         [01;36m[K|[m[K
+                  [01;36m[K│[m[K      |[01;36m[K│[m[K         [01;36m[K(35)[m[K following '[01m[Ktrue[m[K' branch (when '[01m[Kmove != 1[m[K')...[01;36m[K ─>─┐[m[K
+                  [01;36m[K│[m[K      |[01;36m[K│[m[K                                                               [01;36m[K│[m[K
+                  [01;36m[K│[m[K      |[01;36m[K│[m[K                                                               [01;36m[K│[m[K
+                  [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K───────────────────────────────────────────────────────────────┘[m[K
+                  [01;36m[K│[m[K  445 |[01;36m[K│[m[K        {
+                  [01;36m[K│[m[K  446 |[01;36m[K│[m[K          [01;36m[Kif[m[K [01;36m[K([m[Kp_s->name[0] != 0)
+                  [01;36m[K│[m[K      |[01;36m[K│[m[K          [01;36m[K~~[m[K [01;36m[K~[m[K
+                  [01;36m[K│[m[K      |[01;36m[K│[m[K          [01;36m[K|[m[K  [01;36m[K|[m[K
+                  [01;36m[K│[m[K      |[01;36m[K│[m[K          [01;36m[K|[m[K  [01;36m[K(37)[m[K following '[01m[Kfalse[m[K' branch...[01;36m[K ─>─┐[m[K
+                  [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K─────────>[m[K[01;36m[K(36)[m[K ...to here                        [01;36m[K│[m[K
+                  [01;36m[K│[m[K      |                                                  [01;36m[K│[m[K
+                  [01;36m[K│[m[K      |                                                  [01;36m[K│[m[K
+                  [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────┘[m[K
+                  [01;36m[K│[m[K  447 |[01;36m[K│[m[K            _asn1_cpy_name (p_d, p_s);
+                  [01;36m[K│[m[K  448 |[01;36m[K│[m[K          [01;36m[Kif[m[K [01;36m[K([m[Kp_s->value)
+                  [01;36m[K│[m[K      |[01;36m[K│[m[K          [01;36m[K~~[m[K [01;36m[K~[m[K
+                  [01;36m[K│[m[K      |[01;36m[K│[m[K          [01;36m[K|[m[K  [01;36m[K|[m[K
+                  [01;36m[K│[m[K      |[01;36m[K│[m[K          [01;36m[K|[m[K  [01;36m[K(39)[m[K following '[01m[Kfalse[m[K' branch...[01;36m[K ─>─┐[m[K
+                  [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K─────────>[m[K[01;36m[K(38)[m[K ...to here                        [01;36m[K│[m[K
+                  [01;36m[K│[m[K      |                                                  [01;36m[K│[m[K
+                  [01;36m[K│[m[K      |                                                  [01;36m[K│[m[K
+                  [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────┘[m[K
+                  [01;36m[K│[m[K  449 |[01;36m[K│[m[K            _asn1_set_value (p_d, p_s->value, p_s->value_len);
+                  [01;36m[K│[m[K  450 |[01;36m[K│[m[K          [01;36m[Kif[m[K [01;36m[K([m[Kp_s->down)
+                  [01;36m[K│[m[K      |[01;36m[K│[m[K          [01;36m[K~~[m[K [01;36m[K~[m[K
+                  [01;36m[K│[m[K      |[01;36m[K│[m[K          [01;36m[K|[m[K  [01;36m[K|[m[K
+                  [01;36m[K│[m[K      |[01;36m[K│[m[K          [01;36m[K|[m[K  [01;36m[K(41)[m[K following '[01m[Kfalse[m[K' branch...[01;36m[K ─>─┐[m[K
+                  [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K─────────>[m[K[01;36m[K(40)[m[K ...to here                        [01;36m[K│[m[K
+                  [01;36m[K│[m[K      |                                                  [01;36m[K│[m[K
+                  [01;36m[K│[m[K......
+                  [01;36m[K│[m[K      |                                                  [01;36m[K│[m[K
+                  [01;36m[K│[m[K      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────┘[m[K
+                  [01;36m[K│[m[K  458 |[01;36m[K│[m[K          [01;36m[Kp_d[m[K[01;36m[K->start = p_s->start[m[K;
+                  [01;36m[K│[m[K      |[01;36m[K│[m[K          [01;36m[K~~~[m[K[01;36m[K~~~~~~~~~~~~~~~~~~~~[m[K
+                  [01;36m[K│[m[K      |[01;36m[K│[m[K          [01;36m[K|[m[K          [01;36m[K|[m[K
+                  [01;36m[K│[m[K      |[01;36m[K│[m[K          [01;36m[K|[m[K          [01;36m[K(43)[m[K ⚠️  dereference of NULL '[01m[Kp_d[m[K'
+                  [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K─────────>[m[K[01;36m[K(42)[m[K ...to here
+                  [01;36m[K│[m[K......
+                  [01;36m[K│[m[K  480 |   while ([01;36m[Kp_s != source_node[m[K);
+                  [01;36m[K│[m[K      |          [01;36m[K~~~~^~~~~~~~~~~~~~[m[K
+                  [01;36m[K│[m[K      |              [01;36m[K|[m[K
+                  [01;36m[K│[m[K      |[01;36m[K└[m[K[01;36m[K────────────>[m[K[01;36m[K(34)[m[K ...to here
+                  [01;36m[K│[m[K
+  CC       version.lo
+  CCLD     libtasn1.la
+make[3]: Leaving directory '/sources/libtasn1-4.21.0/lib'
+make[2]: Leaving directory '/sources/libtasn1-4.21.0/lib'
+Making all in src
+make[2]: Entering directory '/sources/libtasn1-4.21.0/src'
+Making all in gl
+make[3]: Entering directory '/sources/libtasn1-4.21.0/src/gl'
+  GEN      alloca.h
+  GEN      fcntl.h
+  GEN      inttypes.h
+  GEN      limits.h
+  GEN      locale.h
+  GEN      stdckdint.h
+  GEN      stdio.h
+  GEN      stddef.h
+  GEN      stdlib.h
+  GEN      string.h
+  GEN      sys/stat.h
+  GEN      sys/time.h
+  GEN      sys/types.h
+  GEN      time.h
+  GEN      unistd.h
+  GEN      wchar.h
+make  all-recursive
+make[4]: Entering directory '/sources/libtasn1-4.21.0/src/gl'
+make[5]: Entering directory '/sources/libtasn1-4.21.0/src/gl'
+  CC       libsgl_la-cloexec.lo
+  CC       libsgl_la-fcntl.lo
+  CC       libsgl_la-fd-hook.lo
+  CC       libsgl_la-fseterr.lo
+  CC       libsgl_la-gettime.lo
+  CC       libsgl_la-malloca.lo
+  CC       libsgl_la-progname.lo
+  CC       libsgl_la-read-file.lo
+  CC       libsgl_la-realloc.lo
+  CC       libsgl_la-stat-time.lo
+  CC       libsgl_la-stdlib.lo
+  CC       libsgl_la-string.lo
+  CC       libsgl_la-timespec.lo
+  CC       libsgl_la-unistd.lo
+  CC       libsgl_la-version-etc.lo
+  CC       libsgl_la-version-etc-fsf.lo
+  CCLD     libsgl.la
+make[5]: Leaving directory '/sources/libtasn1-4.21.0/src/gl'
+make[4]: Leaving directory '/sources/libtasn1-4.21.0/src/gl'
+make[3]: Leaving directory '/sources/libtasn1-4.21.0/src/gl'
+make[3]: Entering directory '/sources/libtasn1-4.21.0/src'
+  CC       asn1Parser.o
+  CC       asn1Coding.o
+  CC       asn1Decoding.o
+[01m[Kasn1Coding.c:[m[K In function '[01m[Kmain[m[K':
+[01m[Kasn1Coding.c:344:34:[m[K [01;35m[Kwarning: [m[Kdereference of NULL '[01m[Kder[m[K' [[01;35m[KCWE-476[m[K] [[01;35m[K-Wanalyzer-null-dereference[m[K]
+  344 |     fprintf (stderr, "%02x ", [01;35m[Kder[k][m[K);
+      |                               [01;35m[K~~~^~~[m[K
+  '[01m[Kmain[m[K': events 1-10
+  207 |   if [01;36m[K([m[Koptind == argc || optind == argc - 1)
+      |      [01;36m[K^[m[K
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(1)[m[K following '[01m[Kfalse[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                         [01;36m[K│[m[K
+......
+      |                                         [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────┘[m[K
+  214 |[01;36m[K│[m[K  [01;36m[KinputFileAsnName[m[K = strdup (argv[optind]);
+      |[01;36m[K│[m[K  [01;36m[K~~~~~~~~~~~~~~~~[m[K
+      |[01;36m[K│[m[K  [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(2)[m[K ...to here
+  215 |   if [01;36m[K([m[KinputFileAsnName == NULL)
+      |      [01;36m[K~[m[K
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(3)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[KinputFileAsnName[m[K' is non-NULL)...[01;36m[K ─>─┐[m[K
+      |                                                                               [01;36m[K│[m[K
+......
+      |                                                                               [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K──────────────────────────────────────────────────────────────────────────────┘[m[K
+  221 |[01;36m[K│[m[K  [01;36m[KinputFileAssignmentName[m[K = strdup (argv[optind + 1]);
+      |[01;36m[K│[m[K  [01;36m[K~~~~~~~~~~~~~~~~~~~~~~~[m[K
+      |[01;36m[K│[m[K  [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(4)[m[K ...to here
+  222 |   if [01;36m[K([m[KinputFileAssignmentName == NULL)
+      |      [01;36m[K~[m[K
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(5)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[KinputFileAssignmentName[m[K' is non-NULL)...[01;36m[K ─>─┐[m[K
+      |                                                                                      [01;36m[K│[m[K
+......
+      |                                                                                      [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────────────────────────────────────────┘[m[K
+  228 |[01;36m[K│[m[K  [01;36m[Kasn1_result[m[K =
+      |[01;36m[K│[m[K  [01;36m[K~~~~~~~~~~~[m[K
+      |[01;36m[K│[m[K  [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(6)[m[K ...to here
+......
+  248 |   if [01;36m[K([m[Kasn1_result != ASN1_SUCCESS)
+      |      [01;36m[K~[m[K
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(7)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kasn1_result == 0[m[K')...[01;36m[K ─>─┐[m[K
+      |                                                                   [01;36m[K│[m[K
+......
+      |                                                                   [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K──────────────────────────────────────────────────────────────────┘[m[K
+  256 |[01;36m[K│[m[K  [01;36m[KinputFile[m[K = fopen (inputFileAssignmentName, "r");
+      |[01;36m[K│[m[K  [01;36m[K~~~~~~~~~[m[K
+      |[01;36m[K│[m[K  [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(8)[m[K ...to here
+  257 | 
+  258 |   if [01;36m[K([m[KinputFile == NULL)
+      |      [01;36m[K~[m[K
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(9)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[KinputFile[m[K' is non-NULL)...[01;36m[K ─>─┐[m[K
+      |                                                                        [01;36m[K│[m[K
+......
+      |                                                                        [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K───────────────────────────────────────────────────────────────────────┘[m[K
+  268 |[01;36m[K│[m[K  [01;36m[Kputc[m[K ('\n', stderr);
+      |[01;36m[K│[m[K  [01;36m[K~~~~[m[K
+      |[01;36m[K│[m[K  [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(10)[m[K ...to here
+  '[01m[Kmain[m[K': events 11-15
+  271 |          [01;36m[K=[m[K= ASSIGNMENT_SUCCESS)
+      |          [01;36m[K^[m[K
+      |          [01;36m[K|[m[K
+      |          [01;36m[K(11)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Klast_ra != 1[m[K')...[01;36m[K ─>─┐[m[K
+      |                                                                    [01;36m[K│[m[K
+......
+      |                                                                    [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K───────────────────────────────────────────────────────────────────┘[m[K
+  301 |[01;36m[K│[m[K  [01;36m[Kif[m[K [01;36m[K([m[Klast_ra != ASSIGNMENT_EOF)
+      |[01;36m[K│[m[K  [01;36m[K~~[m[K [01;36m[K~[m[K    
+      |[01;36m[K│[m[K  [01;36m[K|[m[K  [01;36m[K|[m[K
+      |[01;36m[K│[m[K  [01;36m[K|[m[K  [01;36m[K(13)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Klast_ra == 3[m[K')...[01;36m[K ─>─┐[m[K
+      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(12)[m[K ...to here                                              [01;36m[K│[m[K
+      |                                                                [01;36m[K│[m[K
+......
+      |                                                                [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K───────────────────────────────────────────────────────────────┘[m[K
+  306 |[01;36m[K│[m[K  [01;36m[Kfclose[m[K (inputFile);
+      |[01;36m[K│[m[K  [01;36m[K~~~~~~[m[K  
+      |[01;36m[K│[m[K  [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(14)[m[K ...to here
+......
+  314 |   if [01;36m[K([m[Kasn1_result == ASN1_MEM_ERROR)
+      |      [01;36m[K~[m[K    
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(15)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kasn1_result != 12[m[K')...[01;36m[K ─>─┐[m[K
+      |                                                                     [01;36m[K│[m[K
+  '[01m[Kmain[m[K': events 16-21
+      |                                                                     [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────────────────────────────┘[m[K
+  314 |[01;36m[K│[m[K  if [01;36m[K([m[Kasn1_result == ASN1_MEM_ERROR)
+      |[01;36m[K│[m[K     [01;36m[K^[m[K
+      |[01;36m[K│[m[K     [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K────>[m[K[01;36m[K(16)[m[K ...to here
+......
+  326 |   if [01;36m[K([m[Kasn1_result != ASN1_SUCCESS)
+      |      [01;36m[K~[m[K
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(17)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kasn1_result == 0[m[K')...[01;36m[K ─>─┐[m[K
+      |                                                                    [01;36m[K│[m[K
+......
+      |                                                                    [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K───────────────────────────────────────────────────────────────────┘[m[K
+  342 |[01;36m[K│[m[K  [01;36m[Kfprintf[m[K (stderr, "-----------------\nNumber of bytes=%i\n", der_len);
+      |[01;36m[K│[m[K  [01;36m[K~~~~~~~[m[K
+      |[01;36m[K│[m[K  [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(18)[m[K ...to here
+  343 |   for (k = 0; [01;36m[Kk < der_len[m[K; k++)
+      |               [01;36m[K~~~~~~~~~~~[m[K
+      |                 [01;36m[K|[m[K
+      |                 [01;36m[K(19)[m[K following '[01m[Ktrue[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                    [01;36m[K│[m[K
+      |                                                    [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K───────────────────────────────────────────────────┘[m[K
+  344 |[01;36m[K│[m[K    [01;36m[Kfprintf[m[K (stderr, "%02x ", [01;36m[Kder[k][m[K);
+      |[01;36m[K│[m[K    [01;36m[K~~~~~~~[m[K                   [01;36m[K~~~~~~[m[K
+      |[01;36m[K│[m[K    [01;36m[K|[m[K                            [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K───>[m[K[01;36m[K(20)[m[K ...to here              [01;36m[K(21)[m[K ⚠️  dereference of NULL '[01m[Kder + (sizetype)k[m[K'
+[01m[Kasn1Coding.c:372:39:[m[K [01;35m[Kwarning: [m[Kdereference of NULL '[01m[Kder[m[K' [[01;35m[KCWE-476[m[K] [[01;35m[K-Wanalyzer-null-dereference[m[K]
+  372 |         fprintf (outputFile, "%c", [01;35m[Kder[k][m[K);
+      |                                    [01;35m[K~~~^~~[m[K
+  '[01m[Kmain[m[K': events 1-2
+  166 |       if [01;36m[K([m[Koption_result == -1)
+      |          [01;36m[K^[m[K
+      |          [01;36m[K|[m[K
+      |          [01;36m[K(1)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Koption_result != -1[m[K')...[01;36m[K ─>─┐[m[K
+      |                                                                          [01;36m[K│[m[K
+......
+      |                                                                          [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────────────────────────────┘[m[K
+  169 |[01;36m[K│[m[K      [01;36m[Kswitch[m[K (option_result)
+      |[01;36m[K│[m[K      [01;36m[K~~~~~~[m[K
+      |[01;36m[K│[m[K      [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─────>[m[K[01;36m[K(2)[m[K ...to here
+  '[01m[Kmain[m[K': event 3
+  185 |           [01;36m[Kassert[m[K (optarg != NULL);
+      |           [01;36m[K^~~~~~[m[K
+      |           [01;36m[K|[m[K
+      |           [01;36m[K(3)[m[K following '[01m[Ktrue[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                             [01;36m[K│[m[K
+  '[01m[Kmain[m[K': events 4-5
+      |                                             [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────┘[m[K
+  186 |[01;36m[K│[m[K          [01;36m[KoutputFileName[m[K = strdup (optarg);
+      |[01;36m[K│[m[K          [01;36m[K^~~~~~~~~~~~~~[m[K
+      |[01;36m[K│[m[K          [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─────────>[m[K[01;36m[K(4)[m[K ...to here
+  187 |           if [01;36m[K([m[KoutputFileName == NULL)
+      |              [01;36m[K~[m[K
+      |              [01;36m[K|[m[K
+      |              [01;36m[K(5)[m[K following '[01m[Kfalse[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                 [01;36m[K│[m[K
+  '[01m[Kmain[m[K': events 6-19
+      |                                                 [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────────┘[m[K
+  187 |[01;36m[K│[m[K          if [01;36m[K([m[KoutputFileName == NULL)
+      |[01;36m[K│[m[K             [01;36m[K^[m[K
+      |[01;36m[K│[m[K             [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K────────────>[m[K[01;36m[K(6)[m[K ...to here
+......
+  207 |   if [01;36m[K([m[Koptind == argc || optind == argc - 1)
+      |      [01;36m[K~[m[K        
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(7)[m[K following '[01m[Kfalse[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                         [01;36m[K│[m[K
+......
+      |                                         [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────┘[m[K
+  214 |[01;36m[K│[m[K  [01;36m[KinputFileAsnName[m[K = strdup (argv[optind]);
+      |[01;36m[K│[m[K  [01;36m[K~~~~~~~~~~~~~~~~[m[K
+      |[01;36m[K│[m[K  [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(8)[m[K ...to here
+  215 |   if [01;36m[K([m[KinputFileAsnName == NULL)
+      |      [01;36m[K~[m[K        
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(9)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[KinputFileAsnName[m[K' is non-NULL)...[01;36m[K ─>─┐[m[K
+      |                                                                               [01;36m[K│[m[K
+......
+      |                                                                               [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K──────────────────────────────────────────────────────────────────────────────┘[m[K
+  221 |[01;36m[K│[m[K  [01;36m[KinputFileAssignmentName[m[K = strdup (argv[optind + 1]);
+      |[01;36m[K│[m[K  [01;36m[K~~~~~~~~~~~~~~~~~~~~~~~[m[K
+      |[01;36m[K│[m[K  [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(10)[m[K ...to here
+  222 |   if [01;36m[K([m[KinputFileAssignmentName == NULL)
+      |      [01;36m[K~[m[K        
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(11)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[KinputFileAssignmentName[m[K' is non-NULL)...[01;36m[K ─>─┐[m[K
+      |                                                                                       [01;36m[K│[m[K
+......
+      |                                                                                       [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K──────────────────────────────────────────────────────────────────────────────────────┘[m[K
+  228 |[01;36m[K│[m[K  [01;36m[Kasn1_result[m[K =
+      |[01;36m[K│[m[K  [01;36m[K~~~~~~~~~~~[m[K 
+      |[01;36m[K│[m[K  [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(12)[m[K ...to here
+......
+  248 |   if [01;36m[K([m[Kasn1_result != ASN1_SUCCESS)
+      |      [01;36m[K~[m[K        
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(13)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kasn1_result == 0[m[K')...[01;36m[K ─>─┐[m[K
+      |                                                                    [01;36m[K│[m[K
+......
+      |                                                                    [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K───────────────────────────────────────────────────────────────────┘[m[K
+  256 |[01;36m[K│[m[K  [01;36m[KinputFile[m[K = fopen (inputFileAssignmentName, "r");
+      |[01;36m[K│[m[K  [01;36m[K~~~~~~~~~[m[K   
+      |[01;36m[K│[m[K  [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(14)[m[K ...to here
+  257 | 
+  258 |   if [01;36m[K([m[KinputFile == NULL)
+      |      [01;36m[K~[m[K        
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(15)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[KinputFile[m[K' is non-NULL)...[01;36m[K ─>─┐[m[K
+      |                                                                         [01;36m[K│[m[K
+......
+      |                                                                         [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────────────────────────────────┘[m[K
+  268 |[01;36m[K│[m[K  [01;36m[Kputc[m[K ('\n', stderr);
+      |[01;36m[K│[m[K  [01;36m[K~~~~[m[K        
+      |[01;36m[K│[m[K  [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(16)[m[K ...to here
+......
+  301 |   if [01;36m[K([m[Klast_ra != ASSIGNMENT_EOF)
+      |      [01;36m[K~[m[K        
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(17)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Klast_ra == 3[m[K')...[01;36m[K ─>─┐[m[K
+      |                                                                [01;36m[K│[m[K
+......
+      |                                                                [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K───────────────────────────────────────────────────────────────┘[m[K
+  306 |[01;36m[K│[m[K  [01;36m[Kfclose[m[K (inputFile);
+      |[01;36m[K│[m[K  [01;36m[K~~~~~~[m[K      
+      |[01;36m[K│[m[K  [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(18)[m[K ...to here
+......
+  314 |   if [01;36m[K([m[Kasn1_result == ASN1_MEM_ERROR)
+      |      [01;36m[K~[m[K        
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(19)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kasn1_result != 12[m[K')...[01;36m[K ─>─┐[m[K
+      |                                                                     [01;36m[K│[m[K
+  '[01m[Kmain[m[K': events 20-29
+      |                                                                     [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────────────────────────────┘[m[K
+  314 |[01;36m[K│[m[K  if [01;36m[K([m[Kasn1_result == ASN1_MEM_ERROR)
+      |[01;36m[K│[m[K     [01;36m[K^[m[K
+      |[01;36m[K│[m[K     [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K────>[m[K[01;36m[K(20)[m[K ...to here
+......
+  326 |   if [01;36m[K([m[Kasn1_result != ASN1_SUCCESS)
+      |      [01;36m[K~[m[K
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(21)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[Kasn1_result == 0[m[K')...[01;36m[K ─>─┐[m[K
+      |                                                                    [01;36m[K│[m[K
+......
+      |                                                                    [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K───────────────────────────────────────────────────────────────────┘[m[K
+  342 |[01;36m[K│[m[K  [01;36m[Kfprintf[m[K (stderr, "-----------------\nNumber of bytes=%i\n", der_len);
+      |[01;36m[K│[m[K  [01;36m[K~~~~~~~[m[K
+      |[01;36m[K│[m[K  [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(22)[m[K ...to here
+  343 |   for (k = 0; [01;36m[Kk < der_len[m[K; k++)
+      |               [01;36m[K~~~~~~~~~~~[m[K
+      |                 [01;36m[K|[m[K
+      |                 [01;36m[K(23)[m[K following '[01m[Kfalse[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                     [01;36m[K│[m[K
+      |                                                     [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K────────────────────────────────────────────────────┘[m[K
+  344 |[01;36m[K│[m[K    fprintf (stderr, "%02x ", der[k]);
+  345 |[01;36m[K│[m[K  [01;36m[Kfputs[m[K ("\n-----------------\n", stderr);
+      |[01;36m[K│[m[K  [01;36m[K~~~~~[m[K
+      |[01;36m[K│[m[K  [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─>[m[K[01;36m[K(24)[m[K ...to here
+......
+  350 |   if [01;36m[K([m[K!checkSyntaxOnly)
+      |      [01;36m[K~[m[K
+      |      [01;36m[K|[m[K
+      |      [01;36m[K(25)[m[K following '[01m[Ktrue[m[K' branch (when '[01m[KcheckSyntaxOnly == 0[m[K')...[01;36m[K ─>─┐[m[K
+      |                                                                       [01;36m[K│[m[K
+      |                                                                       [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K──────────────────────────────────────────────────────────────────────┘[m[K
+  351 |[01;36m[K│[m[K    {
+  352 |[01;36m[K│[m[K      [01;36m[Kif[m[K [01;36m[K([m[KoutputFileName == NULL)
+      |[01;36m[K│[m[K      [01;36m[K~~[m[K [01;36m[K~[m[K
+      |[01;36m[K│[m[K      [01;36m[K|[m[K  [01;36m[K|[m[K
+      |[01;36m[K│[m[K      [01;36m[K|[m[K  [01;36m[K(27)[m[K following '[01m[Kfalse[m[K' branch...[01;36m[K ─>─┐[m[K
+      |[01;36m[K└[m[K[01;36m[K─────>[m[K[01;36m[K(26)[m[K ...to here                        [01;36m[K│[m[K
+      |                                              [01;36m[K│[m[K
+......
+      |                                              [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────┘[m[K
+  355 |[01;36m[K│[m[K      [01;36m[Kfprintf[m[K (stderr, "\nOutputFile=%s\n", outputFileName);
+      |[01;36m[K│[m[K      [01;36m[K~~~~~~~[m[K
+      |[01;36m[K│[m[K      [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K─────>[m[K[01;36m[K(28)[m[K ...to here
+......
+  359 |       if [01;36m[K([m[KoutputFile == NULL)
+      |          [01;36m[K~[m[K
+      |          [01;36m[K|[m[K
+      |          [01;36m[K(29)[m[K following '[01m[Kfalse[m[K' branch (when '[01m[KoutputFile[m[K' is non-NULL)...[01;36m[K ─>─┐[m[K
+      |                                                                              [01;36m[K│[m[K
+  '[01m[Kmain[m[K': events 30-33
+      |                                                                              [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K─────────────────────────────────────────────────────────────────────────────┘[m[K
+  359 |[01;36m[K│[m[K      if [01;36m[K([m[KoutputFile == NULL)
+      |[01;36m[K│[m[K         [01;36m[K^[m[K
+      |[01;36m[K│[m[K         [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K────────>[m[K[01;36m[K(30)[m[K ...to here
+......
+  371 |       for (k = 0; [01;36m[Kk < der_len[m[K; k++)
+      |                   [01;36m[K~~~~~~~~~~~[m[K
+      |                     [01;36m[K|[m[K
+      |                     [01;36m[K(31)[m[K following '[01m[Ktrue[m[K' branch...[01;36m[K ─>─┐[m[K
+      |                                                        [01;36m[K│[m[K
+      |                                                        [01;36m[K│[m[K
+      |[01;36m[K┌[m[K[01;36m[K───────────────────────────────────────────────────────┘[m[K
+  372 |[01;36m[K│[m[K        [01;36m[Kfprintf[m[K (outputFile, "%c", [01;36m[Kder[k][m[K);
+      |[01;36m[K│[m[K        [01;36m[K~~~~~~~[m[K                    [01;36m[K~~~~~~[m[K
+      |[01;36m[K│[m[K        [01;36m[K|[m[K                             [01;36m[K|[m[K
+      |[01;36m[K└[m[K[01;36m[K───────>[m[K[01;36m[K(32)[m[K ...to here               [01;36m[K(33)[m[K ⚠️  dereference of NULL '[01m[Kder + (sizetype)k[m[K'
+  CC       benchmark.o
+  CCLD     asn1Parser
+  CCLD     asn1Coding
+  CCLD     asn1Decoding
+make[3]: Leaving directory '/sources/libtasn1-4.21.0/src'
+make[2]: Leaving directory '/sources/libtasn1-4.21.0/src'
+Making all in doc
+make[2]: Entering directory '/sources/libtasn1-4.21.0/doc'
+make[3]: Entering directory '/sources/libtasn1-4.21.0/doc'
+make[3]: Nothing to be done for 'all-am'.
+make[3]: Leaving directory '/sources/libtasn1-4.21.0/doc'
+make[2]: Leaving directory '/sources/libtasn1-4.21.0/doc'
+Making all in examples
+make[2]: Entering directory '/sources/libtasn1-4.21.0/examples'
+make  all-am
+make[3]: Entering directory '/sources/libtasn1-4.21.0/examples'
+  CC       CertificateExample.o
+  CC       pkix_asn1_tab.o
+[01m[Kpkix_asn1_tab.c:7:24:[m[K [01;35m[Kwarning: [m[Kno previous declaration for '[01m[Kpkix_asn1_tab[m[K' [[01;35m[K-Wmissing-variable-declarations[m[K]
+    7 | const asn1_static_node [01;35m[Kpkix_asn1_tab[m[K[] = {
+      |                        [01;35m[K^~~~~~~~~~~~~[m[K
+  CC       CrlExample.o
+  CCLD     CrlExample
+  CCLD     CertificateExample
+make[3]: Leaving directory '/sources/libtasn1-4.21.0/examples'
+make[2]: Leaving directory '/sources/libtasn1-4.21.0/examples'
+Making all in fuzz
+make[2]: Entering directory '/sources/libtasn1-4.21.0/fuzz'
+  CC       corpus2array.o
+  CCLD     corpus2array
+make[2]: Leaving directory '/sources/libtasn1-4.21.0/fuzz'
+Making all in tests
+make[2]: Entering directory '/sources/libtasn1-4.21.0/tests'
+make  all-am
+make[3]: Entering directory '/sources/libtasn1-4.21.0/tests'
+make[3]: Nothing to be done for 'all-am'.
+make[3]: Leaving directory '/sources/libtasn1-4.21.0/tests'
+make[2]: Leaving directory '/sources/libtasn1-4.21.0/tests'
+make[2]: Entering directory '/sources/libtasn1-4.21.0'
+make[2]: Leaving directory '/sources/libtasn1-4.21.0'
+make[1]: Leaving directory '/sources/libtasn1-4.21.0'

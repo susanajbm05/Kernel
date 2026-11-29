@@ -1,0 +1,2525 @@
+[1/2503] Generating src/basic/af-list.txt with a custom command (wrapped by meson to capture output)
+[2/2503] Generating src/basic/arphrd-list.txt with a custom command (wrapped by meson to capture output)
+[3/2503] Generating src/basic/capability-list.txt with a custom command (wrapped by meson to capture output)
+[4/2503] Generating src/basic/errno-list.txt with a custom command (wrapped by meson to capture output)
+[5/2503] Generating src/shared/dns_type-list.txt with a custom command (wrapped by meson to capture output)
+[6/2503] Generating src/shared/ip-protocol-list.txt with a custom command (wrapped by meson to capture output)
+[7/2503] Generating src/basic/af-from-name.gperf with a custom command (wrapped by meson to capture output)
+[8/2503] Generating src/basic/arphrd-from-name.gperf with a custom command (wrapped by meson to capture output)
+[9/2503] Generating src/basic/capability-from-name.gperf with a custom command (wrapped by meson to capture output)
+[10/2503] Generating src/basic/errno-from-name.gperf with a custom command (wrapped by meson to capture output)
+[11/2503] Generating src/basic/statx-mask-list.txt with a custom command (wrapped by meson to capture output)
+[12/2503] Generating src/basic/statx-attribute-list.txt with a custom command (wrapped by meson to capture output)
+[13/2503] Generating src/basic/filesystems-gperf.gperf with a custom command (wrapped by meson to capture output)
+[14/2503] Generating src/libsystemd/sd-journal/audit_type-list.txt with a custom command (wrapped by meson to capture output)
+[15/2503] Generating src/shared/ip-protocol-from-name.gperf with a custom command (wrapped by meson to capture output)
+[16/2503] Generating src/shared/dns_type-from-name.gperf with a custom command (wrapped by meson to capture output)
+[17/2503] Generating src/version/version with a custom command (wrapped by meson to capture output)
+[18/2503] Generating src/basic/af-to-name.inc with a custom command (wrapped by meson to capture output)
+[19/2503] Generating src/basic/af-from-name.inc with a custom command (wrapped by meson to capture output)
+[20/2503] Generating src/basic/arphrd-to-name.inc with a custom command (wrapped by meson to capture output)
+[21/2503] Generating src/basic/arphrd-from-name.inc with a custom command (wrapped by meson to capture output)
+[22/2503] Generating src/basic/capability-to-name.inc with a custom command (wrapped by meson to capture output)
+[23/2503] Generating src/basic/capability-from-name.inc with a custom command (wrapped by meson to capture output)
+[24/2503] Generating src/basic/errno-to-name.inc with a custom command (wrapped by meson to capture output)
+[25/2503] Generating src/basic/errno-from-name.inc with a custom command (wrapped by meson to capture output)
+[26/2503] Generating src/basic/statx-mask-to-name.inc with a custom command (wrapped by meson to capture output)
+[27/2503] Generating src/basic/statx-attribute-to-name.inc with a custom command (wrapped by meson to capture output)
+[28/2503] Generating src/basic/filesystems-gperf.h with a custom command
+[29/2503] Generating src/basic/filesystem-sets.c with a custom command (wrapped by meson to capture output)
+[30/2503] Generating src/libsystemd/sd-journal/audit_type-to-name.inc with a custom command (wrapped by meson to capture output)
+[31/2503] Generating src/shared/syscall-list.inc with a custom command (wrapped by meson to capture output)
+[32/2503] Generating src/shared/ip-protocol-from-name.inc with a custom command (wrapped by meson to capture output)
+[33/2503] Generating src/shared/ip-protocol-to-name.inc with a custom command (wrapped by meson to capture output)
+[34/2503] Generating src/shared/ethtool-link-mode.inc with a custom command (wrapped by meson to capture output)
+[35/2503] Generating src/shared/dns_type-from-name.inc with a custom command (wrapped by meson to capture output)
+[36/2503] Compiling C object src/libc/libc-wrapper.a.p/bpf.c.o
+[37/2503] Generating src/shared/dns_type-to-name.inc with a custom command (wrapped by meson to capture output)
+[38/2503] Compiling C object src/libc/libc-wrapper.a.p/epoll.c.o
+[39/2503] Compiling C object src/libc/libc-wrapper.a.p/fcntl.c.o
+[40/2503] Compiling C object src/libc/libc-wrapper.a.p/kcmp.c.o
+[41/2503] Compiling C object src/libc/libc-wrapper.a.p/ioprio.c.o
+[42/2503] Compiling C object src/libc/libc-wrapper.a.p/kexec.c.o
+[43/2503] Compiling C object src/libc/libc-wrapper.a.p/keyctl.c.o
+[44/2503] Compiling C object src/libc/libc-wrapper.a.p/mempolicy.c.o
+[45/2503] Compiling C object src/libc/libc-wrapper.a.p/mount.c.o
+[46/2503] Compiling C object src/libc/libc-wrapper.a.p/pidfd.c.o
+[47/2503] Compiling C object src/libc/libc-wrapper.a.p/quota.c.o
+[48/2503] Compiling C object src/libc/libc-wrapper.a.p/sched.c.o
+[49/2503] Compiling C object src/libc/libc-wrapper.a.p/signal.c.o
+[50/2503] Compiling C object src/libc/libc-wrapper.a.p/spawn.c.o
+[51/2503] Compiling C object src/libc/libc-wrapper.a.p/stat.c.o
+[52/2503] Compiling C object src/libc/libc-wrapper.a.p/unistd.c.o
+[53/2503] Compiling C object src/libc/libc-wrapper.a.p/xattr.c.o
+[54/2503] Compiling C object src/basic/libbasic.a.p/MurmurHash2.c.o
+[55/2503] Compiling C object src/basic/libbasic.a.p/meson-generated_.._filesystem-sets.c.o
+[56/2503] Compiling C object src/basic/libbasic.a.p/af-list.c.o
+[57/2503] Compiling C object src/basic/libbasic.a.p/alloc-util.c.o
+[58/2503] Compiling C object src/basic/libbasic.a.p/ansi-color.c.o
+[59/2503] Compiling C object src/basic/libbasic.a.p/architecture.c.o
+[60/2503] Compiling C object src/basic/libbasic.a.p/arphrd-util.c.o
+[61/2503] Compiling C object src/basic/libbasic.a.p/argv-util.c.o
+[62/2503] Compiling C object src/basic/libbasic.a.p/assert-util.c.o
+[63/2503] Compiling C object src/basic/libbasic.a.p/audit-util.c.o
+[64/2503] Compiling C object src/basic/libbasic.a.p/btrfs-util.c.o
+[65/2503] Compiling C object src/basic/libbasic.a.p/build.c.o
+[66/2503] Compiling C object src/basic/libbasic.a.p/bus-label.c.o
+[67/2503] Compiling C object src/basic/libbasic.a.p/build-path.c.o
+[68/2503] Compiling C object src/basic/libbasic.a.p/capability-list.c.o
+[69/2503] Compiling C object src/basic/libbasic.a.p/capsule-util.c.o
+[70/2503] Compiling C object src/basic/libbasic.a.p/capability-util.c.o
+[71/2503] Compiling C object src/basic/libbasic.a.p/cgroup-util.c.o
+[72/2503] Compiling C object src/basic/libbasic.a.p/chase.c.o
+[73/2503] Compiling C object src/basic/libbasic.a.p/chattr-util.c.o
+[74/2503] Compiling C object src/basic/libbasic.a.p/compress.c.o
+[75/2503] Compiling C object src/basic/libbasic.a.p/conf-files.c.o
+[76/2503] Compiling C object src/basic/libbasic.a.p/confidential-virt.c.o
+[77/2503] Compiling C object src/basic/libbasic.a.p/device-nodes.c.o
+[78/2503] Compiling C object src/basic/libbasic.a.p/devnum-util.c.o
+[79/2503] Compiling C object src/basic/libbasic.a.p/dirent-util.c.o
+[80/2503] Compiling C object src/basic/libbasic.a.p/dlfcn-util.c.o
+[81/2503] Compiling C object src/basic/libbasic.a.p/efivars.c.o
+[82/2503] Compiling C object src/basic/libbasic.a.p/env-file.c.o
+[83/2503] Compiling C object src/basic/libbasic.a.p/errno-list.c.o
+[84/2503] Compiling C object src/basic/libbasic.a.p/errno-util.c.o
+[85/2503] Compiling C object src/basic/libbasic.a.p/escape.c.o
+[86/2503] Compiling C object src/basic/libbasic.a.p/env-util.c.o
+[87/2503] Compiling C object src/basic/libbasic.a.p/extract-word.c.o
+[88/2503] Compiling C object src/basic/libbasic.a.p/ether-addr-util.c.o
+[89/2503] Compiling C object src/basic/libbasic.a.p/fiber-ops.c.o
+[90/2503] Compiling C object src/basic/libbasic.a.p/fd-util.c.o
+[91/2503] Compiling C object src/basic/libbasic.a.p/fileio.c.o
+[92/2503] Compiling C object src/basic/libbasic.a.p/filesystems.c.o
+[93/2503] Compiling C object src/basic/libbasic.a.p/format-ifname.c.o
+[94/2503] Compiling C object src/basic/libbasic.a.p/format-util.c.o
+[95/2503] Compiling C object src/basic/libbasic.a.p/gcrypt-util.c.o
+[96/2503] Compiling C object src/basic/libbasic.a.p/glob-util.c.o
+[97/2503] Compiling C object src/basic/libbasic.a.p/glyph-util.c.o
+[98/2503] Compiling C object src/basic/libbasic.a.p/gunicode.c.o
+[99/2503] Compiling C object src/basic/libbasic.a.p/hash-funcs.c.o
+[100/2503] Compiling C object src/basic/libbasic.a.p/fs-util.c.o
+[101/2503] Compiling C object src/basic/libbasic.a.p/hexdecoct.c.o
+[102/2503] Compiling C object src/basic/libbasic.a.p/hmac.c.o
+[103/2503] Compiling C object src/basic/libbasic.a.p/hostname-util.c.o
+[104/2503] Compiling C object src/basic/libbasic.a.p/hashmap.c.o
+[105/2503] Compiling C object src/basic/libbasic.a.p/initrd-util.c.o
+[106/2503] Compiling C object src/basic/libbasic.a.p/inotify-util.c.o
+[107/2503] Compiling C object src/basic/libbasic.a.p/in-addr-util.c.o
+[108/2503] Compiling C object src/basic/libbasic.a.p/iovec-util.c.o
+[109/2503] Compiling C object src/basic/libbasic.a.p/io-util.c.o
+[110/2503] Compiling C object src/basic/libbasic.a.p/keyring-util.c.o
+[111/2503] Compiling C object src/basic/libbasic.a.p/label-util.c.o
+[112/2503] Compiling C object src/basic/libbasic.a.p/iovec-wrapper.c.o
+[113/2503] Compiling C object src/basic/libbasic.a.p/limits-util.c.o
+[114/2503] Compiling C object src/basic/libbasic.a.p/lock-util.c.o
+[115/2503] Compiling C object src/basic/libbasic.a.p/locale-util.c.o
+[116/2503] Compiling C object src/basic/libbasic.a.p/log-context.c.o
+[117/2503] Compiling C object src/basic/libbasic.a.p/login-util.c.o
+[118/2503] Compiling C object src/basic/libbasic.a.p/math-util.c.o
+[119/2503] Compiling C object src/basic/libbasic.a.p/memfd-util.c.o
+[120/2503] Compiling C object src/basic/libbasic.a.p/memory-util.c.o
+[121/2503] Compiling C object src/basic/libbasic.a.p/mempool.c.o
+[122/2503] Compiling C object src/basic/libbasic.a.p/memstream-util.c.o
+[123/2503] Compiling C object src/basic/libbasic.a.p/log.c.o
+[124/2503] Compiling C object src/basic/libbasic.a.p/mkdir.c.o
+[125/2503] Compiling C object src/basic/libbasic.a.p/mountpoint-util.c.o
+[126/2503] Compiling C object src/basic/libbasic.a.p/nulstr-util.c.o
+[127/2503] Compiling C object src/basic/libbasic.a.p/ordered-set.c.o
+[128/2503] Compiling C object src/basic/libbasic.a.p/namespace-util.c.o
+[129/2503] Compiling C object src/basic/libbasic.a.p/os-util.c.o
+[130/2503] Compiling C object src/basic/libbasic.a.p/parse-util.c.o
+[131/2503] Compiling C object src/basic/libbasic.a.p/percent-util.c.o
+[132/2503] Compiling C object src/basic/libbasic.a.p/path-util.c.o
+[133/2503] Compiling C object src/basic/libbasic.a.p/pidfd-util.c.o
+[134/2503] Compiling C object src/basic/libbasic.a.p/prioq.c.o
+[135/2503] Compiling C object src/basic/libbasic.a.p/pidref.c.o
+[136/2503] Compiling C object src/basic/libbasic.a.p/proc-cmdline.c.o
+[137/2503] Compiling C object src/basic/libbasic.a.p/procfs-util.c.o
+[138/2503] Compiling C object src/basic/libbasic.a.p/psi-util.c.o
+[139/2503] Compiling C object src/basic/libbasic.a.p/random-util.c.o
+[140/2503] Compiling C object src/basic/libbasic.a.p/ratelimit.c.o
+[141/2503] Compiling C object src/basic/libbasic.a.p/raw-clone.c.o
+[142/2503] Compiling C object src/basic/libbasic.a.p/process-util.c.o
+[143/2503] Compiling C object src/basic/libbasic.a.p/replace-var.c.o
+[144/2503] Compiling C object src/basic/libbasic.a.p/recurse-dir.c.o
+[145/2503] Compiling C object src/basic/libbasic.a.p/runtime-scope.c.o
+[146/2503] Compiling C object src/basic/libbasic.a.p/rlimit-util.c.o
+[147/2503] Compiling C object src/basic/libbasic.a.p/sha256.c.o
+[148/2503] Compiling C object src/basic/libbasic.a.p/sigbus.c.o
+[149/2503] Compiling C object src/basic/libbasic.a.p/siphash24.c.o
+[150/2503] Compiling C object src/basic/libbasic.a.p/signal-util.c.o
+[151/2503] Compiling C object src/basic/libbasic.a.p/sort-util.c.o
+[152/2503] Compiling C object src/basic/libbasic.a.p/socket-util.c.o
+[153/2503] Compiling C object src/basic/libbasic.a.p/stat-util.c.o
+[154/2503] Compiling C object src/basic/libbasic.a.p/static-destruct.c.o
+[155/2503] Compiling C object src/basic/libbasic.a.p/stdio-util.c.o
+[156/2503] Compiling C object src/basic/libbasic.a.p/string-table.c.o
+[157/2503] Compiling C object src/basic/libbasic.a.p/strbuf.c.o
+[158/2503] Compiling C object src/basic/libbasic.a.p/strv.c.o
+[159/2503] Compiling C object src/basic/libbasic.a.p/string-util.c.o
+[160/2503] Compiling C object src/basic/libbasic.a.p/strxcpyx.c.o
+[161/2503] Compiling C object src/basic/libbasic.a.p/sync-util.c.o
+[162/2503] Compiling C object src/basic/libbasic.a.p/syslog-util.c.o
+[163/2503] Compiling C object src/basic/libbasic.a.p/sysctl-util.c.o
+[164/2503] Compiling C object src/basic/libbasic.a.p/time-util.c.o
+[165/2503] Compiling C object src/basic/libbasic.a.p/tmpfile-util.c.o
+[166/2503] Compiling C object src/basic/libbasic.a.p/uid-classification.c.o
+[167/2503] Compiling C object src/basic/libbasic.a.p/terminal-util.c.o
+[168/2503] Compiling C object src/basic/libbasic.a.p/unit-def.c.o
+[169/2503] Compiling C object src/basic/libbasic.a.p/uid-range.c.o
+[170/2503] Compiling C object src/basic/libbasic.a.p/unit-name.c.o
+[171/2503] Compiling C object src/basic/libbasic.a.p/user-util.c.o
+[172/2503] Compiling C object src/basic/libbasic.a.p/utf8.c.o
+[173/2503] Compiling C object src/basic/libbasic.a.p/virt.c.o
+[174/2503] Compiling C object src/basic/libbasic.a.p/.._fundamental_bootspec.c.o
+[175/2503] Compiling C object src/basic/libbasic.a.p/xattr-util.c.o
+[176/2503] Compiling C object src/basic/libbasic.a.p/.._fundamental_chid.c.o
+[177/2503] Compiling C object src/basic/libbasic.a.p/.._fundamental_edid.c.o
+[178/2503] Compiling C object src/basic/libbasic.a.p/.._fundamental_efivars.c.o
+[179/2503] Compiling C object src/basic/libbasic.a.p/.._fundamental_memory-util.c.o
+[180/2503] Compiling C object src/basic/libbasic.a.p/.._fundamental_sha256.c.o
+[181/2503] Compiling C object src/basic/libbasic.a.p/.._fundamental_sha1.c.o
+[182/2503] Compiling C object src/basic/libbasic.a.p/.._fundamental_uki.c.o
+[183/2503] Compiling C object src/basic/libbasic.a.p/.._fundamental_string-util.c.o
+[184/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-hwdb_sd-hwdb.c.o
+[185/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-journal_audit-type.c.o
+[186/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-resolve_sd-resolve.c.o
+[187/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-journal_fsprg.c.o
+[188/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-journal_journal-authenticate.c.o
+[189/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-journal_catalog.c.o
+[190/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-journal_journal-send.c.o
+[191/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-journal_journal-vacuum.c.o
+[192/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-journal_journal-verify.c.o
+[193/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-journal_journal-file.c.o
+[194/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-journal_lookup3.c.o
+[195/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-journal_mmap-cache.c.o
+[196/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-id128_id128-util.c.o
+[197/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-id128_sd-id128.c.o
+[198/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-daemon_sd-daemon.c.o
+[199/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-event_event-future.c.o
+[200/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-event_event-util.c.o
+[201/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-journal_sd-journal.c.o
+[202/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-bus_bus-common-errors.c.o
+[203/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-bus_bus-container.c.o
+[204/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-bus_bus-control.c.o
+[205/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-bus_bus-convenience.c.o
+[206/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-bus_bus-creds.c.o
+[207/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-event_sd-event.c.o
+[208/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-bus_bus-dump.c.o
+[209/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-bus_bus-dump-json.c.o
+[210/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-bus_bus-error.c.o
+[211/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-bus_bus-future.c.o
+[212/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-bus_bus-internal.c.o
+[213/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-bus_bus-introspect.c.o
+[214/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-bus_bus-kernel.c.o
+[215/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-bus_bus-match.c.o
+[216/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-bus_bus-objects.c.o
+[217/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-bus_bus-signature.c.o
+[218/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-bus_bus-slot.c.o
+[219/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-bus_bus-message.c.o
+[220/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-bus_bus-track.c.o
+[221/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-bus_bus-type.c.o
+[222/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-bus_bus-socket.c.o
+[223/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-device_device-enumerator.c.o
+[224/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-device_device-filter.c.o
+[225/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-device_device-monitor.c.o
+[226/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-bus_sd-bus.c.o
+[227/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-device_device-util.c.o
+[228/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-device_device-private.c.o
+[229/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-future_fiber-io.c.o
+[230/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-future_fiber.c.o
+[231/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-future_sd-future.c.o
+[232/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-device_sd-device.c.o
+[233/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-login_sd-login.c.o
+[234/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-json_json-stream.c.o
+[235/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-json_json-util.c.o
+[236/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-varlink_sd-varlink.c.o
+[237/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-json_sd-json.c.o
+[238/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-varlink_varlink-io.systemd.c.o
+[239/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-varlink_varlink-org.varlink.service.c.o
+[240/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-varlink_varlink-util.c.o
+[241/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-path_path-lookup.c.o
+[242/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-varlink_sd-varlink-idl.c.o
+[243/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-path_sd-path.c.o
+[244/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-netlink_netlink-genl.c.o
+[245/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-netlink_netlink-message-nfnl.c.o
+[246/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-netlink_netlink-message-rtnl.c.o
+[247/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-netlink_netlink-slot.c.o
+[248/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-netlink_netlink-sock-diag.c.o
+[249/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-netlink_netlink-socket.c.o
+[250/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-netlink_netlink-message.c.o
+[251/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-netlink_netlink-types-genl.c.o
+[252/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-netlink_netlink-types-nfnl.c.o
+[253/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-netlink_netlink-types-sdnl.c.o
+[254/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-netlink_netlink-types-rtnl.c.o
+[255/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-netlink_netlink-types.c.o
+[256/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-netlink_netlink-util.c.o
+[257/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-network_network-util.c.o
+[258/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-netlink_sd-netlink.c.o
+[259/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/acl-util.c.o
+[260/2503] Compiling C object src/libsystemd/libsystemd_static.a.p/sd-network_sd-network.c.o
+[261/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/apparmor-util.c.o
+[262/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/acpi-fpdt.c.o
+[263/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/ask-password-agent.c.o
+[264/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/async.c.o
+[265/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/barrier.c.o
+[266/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/base-filesystem.c.o
+[267/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/ask-password-api.c.o
+[268/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/binfmt-util.c.o
+[269/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/battery-util.c.o
+[270/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/blkid-util.c.o
+[271/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/bitmap.c.o
+[272/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/blockdev-list.c.o
+[273/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/bond-util.c.o
+[274/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/blockdev-util.c.o
+[275/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/boot-timestamps.c.o
+[276/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/boot-entry.c.o
+[277/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/bpf-program.c.o
+[278/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/bpf-util.c.o
+[279/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/bridge-util.c.o
+[280/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/bootspec.c.o
+[281/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/btrfs-util.c.o
+[282/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/bus-get-properties.c.o
+[283/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/bus-locator.c.o
+[284/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/bus-log-control-api.c.o
+[285/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/bus-map-properties.c.o
+[286/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/bus-message-util.c.o
+[287/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/bus-object.c.o
+[288/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/bus-polkit.c.o
+[289/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/bus-print-properties.c.o
+[290/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/bus-unit-procs.c.o
+[291/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/bus-util.c.o
+[292/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/bus-wait-for-jobs.c.o
+[293/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/bus-wait-for-units.c.o
+[294/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/calendarspec.c.o
+[295/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/bus-unit-util.c.o
+[296/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/cgroup-setup.c.o
+[297/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/cgroup-show.c.o
+[298/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/chown-recursive.c.o
+[299/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/clock-util.c.o
+[300/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/color-util.c.o
+[301/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/clean-ipc.c.o
+[302/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/common-signal.c.o
+[303/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/compare-operator.c.o
+[304/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/condition.c.o
+[305/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/conf-parser.c.o
+[306/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/coredump-util.c.o
+[307/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/copy.c.o
+[308/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/cpu-set-util.c.o
+[309/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/creds-util.c.o
+[310/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/cryptsetup-fido2.c.o
+[311/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/cryptsetup-tpm2.c.o
+[312/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/cryptsetup-util.c.o
+[313/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/curl-util.c.o
+[314/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/daemon-util.c.o
+[315/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/data-fd-util.c.o
+[316/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/crypto-util.c.o
+[317/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/dev-setup.c.o
+[318/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/discover-image.c.o
+[319/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/dm-util.c.o
+[320/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/dns-answer.c.o
+[321/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/dns-configuration.c.o
+[322/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/dns-domain.c.o
+[323/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/dissect-image.c.o
+[324/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/dns-question.c.o
+[325/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/dns-packet.c.o
+[326/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/dns-type.c.o
+[327/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/dns-rr.c.o
+[328/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/dropin.c.o
+[329/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/edit-util.c.o
+[330/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/efi-api.c.o
+[331/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/efi-loader.c.o
+[332/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/enable-mempool.c.o
+[333/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/elf-util.c.o
+[334/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/exec-util.c.o
+[335/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/ethtool-util.c.o
+[336/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/exit-status.c.o
+[337/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/extension-util.c.o
+[338/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/factory-reset.c.o
+[339/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/fdisk-util.c.o
+[340/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/fido2-util.c.o
+[341/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/fdset.c.o
+[342/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/firewall-util.c.o
+[343/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/find-esp.c.o
+[344/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/fork-notify.c.o
+[345/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/fstab-util.c.o
+[346/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/generator.c.o
+[347/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/geneve-util.c.o
+[348/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/gnutls-util.c.o
+[349/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/gpt.c.o
+[350/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/format-table.c.o
+[351/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/group-record.c.o
+[352/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/help-util.c.o
+[353/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/hostname-setup.c.o
+[354/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/hibernate-util.c.o
+[355/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/id128-print.c.o
+[356/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/idn-util.c.o
+[357/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/ima-util.c.o
+[358/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/hwdb-util.c.o
+[359/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/import-util.c.o
+[360/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/in-addr-prefix-util.c.o
+[361/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/image-policy.c.o
+[362/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/install-file.c.o
+[363/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/install-printf.c.o
+[364/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/ioprio-util.c.o
+[365/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/ip-protocol-list.c.o
+[366/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/ipvlan-util.c.o
+[367/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/journal-file-util.c.o
+[368/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/journal-importer.c.o
+[369/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/journal-util.c.o
+[370/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/kbd-util.c.o
+[371/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/kernel-config.c.o
+[372/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/kernel-image.c.o
+[373/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/killall.c.o
+[374/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/label-util.c.o
+[375/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/install.c.o
+[376/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/libarchive-util.c.o
+[377/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/libaudit-util.c.o
+[378/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/libcrypt-util.c.o
+[379/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/libfido2-util.c.o
+[380/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/libmount-util.c.o
+[381/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/locale-setup.c.o
+[382/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/local-addresses.c.o
+[383/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/log-assert-critical.c.o
+[384/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/loop-util.c.o
+[385/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/loopback-setup.c.o
+[386/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/lsm-util.c.o
+[387/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/logs-show.c.o
+[388/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/luo-util.c.o
+[389/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/machine-credential.c.o
+[390/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/machine-bind-user.c.o
+[391/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/machine-id-setup.c.o
+[392/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/machine-register.c.o
+[393/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/macvlan-util.c.o
+[394/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/main-func.c.o
+[395/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/machine-util.c.o
+[396/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/microhttpd-util.c.o
+[397/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/mkdir.c.o
+[398/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/metrics.c.o
+[399/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/module-util.c.o
+[400/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/mkfs-util.c.o
+[401/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/mount-setup.c.o
+[402/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/mstack.c.o
+[403/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/net-condition.c.o
+[404/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/mount-util.c.o
+[405/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/netif-naming-scheme.c.o
+[406/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/netif-util.c.o
+[407/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/netif-sriov.c.o
+[408/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/nsflags.c.o
+[409/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/notify-recv.c.o
+[410/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/numa-util.c.o
+[411/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/nsresource.c.o
+[412/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/open-file.c.o
+[413/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/osc-context.c.o
+[414/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/options.c.o
+[415/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/output-mode.c.o
+[416/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/pam-util.c.o
+[417/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/pager.c.o
+[418/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/parse-argument.c.o
+[419/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/password-quality-util-passwdqc.c.o
+[420/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/parse-helpers.c.o
+[421/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/password-quality-util-pwquality.c.o
+[422/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/pcre2-util.c.o
+[423/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/pcrextend-util.c.o
+[424/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/pkcs7-util.c.o
+[425/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/pe-binary.c.o
+[426/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/pkcs11-util.c.o
+[427/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/plymouth-util.c.o
+[428/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/polkit-agent.c.o
+[429/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/portable-util.c.o
+[430/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/printk-util.c.o
+[431/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/prompt-util.c.o
+[432/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/pretty-print.c.o
+[433/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/qmp-client.c.o
+[434/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/ptyfwd.c.o
+[435/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/qrcode-util.c.o
+[436/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/quota-util.c.o
+[437/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/recovery-key.c.o
+[438/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/reboot-util.c.o
+[439/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/resize-fs.c.o
+[440/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/resolve-hook-util.c.o
+[441/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/resolve-util.c.o
+[442/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/reread-partition-table.c.o
+[443/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/seccomp-util.c.o
+[444/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/securebits-util.c.o
+[445/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/rm-rf.c.o
+[446/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/selinux-util.c.o
+[447/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/service-util.c.o
+[448/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/serialize.c.o
+[449/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/shift-uid.c.o
+[450/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/smack-util.c.o
+[451/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/sleep-config.c.o
+[452/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/smbios11.c.o
+[453/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/snapshot-util.c.o
+[454/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/socket-forward.c.o
+[455/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/socket-label.c.o
+[456/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/socket-netlink.c.o
+[457/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/specifier.c.o
+[458/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/ssl-util.c.o
+[459/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/storage-util.c.o
+[460/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/switch-root.c.o
+[461/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/swtpm-util.c.o
+[462/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/tar-util.c.o
+[463/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/tmpfile-util.c.o
+[464/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/tomoyo-util.c.o
+[465/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/tpm2-event-log.c.o
+[466/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/udev-util.c.o
+[467/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/tpm2-util.c.o
+[468/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/unit-file.c.o
+[469/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/user-record-nss.c.o
+[470/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/user-record-show.c.o
+[471/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/userdb-dropin.c.o
+[472/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/user-record.c.o
+[473/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/userdb.c.o
+[474/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-idl-common.c.o
+[475/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-io.systemd.AskPassword.c.o
+[476/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-io.systemd.BootControl.c.o
+[477/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-io.systemd.FactoryReset.c.o
+[478/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-io.systemd.Credentials.c.o
+[479/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-io.systemd.Hostname.c.o
+[480/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-io.systemd.Import.c.o
+[481/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-io.systemd.Job.c.o
+[482/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-io.systemd.InstanceMetadata.c.o
+[483/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-io.systemd.Journal.c.o
+[484/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-io.systemd.JournalAccess.c.o
+[485/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-io.systemd.Login.c.o
+[486/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-io.systemd.Machine.c.o
+[487/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-io.systemd.MachineImage.c.o
+[488/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-io.systemd.MachineInstance.c.o
+[489/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-io.systemd.ManagedOOM.c.o
+[490/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-io.systemd.Manager.c.o
+[491/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-io.systemd.Metrics.c.o
+[492/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-io.systemd.MountFileSystem.c.o
+[493/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-io.systemd.MuteConsole.c.o
+[494/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-io.systemd.NamespaceResource.c.o
+[495/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-io.systemd.Network.c.o
+[496/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-io.systemd.PCRExtend.c.o
+[497/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-io.systemd.Network.Link.c.o
+[498/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-io.systemd.PCRLock.c.o
+[499/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-io.systemd.Repart.c.o
+[500/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-io.systemd.Resolve.Hook.c.o
+[501/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-io.systemd.Resolve.c.o
+[502/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-io.systemd.Resolve.Monitor.c.o
+[503/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-io.systemd.Shutdown.c.o
+[504/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-io.systemd.Udev.c.o
+[505/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-io.systemd.StorageProvider.c.o
+[506/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-io.systemd.Unit.c.o
+[507/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-io.systemd.UserDatabase.c.o
+[508/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-io.systemd.VirtualMachineInstance.c.o
+[509/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-io.systemd.oom.c.o
+[510/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-io.systemd.oom.Prekill.c.o
+[511/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-io.systemd.sysext.c.o
+[512/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-io.systemd.service.c.o
+[513/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/varlink-serialize.c.o
+[514/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/verb-log-control.c.o
+[515/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/vconsole-util.c.o
+[516/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/vlan-util.c.o
+[517/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/verbs.c.o
+[518/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/volatile-util.c.o
+[519/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/vsock-util.c.o
+[520/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/wall.c.o
+[521/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/vpick.c.o
+[522/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/web-util.c.o
+[523/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/watchdog.c.o
+[524/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/wifi-util.c.o
+[525/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/xml.c.o
+[526/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/nss-util.c.o
+[527/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/utmp-wtmp.c.o
+[528/2503] Compiling C object src/shared/libsystemd-shared-261.a.p/tests.c.o
+[529/2503] Linking static target src/libc/libc-wrapper.a
+[530/2503] Linking static target src/basic/libbasic.a
+[531/2503] Linking static target src/libsystemd/libsystemd_static.a
+[532/2503] Generating src/core/load-fragment-gperf.gperf with a custom command
+[533/2503] Linking static target src/shared/libsystemd-shared-261.a
+[534/2503] Generating src/core/load-fragment-gperf-nulstr.c with a custom command (wrapped by meson to capture output)
+[535/2503] Generating src/core/bpf-delegate-configs.inc with a custom command (wrapped by meson to capture output)
+[536/2503] Generating src/core/load-fragment-gperf.c with a custom command
+[537/2503] Linking target src/shared/libsystemd-shared-261.so
+[538/2503] Compiling C object src/core/libsystemd-core-261.a.p/meson-generated_.._load-fragment-gperf-nulstr.c.o
+[539/2503] Compiling C object src/core/libsystemd-core-261.a.p/audit-fd.c.o
+[540/2503] Compiling C object src/core/libsystemd-core-261.a.p/meson-generated_.._load-fragment-gperf.c.o
+[541/2503] Compiling C object src/core/libsystemd-core-261.a.p/bpf-bind-iface.c.o
+[542/2503] Compiling C object src/core/libsystemd-core-261.a.p/bpf-devices.c.o
+[543/2503] Compiling C object src/core/libsystemd-core-261.a.p/automount.c.o
+[544/2503] Compiling C object src/core/libsystemd-core-261.a.p/bpf-firewall.c.o
+[545/2503] Compiling C object src/core/libsystemd-core-261.a.p/bpf-foreign.c.o
+[546/2503] Compiling C object src/core/libsystemd-core-261.a.p/bpf-restrict-fs.c.o
+[547/2503] Compiling C object src/core/libsystemd-core-261.a.p/bpf-restrict-fsaccess.c.o
+[548/2503] Compiling C object src/core/libsystemd-core-261.a.p/bpf-restrict-ifaces.c.o
+[549/2503] Compiling C object src/core/libsystemd-core-261.a.p/bpf-socket-bind.c.o
+[550/2503] Compiling C object src/core/libsystemd-core-261.a.p/dbus-automount.c.o
+[551/2503] Compiling C object src/core/libsystemd-core-261.a.p/dbus-cgroup.c.o
+[552/2503] Compiling C object src/core/libsystemd-core-261.a.p/dbus-device.c.o
+[553/2503] Compiling C object src/core/libsystemd-core-261.a.p/cgroup.c.o
+[554/2503] Compiling C object src/core/libsystemd-core-261.a.p/dbus-job.c.o
+[555/2503] Compiling C object src/core/libsystemd-core-261.a.p/dbus-kill.c.o
+[556/2503] Compiling C object src/core/libsystemd-core-261.a.p/dbus-execute.c.o
+[557/2503] Compiling C object src/core/libsystemd-core-261.a.p/dbus-mount.c.o
+[558/2503] Compiling C object src/core/libsystemd-core-261.a.p/dbus-path.c.o
+[559/2503] Compiling C object src/core/libsystemd-core-261.a.p/dbus-scope.c.o
+[560/2503] Compiling C object src/core/libsystemd-core-261.a.p/dbus-manager.c.o
+[561/2503] Compiling C object src/core/libsystemd-core-261.a.p/dbus-slice.c.o
+[562/2503] Compiling C object src/core/libsystemd-core-261.a.p/dbus-service.c.o
+[563/2503] Compiling C object src/core/libsystemd-core-261.a.p/dbus-swap.c.o
+[564/2503] Compiling C object src/core/libsystemd-core-261.a.p/dbus-target.c.o
+[565/2503] Compiling C object src/core/libsystemd-core-261.a.p/dbus-socket.c.o
+[566/2503] Compiling C object src/core/libsystemd-core-261.a.p/dbus-timer.c.o
+[567/2503] Compiling C object src/core/libsystemd-core-261.a.p/dbus-util.c.o
+[568/2503] Compiling C object src/core/libsystemd-core-261.a.p/dbus.c.o
+[569/2503] Compiling C object src/core/libsystemd-core-261.a.p/dbus-unit.c.o
+[570/2503] Compiling C object src/core/libsystemd-core-261.a.p/dynamic-user.c.o
+[571/2503] Compiling C object src/core/libsystemd-core-261.a.p/device.c.o
+[572/2503] Compiling C object src/core/libsystemd-core-261.a.p/emergency-action.c.o
+[573/2503] Compiling C object src/core/libsystemd-core-261.a.p/exec-credential.c.o
+[574/2503] Compiling C object src/core/libsystemd-core-261.a.p/execute.c.o
+[575/2503] Compiling C object src/core/libsystemd-core-261.a.p/generator-setup.c.o
+[576/2503] Compiling C object src/core/libsystemd-core-261.a.p/execute-serialize.c.o
+[577/2503] Compiling C object src/core/libsystemd-core-261.a.p/kill.c.o
+[578/2503] Compiling C object src/core/libsystemd-core-261.a.p/load-dropin.c.o
+[579/2503] Compiling C object src/core/libsystemd-core-261.a.p/job.c.o
+[580/2503] Compiling C object src/core/libsystemd-core-261.a.p/luo.c.o
+[581/2503] Compiling C object src/core/libsystemd-core-261.a.p/manager-dump.c.o
+[582/2503] Compiling C object src/core/libsystemd-core-261.a.p/manager-serialize.c.o
+[583/2503] Compiling C object src/core/libsystemd-core-261.a.p/load-fragment.c.o
+[584/2503] Compiling C object src/core/libsystemd-core-261.a.p/manager.c.o
+[585/2503] Compiling C object src/core/libsystemd-core-261.a.p/mount.c.o
+[586/2503] Compiling C object src/core/libsystemd-core-261.a.p/path.c.o
+[587/2503] Compiling C object src/core/libsystemd-core-261.a.p/scope.c.o
+[588/2503] Compiling C object src/core/libsystemd-core-261.a.p/selinux-access.c.o
+[589/2503] Compiling C object src/core/libsystemd-core-261.a.p/namespace.c.o
+[590/2503] Compiling C object src/core/libsystemd-core-261.a.p/show-status.c.o
+[591/2503] Compiling C object src/core/libsystemd-core-261.a.p/slice.c.o
+[592/2503] Compiling C object src/core/libsystemd-core-261.a.p/socket.c.o
+[593/2503] Compiling C object src/core/libsystemd-core-261.a.p/service.c.o
+[594/2503] Compiling C object src/core/libsystemd-core-261.a.p/taint.c.o
+[595/2503] Compiling C object src/core/libsystemd-core-261.a.p/target.c.o
+[596/2503] Compiling C object src/core/libsystemd-core-261.a.p/swap.c.o
+[597/2503] Compiling C object src/core/libsystemd-core-261.a.p/timer.c.o
+[598/2503] Compiling C object src/core/libsystemd-core-261.a.p/unit-dependency-atom.c.o
+[599/2503] Compiling C object src/core/libsystemd-core-261.a.p/unit-printf.c.o
+[600/2503] Compiling C object src/core/libsystemd-core-261.a.p/transaction.c.o
+[601/2503] Compiling C object src/core/libsystemd-core-261.a.p/unit-serialize.c.o
+[602/2503] Compiling C object src/core/libsystemd-core-261.a.p/varlink.c.o
+[603/2503] Compiling C object src/core/libsystemd-core-261.a.p/varlink-automount.c.o
+[604/2503] Compiling C object src/core/libsystemd-core-261.a.p/varlink-cgroup.c.o
+[605/2503] Compiling C object src/core/libsystemd-core-261.a.p/varlink-common.c.o
+[606/2503] Compiling C object src/core/libsystemd-core-261.a.p/varlink-dynamic-user.c.o
+[607/2503] Compiling C object src/core/libsystemd-core-261.a.p/varlink-execute.c.o
+[608/2503] Compiling C object src/core/libsystemd-core-261.a.p/varlink-job.c.o
+[609/2503] Compiling C object src/core/libsystemd-core-261.a.p/varlink-kill.c.o
+[610/2503] Compiling C object src/core/libsystemd-core-261.a.p/varlink-manager.c.o
+[611/2503] Compiling C object src/core/libsystemd-core-261.a.p/varlink-metrics.c.o
+[612/2503] Compiling C object src/core/libsystemd-core-261.a.p/varlink-mount.c.o
+[613/2503] Compiling C object src/core/libsystemd-core-261.a.p/varlink-path.c.o
+[614/2503] Compiling C object src/core/libsystemd-core-261.a.p/varlink-scope.c.o
+[615/2503] Compiling C object src/core/libsystemd-core-261.a.p/varlink-service.c.o
+[616/2503] Compiling C object src/core/libsystemd-core-261.a.p/varlink-socket.c.o
+[617/2503] Compiling C object src/core/libsystemd-core-261.a.p/unit.c.o
+[618/2503] Compiling C object src/core/libsystemd-core-261.a.p/varlink-swap.c.o
+[619/2503] Compiling C object src/core/libsystemd-core-261.a.p/varlink-timer.c.o
+[620/2503] Generating symbol file src/shared/libsystemd-shared-261.so.p/libsystemd-shared-261.so.symbols
+[621/2503] Compiling C object src/libudev/libudev-basic.a.p/libudev-device.c.o
+[622/2503] Compiling C object src/libudev/libudev-basic.a.p/libudev-enumerate.c.o
+[623/2503] Compiling C object src/core/libsystemd-core-261.a.p/varlink-unit.c.o
+[624/2503] Compiling C object src/libudev/libudev-basic.a.p/libudev-hwdb.c.o
+[625/2503] Compiling C object src/libudev/libudev-basic.a.p/libudev-list.c.o
+[626/2503] Compiling C object src/libudev/libudev-basic.a.p/libudev-monitor.c.o
+[627/2503] Compiling C object src/libudev/libudev-basic.a.p/libudev-util.c.o
+[628/2503] Compiling C object src/libudev/libudev-basic.a.p/libudev-queue.c.o
+[629/2503] Compiling C object src/libudev/libudev-basic.a.p/libudev.c.o
+[630/2503] Linking static target src/core/libsystemd-core-261.a
+[631/2503] Linking static target src/libudev/libudev-basic.a
+[632/2503] Generating src/udev/keyboard-keys-list.txt with a custom command (wrapped by meson to capture output)
+[633/2503] Linking target src/core/libsystemd-core-261.so
+[634/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/arp-util.c.o
+[635/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/dhcp-client-send.c.o
+[636/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/dhcp-message-dump.c.o
+[637/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/dhcp-message.c.o
+[638/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/dhcp-protocol.c.o
+[639/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/dhcp-relay-downstream.c.o
+[640/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/dhcp-relay-interface.c.o
+[641/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/dhcp-relay-upstream.c.o
+[642/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/dhcp-route.c.o
+[643/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/dhcp-server-send.c.o
+[644/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/dhcp-server-request.c.o
+[645/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/dhcp6-network.c.o
+[646/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/dhcp6-protocol.c.o
+[647/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/icmp6-packet.c.o
+[648/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/icmp6-util.c.o
+[649/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/dhcp6-option.c.o
+[650/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/ip-util.c.o
+[651/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/lldp-network.c.o
+[652/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/lldp-neighbor.c.o
+[653/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/network-common.c.o
+[654/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/network-internal.c.o
+[655/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/ndisc-option.c.o
+[656/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/sd-dhcp-client-id.c.o
+[657/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/sd-dhcp-duid.c.o
+[658/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/sd-dhcp-client.c.o
+[659/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/sd-dhcp-lease.c.o
+[660/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/sd-dhcp-relay.c.o
+[661/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/sd-dhcp-server-lease.c.o
+[662/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/sd-dhcp-server.c.o
+[663/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/sd-dhcp6-client.c.o
+[664/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/sd-dhcp6-lease.c.o
+[665/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/sd-dns-resolver.c.o
+[666/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/sd-ipv4ll.c.o
+[667/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/sd-ipv4acd.c.o
+[668/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/sd-lldp-tx.c.o
+[669/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/sd-lldp-rx.c.o
+[670/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/sd-ndisc-neighbor.c.o
+[671/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/sd-ndisc-redirect.c.o
+[672/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/sd-ndisc.c.o
+[673/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/sd-ndisc-router-solicit.c.o
+[674/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/sd-ndisc-router.c.o
+[675/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/sd-radv.c.o
+[676/2503] Generating src/udev/keyboard-keys-from-name.gperf with a custom command (wrapped by meson to capture output)
+[677/2503] Generating src/login/logind-gperf.c with a custom command
+[678/2503] Generating src/network/networkd-gperf.c with a custom command
+[679/2503] Generating src/network/networkd-network-gperf.c with a custom command
+[680/2503] Generating src/network/netdev-gperf.c with a custom command
+[681/2503] Generating src/resolve/resolved-gperf.c with a custom command
+[682/2503] Compiling C object src/libsystemd-network/libsystemd-network.a.p/tlv-util.c.o
+[683/2503] Generating src/resolve/resolved-dnssd-gperf.c with a custom command
+[684/2503] Generating src/resolve/resolved-dns-delegate-gperf.c with a custom command
+[685/2503] Generating catalog/systemd.be@latin.catalog with a custom command (wrapped by meson to capture output)
+[686/2503] Generating catalog/systemd.be.catalog with a custom command (wrapped by meson to capture output)
+[687/2503] Generating catalog/systemd.bg.catalog with a custom command (wrapped by meson to capture output)
+[688/2503] Generating catalog/systemd.catalog with a custom command (wrapped by meson to capture output)
+[689/2503] Generating catalog/systemd.da.catalog with a custom command (wrapped by meson to capture output)
+[690/2503] Generating catalog/systemd.de.catalog with a custom command (wrapped by meson to capture output)
+[691/2503] Generating catalog/systemd.fr.catalog with a custom command (wrapped by meson to capture output)
+[692/2503] Generating catalog/systemd.hu.catalog with a custom command (wrapped by meson to capture output)
+[693/2503] Generating catalog/systemd.hr.catalog with a custom command (wrapped by meson to capture output)
+[694/2503] Generating catalog/systemd.it.catalog with a custom command (wrapped by meson to capture output)
+[695/2503] Generating catalog/systemd.ko.catalog with a custom command (wrapped by meson to capture output)
+[696/2503] Generating catalog/systemd.pl.catalog with a custom command (wrapped by meson to capture output)
+[697/2503] Generating catalog/systemd.pt_BR.catalog with a custom command (wrapped by meson to capture output)
+[698/2503] Generating catalog/systemd.ru.catalog with a custom command (wrapped by meson to capture output)
+[699/2503] Generating catalog/systemd.sr.catalog with a custom command (wrapped by meson to capture output)
+[700/2503] Generating catalog/systemd.zh_CN.catalog with a custom command (wrapped by meson to capture output)
+[701/2503] Generating catalog/systemd.zh_TW.catalog with a custom command (wrapped by meson to capture output)
+[702/2503] Linking target libsystemd.so.0.44.0
+[703/2503] Linking target libudev.so.1.7.14
+[704/2503] Linking static target src/libsystemd-network/libsystemd-network.a
+[705/2503] Generating symbol file src/core/libsystemd-core-261.so.p/libsystemd-core-261.so.symbols
+[706/2503] Generating src/udev/link-config-gperf.c with a custom command
+[707/2503] Generating src/udev/keyboard-keys-from-name.inc with a custom command (wrapped by meson to capture output)
+[708/2503] Compiling C object src/boot/libefitest.a.p/bcd.c.o
+[709/2503] Compiling C object src/boot/libefitest.a.p/chid.c.o
+[710/2503] Generating src/coredump/coredump-gperf.c with a custom command
+[711/2503] Generating src/journal/journald-gperf.c with a custom command
+[712/2503] Generating src/nspawn/nspawn-gperf.c with a custom command
+[713/2503] Generating src/timesync/timesyncd-gperf.c with a custom command
+[714/2503] Generating src/test/test-hashmap-ordered.c with a custom command (wrapped by meson to capture output)
+[715/2503] Compiling C object src/boot/libefitest.a.p/efi-string.c.o
+[716/2503] Generating src/test/test-libsystemd-sym.c with a custom command (wrapped by meson to capture output)
+[717/2503] Compiling C object systemd.p/src_core_apparmor-setup.c.o
+[718/2503] Generating src/test/test-libudev-sym.c with a custom command (wrapped by meson to capture output)
+[719/2503] Compiling C object systemd.p/src_core_clock-warp.c.o
+[720/2503] Compiling C object systemd.p/src_core_crash-handler.c.o
+[721/2503] Compiling C object systemd.p/src_core_efi-random.c.o
+[722/2503] Compiling C object systemd.p/src_core_ima-setup.c.o
+[723/2503] Compiling C object systemd.p/src_core_ipe-setup.c.o
+[724/2503] Compiling C object systemd.p/src_core_kmod-setup.c.o
+[725/2503] Compiling C object systemd.p/src_core_import-creds.c.o
+[726/2503] Compiling C object systemd.p/src_core_smack-setup.c.o
+[727/2503] Compiling C object systemd-hostnamed.p/src_hostname_hostnamed.c.o
+[728/2503] Compiling C object systemd.p/src_core_main.c.o
+[729/2503] Compiling C object systemd-localed.p/src_locale_localed.c.o
+[730/2503] Compiling C object systemd-localed.p/src_locale_localed-util.c.o
+[731/2503] Compiling C object systemd-localed.p/src_locale_xkbcommon-util.c.o
+[732/2503] Compiling C object systemd-logind.p/meson-generated_.._src_login_logind-gperf.c.o
+[733/2503] Compiling C object systemd-logind.p/src_login_logind-action.c.o
+[734/2503] Compiling C object systemd-logind.p/src_login_logind-brightness.c.o
+[735/2503] Compiling C object systemd-logind.p/src_login_logind.c.o
+[736/2503] Compiling C object systemd-logind.p/src_login_logind-button.c.o
+[737/2503] Compiling C object systemd-logind.p/src_login_logind-core.c.o
+[738/2503] Compiling C object systemd-logind.p/src_login_logind-device.c.o
+[739/2503] Compiling C object systemd-logind.p/src_login_logind-inhibit.c.o
+[740/2503] Compiling C object systemd-logind.p/src_login_logind-polkit.c.o
+[741/2503] Compiling C object systemd-logind.p/src_login_logind-seat-dbus.c.o
+[742/2503] Compiling C object systemd-logind.p/src_login_logind-seat.c.o
+[743/2503] Compiling C object systemd-logind.p/src_login_logind-dbus.c.o
+[744/2503] Compiling C object systemd-logind.p/src_login_logind-session-device.c.o
+[745/2503] Compiling C object systemd-logind.p/src_login_logind-session-dbus.c.o
+[746/2503] Compiling C object systemd-logind.p/src_login_logind-shutdown.c.o
+[747/2503] Compiling C object systemd-logind.p/src_login_logind-user-dbus.c.o
+[748/2503] Compiling C object systemd-logind.p/src_login_logind-session.c.o
+[749/2503] Compiling C object systemd-logind.p/src_login_logind-utmp.c.o
+[750/2503] Compiling C object systemd-logind.p/src_login_logind-user.c.o
+[751/2503] Compiling C object systemd-logind.p/src_login_logind-wall.c.o
+[752/2503] Compiling C object systemd-logind.p/src_login_logind-varlink.c.o
+[753/2503] Compiling C object systemd-machined.p/src_machine_machined.c.o
+[754/2503] Compiling C object systemd-machined.p/src_machine_image.c.o
+[755/2503] Compiling C object systemd-machined.p/src_machine_image-dbus.c.o
+[756/2503] Compiling C object systemd-machined.p/src_machine_image-varlink.c.o
+[757/2503] Compiling C object systemd-machined.p/src_machine_machine-dbus.c.o
+[758/2503] Compiling C object systemd-machined.p/src_machine_machine-varlink.c.o
+[759/2503] Compiling C object systemd-machined.p/src_machine_machined-core.c.o
+[760/2503] Compiling C object systemd-machined.p/src_machine_machine.c.o
+[761/2503] Compiling C object systemd-machined.p/src_machine_machined-resolve-hook.c.o
+[762/2503] Compiling C object systemd-machined.p/src_machine_machined-dbus.c.o
+[763/2503] Compiling C object systemd-machined.p/src_machine_machined-varlink.c.o
+[764/2503] Compiling C object systemd-machined.p/src_machine_operation.c.o
+[765/2503] Compiling C object systemd-networkd.p/meson-generated_.._src_network_networkd-gperf.c.o
+[766/2503] Compiling C object systemd-networkd.p/meson-generated_.._src_network_networkd-network-gperf.c.o
+[767/2503] Compiling C object systemd-networkd.p/meson-generated_.._src_network_netdev-gperf.c.o
+[768/2503] Compiling C object systemd-networkd.p/src_network_netdev_bareudp.c.o
+[769/2503] Compiling C object systemd-networkd.p/src_network_networkd.c.o
+[770/2503] Compiling C object systemd-networkd.p/src_network_netdev_batadv.c.o
+[771/2503] Compiling C object systemd-networkd.p/src_network_netdev_bond.c.o
+[772/2503] Compiling C object systemd-networkd.p/src_network_netdev_dummy.c.o
+[773/2503] Compiling C object systemd-networkd.p/src_network_netdev_bridge.c.o
+[774/2503] Compiling C object systemd-networkd.p/src_network_netdev_geneve.c.o
+[775/2503] Compiling C object systemd-networkd.p/src_network_netdev_fou-tunnel.c.o
+[776/2503] Compiling C object systemd-networkd.p/src_network_netdev_ifb.c.o
+[777/2503] Compiling C object systemd-networkd.p/src_network_netdev_hsr.c.o
+[778/2503] Compiling C object systemd-networkd.p/src_network_netdev_ipoib.c.o
+[779/2503] Compiling C object systemd-networkd.p/src_network_netdev_ipvlan.c.o
+[780/2503] Compiling C object systemd-networkd.p/src_network_netdev_l2tp-tunnel.c.o
+[781/2503] Compiling C object systemd-networkd.p/src_network_netdev_macvlan.c.o
+[782/2503] Compiling C object systemd-networkd.p/src_network_netdev_macsec.c.o
+[783/2503] Compiling C object systemd-networkd.p/src_network_netdev_netdev-util.c.o
+[784/2503] Compiling C object systemd-networkd.p/src_network_netdev_nlmon.c.o
+[785/2503] Compiling C object systemd-networkd.p/src_network_netdev_tunnel.c.o
+[786/2503] Compiling C object systemd-networkd.p/src_network_netdev_netdev.c.o
+[787/2503] Compiling C object systemd-networkd.p/src_network_netdev_vcan.c.o
+[788/2503] Compiling C object systemd-networkd.p/src_network_netdev_tuntap.c.o
+[789/2503] Compiling C object systemd-networkd.p/src_network_netdev_veth.c.o
+[790/2503] Compiling C object systemd-networkd.p/src_network_netdev_vrf.c.o
+[791/2503] Compiling C object systemd-networkd.p/src_network_netdev_vlan.c.o
+[792/2503] Compiling C object systemd-networkd.p/src_network_netdev_vxcan.c.o
+[793/2503] Compiling C object systemd-networkd.p/src_network_netdev_vxlan.c.o
+[794/2503] Compiling C object systemd-networkd.p/src_network_netdev_wlan.c.o
+[795/2503] Compiling C object systemd-networkd.p/src_network_netdev_xfrm.c.o
+[796/2503] Compiling C object systemd-networkd.p/src_network_netdev_wireguard.c.o
+[797/2503] Compiling C object systemd-networkd.p/src_network_networkd-address-generation.c.o
+[798/2503] Compiling C object systemd-networkd.p/src_network_networkd-address-pool.c.o
+[799/2503] Compiling C object systemd-networkd.p/src_network_networkd-address-label.c.o
+[800/2503] Compiling C object systemd-networkd.p/src_network_networkd-bridge-fdb.c.o
+[801/2503] Compiling C object systemd-networkd.p/src_network_networkd-bridge-mdb.c.o
+[802/2503] Compiling C object systemd-networkd.p/src_network_networkd-bridge-vlan.c.o
+[803/2503] Compiling C object systemd-networkd.p/src_network_networkd-can.c.o
+[804/2503] Compiling C object systemd-networkd.p/src_network_networkd-conf.c.o
+[805/2503] Compiling C object systemd-networkd.p/src_network_networkd-address.c.o
+[806/2503] Compiling C object systemd-networkd.p/src_network_networkd-dhcp-common.c.o
+[807/2503] Compiling C object systemd-networkd.p/src_network_networkd-dhcp-prefix-delegation.c.o
+[808/2503] Compiling C object systemd-networkd.p/src_network_networkd-dhcp-relay.c.o
+[809/2503] Compiling C object systemd-networkd.p/src_network_networkd-dhcp-server-bus.c.o
+[810/2503] Compiling C object systemd-networkd.p/src_network_networkd-dhcp-server-static-lease.c.o
+[811/2503] Compiling C object systemd-networkd.p/src_network_networkd-dhcp4-bus.c.o
+[812/2503] Compiling C object systemd-networkd.p/src_network_networkd-dhcp-server.c.o
+[813/2503] Compiling C object systemd-networkd.p/src_network_networkd-dhcp6-bus.c.o
+[814/2503] Compiling C object systemd-networkd.p/src_network_networkd-dhcp6.c.o
+[815/2503] Compiling C object systemd-networkd.p/src_network_networkd-dhcp4.c.o
+[816/2503] Compiling C object systemd-networkd.p/src_network_networkd-dns.c.o
+[817/2503] Compiling C object systemd-networkd.p/src_network_networkd-ipv4ll.c.o
+[818/2503] Compiling C object systemd-networkd.p/src_network_networkd-ipv4acd.c.o
+[819/2503] Compiling C object systemd-networkd.p/src_network_networkd-ipv6-proxy-ndp.c.o
+[820/2503] Compiling C object systemd-networkd.p/src_network_networkd-ipv6ll.c.o
+[821/2503] Compiling C object systemd-networkd.p/src_network_networkd-link-bus.c.o
+[822/2503] Compiling C object systemd-networkd.p/src_network_networkd-json.c.o
+[823/2503] Compiling C object systemd-networkd.p/src_network_networkd-link-varlink.c.o
+[824/2503] Compiling C object systemd-networkd.p/src_network_networkd-lldp-rx.c.o
+[825/2503] Compiling C object systemd-networkd.p/src_network_networkd-lldp-tx.c.o
+[826/2503] Compiling C object systemd-networkd.p/src_network_networkd-manager.c.o
+[827/2503] Compiling C object systemd-networkd.p/src_network_networkd-manager-bus.c.o
+[828/2503] Compiling C object systemd-networkd.p/src_network_networkd-manager-varlink.c.o
+[829/2503] Compiling C object systemd-networkd.p/src_network_networkd-link.c.o
+[830/2503] Compiling C object systemd-networkd.p/src_network_networkd-neighbor.c.o
+[831/2503] Compiling C object systemd-networkd.p/src_network_networkd-netlabel.c.o
+[832/2503] Compiling C object systemd-networkd.p/src_network_networkd-network-bus.c.o
+[833/2503] Compiling C object systemd-networkd.p/src_network_networkd-ndisc.c.o
+[834/2503] Compiling C object systemd-networkd.p/src_network_networkd-network.c.o
+[835/2503] Compiling C object systemd-networkd.p/src_network_networkd-ntp.c.o
+[836/2503] Compiling C object systemd-networkd.p/src_network_networkd-queue.c.o
+[837/2503] Compiling C object systemd-networkd.p/src_network_networkd-nexthop.c.o
+[838/2503] Compiling C object systemd-networkd.p/src_network_networkd-resolve-hook.c.o
+[839/2503] Compiling C object systemd-networkd.p/src_network_networkd-radv.c.o
+[840/2503] Compiling C object systemd-networkd.p/src_network_networkd-route-metric.c.o
+[841/2503] Compiling C object systemd-networkd.p/src_network_networkd-route.c.o
+[842/2503] Compiling C object systemd-networkd.p/src_network_networkd-route-nexthop.c.o
+[843/2503] Compiling C object systemd-networkd.p/src_network_networkd-route-util.c.o
+[844/2503] Compiling C object systemd-networkd.p/src_network_networkd-serialize.c.o
+[845/2503] Compiling C object systemd-networkd.p/src_network_networkd-routing-policy-rule.c.o
+[846/2503] Compiling C object systemd-networkd.p/src_network_networkd-speed-meter.c.o
+[847/2503] Compiling C object systemd-networkd.p/src_network_networkd-sriov.c.o
+[848/2503] Compiling C object systemd-networkd.p/src_network_networkd-setlink.c.o
+[849/2503] Compiling C object systemd-networkd.p/src_network_networkd-state-file.c.o
+[850/2503] Compiling C object systemd-networkd.p/src_network_networkd-util.c.o
+[851/2503] Compiling C object systemd-networkd.p/src_network_networkd-sysctl.c.o
+[852/2503] Compiling C object systemd-networkd.p/src_network_networkd-varlink-metrics.c.o
+[853/2503] Compiling C object systemd-networkd.p/src_network_networkd-wifi.c.o
+[854/2503] Compiling C object systemd-networkd.p/src_network_networkd-wiphy.c.o
+[855/2503] Compiling C object systemd-networkd.p/src_network_networkd-wwan.c.o
+[856/2503] Compiling C object systemd-networkd.p/src_network_tc_cake.c.o
+[857/2503] Compiling C object systemd-networkd.p/src_network_networkd-wwan-bus.c.o
+[858/2503] Compiling C object systemd-networkd.p/src_network_tc_drr.c.o
+[859/2503] Compiling C object systemd-networkd.p/src_network_tc_codel.c.o
+[860/2503] Compiling C object systemd-networkd.p/src_network_tc_fifo.c.o
+[861/2503] Compiling C object systemd-networkd.p/src_network_tc_ets.c.o
+[862/2503] Compiling C object systemd-networkd.p/src_network_tc_fq-codel.c.o
+[863/2503] Compiling C object systemd-networkd.p/src_network_tc_fq-pie.c.o
+[864/2503] Compiling C object systemd-networkd.p/src_network_tc_gred.c.o
+[865/2503] Compiling C object systemd-networkd.p/src_network_tc_fq.c.o
+[866/2503] Compiling C object systemd-networkd.p/src_network_tc_hhf.c.o
+[867/2503] Compiling C object systemd-networkd.p/src_network_tc_mq.c.o
+[868/2503] Compiling C object systemd-networkd.p/src_network_tc_htb.c.o
+[869/2503] Compiling C object systemd-networkd.p/src_network_tc_multiq.c.o
+[870/2503] Compiling C object systemd-networkd.p/src_network_tc_pie.c.o
+[871/2503] Compiling C object systemd-networkd.p/src_network_tc_netem.c.o
+[872/2503] Compiling C object systemd-networkd.p/src_network_tc_qfq.c.o
+[873/2503] Compiling C object systemd-networkd.p/src_network_tc_sfb.c.o
+[874/2503] Compiling C object systemd-networkd.p/src_network_tc_sfq.c.o
+[875/2503] Compiling C object systemd-networkd.p/src_network_tc_qdisc.c.o
+[876/2503] Compiling C object systemd-networkd.p/src_network_tc_tbf.c.o
+[877/2503] Compiling C object systemd-networkd.p/src_network_tc_tc-util.c.o
+[878/2503] Compiling C object systemd-networkd.p/src_network_tc_tc.c.o
+[879/2503] Compiling C object systemd-networkd.p/src_network_tc_teql.c.o
+[880/2503] Compiling C object systemd-oomd.p/src_oom_oomd.c.o
+[881/2503] Compiling C object systemd-oomd.p/src_oom_oomd-conf.c.o
+[882/2503] Compiling C object systemd-networkd.p/src_network_tc_tclass.c.o
+[883/2503] Compiling C object systemd-oomd.p/src_oom_oomd-manager-bus.c.o
+[884/2503] Compiling C object systemd-oomd.p/src_oom_oomd-manager.c.o
+[885/2503] Compiling C object systemd-oomd.p/src_oom_oomd-util.c.o
+[886/2503] Compiling C object systemd-portabled.p/src_portable_portabled-bus.c.o
+[887/2503] Compiling C object systemd-portabled.p/src_portable_portabled-image-bus.c.o
+[888/2503] Compiling C object systemd-portabled.p/src_portable_portabled-image.c.o
+[889/2503] Compiling C object systemd-portabled.p/src_portable_portabled-operation.c.o
+[890/2503] Compiling C object systemd-portabled.p/src_portable_portable.c.o
+[891/2503] Compiling C object systemd-portabled.p/src_portable_portabled.c.o
+[892/2503] Compiling C object systemd-resolved.p/meson-generated_.._src_resolve_resolved-dnssd-gperf.c.o
+[893/2503] Compiling C object systemd-resolved.p/meson-generated_.._src_resolve_resolved-gperf.c.o
+[894/2503] Compiling C object systemd-resolved.p/meson-generated_.._src_resolve_resolved-dns-delegate-gperf.c.o
+[895/2503] Compiling C object systemd-resolved.p/src_resolve_resolved.c.o
+[896/2503] Compiling C object systemd-resolved.p/src_resolve_resolved-conf.c.o
+[897/2503] Compiling C object systemd-resolved.p/src_resolve_resolved-dns-browse-services.c.o
+[898/2503] Compiling C object systemd-resolved.p/src_resolve_resolved-bus.c.o
+[899/2503] Compiling C object systemd-resolved.p/src_resolve_resolved-dns-delegate.c.o
+[900/2503] Compiling C object systemd-resolved.p/src_resolve_resolved-dns-delegate-bus.c.o
+[901/2503] Compiling C object systemd-resolved.p/src_resolve_resolved-dns-cache.c.o
+[902/2503] Compiling C object systemd-resolved.p/src_resolve_resolved-dns-dnssec.c.o
+[903/2503] Compiling C object systemd-resolved.p/src_resolve_resolved-dns-query.c.o
+[904/2503] Compiling C object systemd-resolved.p/src_resolve_resolved-dns-search-domain.c.o
+[905/2503] Compiling C object systemd-resolved.p/src_resolve_resolved-dns-scope.c.o
+[906/2503] Compiling C object systemd-resolved.p/src_resolve_resolved-dns-server.c.o
+[907/2503] Compiling C object systemd-resolved.p/src_resolve_resolved-dns-stream.c.o
+[908/2503] Compiling C object systemd-resolved.p/src_resolve_resolved-dns-synthesize.c.o
+[909/2503] Compiling C object systemd-resolved.p/src_resolve_resolved-dns-stub.c.o
+[910/2503] Compiling C object systemd-resolved.p/src_resolve_resolved-dns-trust-anchor.c.o
+[911/2503] Compiling C object systemd-resolved.p/src_resolve_resolved-dns-zone.c.o
+[912/2503] Compiling C object systemd-resolved.p/src_resolve_resolved-dnssd-bus.c.o
+[913/2503] Compiling C object systemd-resolved.p/src_resolve_resolved-dnssd.c.o
+[914/2503] Compiling C object systemd-resolved.p/src_resolve_resolved-dns-transaction.c.o
+[915/2503] Compiling C object systemd-resolved.p/src_resolve_resolved-etc-hosts.c.o
+[916/2503] Compiling C object systemd-resolved.p/src_resolve_resolved-hook.c.o
+[917/2503] Compiling C object systemd-resolved.p/src_resolve_resolved-link-bus.c.o
+[918/2503] Compiling C object systemd-resolved.p/src_resolve_resolved-llmnr.c.o
+[919/2503] Compiling C object systemd-resolved.p/src_resolve_resolved-link.c.o
+[920/2503] Compiling C object systemd-resolved.p/src_resolve_resolved-mdns.c.o
+[921/2503] Compiling C object systemd-resolved.p/src_resolve_resolved-resolv-conf.c.o
+[922/2503] Compiling C object systemd-resolved.p/src_resolve_resolved-manager.c.o
+[923/2503] Compiling C object systemd-resolved.p/src_resolve_resolved-socket-graveyard.c.o
+[924/2503] Compiling C object systemd-resolved.p/src_resolve_resolved-static-records.c.o
+[925/2503] Compiling C object systemd-resolved.p/src_resolve_resolved-util.c.o
+[926/2503] Compiling C object systemd-resolved.p/src_resolve_resolved-varlink.c.o
+[927/2503] Compiling C object systemd-resolved.p/src_resolve_resolved-dnstls.c.o
+[928/2503] Compiling C object systemd-timedated.p/src_timedate_hwclock-util.c.o
+[929/2503] Generating symbol file libsystemd.so.0.44.0.p/libsystemd.so.0.44.0.symbols
+[930/2503] Compiling C object systemd-timedated.p/src_timedate_timedated.c.o
+[931/2503] Generating symbol file libudev.so.1.7.14.p/libudev.so.1.7.14.symbols
+[932/2503] Linking static target src/boot/libefitest.a
+[933/2503] Generating systemd-runtest.env with a custom command (wrapped by meson because command contains newlines, to capture output)
+[934/2503] Linking target systemd
+[935/2503] Compiling C object systemd-executor.p/src_core_executor.c.o
+[936/2503] Compiling C object fuzz-unit-file.p/src_core_fuzz-unit-file.c.o
+[937/2503] Compiling C object fuzz-unit-file.p/src_fuzz_fuzz-main.c.o
+[938/2503] Compiling C object fuzz-manager-serialize.p/src_core_fuzz-manager-serialize.c.o
+[939/2503] Compiling C object fuzz-manager-serialize.p/src_fuzz_fuzz-main.c.o
+[940/2503] Compiling C object fuzz-execute-serialize.p/src_core_fuzz-execute-serialize.c.o
+[941/2503] Compiling C object fuzz-execute-serialize.p/src_fuzz_fuzz-main.c.o
+[942/2503] Compiling C object test-acd.p/src_libsystemd-network_test-acd.c.o
+[943/2503] Compiling C object test-dhcp-client.p/src_libsystemd-network_test-dhcp-client.c.o
+[944/2503] Compiling C object test-dhcp-client-id.p/src_libsystemd-network_test-dhcp-client-id.c.o
+[945/2503] Compiling C object test-dhcp-duid.p/src_libsystemd-network_test-dhcp-duid.c.o
+[946/2503] Compiling C object systemd-executor.p/src_core_exec-invoke.c.o
+[947/2503] Compiling C object test-dhcp-relay.p/src_libsystemd-network_test-dhcp-relay.c.o
+[948/2503] Compiling C object test-dhcp-message.p/src_libsystemd-network_test-dhcp-message.c.o
+[949/2503] Compiling C object test-dhcp-server.p/src_libsystemd-network_test-dhcp-server.c.o
+[950/2503] Compiling C object test-dhcp6-client.p/src_libsystemd-network_test-dhcp6-client.c.o
+[951/2503] Compiling C object test-ip-util.p/src_libsystemd-network_test-ip-util.c.o
+[952/2503] Compiling C object test-ipv4ll-manual.p/src_libsystemd-network_test-ipv4ll-manual.c.o
+[953/2503] Compiling C object test-ipv4ll.p/src_libsystemd-network_test-ipv4ll.c.o
+[954/2503] Compiling C object test-lldp-rx.p/src_libsystemd-network_test-lldp-rx.c.o
+[955/2503] Compiling C object test-ndisc-ra.p/src_libsystemd-network_test-ndisc-ra.c.o
+[956/2503] Compiling C object test-ndisc-ra.p/src_libsystemd-network_icmp6-test-util.c.o
+[957/2503] Compiling C object test-ndisc-send.p/src_libsystemd-network_test-ndisc-send.c.o
+[958/2503] Compiling C object test-ndisc-rs.p/src_libsystemd-network_test-ndisc-rs.c.o
+[959/2503] Compiling C object fuzz-dhcp-client.p/src_libsystemd-network_fuzz-dhcp-client.c.o
+[960/2503] Compiling C object fuzz-dhcp-client.p/src_fuzz_fuzz-main.c.o
+[961/2503] Compiling C object test-tlv-util.p/src_libsystemd-network_test-tlv-util.c.o
+[962/2503] Compiling C object fuzz-dhcp-relay.p/src_libsystemd-network_fuzz-dhcp-relay.c.o
+[963/2503] Compiling C object fuzz-dhcp-relay.p/src_fuzz_fuzz-main.c.o
+[964/2503] Compiling C object fuzz-dhcp6-client.p/src_fuzz_fuzz-main.c.o
+[965/2503] Compiling C object fuzz-dhcp6-client.p/src_libsystemd-network_fuzz-dhcp6-client.c.o
+[966/2503] Compiling C object fuzz-dhcp-server.p/src_fuzz_fuzz-main.c.o
+[967/2503] Compiling C object fuzz-dhcp-server.p/src_libsystemd-network_fuzz-dhcp-server.c.o
+[968/2503] Compiling C object fuzz-lldp-rx.p/src_libsystemd-network_fuzz-lldp-rx.c.o
+[969/2503] Compiling C object fuzz-lldp-rx.p/src_fuzz_fuzz-main.c.o
+[970/2503] Compiling C object fuzz-ndisc-rs.p/src_fuzz_fuzz-main.c.o
+[971/2503] Compiling C object fuzz-ndisc-rs.p/src_libsystemd-network_fuzz-ndisc-rs.c.o
+[972/2503] Compiling C object udevadm.p/meson-generated_.._src_udev_link-config-gperf.c.o
+[973/2503] Compiling C object udevadm.p/src_udev_udevadm-cat.c.o
+[974/2503] Compiling C object udevadm.p/src_udev_udevadm-hwdb.c.o
+[975/2503] Compiling C object udevadm.p/src_udev_udevadm-control.c.o
+[976/2503] Compiling C object udevadm.p/src_udev_udevadm-lock.c.o
+[977/2503] Compiling C object udevadm.p/src_udev_udevadm-info.c.o
+[978/2503] Compiling C object udevadm.p/src_udev_udevadm-monitor.c.o
+[979/2503] Compiling C object udevadm.p/src_udev_udevadm-test-builtin.c.o
+[980/2503] Compiling C object udevadm.p/src_udev_udevadm-settle.c.o
+[981/2503] Compiling C object udevadm.p/src_udev_udevadm-test.c.o
+[982/2503] Compiling C object udevadm.p/src_udev_udevadm-trigger.c.o
+[983/2503] Compiling C object udevadm.p/src_udev_udevadm-util.c.o
+[984/2503] Compiling C object udevadm.p/src_udev_udevadm-verify.c.o
+[985/2503] Compiling C object udevadm.p/src_udev_udevadm.c.o
+[986/2503] Compiling C object udevadm.p/src_udev_udevadm-wait.c.o
+[987/2503] Compiling C object udevadm.p/src_udev_udevd.c.o
+[988/2503] Compiling C object udevadm.p/src_udev_udev-builtin.c.o
+[989/2503] Compiling C object udevadm.p/src_udev_udev-builtin-btrfs.c.o
+[990/2503] Compiling C object udevadm.p/src_udev_udev-builtin-dissect_image.c.o
+[991/2503] Compiling C object udevadm.p/src_udev_udev-builtin-factory_reset.c.o
+[992/2503] Compiling C object udevadm.p/src_udev_udev-builtin-hwdb.c.o
+[993/2503] Compiling C object udevadm.p/src_udev_net_link-config.c.o
+[994/2503] Compiling C object udevadm.p/src_udev_udev-builtin-input_id.c.o
+[995/2503] Compiling C object udevadm.p/src_udev_udev-builtin-net_driver.c.o
+[996/2503] Compiling C object udevadm.p/src_udev_udev-builtin-keyboard.c.o
+[997/2503] Compiling C object udevadm.p/src_udev_udev-builtin-net_setup_link.c.o
+[998/2503] Compiling C object udevadm.p/src_udev_udev-builtin-net_id.c.o
+[999/2503] Compiling C object udevadm.p/src_udev_udev-builtin-path_id.c.o
+[1000/2503] Compiling C object udevadm.p/src_udev_udev-builtin-usb_id.c.o
+[1001/2503] Compiling C object udevadm.p/src_udev_udev-config.c.o
+[1002/2503] Compiling C object udevadm.p/src_udev_udev-ctrl.c.o
+[1003/2503] Compiling C object udevadm.p/src_udev_udev-error.c.o
+[1004/2503] Compiling C object udevadm.p/src_udev_udev-dump.c.o
+[1005/2503] Compiling C object udevadm.p/src_udev_udev-format.c.o
+[1006/2503] Compiling C object udevadm.p/src_udev_udev-event.c.o
+[1007/2503] Compiling C object udevadm.p/src_udev_udev-manager-ctrl.c.o
+[1008/2503] Compiling C object udevadm.p/src_udev_udev-node.c.o
+[1009/2503] Compiling C object udevadm.p/src_udev_udev-manager.c.o
+[1010/2503] Compiling C object udevadm.p/src_udev_udev-spawn.c.o
+[1011/2503] Compiling C object udevadm.p/src_udev_udev-varlink.c.o
+[1012/2503] Compiling C object udevadm.p/src_udev_udev-watch.c.o
+[1013/2503] Compiling C object udevadm.p/src_udev_udev-worker.c.o
+[1014/2503] Compiling C object udevadm.p/src_udev_udev-builtin-kmod.c.o
+[1015/2503] Compiling C object udevadm.p/src_udev_udev-builtin-blkid.c.o
+[1016/2503] Compiling C object udevadm.p/src_udev_udev-builtin-uaccess.c.o
+[1017/2503] Compiling C object ata_id.p/src_udev_ata_id_ata_id.c.o
+[1018/2503] Compiling C object cdrom_id.p/src_udev_cdrom_id_cdrom_id.c.o
+[1019/2503] Compiling C object dmi_memory_id.p/src_udev_dmi_memory_id_dmi_memory_id.c.o
+[1020/2503] Compiling C object fido_id.p/src_udev_fido_id_fido_id.c.o
+[1021/2503] Compiling C object fido_id.p/src_udev_fido_id_fido_id_desc.c.o
+[1022/2503] Compiling C object iocost.p/src_udev_iocost_iocost.c.o
+[1023/2503] Compiling C object mtd_probe.p/src_udev_mtd_probe_mtd_probe.c.o
+[1024/2503] Compiling C object mtd_probe.p/src_udev_mtd_probe_probe_smartmedia.c.o
+[1025/2503] Compiling C object scsi_id.p/src_udev_scsi_id_scsi_id.c.o
+[1026/2503] Compiling C object udevadm.p/src_udev_udev-rules.c.o
+[1027/2503] Compiling C object v4l_id.p/src_udev_v4l_id_v4l_id.c.o
+[1028/2503] Compiling C object test-fido-id-desc.p/src_udev_fido_id_test-fido-id-desc.c.o
+[1029/2503] Compiling C object scsi_id.p/src_udev_scsi_id_scsi_serial.c.o
+[1030/2503] Compiling C object test-link.p/src_udev_net_test-link.c.o
+[1031/2503] Compiling C object test-udev-builtin.p/src_udev_test-udev-builtin.c.o
+[1032/2503] Compiling C object test-udev-format.p/src_udev_test-udev-format.c.o
+[1033/2503] Compiling C object test-udev-manager.p/src_udev_test-udev-manager.c.o
+[1034/2503] Compiling C object test-udev-node.p/src_udev_test-udev-node.c.o
+[1035/2503] Compiling C object test-udev-rule-runner.p/src_udev_test-udev-rule-runner.c.o
+[1036/2503] Compiling C object test-udev-rules.p/src_udev_test-udev-rules.c.o
+[1037/2503] Compiling C object fuzz-fido-id-desc.p/src_udev_fido_id_fuzz-fido-id-desc.c.o
+[1038/2503] Compiling C object test-udev-spawn.p/src_udev_test-udev-spawn.c.o
+[1039/2503] Compiling C object fuzz-fido-id-desc.p/src_fuzz_fuzz-main.c.o
+[1040/2503] Compiling C object fuzz-link-parser.p/src_udev_net_fuzz-link-parser.c.o
+[1041/2503] Compiling C object fuzz-link-parser.p/src_fuzz_fuzz-main.c.o
+[1042/2503] Compiling C object fuzz-udev-rule-parse-value.p/src_udev_fuzz-udev-rule-parse-value.c.o
+[1043/2503] Compiling C object fuzz-udev-rule-parse-value.p/src_fuzz_fuzz-main.c.o
+[1044/2503] Compiling C object fuzz-udev-rules.p/src_udev_fuzz-udev-rules.c.o
+[1045/2503] Compiling C object fuzz-udev-rules.p/src_fuzz_fuzz-main.c.o
+[1046/2503] Compiling C object systemd-ac-power.p/src_ac-power_ac-power.c.o
+[1047/2503] Compiling C object systemd-analyze.p/src_analyze_analyze-architectures.c.o
+[1048/2503] Compiling C object systemd-analyze.p/src_analyze_analyze-blame.c.o
+[1049/2503] Compiling C object systemd-analyze.p/src_analyze_analyze-capability.c.o
+[1050/2503] Compiling C object systemd-analyze.p/src_analyze_analyze-calendar.c.o
+[1051/2503] Compiling C object systemd-analyze.p/src_analyze_analyze-cat-config.c.o
+[1052/2503] Compiling C object systemd-analyze.p/src_analyze_analyze-compare-versions.c.o
+[1053/2503] Compiling C object systemd-analyze.p/src_analyze_analyze-chid.c.o
+[1054/2503] Compiling C object systemd-analyze.p/src_analyze_analyze-condition.c.o
+[1055/2503] Compiling C object systemd-analyze.p/src_analyze_analyze-dlopen-metadata.c.o
+[1056/2503] Compiling C object systemd-analyze.p/src_analyze_analyze-critical-chain.c.o
+[1057/2503] Compiling C object systemd-analyze.p/src_analyze_analyze-dot.c.o
+[1058/2503] Compiling C object systemd-analyze.p/src_analyze_analyze-dump.c.o
+[1059/2503] Compiling C object systemd-analyze.p/src_analyze_analyze-exit-status.c.o
+[1060/2503] Compiling C object systemd-analyze.p/src_analyze_analyze-fdstore.c.o
+[1061/2503] Compiling C object systemd-analyze.p/src_analyze_analyze-filesystems.c.o
+[1062/2503] Compiling C object systemd-analyze.p/src_analyze_analyze-has-tpm2.c.o
+[1063/2503] Compiling C object systemd-analyze.p/src_analyze_analyze-image-policy.c.o
+[1064/2503] Compiling C object systemd-analyze.p/src_analyze_analyze-inspect-elf.c.o
+[1065/2503] Compiling C object systemd-analyze.p/src_analyze_analyze-log-control.c.o
+[1066/2503] Compiling C object systemd-analyze.p/src_analyze_analyze-malloc.c.o
+[1067/2503] Compiling C object systemd-analyze.p/src_analyze_analyze-nvpcrs.c.o
+[1068/2503] Compiling C object systemd-analyze.p/src_analyze_analyze-pcrs.c.o
+[1069/2503] Compiling C object systemd-analyze.p/src_analyze_analyze-plot.c.o
+[1070/2503] Compiling C object systemd-analyze.p/src_analyze_analyze-service-watchdogs.c.o
+[1071/2503] Compiling C object systemd-analyze.p/src_analyze_analyze-smbios11.c.o
+[1072/2503] Compiling C object systemd-analyze.p/src_analyze_analyze-srk.c.o
+[1073/2503] Compiling C object systemd-analyze.p/src_analyze_analyze-syscall-filter.c.o
+[1074/2503] Compiling C object systemd-analyze.p/src_analyze_analyze-security.c.o
+[1075/2503] Compiling C object systemd-analyze.p/src_analyze_analyze-time.c.o
+[1076/2503] Compiling C object systemd-analyze.p/src_analyze_analyze-timespan.c.o
+[1077/2503] Compiling C object systemd-analyze.p/src_analyze_analyze-timestamp.c.o
+[1078/2503] Compiling C object systemd-analyze.p/src_analyze_analyze-time-data.c.o
+[1079/2503] Compiling C object systemd-analyze.p/src_analyze_analyze-unit-files.c.o
+[1080/2503] Compiling C object systemd-analyze.p/src_analyze_analyze-unit-paths.c.o
+[1081/2503] Compiling C object systemd-analyze.p/src_analyze_analyze-unit-gdb.c.o
+[1082/2503] Compiling C object systemd-analyze.p/src_analyze_analyze-verify.c.o
+[1083/2503] Compiling C object systemd-analyze.p/src_analyze_analyze-unit-shell.c.o
+[1084/2503] Compiling C object systemd-analyze.p/src_analyze_analyze-verify-util.c.o
+[1085/2503] Compiling C object systemd-analyze.p/src_analyze_analyze.c.o
+[1086/2503] Compiling C object test-verify.p/src_analyze_test-verify.c.o
+[1087/2503] Compiling C object systemd-ask-password.p/src_ask-password_ask-password.c.o
+[1088/2503] Compiling C object systemd-backlight.p/src_backlight_backlight.c.o
+[1089/2503] Compiling C object systemd-battery-check.p/src_battery-check_battery-check.c.o
+[1090/2503] Compiling C object systemd-boot-check-no-failures.p/src_bless-boot_boot-check-no-failures.c.o
+[1091/2503] Compiling C object systemd-binfmt.p/src_binfmt_binfmt.c.o
+[1092/2503] Compiling C object fuzz-bcd.p/src_boot_fuzz-bcd.c.o
+[1093/2503] Compiling C object fuzz-bcd.p/src_fuzz_fuzz-main.c.o
+[1094/2503] Compiling C object fuzz-efi-string.p/src_boot_fuzz-efi-string.c.o
+[1095/2503] Compiling C object fuzz-efi-osrel.p/src_boot_fuzz-efi-osrel.c.o
+[1096/2503] Compiling C object fuzz-efi-string.p/src_fuzz_fuzz-main.c.o
+[1097/2503] Compiling C object fuzz-efi-printf.p/src_boot_fuzz-efi-printf.c.o
+[1098/2503] Compiling C object fuzz-efi-osrel.p/src_fuzz_fuzz-main.c.o
+[1099/2503] Compiling C object fuzz-efi-printf.p/src_fuzz_fuzz-main.c.o
+[1100/2503] Compiling C object bootctl.p/src_bootctl_bootctl.c.o
+[1101/2503] Compiling C object bootctl.p/src_bootctl_bootctl-install.c.o
+[1102/2503] Compiling C object bootctl.p/src_bootctl_bootctl-link.c.o
+[1103/2503] Compiling C object bootctl.p/src_bootctl_bootctl-reboot-to-firmware.c.o
+[1104/2503] Compiling C object bootctl.p/src_bootctl_bootctl-random-seed.c.o
+[1105/2503] Compiling C object bootctl.p/src_bootctl_bootctl-set-efivar.c.o
+[1106/2503] Compiling C object bootctl.p/src_bootctl_bootctl-uki.c.o
+[1107/2503] Compiling C object bootctl.p/src_bootctl_bootctl-unlink.c.o
+[1108/2503] Compiling C object bootctl.p/src_bootctl_bootctl-status.c.o
+[1109/2503] Compiling C object bootctl.p/src_bootctl_bootctl-cleanup.c.o
+[1110/2503] Compiling C object bootctl.p/src_bootctl_bootctl-util.c.o
+[1111/2503] Compiling C object bootctl.p/src_bootctl_bootspec-util.c.o
+[1112/2503] Compiling C object test-bootspec-util.p/src_bootctl_test-bootspec-util.c.o
+[1113/2503] Compiling C object test-bootspec-util.p/src_bootctl_bootspec-util.c.o
+[1114/2503] Compiling C object busctl.p/src_busctl_busctl-introspect.c.o
+[1115/2503] Compiling C object test-busctl-introspect.p/src_busctl_test-busctl-introspect.c.o
+[1116/2503] Compiling C object systemd-cgls.p/src_cgls_cgls.c.o
+[1117/2503] Compiling C object busctl.p/src_busctl_busctl.c.o
+[1118/2503] Compiling C object systemd-coredump.p/meson-generated_.._src_coredump_coredump-gperf.c.o
+[1119/2503] Compiling C object systemd-coredump.p/src_coredump_coredump.c.o
+[1120/2503] Compiling C object systemd-cgtop.p/src_cgtop_cgtop.c.o
+[1121/2503] Compiling C object systemd-coredump.p/src_coredump_coredump-backtrace.c.o
+[1122/2503] Compiling C object systemd-coredump.p/src_coredump_coredump-config.c.o
+[1123/2503] Compiling C object systemd-coredump.p/src_coredump_coredump-kernel-helper.c.o
+[1124/2503] Compiling C object systemd-coredump.p/src_coredump_coredump-receive.c.o
+[1125/2503] Compiling C object systemd-coredump.p/src_coredump_coredump-context.c.o
+[1126/2503] Compiling C object systemd-coredump.p/src_coredump_coredump-send.c.o
+[1127/2503] Compiling C object systemd-coredump.p/src_coredump_coredump-vacuum.c.o
+[1128/2503] Compiling C object systemd-coredump.p/src_coredump_coredump-submit.c.o
+[1129/2503] Compiling C object test-coredump-vacuum.p/src_coredump_test-coredump-vacuum.c.o
+[1130/2503] Compiling C object coredumpctl.p/src_coredump_coredumpctl.c.o
+[1131/2503] Compiling C object systemd-creds.p/src_creds_creds.c.o
+[1132/2503] Compiling C object systemd-debug-generator.p/src_debug-generator_debug-generator.c.o
+[1133/2503] Compiling C object systemd-detect-virt.p/src_detect-virt_detect-virt.c.o
+[1134/2503] Compiling C object systemd-delta.p/src_delta_delta.c.o
+[1135/2503] Compiling C object 30-systemd-environment-d-generator.p/src_environment-d-generator_environment-d-generator.c.o
+[1136/2503] Compiling C object systemd-escape.p/src_escape_escape-tool.c.o
+[1137/2503] Compiling C object systemd-factory-reset.p/src_factory-reset_factory-reset-tool.c.o
+[1138/2503] Compiling C object systemd-factory-reset-generator.p/src_factory-reset_factory-reset-generator.c.o
+[1139/2503] Compiling C object systemd-dissect.p/src_dissect_dissect.c.o
+[1140/2503] Compiling C object systemd-fsck.p/src_fsck_fsck.c.o
+[1141/2503] Compiling C object systemd-getty-generator.p/src_getty-generator_getty-generator.c.o
+[1142/2503] Compiling C object systemd-gpt-auto-generator.p/src_gpt-auto-generator_gpt-auto-generator.c.o
+[1143/2503] Compiling C object systemd-fstab-generator.p/src_fstab-generator_fstab-generator.c.o
+[1144/2503] Compiling C object systemd-makefs.p/src_growfs_makefs.c.o
+[1145/2503] Compiling C object systemd-growfs.p/src_growfs_growfs.c.o
+[1146/2503] Compiling C object systemd-hibernate-resume.p/src_hibernate-resume_hibernate-resume.c.o
+[1147/2503] Compiling C object systemd-hibernate-resume.p/src_hibernate-resume_hibernate-resume-config.c.o
+[1148/2503] Linking target systemd-hostnamed
+[1149/2503] Compiling C object systemd-hibernate-resume-generator.p/src_hibernate-resume_hibernate-resume-generator.c.o
+[1150/2503] Compiling C object systemd-hwdb.p/src_hwdb_hwdb.c.o
+[1151/2503] Compiling C object systemd-id128.p/src_id128_id128.c.o
+[1152/2503] Compiling C object systemd-journald.p/meson-generated_.._src_journal_journald-gperf.c.o
+[1153/2503] Compiling C object hostnamectl.p/src_hostname_hostnamectl.c.o
+[1154/2503] Compiling C object systemd-journald.p/src_journal_journald.c.o
+[1155/2503] Compiling C object systemd-journald.p/src_journal_journald-client.c.o
+[1156/2503] Compiling C object systemd-journald.p/src_journal_journald-audit.c.o
+[1157/2503] Compiling C object systemd-journald.p/src_journal_journald-console.c.o
+[1158/2503] Compiling C object systemd-journald.p/src_journal_journald-config.c.o
+[1159/2503] Compiling C object systemd-journald.p/src_journal_journald-context.c.o
+[1160/2503] Compiling C object systemd-journald.p/src_journal_journald-kmsg.c.o
+[1161/2503] Compiling C object systemd-journald.p/src_journal_journald-native.c.o
+[1162/2503] Compiling C object systemd-journald.p/src_journal_journald-rate-limit.c.o
+[1163/2503] Compiling C object systemd-journald.p/src_journal_journald-socket.c.o
+[1164/2503] Compiling C object systemd-journald.p/src_journal_journald-stream.c.o
+[1165/2503] Compiling C object systemd-journald.p/src_journal_journald-sync.c.o
+[1166/2503] Compiling C object systemd-journald.p/src_journal_journald-manager.c.o
+[1167/2503] Compiling C object systemd-journald.p/src_journal_journald-varlink.c.o
+[1168/2503] Compiling C object systemd-journald.p/src_journal_journald-wall.c.o
+[1169/2503] Compiling C object systemd-journald.p/src_journal_journald-syslog.c.o
+[1170/2503] Compiling C object systemd-cat.p/src_journal_cat.c.o
+[1171/2503] Compiling C object journalctl.p/src_journal_journalctl-authenticate.c.o
+[1172/2503] Compiling C object journalctl.p/src_journal_journalctl-catalog.c.o
+[1173/2503] Compiling C object journalctl.p/src_journal_journalctl.c.o
+[1174/2503] Compiling C object journalctl.p/src_journal_journalctl-filter.c.o
+[1175/2503] Compiling C object journalctl.p/src_journal_journalctl-misc.c.o
+[1176/2503] Compiling C object journalctl.p/src_journal_journalctl-util.c.o
+[1177/2503] Compiling C object journalctl.p/src_journal_journalctl-show.c.o
+[1178/2503] Compiling C object journalctl.p/src_journal_journalctl-varlink.c.o
+[1179/2503] Compiling C object journalctl.p/src_journal_journalctl-varlink-server.c.o
+[1180/2503] Compiling C object test-journald-rate-limit.p/src_journal_test-journald-rate-limit.c.o
+[1181/2503] Compiling C object test-journald-config.p/src_journal_test-journald-config.c.o
+[1182/2503] Compiling C object test-journald-tables.p/src_journal_test-journald-tables.c.o
+[1183/2503] Compiling C object test-journald-syslog.p/src_journal_test-journald-syslog.c.o
+[1184/2503] Compiling C object fuzz-journald-audit.p/src_journal_fuzz-journald-audit.c.o
+[1185/2503] Compiling C object fuzz-journald-audit.p/src_journal_fuzz-journald-util.c.o
+[1186/2503] Compiling C object fuzz-journald-audit.p/src_fuzz_fuzz-main.c.o
+[1187/2503] Compiling C object fuzz-journald-kmsg.p/src_journal_fuzz-journald-kmsg.c.o
+[1188/2503] Compiling C object fuzz-journald-kmsg.p/src_fuzz_fuzz-main.c.o
+[1189/2503] Compiling C object fuzz-journald-native.p/src_journal_fuzz-journald-native.c.o
+[1190/2503] Compiling C object fuzz-journald-native.p/src_fuzz_fuzz-main.c.o
+[1191/2503] Compiling C object fuzz-journald-native-fd.p/src_journal_fuzz-journald-native-fd.c.o
+[1192/2503] Compiling C object fuzz-journald-native-fd.p/src_fuzz_fuzz-main.c.o
+[1193/2503] Compiling C object fuzz-journald-stream.p/src_fuzz_fuzz-main.c.o
+[1194/2503] Compiling C object fuzz-journald-stream.p/src_journal_fuzz-journald-stream.c.o
+[1195/2503] Compiling C object fuzz-journald-syslog.p/src_journal_fuzz-journald-syslog.c.o
+[1196/2503] Compiling C object fuzz-journald-syslog.p/src_fuzz_fuzz-main.c.o
+[1197/2503] Compiling C object systemd-journal-remote.p/src_journal-remote_journal-compression-util.c.o
+[1198/2503] Compiling C object systemd-journal-remote.p/src_journal-remote_journal-remote-parse.c.o
+[1199/2503] Compiling C object systemd-journal-remote.p/src_journal-remote_journal-remote-main.c.o
+[1200/2503] Compiling C object systemd-journal-remote.p/src_journal-remote_journal-remote-write.c.o
+[1201/2503] Compiling C object fuzz-journal-remote.p/src_journal-remote_fuzz-journal-remote.c.o
+[1202/2503] Compiling C object fuzz-journal-remote.p/src_fuzz_fuzz-main.c.o
+[1203/2503] Compiling C object systemd-journal-remote.p/src_journal-remote_journal-remote.c.o
+[1204/2503] Compiling C object systemd-keyutil.p/src_keyutil_keyutil.c.o
+[1205/2503] Linking target systemd-localed
+[1206/2503] Compiling C object localectl.p/src_locale_localectl.c.o
+[1207/2503] Compiling C object kernel-install.p/src_kernel-install_kernel-install.c.o
+[1208/2503] Linking target systemd-logind
+[1209/2503] Compiling C object test-localed-util.p/src_locale_test-localed-util.c.o
+[1210/2503] Compiling C object loginctl.p/src_login_sysfs-show.c.o
+[1211/2503] Compiling C object systemd-inhibit.p/src_login_inhibit.c.o
+[1212/2503] Compiling C object loginctl.p/src_login_loginctl.c.o
+[1213/2503] Compiling C object systemd-user-runtime-dir.p/src_login_user-runtime-dir.c.o
+[1214/2503] Compiling C object test-inhibit.p/src_login_test-inhibit.c.o
+[1215/2503] Compiling C object test-login-tables.p/src_login_test-login-tables.c.o
+[1216/2503] Linking target systemd-machined
+[1217/2503] Compiling C object test-session-properties.p/src_login_test-session-properties.c.o
+[1218/2503] Compiling C object test-machine-tables.p/src_machine_test-machine-tables.c.o
+[1219/2503] Compiling C object systemd-machine-id-setup.p/src_machine-id-setup_machine-id-setup-main.c.o
+[1220/2503] Compiling C object systemd-modules-load.p/src_modules-load_modules-load.c.o
+[1221/2503] Compiling C object systemd-mount.p/src_mount_mount-tool.c.o
+[1222/2503] Compiling C object machinectl.p/src_machine_machinectl.c.o
+[1223/2503] Compiling C object systemd-mountfsd.p/src_mountfsd_mountfsd.c.o
+[1224/2503] Compiling C object systemd-mountfsd.p/src_mountfsd_mountfsd-manager.c.o
+[1225/2503] Compiling C object systemd-mstack.p/src_mstack_mstack-tool.c.o
+[1226/2503] Compiling C object systemd-mute-console.p/src_mute-console_mute-console.c.o
+[1227/2503] Compiling C object systemd-mountwork.p/src_mountfsd_mountwork.c.o
+[1228/2503] Linking target systemd-networkd
+[1229/2503] Compiling C object systemd-networkd-wait-online.p/src_network_wait-online_wait-online-link.c.o
+[1230/2503] Compiling C object systemd-networkd-wait-online.p/src_network_wait-online_wait-online-manager.c.o
+[1231/2503] Compiling C object systemd-networkd-wait-online.p/src_network_wait-online_wait-online.c.o
+[1232/2503] Compiling C object networkctl.p/src_network_networkctl.c.o
+[1233/2503] Compiling C object networkctl.p/src_network_networkctl-address-label.c.o
+[1234/2503] Compiling C object networkctl.p/src_network_networkctl-description.c.o
+[1235/2503] Compiling C object networkctl.p/src_network_networkctl-dhcp-lease.c.o
+[1236/2503] Compiling C object networkctl.p/src_network_networkctl-config-file.c.o
+[1237/2503] Compiling C object networkctl.p/src_network_networkctl-journal.c.o
+[1238/2503] Compiling C object networkctl.p/src_network_networkctl-dump-util.c.o
+[1239/2503] Compiling C object networkctl.p/src_network_networkctl-link-info-json.c.o
+[1240/2503] Compiling C object networkctl.p/src_network_networkctl-list.c.o
+[1241/2503] Compiling C object networkctl.p/src_network_networkctl-link-info.c.o
+[1242/2503] Compiling C object networkctl.p/src_network_networkctl-misc.c.o
+[1243/2503] Compiling C object networkctl.p/src_network_networkctl-lldp.c.o
+[1244/2503] Compiling C object networkctl.p/src_network_networkctl-status-system.c.o
+[1245/2503] Compiling C object networkctl.p/src_network_networkctl-util.c.o
+[1246/2503] Compiling C object systemd-network-generator.p/src_network_generator_network-generator-main.c.o
+[1247/2503] Compiling C object networkctl.p/src_network_networkctl-status-link.c.o
+[1248/2503] Compiling C object test-network-generator.p/src_network_generator_test-network-generator.c.o
+[1249/2503] Compiling C object systemd-network-generator.p/src_network_generator_network-generator.c.o
+[1250/2503] Compiling C object test-network-tables.p/src_network_test-network-tables.c.o
+[1251/2503] Compiling C object test-networkd-address.p/src_network_test-networkd-address.c.o
+[1252/2503] Compiling C object test-network.p/src_network_test-network.c.o
+[1253/2503] Compiling C object test-networkd-util.p/src_network_test-networkd-util.c.o
+[1254/2503] Compiling C object test-modem-manager-mock.p/src_network_test-modem-manager-mock.c.o
+[1255/2503] Compiling C object test-networkd-conf.p/src_network_test-networkd-conf.c.o
+[1256/2503] Compiling C object fuzz-netdev-parser.p/src_network_fuzz-netdev-parser.c.o
+[1257/2503] Compiling C object fuzz-netdev-parser.p/src_fuzz_fuzz-main.c.o
+[1258/2503] Compiling C object fuzz-network-parser.p/src_network_fuzz-network-parser.c.o
+[1259/2503] Compiling C object fuzz-network-parser.p/src_fuzz_fuzz-main.c.o
+[1260/2503] Compiling C object systemd-nspawn.p/meson-generated_.._src_nspawn_nspawn-gperf.c.o
+[1261/2503] Compiling C object systemd-notify.p/src_notify_notify.c.o
+[1262/2503] Compiling C object systemd-nspawn.p/src_nspawn_nspawn-bind-user.c.o
+[1263/2503] Compiling C object systemd-nspawn.p/src_nspawn_nspawn-cgroup.c.o
+[1264/2503] Compiling C object systemd-nspawn.p/src_nspawn_nspawn-register.c.o
+[1265/2503] Compiling C object systemd-nspawn.p/src_nspawn_nspawn-seccomp.c.o
+[1266/2503] Compiling C object systemd-nspawn.p/src_nspawn_nspawn-setuid.c.o
+[1267/2503] Compiling C object systemd-nspawn.p/src_nspawn_nspawn-stub-pid1.c.o
+[1268/2503] Compiling C object systemd-nspawn.p/src_nspawn_nspawn-expose-ports.c.o
+[1269/2503] Compiling C object systemd-nspawn.p/src_nspawn_nspawn-mount.c.o
+[1270/2503] Compiling C object systemd-nspawn.p/src_nspawn_nspawn-network.c.o
+[1271/2503] Compiling C object systemd-nspawn.p/src_nspawn_nspawn.c.o
+[1272/2503] Compiling C object systemd-nspawn.p/src_nspawn_nspawn-settings.c.o
+[1273/2503] Compiling C object test-nspawn-tables.p/src_nspawn_test-nspawn-tables.c.o
+[1274/2503] Compiling C object fuzz-nspawn-settings.p/src_nspawn_fuzz-nspawn-settings.c.o
+[1275/2503] Compiling C object fuzz-nspawn-settings.p/src_fuzz_fuzz-main.c.o
+[1276/2503] Compiling C object systemd-nspawn.p/src_nspawn_nspawn-oci.c.o
+[1277/2503] Compiling C object fuzz-nspawn-oci.p/src_nspawn_fuzz-nspawn-oci.c.o
+[1278/2503] Compiling C object fuzz-nspawn-oci.p/src_fuzz_fuzz-main.c.o
+[1279/2503] Compiling C object systemd-nsresourced.p/src_nsresourced_nsresourced.c.o
+[1280/2503] Compiling C object systemd-nsresourced.p/src_nsresourced_userns-restrict.c.o
+[1281/2503] Compiling C object systemd-nsresourced.p/src_nsresourced_nsresourced-manager.c.o
+[1282/2503] Compiling C object systemd-nsresourced.p/src_nsresourced_userns-registry.c.o
+[1283/2503] Linking target systemd-oomd
+[1284/2503] Compiling C object oomctl.p/src_oom_oomctl.c.o
+[1285/2503] Compiling C object systemd-nsresourcework.p/src_nsresourced_nsresourcework.c.o
+[1286/2503] Compiling C object systemd-path.p/src_path_path-tool.c.o
+[1287/2503] Linking target systemd-portabled
+[1288/2503] Compiling C object test-oomd-util.p/src_oom_test-oomd-util.c.o
+[1289/2503] Compiling C object systemd-pstore.p/src_pstore_pstore.c.o
+[1290/2503] Compiling C object systemd-pty-forward.p/src_ptyfwd_ptyfwd-tool.c.o
+[1291/2503] Compiling C object systemd-quotacheck.p/src_quotacheck_quotacheck.c.o
+[1292/2503] Compiling C object portablectl.p/src_portable_portablectl.c.o
+[1293/2503] Compiling C object systemd-remount-fs.p/src_remount-fs_remount-fs.c.o
+[1294/2503] Compiling C object systemd-random-seed.p/src_random-seed_random-seed-tool.c.o
+[1295/2503] Compiling C object systemd-repart.p/src_repart_iso9660.c.o
+[1296/2503] Compiling C object systemd-report.p/src_report_report.c.o
+[1297/2503] Compiling C object systemd-report.p/src_report_report-upload.c.o
+[1298/2503] Compiling C object systemd-report-basic.p/src_report_report-basic-server.c.o
+[1299/2503] Compiling C object systemd-report-basic.p/src_report_report-basic.c.o
+[1300/2503] Compiling C object systemd-report-cgroup.p/src_report_report-cgroup.c.o
+[1301/2503] Compiling C object systemd-report-cgroup.p/src_report_report-cgroup-server.c.o
+[1302/2503] Compiling C object systemd-reply-password.p/src_reply-password_reply-password.c.o
+[1303/2503] Linking target systemd-resolved
+[1304/2503] Compiling C object resolvectl.p/src_resolve_resolvconf-compat.c.o
+[1305/2503] Compiling C object resolvectl.p/src_resolve_resolvectl.c.o
+[1306/2503] Compiling C object test-resolve-tables.p/src_resolve_test-resolve-tables.c.o
+[1307/2503] Compiling C object test-dns-answer.p/src_resolve_test-dns-answer.c.o
+[1308/2503] Compiling C object systemd-repart.p/src_repart_repart.c.o
+../src/repart/repart.c:5383:15: warning: 'dmcrypt_proper_key_size' defined but not used [-Wunused-function]
+ 5383 | static size_t dmcrypt_proper_key_size(Partition *p) {
+      |               ^~~~~~~~~~~~~~~~~~~~~~~
+../src/repart/repart.c:5367:20: warning: 'dmcrypt_integrity_alg_name' defined but not used [-Wunused-function]
+ 5367 | static const char* dmcrypt_integrity_alg_name(Partition *p) {
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~
+../src/repart/repart.c:4250:12: warning: 'volume_label' defined but not used [-Wunused-function]
+ 4250 | static int volume_label(const Partition *p, char **ret) {
+      |            ^~~~~~~~~~~~
+In file included from ../src/repart/repart.c:79:
+../src/repart/repart.c:683:36: warning: 'integrity_alg_to_string' defined but not used [-Wunused-function]
+  683 | DEFINE_PRIVATE_STRING_TABLE_LOOKUP(integrity_alg, IntegrityAlg);
+      |                                    ^~~~~~~~~~~~~
+../src/basic/string-table.h:18:27: note: in definition of macro '_DEFINE_STRING_TABLE_LOOKUP_TO_STRING'
+   18 |         scope const char* name##_to_string(type i) {                                                    \
+      |                           ^~~~
+../src/basic/string-table.h:53:56: note: in expansion of macro '_DEFINE_STRING_TABLE_LOOKUP'
+   53 | #define DEFINE_PRIVATE_STRING_TABLE_LOOKUP(name, type) _DEFINE_STRING_TABLE_LOOKUP(name, type, static)
+      |                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+../src/repart/repart.c:683:1: note: in expansion of macro 'DEFINE_PRIVATE_STRING_TABLE_LOOKUP'
+  683 | DEFINE_PRIVATE_STRING_TABLE_LOOKUP(integrity_alg, IntegrityAlg);
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[1309/2503] Compiling C object test-dns-packet.p/src_resolve_test-dns-packet.c.o
+[1310/2503] Compiling C object test-dns-cache.p/src_resolve_test-dns-cache.c.o
+[1311/2503] Compiling C object test-dns-packet-append.p/src_resolve_test-dns-packet-append.c.o
+[1312/2503] Compiling C object test-dns-rr.p/src_resolve_test-dns-rr.c.o
+[1313/2503] Compiling C object test-dns-question.p/src_resolve_test-dns-question.c.o
+[1314/2503] Compiling C object test-resolved-etc-hosts.p/src_resolve_test-resolved-etc-hosts.c.o
+[1315/2503] Compiling C object test-resolved-packet.p/src_resolve_test-resolved-packet.c.o
+[1316/2503] Compiling C object test-dns-packet-extract.p/src_resolve_test-dns-packet-extract.c.o
+[1317/2503] Compiling C object test-dnssec-complex.p/src_resolve_test-dnssec-complex.c.o
+[1318/2503] Compiling C object test-dnssec.p/src_resolve_test-dnssec.c.o
+[1319/2503] Compiling C object test-dns-search-domain.p/src_resolve_test-dns-search-domain.c.o
+[1320/2503] Compiling C object test-dns-synthesize.p/src_resolve_test-dns-synthesize.c.o
+[1321/2503] Compiling C object test-dns-zone.p/src_resolve_test-dns-zone.c.o
+[1322/2503] Compiling C object test-resolved-link.p/src_resolve_test-resolved-link.c.o
+[1323/2503] Compiling C object test-dns-query.p/src_resolve_test-dns-query.c.o
+[1324/2503] Compiling C object test-resolved-stream.p/src_resolve_test-resolved-stream.c.o
+[1325/2503] Compiling C object fuzz-dns-packet.p/src_resolve_fuzz-dns-packet.c.o
+[1326/2503] Compiling C object test-resolved-dummy-server.p/src_resolve_test-resolved-dummy-server.c.o
+[1327/2503] Compiling C object fuzz-dns-packet.p/src_fuzz_fuzz-main.c.o
+[1328/2503] Compiling C object fuzz-etc-hosts.p/src_resolve_fuzz-etc-hosts.c.o
+[1329/2503] Compiling C object fuzz-etc-hosts.p/src_fuzz_fuzz-main.c.o
+[1330/2503] Compiling C object fuzz-resource-record.p/src_resolve_fuzz-resource-record.c.o
+[1331/2503] Compiling C object fuzz-resource-record.p/src_fuzz_fuzz-main.c.o
+[1332/2503] Compiling C object systemd-rfkill.p/src_rfkill_rfkill.c.o
+[1333/2503] Compiling C object systemd-run-generator.p/src_run-generator_run-generator.c.o
+[1334/2503] Compiling C object systemd-sbsign.p/src_sbsign_sbsign.c.o
+[1335/2503] Compiling C object systemd-sbsign.p/src_sbsign_authenticode.c.o
+[1336/2503] Compiling C object systemd-shutdown.p/src_shutdown_detach-dm.c.o
+[1337/2503] Compiling C object systemd-run.p/src_run_run.c.o
+[1338/2503] Compiling C object systemd-shutdown.p/src_shutdown_detach-loopback.c.o
+[1339/2503] Compiling C object systemd-shutdown.p/src_shutdown_detach-md.c.o
+[1340/2503] Compiling C object systemd-shutdown.p/src_shutdown_shutdown.c.o
+[1341/2503] Compiling C object systemd-shutdown.p/src_shutdown_detach-swap.c.o
+[1342/2503] Compiling C object test-umount.p/src_shutdown_test-umount.c.o
+[1343/2503] Compiling C object systemd-shutdown.p/src_shutdown_umount.c.o
+[1344/2503] Compiling C object test-umount.p/src_shutdown_detach-swap.c.o
+[1345/2503] Compiling C object test-umount.p/src_shutdown_umount.c.o
+[1346/2503] Compiling C object systemd-sleep.p/src_sleep_sleep.c.o
+[1347/2503] Compiling C object test-battery-capacity.p/src_sleep_test-battery-capacity.c.o
+[1348/2503] Compiling C object systemd-sleep.p/src_sleep_battery-capacity.c.o
+[1349/2503] Compiling C object systemd-socket-activate.p/src_socket-activate_socket-activate.c.o
+[1350/2503] Compiling C object systemd-socket-proxyd.p/src_socket-proxy_socket-proxyd.c.o
+[1351/2503] Compiling C object systemd-ssh-generator.p/src_ssh-generator_ssh-generator.c.o
+[1352/2503] Compiling C object systemd-ssh-generator.p/src_ssh-generator_ssh-util.c.o
+[1353/2503] Compiling C object systemd-ssh-issue.p/src_ssh-generator_ssh-issue.c.o
+[1354/2503] Compiling C object systemd-ssh-proxy.p/src_ssh-generator_ssh-proxy.c.o
+[1355/2503] Compiling C object systemd-stdio-bridge.p/src_stdio-bridge_stdio-bridge.c.o
+[1356/2503] Compiling C object systemd-storage-block.p/src_storage_storage-block.c.o
+[1357/2503] Compiling C object systemd-storage-fs.p/src_storage_storage-fs.c.o
+[1358/2503] Compiling C object storagectl.p/src_storage_storagectl.c.o
+[1359/2503] Compiling C object systemd-sulogin-shell.p/src_sulogin-shell_sulogin-shell.c.o
+[1360/2503] Compiling C object systemd-storagetm.p/src_storagetm_storagetm.c.o
+[1361/2503] Compiling C object systemd-sysctl.p/src_sysctl_sysctl.c.o
+[1362/2503] Compiling C object systemd-sysinstall.p/src_sysinstall_sysinstall.c.o
+[1363/2503] Compiling C object systemd-system-update-generator.p/src_system-update-generator_system-update-generator.c.o
+[1364/2503] Compiling C object systemctl.p/src_systemctl_systemctl-add-dependency.c.o
+[1365/2503] Compiling C object systemctl.p/src_systemctl_systemctl-cancel-job.c.o
+[1366/2503] Compiling C object systemctl.p/src_systemctl_systemctl-clean-or-freeze.c.o
+[1367/2503] Compiling C object systemd-sysext.p/src_sysext_sysext.c.o
+[1368/2503] Compiling C object systemctl.p/src_systemctl_systemctl-edit.c.o
+[1369/2503] Compiling C object systemctl.p/src_systemctl_systemctl-is-active.c.o
+[1370/2503] Compiling C object systemctl.p/src_systemctl_systemctl-enable.c.o
+[1371/2503] Compiling C object systemctl.p/src_systemctl_systemctl-is-enabled.c.o
+[1372/2503] Compiling C object systemctl.p/src_systemctl_systemctl-is-system-running.c.o
+[1373/2503] Compiling C object systemctl.p/src_systemctl_systemctl-kill.c.o
+[1374/2503] Compiling C object systemctl.p/src_systemctl_systemctl-list-dependencies.c.o
+[1375/2503] Compiling C object systemctl.p/src_systemctl_systemctl-list-jobs.c.o
+[1376/2503] Compiling C object systemctl.p/src_systemctl_systemctl-list-machines.c.o
+[1377/2503] Compiling C object systemctl.p/src_systemctl_systemctl-list-unit-files.c.o
+[1378/2503] Compiling C object systemctl.p/src_systemctl_systemctl-log-setting.c.o
+[1379/2503] Compiling C object systemctl.p/src_systemctl_systemctl-main.c.o
+[1380/2503] Compiling C object systemctl.p/src_systemctl_systemctl-mount.c.o
+[1381/2503] Compiling C object systemctl.p/src_systemctl_systemctl-list-units.c.o
+[1382/2503] Compiling C object systemctl.p/src_systemctl_systemctl-preset-all.c.o
+[1383/2503] Compiling C object systemctl.p/src_systemctl_systemctl-reset-failed.c.o
+[1384/2503] Compiling C object systemctl.p/src_systemctl_systemctl-service-watchdogs.c.o
+[1385/2503] Compiling C object systemctl.p/src_systemctl_systemctl-set-default.c.o
+[1386/2503] Compiling C object systemctl.p/src_systemctl_systemctl-set-property.c.o
+[1387/2503] Compiling C object systemctl.p/src_systemctl_systemctl-set-environment.c.o
+[1388/2503] Compiling C object systemctl.p/src_systemctl_systemctl-start-special.c.o
+[1389/2503] Compiling C object systemctl.p/src_systemctl_systemctl-switch-root.c.o
+[1390/2503] Compiling C object systemctl.p/src_systemctl_systemctl-trivial-method.c.o
+[1391/2503] Compiling C object systemctl.p/src_systemctl_systemctl-whoami.c.o
+[1392/2503] Compiling C object systemctl.p/src_systemctl_systemctl-compat-halt.c.o
+[1393/2503] Compiling C object systemctl.p/src_systemctl_systemctl-compat-shutdown.c.o
+[1394/2503] Compiling C object systemctl.p/src_systemctl_systemctl-daemon-reload.c.o
+[1395/2503] Compiling C object systemctl.p/src_systemctl_systemctl-logind.c.o
+[1396/2503] Compiling C object systemctl.p/src_systemctl_systemctl-show.c.o
+[1397/2503] Compiling C object systemctl.p/src_systemctl_systemctl-start-unit.c.o
+[1398/2503] Compiling C object systemctl.p/src_systemctl_systemctl-util.c.o
+[1399/2503] Compiling C object systemctl.p/src_systemctl_systemctl.c.o
+[1400/2503] Compiling C object fuzz-systemctl-parse-argv.p/src_systemctl_fuzz-systemctl-parse-argv.c.o
+[1401/2503] Linking target systemd-timedated
+[1402/2503] Compiling C object fuzz-systemctl-parse-argv.p/src_fuzz_fuzz-main.c.o
+[1403/2503] Compiling C object systemd-timesyncd.p/meson-generated_.._src_timesync_timesyncd-gperf.c.o
+[1404/2503] Compiling C object systemd-timesyncd.p/src_timesync_timesyncd.c.o
+[1405/2503] Compiling C object systemd-timesyncd.p/src_timesync_timesyncd-bus.c.o
+[1406/2503] Compiling C object timedatectl.p/src_timedate_timedatectl.c.o
+[1407/2503] Compiling C object systemd-timesyncd.p/src_timesync_timesyncd-conf.c.o
+[1408/2503] Compiling C object systemd-timesyncd.p/src_timesync_timesyncd-server.c.o
+[1409/2503] Compiling C object systemd-time-wait-sync.p/src_timesync_wait-sync.c.o
+[1410/2503] Compiling C object test-timesync.p/src_timesync_test-timesync.c.o
+[1411/2503] Compiling C object systemd-timesyncd.p/src_timesync_timesyncd-manager.c.o
+[1412/2503] Compiling C object systemd-tmpfiles.p/src_tmpfiles_offline-passwd.c.o
+[1413/2503] Compiling C object test-offline-passwd.p/src_tmpfiles_test-offline-passwd.c.o
+[1414/2503] Compiling C object test-offline-passwd.p/src_tmpfiles_offline-passwd.c.o
+[1415/2503] Compiling C object systemd-tty-ask-password-agent.p/src_tty-ask-password-agent_tty-ask-password-agent.c.o
+[1416/2503] Compiling C object systemd-update-done.p/src_update-done_update-done.c.o
+[1417/2503] Compiling C object systemd-update-utmp.p/src_update-utmp_update-utmp.c.o
+[1418/2503] Compiling C object systemd-userwork.p/src_userdb_userwork.c.o
+[1419/2503] Compiling C object systemd-userdbd.p/src_userdb_userdbd-manager.c.o
+[1420/2503] Compiling C object systemd-userdbd.p/src_userdb_userdbd.c.o
+[1421/2503] Compiling C object systemd-tmpfiles.p/src_tmpfiles_tmpfiles.c.o
+[1422/2503] Compiling C object userdbctl.p/src_userdb_userdbctl.c.o
+[1423/2503] Compiling C object systemd-validatefs.p/src_validatefs_validatefs.c.o
+[1424/2503] Compiling C object systemd-vconsole-setup.p/src_vconsole_vconsole-setup.c.o
+[1425/2503] Compiling C object varlinkctl.p/src_varlinkctl_varlinkctl.c.o
+[1426/2503] Compiling C object systemd-volatile-root.p/src_volatile-root_volatile-root.c.o
+[1427/2503] Compiling C object systemd-vpick.p/src_vpick_vpick-tool.c.o
+[1428/2503] Compiling C object systemd-xdg-autostart-generator.p/src_xdg-autostart-generator_xdg-autostart-generator.c.o
+[1429/2503] Compiling C object systemd-xdg-autostart-condition.p/src_xdg-autostart-generator_xdg-autostart-condition.c.o
+[1430/2503] Compiling C object test-xdg-autostart.p/src_xdg-autostart-generator_test-xdg-autostart.c.o
+[1431/2503] Compiling C object systemd-xdg-autostart-generator.p/src_xdg-autostart-generator_xdg-autostart-service.c.o
+[1432/2503] Compiling C object fuzz-xdg-desktop.p/src_xdg-autostart-generator_fuzz-xdg-desktop.c.o
+[1433/2503] Compiling C object fuzz-xdg-desktop.p/src_fuzz_fuzz-main.c.o
+[1434/2503] Compiling C object test-af-list.p/src_test_test-af-list.c.o
+[1435/2503] Compiling C object test-acl-util.p/src_test_test-acl-util.c.o
+[1436/2503] Compiling C object test-ask-password-api.p/src_test_test-ask-password-api.c.o
+[1437/2503] Compiling C object test-boot-timestamps.p/src_test_test-boot-timestamps.c.o
+[1438/2503] Compiling C object test-async.p/src_test_test-async.c.o
+[1439/2503] Compiling C object test-chase-manual.p/src_test_test-chase-manual.c.o
+[1440/2503] Compiling C object test-compress-benchmark.p/src_test_test-compress-benchmark.c.o
+[1441/2503] Compiling C object test-btrfs.p/src_test_test-btrfs.c.o
+[1442/2503] Compiling C object test-coredump-stacktrace.p/src_test_test-coredump-stacktrace.c.o
+[1443/2503] Compiling C object test-crypto-util.p/src_test_test-crypto-util.c.o
+[1444/2503] Compiling C object test-display-quota.p/src_test_test-display-quota.c.o
+[1445/2503] Compiling C object test-compress.p/src_test_test-compress.c.o
+[1446/2503] Compiling C object test-dlopen.p/src_test_test-dlopen.c.o
+[1447/2503] Compiling C object test-errno-list.p/src_test_test-errno-list.c.o
+[1448/2503] Compiling C object test-dlopen-so.p/src_test_test-dlopen-so.c.o
+[1449/2503] Compiling C object test-fdstore.p/src_test_test-fdstore.c.o
+[1450/2503] Compiling C object test-hashmap.p/meson-generated_.._src_test_test-hashmap-ordered.c.o
+[1451/2503] Compiling C object test-fd-util.p/src_test_test-fd-util.c.o
+[1452/2503] Compiling C object test-hashmap.p/src_test_test-hashmap.c.o
+[1453/2503] Compiling C object test-ipcrm.p/src_test_test-ipcrm.c.o
+[1454/2503] Compiling C object test-kexec.p/src_test_test-kexec.c.o
+[1455/2503] Compiling C object test-libcrypt-util.p/src_test_test-libcrypt-util.c.o
+[1456/2503] Compiling C object test-hashmap.p/src_test_test-hashmap-plain.c.o
+[1457/2503] Compiling C object test-libmount.p/src_test_test-libmount.c.o
+[1458/2503] Compiling C object test-loopback.p/src_test_test-loopback.c.o
+[1459/2503] Compiling C object test-math-util.p/src_test_test-math-util.c.o
+[1460/2503] Compiling C object test-luo.p/src_test_test-luo.c.o
+[1461/2503] Compiling C object test-netlink-manual.p/src_test_test-netlink-manual.c.o
+[1462/2503] Compiling C object test-nft-set.p/src_test_test-nft-set.c.o
+[1463/2503] Compiling C object test-mount-util.p/src_test_test-mount-util.c.o
+[1464/2503] Compiling C object test-nss-hosts.p/src_test_nss-test-util.c.o
+[1465/2503] Compiling C object test-nss-hosts.p/src_test_test-nss-hosts.c.o
+[1466/2503] Compiling C object test-pkcs7-util.p/src_test_test-pkcs7-util.c.o
+[1467/2503] Compiling C object test-shift-uid.p/src_test_test-shift-uid.c.o
+[1468/2503] Compiling C object test-nss-users.p/src_test_test-nss-users.c.o
+[1469/2503] Compiling C object test-reread-partition-table-manual.p/src_test_test-reread-partition-table-manual.c.o
+[1470/2503] Compiling C object test-random-util.p/src_test_test-random-util.c.o
+[1471/2503] Compiling C object test-selinux.p/src_test_test-selinux.c.o
+[1472/2503] Compiling C object test-sizeof.p/src_test_test-sizeof.c.o
+[1473/2503] Compiling C object test-sleep.p/src_test_test-sleep.c.o
+[1474/2503] Compiling C object test-tpm2.p/src_test_test-tpm2.c.o
+[1475/2503] Compiling C object test-utmp.p/src_test_test-utmp.c.o
+[1476/2503] Compiling C object test-varlink-idl-machine.p/src_test_test-varlink-idl-machine.c.o
+[1477/2503] Compiling C object test-varlink-idl-login.p/src_test_test-varlink-idl-login.c.o
+[1478/2503] Compiling C object test-watchdog.p/src_test_test-watchdog.c.o
+[1479/2503] Compiling C object test-libsystemd-sym.p/meson-generated_.._src_test_test-libsystemd-sym.c.o
+[1480/2503] Compiling C object test-time-util.p/src_test_test-time-util.c.o
+[1481/2503] Compiling C object test-libudev-sym.p/meson-generated_.._src_test_test-libudev-sym.c.o
+[1482/2503] Compiling C object test-bpf-devices.p/src_test_test-bpf-devices.c.o
+[1483/2503] Compiling C object test-bpf-firewall.p/src_test_test-bpf-firewall.c.o
+[1484/2503] Compiling C object test-bpf-restrict-fs.p/src_test_test-bpf-restrict-fs.c.o
+[1485/2503] Compiling C object test-bpf-foreign-programs.p/src_test_test-bpf-foreign-programs.c.o
+[1486/2503] Compiling C object test-bpf-restrict-fsaccess.p/src_test_test-bpf-restrict-fsaccess.c.o
+[1487/2503] Compiling C object test-thp.p/src_test_test-thp.c.o
+[1488/2503] Compiling C object test-cgroup-cpu.p/src_test_test-cgroup-cpu.c.o
+[1489/2503] Compiling C object test-cgroup-mask.p/src_test_test-cgroup-mask.c.o
+[1490/2503] Compiling C object test-core-unit.p/src_test_test-core-unit.c.o
+[1491/2503] Compiling C object test-chown-rec.p/src_test_test-chown-rec.c.o
+[1492/2503] Compiling C object test-emergency-action.p/src_test_test-emergency-action.c.o
+[1493/2503] Compiling C object test-engine.p/src_test_test-engine.c.o
+[1494/2503] Compiling C object test-install.p/src_test_test-install.c.o
+[1495/2503] Compiling C object test-job-type.p/src_test_test-job-type.c.o
+[1496/2503] Compiling C object test-execute.p/src_test_test-execute.c.o
+[1497/2503] Compiling C object test-loop-util.p/src_test_test-loop-util.c.o
+[1498/2503] Compiling C object test-taint.p/src_test_test-taint.c.o
+[1499/2503] Compiling C object test-namespace.p/src_test_test-namespace.c.o
+[1500/2503] Compiling C object test-ns.p/src_test_test-ns.c.o
+[1501/2503] Compiling C object test-load-fragment.p/src_test_test-load-fragment.c.o
+[1502/2503] Compiling C object test-sched-prio.p/src_test_test-sched-prio.c.o
+[1503/2503] Compiling C object test-path.p/src_test_test-path.c.o
+[1504/2503] Compiling C object test-unit-name.p/src_test_test-unit-name.c.o
+[1505/2503] Compiling C object test-unit-serialize.p/src_test_test-unit-serialize.c.o
+[1506/2503] Compiling C object test-tables.p/src_test_test-tables.c.o
+[1507/2503] Compiling C object test-varlink-idl-job.p/src_test_test-varlink-idl-job.c.o
+[1508/2503] Compiling C object test-varlink-idl-manager.p/src_test_test-varlink-idl-manager.c.o
+[1509/2503] Compiling C object test-watch-pid.p/src_test_test-watch-pid.c.o
+[1510/2503] Compiling C object test-bus-error.p/src_libsystemd_sd-bus_test-bus-error.c.o
+[1511/2503] Compiling C object test-sd-device-thread.p/src_libsystemd_sd-device_test-sd-device-thread.c.o
+[1512/2503] Compiling C object test-udev-device-thread.p/src_libudev_test-udev-device-thread.c.o
+[1513/2503] Compiling C object test-libudev.p/src_libudev_test-libudev.c.o
+[1514/2503] Compiling C object test-bus-creds.p/src_libsystemd_sd-bus_test-bus-creds.c.o
+[1515/2503] Compiling C object test-varlink-idl-unit.p/src_test_test-varlink-idl-unit.c.o
+[1516/2503] Compiling C object test-bus-fiber.p/src_libsystemd_sd-bus_test-bus-fiber.c.o
+[1517/2503] Compiling C object test-bus-introspect.p/src_libsystemd_sd-bus_test-bus-introspect.c.o
+[1518/2503] Compiling C object test-bus-vtable.p/src_libsystemd_sd-bus_test-bus-vtable.c.o
+[1519/2503] Compiling C object test-bus-match.p/src_libsystemd_sd-bus_test-bus-match.c.o
+[1520/2503] Compiling C object test-sd-device-monitor.p/src_libsystemd_sd-device_test-sd-device-monitor.c.o
+[1521/2503] Compiling C object test-device-util.p/src_libsystemd_sd-device_test-device-util.c.o
+[1522/2503] Compiling C object test-event-future.p/src_libsystemd_sd-event_test-event-future.c.o
+[1523/2503] Compiling C object test-fiber.p/src_libsystemd_sd-future_test-fiber.c.o
+[1524/2503] Compiling C object test-fiber-io.p/src_libsystemd_sd-future_test-fiber-io.c.o
+[1525/2503] Compiling C object test-fiber-ops.p/src_libsystemd_sd-future_test-fiber-ops.c.o
+[1526/2503] Compiling C object test-sd-hwdb.p/src_libsystemd_sd-hwdb_test-sd-hwdb.c.o
+[1527/2503] Compiling C object test-audit-type.p/src_libsystemd_sd-journal_test-audit-type.c.o
+[1528/2503] Compiling C object test-catalog.p/src_libsystemd_sd-journal_test-catalog.c.o
+[1529/2503] Compiling C object test-journal-file.p/src_libsystemd_sd-journal_test-journal-file.c.o
+[1530/2503] Compiling C object test-id128.p/src_libsystemd_sd-id128_test-id128.c.o
+[1531/2503] Compiling C object test-journal-init.p/src_libsystemd_sd-journal_test-journal-init.c.o
+[1532/2503] Compiling C object test-journal-flush.p/src_libsystemd_sd-journal_test-journal-flush.c.o
+[1533/2503] Compiling C object test-journal-match.p/src_libsystemd_sd-journal_test-journal-match.c.o
+[1534/2503] Compiling C object test-journal-send.p/src_libsystemd_sd-journal_test-journal-send.c.o
+[1535/2503] Compiling C object test-journal-stream.p/src_libsystemd_sd-journal_test-journal-stream.c.o
+[1536/2503] Compiling C object test-journal.p/src_libsystemd_sd-journal_test-journal.c.o
+[1537/2503] Compiling C object test-mmap-cache.p/src_libsystemd_sd-journal_test-mmap-cache.c.o
+[1538/2503] Compiling C object test-login.p/src_libsystemd_sd-login_test-login.c.o
+[1539/2503] Compiling C object test-sd-login.p/src_libsystemd_sd-login_test-sd-login.c.o
+[1540/2503] Compiling C object test-journal-interleaving.p/src_libsystemd_sd-journal_test-journal-interleaving.c.o
+[1541/2503] Compiling C object test-sd-path.p/src_libsystemd_sd-path_test-sd-path.c.o
+[1542/2503] Compiling C++ object test-bus-vtable-cc.p/src_libsystemd_sd-bus_test-bus-vtable-cc.cc.o
+[1543/2503] Compiling C object test-login-shared.p/src_login_test-login-shared.c.o
+[1544/2503] Compiling C object test-alloc-util.p/src_test_test-alloc-util.c.o
+[1545/2503] Compiling C object test-architecture.p/src_test_test-architecture.c.o
+[1546/2503] Compiling C object test-argv-util.p/src_test_test-argv-util.c.o
+[1547/2503] Compiling C object test-netlink.p/src_libsystemd_sd-netlink_test-netlink.c.o
+[1548/2503] Compiling C object test-arphrd-util.p/src_test_test-arphrd-util.c.o
+[1549/2503] Compiling C object test-audit-util.p/src_test_test-audit-util.c.o
+[1550/2503] Compiling C object test-binfmt-util.p/src_test_test-binfmt-util.c.o
+[1551/2503] Compiling C object test-barrier.p/src_test_test-barrier.c.o
+[1552/2503] Compiling C object test-bitmap.p/src_test_test-bitmap.c.o
+[1553/2503] Compiling C object test-blockdev-util.p/src_test_test-blockdev-util.c.o
+[1554/2503] Compiling C object test-bootspec.p/src_test_test-bootspec.c.o
+[1555/2503] Compiling C object test-build-path.p/src_test_test-build-path.c.o
+[1556/2503] Compiling C object test-bus-unit-util.p/src_test_test-bus-unit-util.c.o
+[1557/2503] Compiling C object test-bus-util.p/src_test_test-bus-util.c.o
+[1558/2503] Compiling C object test-bitfield.p/src_test_test-bitfield.c.o
+[1559/2503] Compiling C object test-capability-list.p/src_test_test-capability-list.c.o
+[1560/2503] Compiling C object test-calendarspec.p/src_test_test-calendarspec.c.o
+[1561/2503] Compiling C object test-cgroup-setup.p/src_test_test-cgroup-setup.c.o
+[1562/2503] Compiling C object test-capability-util.p/src_test_test-capability-util.c.o
+[1563/2503] Compiling C object test-cgroup-util.p/src_test_test-cgroup-util.c.o
+[1564/2503] Compiling C object test-chid.p/src_test_test-chid.c.o
+[1565/2503] Compiling C object test-clock.p/src_test_test-clock.c.o
+[1566/2503] Compiling C object test-color-util.p/src_test_test-color-util.c.o
+[1567/2503] Compiling C object test-compare-operator.p/src_test_test-compare-operator.c.o
+[1568/2503] Compiling C object test-chase.p/src_test_test-chase.c.o
+[1569/2503] Compiling C object test-condition.p/src_test_test-condition.c.o
+[1570/2503] Compiling C object test-conf-files.p/src_test_test-conf-files.c.o
+[1571/2503] Compiling C object test-copy.p/src_test_test-copy.c.o
+[1572/2503] Compiling C object test-coredump-util.p/src_test_test-coredump-util.c.o
+[1573/2503] Compiling C object test-conf-parser.p/src_test_test-conf-parser.c.o
+[1574/2503] Compiling C object test-cpu-set-util.p/src_test_test-cpu-set-util.c.o
+[1575/2503] Compiling C object test-daemon.p/src_test_test-daemon.c.o
+[1576/2503] Compiling C object test-creds.p/src_test_test-creds.c.o
+[1577/2503] Compiling C object test-data-fd-util.p/src_test_test-data-fd-util.c.o
+[1578/2503] Compiling C object test-date.p/src_test_test-date.c.o
+[1579/2503] Compiling C object test-dev-setup.p/src_test_test-dev-setup.c.o
+[1580/2503] Compiling C object test-device-nodes.p/src_test_test-device-nodes.c.o
+[1581/2503] Compiling C object test-devnum-util.p/src_test_test-devnum-util.c.o
+[1582/2503] Compiling C object test-dirent-util.p/src_test_test-dirent-util.c.o
+[1583/2503] Compiling C object test-ellipsize.p/src_test_test-ellipsize.c.o
+[1584/2503] Compiling C object test-dns-domain.p/src_test_test-dns-domain.c.o
+[1585/2503] Compiling C object test-env-file.p/src_test_test-env-file.c.o
+[1586/2503] Compiling C object test-errno-util.p/src_test_test-errno-util.c.o
+[1587/2503] Compiling C object test-env-util.p/src_test_test-env-util.c.o
+[1588/2503] Compiling C object test-escape.p/src_test_test-escape.c.o
+[1589/2503] Compiling C object test-ether-addr-util.p/src_test_test-ether-addr-util.c.o
+[1590/2503] Compiling C object test-execve.p/src_test_test-execve.c.o
+[1591/2503] Compiling C object test-exit-status.p/src_test_test-exit-status.c.o
+[1592/2503] Compiling C object test-exec-util.p/src_test_test-exec-util.c.o
+[1593/2503] Compiling C object test-fdset.p/src_test_test-fdset.c.o
+[1594/2503] Compiling C object test-fiemap.p/src_test_test-fiemap.c.o
+[1595/2503] Compiling C object test-extract-word.p/src_test_test-extract-word.c.o
+[1596/2503] Compiling C object test-firewall-util.p/src_test_test-firewall-util.c.o
+[1597/2503] Compiling C object test-format-table.p/src_test_test-format-table.c.o
+[1598/2503] Compiling C object test-fileio.p/src_test_test-fileio.c.o
+[1599/2503] Compiling C object test-format-util.p/src_test_test-format-util.c.o
+[1600/2503] Compiling C object test-fstab-util.p/src_test_test-fstab-util.c.o
+[1601/2503] Compiling C object test-glob-util.p/src_test_test-glob-util.c.o
+[1602/2503] Compiling C object test-gpt.p/src_test_test-gpt.c.o
+[1603/2503] Compiling C object test-gunicode.p/src_test_test-gunicode.c.o
+[1604/2503] Compiling C object test-fs-util.p/src_test_test-fs-util.c.o
+[1605/2503] Compiling C object test-hash-funcs.p/src_test_test-hash-funcs.c.o
+[1606/2503] Compiling C object test-hmac.p/src_test_test-hmac.c.o
+[1607/2503] Compiling C object test-hexdecoct.p/src_test_test-hexdecoct.c.o
+[1608/2503] Compiling C object test-hostname-setup.p/src_test_test-hostname-setup.c.o
+[1609/2503] Compiling C object test-hostname-util.p/src_test_test-hostname-util.c.o
+[1610/2503] Compiling C object test-image-filter.p/src_test_test-image-filter.c.o
+[1611/2503] Compiling C object test-import-util.p/src_test_test-import-util.c.o
+[1612/2503] Compiling C object test-in-addr-prefix-util.p/src_test_test-in-addr-prefix-util.c.o
+[1613/2503] Compiling C object test-image-policy.p/src_test_test-image-policy.c.o
+[1614/2503] Compiling C object test-install-file.p/src_test_test-install-file.c.o
+[1615/2503] Compiling C object test-in-addr-util.p/src_test_test-in-addr-util.c.o
+[1616/2503] Compiling C object test-io-util.p/src_test_test-io-util.c.o
+[1617/2503] Compiling C object test-iovec-util.p/src_test_test-iovec-util.c.o
+[1618/2503] Compiling C object test-install-root.p/src_test_test-install-root.c.o
+[1619/2503] Compiling C object test-iovec-wrapper.p/src_test_test-iovec-wrapper.c.o
+[1620/2503] Compiling C object test-journal-importer.p/src_test_test-journal-importer.c.o
+[1621/2503] Compiling C object test-ip-protocol-list.p/src_test_test-ip-protocol-list.c.o
+[1622/2503] Compiling C object test-kbd-util.p/src_test_test-kbd-util.c.o
+[1623/2503] Compiling C object test-label.p/src_test_test-label.c.o
+[1624/2503] Compiling C object test-limits-util.p/src_test_test-limits-util.c.o
+[1625/2503] Compiling C object test-list.p/src_test_test-list.c.o
+[1626/2503] Compiling C object test-locale-util.p/src_test_test-locale-util.c.o
+[1627/2503] Compiling C object test-lock-util.p/src_test_test-lock-util.c.o
+[1628/2503] Compiling C object test-local-addresses.p/src_test_test-local-addresses.c.o
+[1629/2503] Compiling C object test-log.p/src_test_test-log.c.o
+[1630/2503] Compiling C object test-logarithm.p/src_test_test-logarithm.c.o
+[1631/2503] Compiling C object test-login-util.p/src_test_test-login-util.c.o
+[1632/2503] Compiling C object test-machine-util.p/src_test_test-machine-util.c.o
+[1633/2503] Compiling C object test-macro.p/src_test_test-macro.c.o
+[1634/2503] Compiling C object test-memfd-util.p/src_test_test-memfd-util.c.o
+[1635/2503] Compiling C object test-memory-util.p/src_test_test-memory-util.c.o
+[1636/2503] Compiling C object test-mempool.p/src_test_test-mempool.c.o
+[1637/2503] Compiling C object test-memstream-util.p/src_test_test-memstream-util.c.o
+[1638/2503] Compiling C object test-modhex.p/src_test_test-modhex.c.o
+[1639/2503] Compiling C object test-mkdir.p/src_test_test-mkdir.c.o
+[1640/2503] Compiling C object test-mstack.p/src_test_test-mstack.c.o
+[1641/2503] Compiling C object test-namespace-util.p/src_test_test-namespace-util.c.o
+[1642/2503] Compiling C object test-mountpoint-util.p/src_test_test-mountpoint-util.c.o
+[1643/2503] Compiling C object test-net-naming-scheme.p/src_test_test-net-naming-scheme.c.o
+[1644/2503] Compiling C object test-nsresource.p/src_test_test-nsresource.c.o
+[1645/2503] Compiling C object test-notify-recv.p/src_test_test-notify-recv.c.o
+[1646/2503] Compiling C object test-open-file.p/src_test_test-open-file.c.o
+[1647/2503] Compiling C object test-nulstr-util.p/src_test_test-nulstr-util.c.o
+[1648/2503] Compiling C object test-ordered-set.p/src_test_test-ordered-set.c.o
+[1649/2503] Compiling C object test-os-util.p/src_test_test-os-util.c.o
+[1650/2503] Compiling C object test-options.p/src_test_test-options.c.o
+[1651/2503] Compiling C object test-osc-context.p/src_test_test-osc-context.c.o
+[1652/2503] Compiling C object test-parse-argument.p/src_test_test-parse-argument.c.o
+[1653/2503] Compiling C object test-parse-helpers.p/src_test_test-parse-helpers.c.o
+[1654/2503] Compiling C object test-path-lookup.p/src_test_test-path-lookup.c.o
+[1655/2503] Compiling C object test-path-util.p/src_test_test-path-util.c.o
+[1656/2503] Compiling C object test-parse-util.p/src_test_test-parse-util.c.o
+[1657/2503] Compiling C object test-pe-binary.p/src_test_test-pe-binary.c.o
+[1658/2503] Compiling C object test-percent-util.p/src_test_test-percent-util.c.o
+[1659/2503] Compiling C object test-pidref.p/src_test_test-pidref.c.o
+[1660/2503] Compiling C object test-pretty-print.p/src_test_test-pretty-print.c.o
+[1661/2503] Compiling C object test-printf.p/src_test_test-printf.c.o
+[1662/2503] Compiling C object test-prioq.p/src_test_test-prioq.c.o
+[1663/2503] Compiling C object test-pressure.p/src_test_test-pressure.c.o
+[1664/2503] Compiling C object test-proc-cmdline.p/src_test_test-proc-cmdline.c.o
+[1665/2503] Compiling C object test-procfs-util.p/src_test_test-procfs-util.c.o
+[1666/2503] Compiling C object test-progress-bar.p/src_test_test-progress-bar.c.o
+[1667/2503] Compiling C object test-psi-util.p/src_test_test-psi-util.c.o
+[1668/2503] Compiling C object test-qmp-client.p/src_test_test-qmp-client.c.o
+[1669/2503] Compiling C object test-qrcode-util.p/src_test_test-qrcode-util.c.o
+[1670/2503] Compiling C object test-process-util.p/src_test_test-process-util.c.o
+[1671/2503] Compiling C object test-raw-clone.p/src_test_test-raw-clone.c.o
+[1672/2503] Compiling C object test-ratelimit.p/src_test_test-ratelimit.c.o
+[1673/2503] Compiling C object test-recurse-dir.p/src_test_test-recurse-dir.c.o
+[1674/2503] Compiling C object test-recovery-key.p/src_test_test-recovery-key.c.o
+[1675/2503] Compiling C object test-replace-var.p/src_test_test-replace-var.c.o
+[1676/2503] Compiling C object test-reread-partition-table.p/src_test_test-reread-partition-table.c.o
+[1677/2503] Compiling C object test-rlimit-util.p/src_test_test-rlimit-util.c.o
+[1678/2503] Compiling C object test-secure-bits.p/src_test_test-secure-bits.c.o
+[1679/2503] Compiling C object test-rm-rf.p/src_test_test-rm-rf.c.o
+[1680/2503] Compiling C object test-serialize.p/src_test_test-serialize.c.o
+[1681/2503] Compiling C object test-set-disable-mempool.p/src_test_test-set-disable-mempool.c.o
+[1682/2503] Compiling C object test-sha1.p/src_test_test-sha1.c.o
+[1683/2503] Compiling C object test-sha256.p/src_test_test-sha256.c.o
+[1684/2503] Compiling C object test-sigbus.p/src_test_test-sigbus.c.o
+[1685/2503] Compiling C object test-set.p/src_test_test-set.c.o
+[1686/2503] Compiling C object test-siphash24.p/src_test_test-siphash24.c.o
+[1687/2503] Compiling C object test-signal-util.p/src_test_test-signal-util.c.o
+[1688/2503] Compiling C object test-sleep-config.p/src_test_test-sleep-config.c.o
+[1689/2503] Compiling C object test-socket-netlink.p/src_test_test-socket-netlink.c.o
+[1690/2503] Compiling C object test-socket-util.p/src_test_test-socket-util.c.o
+[1691/2503] Compiling C object test-specifier.p/src_test_test-specifier.c.o
+[1692/2503] Compiling C object test-static-destruct.p/src_test_test-static-destruct.c.o
+[1693/2503] Compiling C object test-stat-util.p/src_test_test-stat-util.c.o
+[1694/2503] Compiling C object test-stdio.p/src_test_test-stdio.c.o
+[1695/2503] Compiling C object test-strbuf.p/src_test_test-strbuf.c.o
+[1696/2503] Compiling C object test-strip-tab-ansi.p/src_test_test-strip-tab-ansi.c.o
+[1697/2503] Compiling C object test-strv.p/src_test_test-strv.c.o
+[1698/2503] Compiling C object test-strxcpyx.p/src_test_test-strxcpyx.c.o
+[1699/2503] Compiling C object test-sysctl-util.p/src_test_test-sysctl-util.c.o
+[1700/2503] Compiling C object test-string-util.p/src_test_test-string-util.c.o
+[1701/2503] Compiling C object test-terminal-util.p/src_test_test-terminal-util.c.o
+[1702/2503] Compiling C object test-tmpfile-util.p/src_test_test-tmpfile-util.c.o
+[1703/2503] Compiling C object test-tests.p/src_test_test-tests.c.o
+[1704/2503] Compiling C object test-uid-classification.p/src_test_test-uid-classification.c.o
+[1705/2503] Compiling C object test-udev-util.p/src_test_test-udev-util.c.o
+[1706/2503] Compiling C object test-umask-util.p/src_test_test-umask-util.c.o
+[1707/2503] Compiling C object test-unaligned.p/src_test_test-unaligned.c.o
+[1708/2503] Compiling C object test-unit-file.p/src_test_test-unit-file.c.o
+[1709/2503] Compiling C object test-user-record.p/src_test_test-user-record.c.o
+[1710/2503] Compiling C object test-uid-range.p/src_test_test-uid-range.c.o
+[1711/2503] Compiling C object test-user-util.p/src_test_test-user-util.c.o
+[1712/2503] Compiling C object test-verbs.p/src_test_test-verbs.c.o
+[1713/2503] Compiling C object test-utf8.p/src_test_test-utf8.c.o
+[1714/2503] Compiling C object test-web-util.p/src_test_test-web-util.c.o
+[1715/2503] Compiling C object test-xattr-util.p/src_test_test-xattr-util.c.o
+[1716/2503] Compiling C object test-xml.p/src_test_test-xml.c.o
+[1717/2503] Compiling C object test-vpick.p/src_test_test-vpick.c.o
+[1718/2503] Compiling C object test-bus-address.p/src_libsystemd_sd-bus_test-bus-address.c.o
+[1719/2503] Compiling C object test-bus-benchmark.p/src_libsystemd_sd-bus_test-bus-benchmark.c.o
+[1720/2503] Compiling C object test-bus-cleanup.p/src_libsystemd_sd-bus_test-bus-cleanup.c.o
+[1721/2503] Compiling C object test-bus-chat.p/src_libsystemd_sd-bus_test-bus-chat.c.o
+[1722/2503] Compiling C object test-bus-marshal.p/src_libsystemd_sd-bus_test-bus-marshal.c.o
+[1723/2503] Compiling C object test-bus-peersockaddr.p/src_libsystemd_sd-bus_test-bus-peersockaddr.c.o
+[1724/2503] Compiling C object test-bus-objects.p/src_libsystemd_sd-bus_test-bus-objects.c.o
+[1725/2503] Compiling C object test-bus-queue-ref-cycle.p/src_libsystemd_sd-bus_test-bus-queue-ref-cycle.c.o
+[1726/2503] Compiling C object test-bus-server.p/src_libsystemd_sd-bus_test-bus-server.c.o
+[1727/2503] Compiling C object test-bus-signature.p/src_libsystemd_sd-bus_test-bus-signature.c.o
+[1728/2503] Compiling C object test-bus-track.p/src_libsystemd_sd-bus_test-bus-track.c.o
+[1729/2503] Compiling C object test-bus-watch-bind.p/src_libsystemd_sd-bus_test-bus-watch-bind.c.o
+[1730/2503] Compiling C object test-sd-device.p/src_libsystemd_sd-device_test-sd-device.c.o
+[1731/2503] Compiling C object test-journal-enum.p/src_libsystemd_sd-journal_test-journal-enum.c.o
+[1732/2503] Compiling C object test-journal-append.p/src_libsystemd_sd-journal_test-journal-append.c.o
+[1733/2503] Compiling C object test-journal-dump.p/src_libsystemd_sd-journal_test-journal-dump.c.o
+[1734/2503] Compiling C object test-event.p/src_libsystemd_sd-event_test-event.c.o
+[1735/2503] Compiling C object test-journal-verify.p/src_libsystemd_sd-journal_test-journal-verify.c.o
+[1736/2503] Compiling C object test-resolve.p/src_libsystemd_sd-resolve_test-resolve.c.o
+[1737/2503] Compiling C object test-json.p/src_libsystemd_sd-json_test-json.c.o
+[1738/2503] Compiling C object test-varlink.p/src_libsystemd_sd-varlink_test-varlink.c.o
+[1739/2503] Compiling C object fuzz-bus-match.p/src_libsystemd_sd-bus_fuzz-bus-match.c.o
+[1740/2503] Compiling C object fuzz-bus-match.p/src_fuzz_fuzz-main.c.o
+[1741/2503] Compiling C object fuzz-bus-message.p/src_libsystemd_sd-bus_fuzz-bus-message.c.o
+[1742/2503] Compiling C object fuzz-bus-message.p/src_fuzz_fuzz-main.c.o
+[1743/2503] Compiling C object test-varlink-idl.p/src_libsystemd_sd-varlink_test-varlink-idl.c.o
+[1744/2503] Compiling C object fuzz-hwdb.p/src_libsystemd_sd-hwdb_fuzz-hwdb.c.o
+[1745/2503] Compiling C object fuzz-hwdb.p/src_fuzz_fuzz-main.c.o
+[1746/2503] Compiling C object fuzz-bootspec.p/src_fuzz_fuzz-bootspec.c.o
+[1747/2503] Compiling C object fuzz-bootspec.p/src_fuzz_fuzz-main.c.o
+[1748/2503] Compiling C object fuzz-bus-label.p/src_fuzz_fuzz-bus-label.c.o
+[1749/2503] Compiling C object fuzz-bus-label.p/src_fuzz_fuzz-main.c.o
+[1750/2503] Compiling C object fuzz-calendarspec.p/src_fuzz_fuzz-calendarspec.c.o
+[1751/2503] Compiling C object fuzz-catalog.p/src_fuzz_fuzz-catalog.c.o
+[1752/2503] Compiling C object fuzz-calendarspec.p/src_fuzz_fuzz-main.c.o
+[1753/2503] Compiling C object fuzz-env-file.p/src_fuzz_fuzz-env-file.c.o
+[1754/2503] Compiling C object fuzz-catalog.p/src_fuzz_fuzz-main.c.o
+[1755/2503] Compiling C object fuzz-hostname-setup.p/src_fuzz_fuzz-hostname-setup.c.o
+[1756/2503] Compiling C object fuzz-env-file.p/src_fuzz_fuzz-main.c.o
+[1757/2503] Compiling C object fuzz-hostname-setup.p/src_fuzz_fuzz-main.c.o
+[1758/2503] Compiling C object fuzz-json.p/src_fuzz_fuzz-json.c.o
+[1759/2503] Compiling C object fuzz-json.p/src_fuzz_fuzz-main.c.o
+[1760/2503] Compiling C object fuzz-pe-binary.p/src_fuzz_fuzz-main.c.o
+[1761/2503] Compiling C object fuzz-pe-binary.p/src_fuzz_fuzz-pe-binary.c.o
+[1762/2503] Compiling C object fuzz-time-util.p/src_fuzz_fuzz-time-util.c.o
+[1763/2503] Compiling C object fuzz-time-util.p/src_fuzz_fuzz-main.c.o
+[1764/2503] Compiling C object fuzz-udev-database.p/src_fuzz_fuzz-udev-database.c.o
+[1765/2503] Compiling C object fuzz-udev-database.p/src_fuzz_fuzz-main.c.o
+[1766/2503] Compiling C object fuzz-user-record.p/src_fuzz_fuzz-user-record.c.o
+[1767/2503] Compiling C object fuzz-user-record.p/src_fuzz_fuzz-main.c.o
+[1768/2503] Compiling C object fuzz-varlink.p/src_fuzz_fuzz-varlink.c.o
+[1769/2503] Compiling C object fuzz-varlink.p/src_fuzz_fuzz-main.c.o
+[1770/2503] Compiling C object fuzz-varlink-idl.p/src_fuzz_fuzz-varlink-idl.c.o
+[1771/2503] Compiling C object fuzz-varlink-idl.p/src_fuzz_fuzz-main.c.o
+[1772/2503] Compiling C object fuzz-compress.p/src_fuzz_fuzz-main.c.o
+[1773/2503] Compiling C object fuzz-compress.p/src_fuzz_fuzz-compress.c.o
+[1774/2503] Compiling C object libnss_myhostname.so.2.p/src_nss-myhostname_nss-myhostname.c.o
+[1775/2503] Compiling C object libnss_mymachines.so.2.p/src_nss-mymachines_nss-mymachines.c.o
+[1776/2503] Compiling C object libnss_resolve.so.2.p/src_nss-resolve_nss-resolve.c.o
+[1777/2503] Compiling C object libnss_systemd.so.2.p/src_nss-systemd_nss-systemd.c.o
+[1778/2503] Compiling C object libnss_systemd.so.2.p/src_nss-systemd_userdb-glue.c.o
+[1779/2503] Building translation po/ar/LC_MESSAGES/systemd-ar.mo
+[1780/2503] Building translation po/be/LC_MESSAGES/systemd-be.mo
+[1781/2503] Building translation po/be@latin/LC_MESSAGES/systemd-be@latin.mo
+[1782/2503] Building translation po/bo/LC_MESSAGES/systemd-bo.mo
+[1783/2503] Building translation po/bg/LC_MESSAGES/systemd-bg.mo
+[1784/2503] Building translation po/ca/LC_MESSAGES/systemd-ca.mo
+[1785/2503] Building translation po/cs/LC_MESSAGES/systemd-cs.mo
+[1786/2503] Building translation po/da/LC_MESSAGES/systemd-da.mo
+[1787/2503] Building translation po/de/LC_MESSAGES/systemd-de.mo
+[1788/2503] Building translation po/el/LC_MESSAGES/systemd-el.mo
+[1789/2503] Building translation po/eo/LC_MESSAGES/systemd-eo.mo
+[1790/2503] Building translation po/es/LC_MESSAGES/systemd-es.mo
+[1791/2503] Building translation po/et/LC_MESSAGES/systemd-et.mo
+[1792/2503] Building translation po/eu/LC_MESSAGES/systemd-eu.mo
+[1793/2503] Building translation po/fi/LC_MESSAGES/systemd-fi.mo
+[1794/2503] Building translation po/fr/LC_MESSAGES/systemd-fr.mo
+[1795/2503] Building translation po/gl/LC_MESSAGES/systemd-gl.mo
+[1796/2503] Building translation po/he/LC_MESSAGES/systemd-he.mo
+[1797/2503] Building translation po/hi/LC_MESSAGES/systemd-hi.mo
+[1798/2503] Building translation po/hr/LC_MESSAGES/systemd-hr.mo
+[1799/2503] Building translation po/hu/LC_MESSAGES/systemd-hu.mo
+[1800/2503] Building translation po/ia/LC_MESSAGES/systemd-ia.mo
+[1801/2503] Building translation po/id/LC_MESSAGES/systemd-id.mo
+[1802/2503] Building translation po/it/LC_MESSAGES/systemd-it.mo
+[1803/2503] Building translation po/ka/LC_MESSAGES/systemd-ka.mo
+[1804/2503] Building translation po/ja/LC_MESSAGES/systemd-ja.mo
+[1805/2503] Building translation po/kab/LC_MESSAGES/systemd-kab.mo
+[1806/2503] Building translation po/kk/LC_MESSAGES/systemd-kk.mo
+[1807/2503] Building translation po/kn/LC_MESSAGES/systemd-kn.mo
+[1808/2503] Building translation po/km/LC_MESSAGES/systemd-km.mo
+[1809/2503] Building translation po/ko/LC_MESSAGES/systemd-ko.mo
+[1810/2503] Building translation po/kw/LC_MESSAGES/systemd-kw.mo
+[1811/2503] Building translation po/nl/LC_MESSAGES/systemd-nl.mo
+[1812/2503] Building translation po/lt/LC_MESSAGES/systemd-lt.mo
+[1813/2503] Building translation po/nb_NO/LC_MESSAGES/systemd-nb_NO.mo
+[1814/2503] Building translation po/pa/LC_MESSAGES/systemd-pa.mo
+[1815/2503] Building translation po/pl/LC_MESSAGES/systemd-pl.mo
+[1816/2503] Building translation po/pt/LC_MESSAGES/systemd-pt.mo
+[1817/2503] Building translation po/pt_BR/LC_MESSAGES/systemd-pt_BR.mo
+[1818/2503] Building translation po/ro/LC_MESSAGES/systemd-ro.mo
+[1819/2503] Building translation po/ru/LC_MESSAGES/systemd-ru.mo
+[1820/2503] Building translation po/si/LC_MESSAGES/systemd-si.mo
+[1821/2503] Building translation po/sk/LC_MESSAGES/systemd-sk.mo
+[1822/2503] Building translation po/sl/LC_MESSAGES/systemd-sl.mo
+[1823/2503] Building translation po/sr/LC_MESSAGES/systemd-sr.mo
+[1824/2503] Building translation po/sr@latin/LC_MESSAGES/systemd-sr@latin.mo
+[1825/2503] Building translation po/sv/LC_MESSAGES/systemd-sv.mo
+[1826/2503] Building translation po/tr/LC_MESSAGES/systemd-tr.mo
+[1827/2503] Building translation po/ug/LC_MESSAGES/systemd-ug.mo
+[1828/2503] Building translation po/zh_CN/LC_MESSAGES/systemd-zh_CN.mo
+[1829/2503] Building translation po/uk/LC_MESSAGES/systemd-uk.mo
+[1830/2503] Building translation po/zh_TW/LC_MESSAGES/systemd-zh_TW.mo
+[1831/2503] Building translation po/lo/LC_MESSAGES/systemd-lo.mo
+[1832/2503] Generating src/libsystemd/libsystemd.pc with a custom command
+[1833/2503] Generating src/libudev/libudev.pc with a custom command
+[1834/2503] Generating src/core/user.conf with a custom command
+[1835/2503] Generating src/core/system.conf with a custom command
+[1836/2503] Generating src/core/systemd.pc with a custom command
+[1837/2503] Generating src/core/org.freedesktop.systemd1.policy with a custom command
+[1838/2503] Generating src/journal/journald.conf with a custom command
+[1839/2503] Generating src/udev/udev.pc with a custom command
+[1840/2503] Generating src/kernel-install/90-loaderentry.install with a custom command
+[1841/2503] Generating src/login/logind.conf with a custom command
+[1842/2503] Generating src/resolve/resolved.conf with a custom command
+[1843/2503] Generating src/rpm/macros.systemd with a custom command
+[1844/2503] Generating src/rpm/systemd-update-helper with a custom command
+[1845/2503] Generating src/rpm/triggers.systemd with a custom command
+[1846/2503] Generating src/rpm/triggers.systemd.sh with a custom command
+[1847/2503] Generating src/ssh-generator/20-systemd-ssh-proxy.conf with a custom command
+[1848/2503] Generating src/timesync/timesyncd.conf with a custom command
+[1849/2503] Generating src/userdb/20-systemd-userdb.conf with a custom command
+[1850/2503] Linking target systemd-executor
+[1851/2503] Linking target fuzz-unit-file
+[1852/2503] Linking target fuzz-manager-serialize
+[1853/2503] Linking target fuzz-execute-serialize
+[1854/2503] Linking target test-acd
+[1855/2503] Linking target test-dhcp-client
+[1856/2503] Linking target test-dhcp-client-id
+[1857/2503] Linking target test-dhcp-duid
+[1858/2503] Linking target test-dhcp-message
+[1859/2503] Linking target test-dhcp-relay
+[1860/2503] Linking target test-dhcp-server
+[1861/2503] Linking target test-dhcp6-client
+[1862/2503] Linking target test-ip-util
+[1863/2503] Linking target test-ipv4ll-manual
+[1864/2503] Linking target test-ipv4ll
+[1865/2503] Linking target test-ndisc-ra
+[1866/2503] Linking target test-lldp-rx
+[1867/2503] Linking target test-ndisc-send
+[1868/2503] Linking target test-ndisc-rs
+[1869/2503] Linking target test-tlv-util
+[1870/2503] Linking target fuzz-dhcp-client
+[1871/2503] Linking target fuzz-dhcp-relay
+[1872/2503] Linking target fuzz-dhcp6-client
+[1873/2503] Linking target fuzz-dhcp-server
+[1874/2503] Linking target fuzz-lldp-rx
+[1875/2503] Linking target fuzz-ndisc-rs
+[1876/2503] Linking target udevadm
+[1877/2503] Linking target ata_id
+[1878/2503] Linking target cdrom_id
+[1879/2503] Linking target fido_id
+[1880/2503] Linking target dmi_memory_id
+[1881/2503] Linking target mtd_probe
+[1882/2503] Linking target iocost
+[1883/2503] Linking target scsi_id
+[1884/2503] Linking target v4l_id
+[1885/2503] Linking target test-fido-id-desc
+[1886/2503] Linking target test-link
+[1887/2503] Linking target test-udev-builtin
+[1888/2503] Linking target test-udev-format
+[1889/2503] Linking target test-udev-manager
+[1890/2503] Linking target test-udev-node
+[1891/2503] Linking target test-udev-rule-runner
+[1892/2503] Linking target test-udev-spawn
+[1893/2503] Linking target test-udev-rules
+[1894/2503] Linking target fuzz-fido-id-desc
+[1895/2503] Linking target fuzz-link-parser
+[1896/2503] Linking target fuzz-udev-rule-parse-value
+[1897/2503] Linking target fuzz-udev-rules
+[1898/2503] Linking target systemd-ac-power
+[1899/2503] Linking target systemd-analyze
+[1900/2503] Linking target test-verify
+[1901/2503] Linking target systemd-ask-password
+[1902/2503] Linking target systemd-backlight
+[1903/2503] Linking target systemd-battery-check
+[1904/2503] Linking target systemd-binfmt
+[1905/2503] Linking target systemd-boot-check-no-failures
+[1906/2503] Linking target fuzz-bcd
+[1907/2503] Linking target fuzz-efi-string
+[1908/2503] Linking target fuzz-efi-osrel
+[1909/2503] Linking target fuzz-efi-printf
+[1910/2503] Linking target bootctl
+[1911/2503] Linking target test-bootspec-util
+[1912/2503] Linking target busctl
+[1913/2503] Linking target test-busctl-introspect
+[1914/2503] Linking target systemd-cgls
+[1915/2503] Linking target systemd-cgtop
+[1916/2503] Linking target systemd-coredump
+[1917/2503] Linking target coredumpctl
+[1918/2503] Linking target test-coredump-vacuum
+[1919/2503] Linking target systemd-creds
+[1920/2503] Linking target systemd-debug-generator
+[1921/2503] Linking target systemd-delta
+[1922/2503] Linking target systemd-detect-virt
+[1923/2503] Linking target systemd-dissect
+[1924/2503] Linking target 30-systemd-environment-d-generator
+[1925/2503] Linking target systemd-escape
+[1926/2503] Linking target systemd-factory-reset
+[1927/2503] Linking target systemd-factory-reset-generator
+[1928/2503] Linking target systemd-fsck
+[1929/2503] Linking target systemd-fstab-generator
+[1930/2503] Linking target systemd-getty-generator
+[1931/2503] Linking target systemd-gpt-auto-generator
+[1932/2503] Linking target systemd-growfs
+[1933/2503] Linking target systemd-makefs
+[1934/2503] Linking target systemd-hibernate-resume
+[1935/2503] Linking target systemd-hibernate-resume-generator
+[1936/2503] Linking target hostnamectl
+[1937/2503] Linking target systemd-hwdb
+[1938/2503] Linking target systemd-id128
+[1939/2503] Linking target systemd-journald
+[1940/2503] Linking target systemd-cat
+[1941/2503] Linking target journalctl
+[1942/2503] Linking target test-journald-config
+[1943/2503] Linking target test-journald-rate-limit
+[1944/2503] Linking target test-journald-syslog
+[1945/2503] Linking target test-journald-tables
+[1946/2503] Linking target fuzz-journald-audit
+[1947/2503] Linking target fuzz-journald-kmsg
+[1948/2503] Linking target fuzz-journald-native
+[1949/2503] Linking target fuzz-journald-stream
+[1950/2503] Linking target fuzz-journald-native-fd
+[1951/2503] Linking target systemd-journal-remote
+[1952/2503] Linking target fuzz-journald-syslog
+[1953/2503] Linking target kernel-install
+[1954/2503] Linking target fuzz-journal-remote
+[1955/2503] Linking target localectl
+[1956/2503] Linking target systemd-keyutil
+[1957/2503] Linking target loginctl
+[1958/2503] Linking target test-localed-util
+[1959/2503] Linking target systemd-inhibit
+[1960/2503] Linking target systemd-user-runtime-dir
+[1961/2503] Linking target test-inhibit
+[1962/2503] Linking target test-login-tables
+[1963/2503] Linking target test-session-properties
+[1964/2503] Linking target machinectl
+[1965/2503] Linking target test-machine-tables
+[1966/2503] Linking target systemd-machine-id-setup
+[1967/2503] Linking target systemd-mount
+[1968/2503] Linking target systemd-modules-load
+[1969/2503] Linking target systemd-mountfsd
+[1970/2503] Linking target systemd-mountwork
+[1971/2503] Linking target systemd-mstack
+[1972/2503] Linking target systemd-mute-console
+[1973/2503] Linking target systemd-networkd-wait-online
+[1974/2503] Linking target systemd-network-generator
+[1975/2503] Linking target networkctl
+[1976/2503] Linking target test-network-generator
+[1977/2503] Linking target test-network-tables
+[1978/2503] Linking target test-network
+[1979/2503] Linking target test-networkd-address
+[1980/2503] Linking target test-networkd-conf
+[1981/2503] Linking target test-modem-manager-mock
+[1982/2503] Linking target test-networkd-util
+[1983/2503] Linking target fuzz-netdev-parser
+[1984/2503] Linking target fuzz-network-parser
+[1985/2503] Linking target systemd-notify
+[1986/2503] Linking target systemd-nspawn
+[1987/2503] Linking target test-nspawn-tables
+[1988/2503] Linking target fuzz-nspawn-oci
+[1989/2503] Linking target fuzz-nspawn-settings
+[1990/2503] Linking target systemd-nsresourcework
+[1991/2503] Linking target systemd-nsresourced
+[1992/2503] Linking target oomctl
+[1993/2503] Linking target test-oomd-util
+[1994/2503] Linking target systemd-path
+[1995/2503] Linking target portablectl
+[1996/2503] Linking target systemd-pstore
+[1997/2503] Linking target systemd-pty-forward
+[1998/2503] Linking target systemd-random-seed
+[1999/2503] Linking target systemd-quotacheck
+[2000/2503] Linking target systemd-repart
+[2001/2503] Linking target systemd-remount-fs
+[2002/2503] Linking target systemd-report
+[2003/2503] Linking target systemd-report-basic
+[2004/2503] Linking target systemd-report-cgroup
+[2005/2503] Linking target systemd-reply-password
+[2006/2503] Linking target resolvectl
+[2007/2503] Linking target test-resolve-tables
+[2008/2503] Linking target test-dns-answer
+[2009/2503] Linking target test-dns-cache
+[2010/2503] Linking target test-dns-packet
+[2011/2503] Linking target test-dns-packet-append
+[2012/2503] Linking target test-dns-packet-extract
+[2013/2503] Linking target test-dns-rr
+[2014/2503] Linking target test-dns-question
+[2015/2503] Linking target test-resolved-etc-hosts
+[2016/2503] Linking target test-resolved-packet
+[2017/2503] Linking target test-dnssec
+[2018/2503] Linking target test-dnssec-complex
+[2019/2503] Linking target test-dns-search-domain
+[2020/2503] Linking target test-dns-synthesize
+[2021/2503] Linking target test-dns-zone
+[2022/2503] Linking target test-resolved-link
+[2023/2503] Linking target test-dns-query
+[2024/2503] Linking target test-resolved-stream
+[2025/2503] Linking target test-resolved-dummy-server
+[2026/2503] Linking target fuzz-dns-packet
+[2027/2503] Linking target fuzz-etc-hosts
+[2028/2503] Linking target fuzz-resource-record
+[2029/2503] Linking target systemd-rfkill
+[2030/2503] Linking target systemd-run
+[2031/2503] Linking target systemd-run-generator
+[2032/2503] Linking target systemd-sbsign
+[2033/2503] Linking target systemd-shutdown
+[2034/2503] Linking target test-umount
+[2035/2503] Linking target systemd-sleep
+[2036/2503] Linking target test-battery-capacity
+[2037/2503] Linking target systemd-socket-activate
+[2038/2503] Linking target systemd-socket-proxyd
+[2039/2503] Linking target systemd-ssh-generator
+[2040/2503] Linking target systemd-ssh-proxy
+[2041/2503] Linking target systemd-ssh-issue
+[2042/2503] Linking target systemd-stdio-bridge
+[2043/2503] Linking target systemd-storage-block
+[2044/2503] Linking target systemd-storage-fs
+[2045/2503] Linking target systemd-storagetm
+[2046/2503] Linking target storagectl
+[2047/2503] Linking target systemd-sulogin-shell
+[2048/2503] Linking target systemd-sysctl
+[2049/2503] Linking target systemd-sysext
+[2050/2503] Linking target systemd-sysinstall
+[2051/2503] Linking target systemd-system-update-generator
+[2052/2503] Linking target systemctl
+[2053/2503] Linking target fuzz-systemctl-parse-argv
+[2054/2503] Linking target timedatectl
+[2055/2503] Linking target systemd-timesyncd
+[2056/2503] Linking target systemd-time-wait-sync
+[2057/2503] Linking target test-timesync
+[2058/2503] Linking target systemd-tmpfiles
+[2059/2503] Linking target test-offline-passwd
+[2060/2503] Linking target systemd-tty-ask-password-agent
+[2061/2503] Linking target systemd-update-done
+[2062/2503] Linking target systemd-update-utmp
+[2063/2503] Linking target systemd-userwork
+[2064/2503] Linking target systemd-userdbd
+[2065/2503] Linking target userdbctl
+[2066/2503] Linking target systemd-validatefs
+[2067/2503] Linking target systemd-vconsole-setup
+[2068/2503] Linking target varlinkctl
+[2069/2503] Linking target systemd-vpick
+[2070/2503] Linking target systemd-volatile-root
+[2071/2503] Linking target systemd-xdg-autostart-generator
+[2072/2503] Linking target systemd-xdg-autostart-condition
+[2073/2503] Linking target test-xdg-autostart
+[2074/2503] Linking target fuzz-xdg-desktop
+[2075/2503] Linking target test-acl-util
+[2076/2503] Linking target test-af-list
+[2077/2503] Linking target test-ask-password-api
+[2078/2503] Linking target test-async
+[2079/2503] Linking target test-boot-timestamps
+[2080/2503] Linking target test-btrfs
+[2081/2503] Linking target test-chase-manual
+[2082/2503] Linking target test-compress-benchmark
+[2083/2503] Linking target test-compress
+[2084/2503] Linking target test-coredump-stacktrace
+[2085/2503] Linking target test-crypto-util
+[2086/2503] Linking target test-display-quota
+[2087/2503] Linking target test-dlopen-so
+[2088/2503] Linking target test-dlopen
+[2089/2503] Linking target test-errno-list
+[2090/2503] Linking target test-fd-util
+[2091/2503] Linking target test-fdstore
+[2092/2503] Linking target test-hashmap
+[2093/2503] Linking target test-ipcrm
+[2094/2503] Linking target test-kexec
+[2095/2503] Linking target test-libcrypt-util
+[2096/2503] Linking target test-libmount
+[2097/2503] Linking target test-loopback
+[2098/2503] Linking target test-luo
+[2099/2503] Linking target test-mount-util
+[2100/2503] Linking target test-math-util
+[2101/2503] Linking target test-netlink-manual
+[2102/2503] Linking target test-nft-set
+[2103/2503] Linking target test-nss-hosts
+[2104/2503] Linking target test-nss-users
+[2105/2503] Linking target test-shift-uid
+[2106/2503] Linking target test-pkcs7-util
+[2107/2503] Linking target test-reread-partition-table-manual
+[2108/2503] Linking target test-random-util
+[2109/2503] Linking target test-sizeof
+[2110/2503] Linking target test-selinux
+[2111/2503] Linking target test-sleep
+[2112/2503] Linking target test-time-util
+[2113/2503] Linking target test-tpm2
+[2114/2503] Linking target test-utmp
+[2115/2503] Linking target test-varlink-idl-machine
+[2116/2503] Linking target test-varlink-idl-login
+[2117/2503] Linking target test-libsystemd-sym
+[2118/2503] Linking target test-watchdog
+[2119/2503] Linking target test-libudev-sym
+[2120/2503] Linking target test-bpf-devices
+[2121/2503] Linking target test-bpf-firewall
+[2122/2503] Linking target test-bpf-foreign-programs
+[2123/2503] Linking target test-bpf-restrict-fs
+[2124/2503] Linking target test-bpf-restrict-fsaccess
+[2125/2503] Linking target test-thp
+[2126/2503] Linking target test-cgroup-cpu
+[2127/2503] Linking target test-cgroup-mask
+[2128/2503] Linking target test-chown-rec
+[2129/2503] Linking target test-core-unit
+[2130/2503] Linking target test-emergency-action
+[2131/2503] Linking target test-engine
+[2132/2503] Linking target test-execute
+[2133/2503] Linking target test-install
+[2134/2503] Linking target test-job-type
+[2135/2503] Linking target test-load-fragment
+[2136/2503] Linking target test-loop-util
+[2137/2503] Linking target test-taint
+[2138/2503] Linking target test-namespace
+[2139/2503] Linking target test-ns
+[2140/2503] Linking target test-path
+[2141/2503] Linking target test-sched-prio
+[2142/2503] Linking target test-tables
+[2143/2503] Linking target test-unit-name
+[2144/2503] Linking target test-unit-serialize
+[2145/2503] Linking target test-varlink-idl-job
+[2146/2503] Linking target test-varlink-idl-manager
+[2147/2503] Linking target test-varlink-idl-unit
+[2148/2503] Linking target test-watch-pid
+[2149/2503] Linking target test-bus-error
+[2150/2503] Linking target test-sd-device-thread
+[2151/2503] Linking target test-udev-device-thread
+[2152/2503] Linking target test-libudev
+[2153/2503] Linking target test-bus-creds
+[2154/2503] Linking target test-bus-fiber
+[2155/2503] Linking target test-bus-introspect
+[2156/2503] Linking target test-bus-match
+[2157/2503] Linking target test-bus-vtable
+[2158/2503] Linking target test-device-util
+[2159/2503] Linking target test-sd-device-monitor
+[2160/2503] Linking target test-event-future
+[2161/2503] Linking target test-fiber
+[2162/2503] Linking target test-fiber-io
+[2163/2503] Linking target test-fiber-ops
+[2164/2503] Linking target test-sd-hwdb
+[2165/2503] Linking target test-id128
+[2166/2503] Linking target test-audit-type
+[2167/2503] Linking target test-catalog
+[2168/2503] Linking target test-journal-file
+[2169/2503] Linking target test-journal-flush
+[2170/2503] Linking target test-journal-init
+[2171/2503] Linking target test-journal-interleaving
+[2172/2503] Linking target test-journal-match
+[2173/2503] Linking target test-journal-send
+[2174/2503] Linking target test-journal-stream
+[2175/2503] Linking target test-journal
+[2176/2503] Linking target test-mmap-cache
+[2177/2503] Linking target test-login
+[2178/2503] Linking target test-sd-login
+[2179/2503] Linking target test-sd-path
+[2180/2503] Linking target test-netlink
+[2181/2503] Linking target test-login-shared
+[2182/2503] Linking target test-bus-vtable-cc
+[2183/2503] Linking target test-alloc-util
+[2184/2503] Linking target test-architecture
+[2185/2503] Linking target test-argv-util
+[2186/2503] Linking target test-arphrd-util
+[2187/2503] Linking target test-audit-util
+[2188/2503] Linking target test-barrier
+[2189/2503] Linking target test-binfmt-util
+[2190/2503] Linking target test-bitfield
+[2191/2503] Linking target test-bitmap
+[2192/2503] Linking target test-blockdev-util
+[2193/2503] Linking target test-bootspec
+[2194/2503] Linking target test-build-path
+[2195/2503] Linking target test-bus-unit-util
+[2196/2503] Linking target test-bus-util
+[2197/2503] Linking target test-calendarspec
+[2198/2503] Linking target test-capability-list
+[2199/2503] Linking target test-capability-util
+[2200/2503] Linking target test-cgroup-setup
+[2201/2503] Linking target test-cgroup-util
+[2202/2503] Linking target test-chase
+[2203/2503] Linking target test-chid
+[2204/2503] Linking target test-clock
+[2205/2503] Linking target test-color-util
+[2206/2503] Linking target test-compare-operator
+[2207/2503] Linking target test-condition
+[2208/2503] Linking target test-conf-files
+[2209/2503] Linking target test-conf-parser
+[2210/2503] Linking target test-copy
+[2211/2503] Linking target test-coredump-util
+[2212/2503] Linking target test-creds
+[2213/2503] Linking target test-cpu-set-util
+[2214/2503] Linking target test-daemon
+[2215/2503] Linking target test-data-fd-util
+[2216/2503] Linking target test-dev-setup
+[2217/2503] Linking target test-date
+[2218/2503] Linking target test-devnum-util
+[2219/2503] Linking target test-device-nodes
+[2220/2503] Linking target test-dirent-util
+[2221/2503] Linking target test-dns-domain
+[2222/2503] Linking target test-ellipsize
+[2223/2503] Linking target test-env-file
+[2224/2503] Linking target test-errno-util
+[2225/2503] Linking target test-env-util
+[2226/2503] Linking target test-ether-addr-util
+[2227/2503] Linking target test-escape
+[2228/2503] Linking target test-execve
+[2229/2503] Linking target test-exec-util
+[2230/2503] Linking target test-extract-word
+[2231/2503] Linking target test-exit-status
+[2232/2503] Linking target test-fdset
+[2233/2503] Linking target test-fiemap
+[2234/2503] Linking target test-fileio
+[2235/2503] Linking target test-firewall-util
+[2236/2503] Linking target test-format-table
+[2237/2503] Linking target test-format-util
+[2238/2503] Linking target test-fstab-util
+[2239/2503] Linking target test-fs-util
+[2240/2503] Linking target test-glob-util
+[2241/2503] Linking target test-gpt
+[2242/2503] Linking target test-gunicode
+[2243/2503] Linking target test-hash-funcs
+[2244/2503] Linking target test-hexdecoct
+[2245/2503] Linking target test-hmac
+[2246/2503] Linking target test-hostname-setup
+[2247/2503] Linking target test-hostname-util
+[2248/2503] Linking target test-image-filter
+[2249/2503] Linking target test-image-policy
+[2250/2503] Linking target test-in-addr-prefix-util
+[2251/2503] Linking target test-import-util
+[2252/2503] Linking target test-in-addr-util
+[2253/2503] Linking target test-install-file
+[2254/2503] Linking target test-io-util
+[2255/2503] Linking target test-install-root
+[2256/2503] Linking target test-iovec-wrapper
+[2257/2503] Linking target test-iovec-util
+[2258/2503] Linking target test-ip-protocol-list
+[2259/2503] Linking target test-journal-importer
+[2260/2503] Linking target test-kbd-util
+[2261/2503] Linking target test-label
+[2262/2503] Linking target test-limits-util
+[2263/2503] Linking target test-list
+[2264/2503] Linking target test-local-addresses
+[2265/2503] Linking target test-locale-util
+[2266/2503] Linking target test-lock-util
+[2267/2503] Linking target test-log
+[2268/2503] Linking target test-logarithm
+[2269/2503] Linking target test-login-util
+[2270/2503] Linking target test-machine-util
+[2271/2503] Linking target test-macro
+[2272/2503] Linking target test-memfd-util
+[2273/2503] Linking target test-memory-util
+[2274/2503] Linking target test-mempool
+[2275/2503] Linking target test-memstream-util
+[2276/2503] Linking target test-mkdir
+[2277/2503] Linking target test-modhex
+[2278/2503] Linking target test-mountpoint-util
+[2279/2503] Linking target test-mstack
+[2280/2503] Linking target test-namespace-util
+[2281/2503] Linking target test-net-naming-scheme
+[2282/2503] Linking target test-notify-recv
+[2283/2503] Linking target test-nsresource
+[2284/2503] Linking target test-nulstr-util
+[2285/2503] Linking target test-open-file
+[2286/2503] Linking target test-options
+[2287/2503] Linking target test-ordered-set
+[2288/2503] Linking target test-os-util
+[2289/2503] Linking target test-osc-context
+[2290/2503] Linking target test-parse-argument
+[2291/2503] Linking target test-parse-helpers
+[2292/2503] Linking target test-parse-util
+[2293/2503] Linking target test-path-lookup
+[2294/2503] Linking target test-path-util
+[2295/2503] Linking target test-pe-binary
+[2296/2503] Linking target test-percent-util
+[2297/2503] Linking target test-pidref
+[2298/2503] Linking target test-pressure
+[2299/2503] Linking target test-pretty-print
+[2300/2503] Linking target test-printf
+[2301/2503] Linking target test-prioq
+[2302/2503] Linking target test-proc-cmdline
+[2303/2503] Linking target test-process-util
+[2304/2503] Linking target test-procfs-util
+[2305/2503] Linking target test-progress-bar
+[2306/2503] Linking target test-psi-util
+[2307/2503] Linking target test-qmp-client
+[2308/2503] Linking target test-qrcode-util
+[2309/2503] Linking target test-ratelimit
+[2310/2503] Linking target test-raw-clone
+[2311/2503] Linking target test-recovery-key
+[2312/2503] Linking target test-recurse-dir
+[2313/2503] Linking target test-replace-var
+[2314/2503] Linking target test-reread-partition-table
+[2315/2503] Linking target test-rlimit-util
+[2316/2503] Linking target test-rm-rf
+[2317/2503] Linking target test-secure-bits
+[2318/2503] Linking target test-serialize
+[2319/2503] Linking target test-set
+[2320/2503] Linking target test-set-disable-mempool
+[2321/2503] Linking target test-sha256
+[2322/2503] Linking target test-sha1
+[2323/2503] Linking target test-sigbus
+[2324/2503] Linking target test-signal-util
+[2325/2503] Linking target test-sleep-config
+[2326/2503] Linking target test-siphash24
+[2327/2503] Linking target test-socket-netlink
+[2328/2503] Linking target test-socket-util
+[2329/2503] Linking target test-specifier
+[2330/2503] Linking target test-stat-util
+[2331/2503] Linking target test-static-destruct
+[2332/2503] Linking target test-stdio
+[2333/2503] Linking target test-strbuf
+[2334/2503] Linking target test-string-util
+[2335/2503] Linking target test-strv
+[2336/2503] Linking target test-strip-tab-ansi
+[2337/2503] Linking target test-strxcpyx
+[2338/2503] Linking target test-sysctl-util
+[2339/2503] Linking target test-terminal-util
+[2340/2503] Linking target test-tests
+[2341/2503] Linking target test-tmpfile-util
+[2342/2503] Linking target test-udev-util
+[2343/2503] Linking target test-uid-classification
+[2344/2503] Linking target test-uid-range
+[2345/2503] Linking target test-unaligned
+[2346/2503] Linking target test-umask-util
+[2347/2503] Linking target test-unit-file
+[2348/2503] Linking target test-user-record
+[2349/2503] Linking target test-user-util
+[2350/2503] Linking target test-utf8
+[2351/2503] Linking target test-verbs
+[2352/2503] Linking target test-vpick
+[2353/2503] Linking target test-web-util
+[2354/2503] Linking target test-xattr-util
+[2355/2503] Linking target test-bus-address
+[2356/2503] Linking target test-xml
+[2357/2503] Linking target test-bus-benchmark
+[2358/2503] Linking target test-bus-chat
+[2359/2503] Linking target test-bus-cleanup
+[2360/2503] Linking target test-bus-marshal
+[2361/2503] Linking target test-bus-objects
+[2362/2503] Linking target test-bus-peersockaddr
+[2363/2503] Linking target test-bus-queue-ref-cycle
+[2364/2503] Linking target test-bus-server
+[2365/2503] Linking target test-bus-signature
+[2366/2503] Linking target test-bus-track
+[2367/2503] Linking target test-bus-watch-bind
+[2368/2503] Linking target test-sd-device
+[2369/2503] Linking target test-event
+[2370/2503] Linking target test-journal-enum
+[2371/2503] Linking target test-journal-append
+[2372/2503] Linking target test-journal-dump
+[2373/2503] Linking target test-journal-verify
+[2374/2503] Linking target test-json
+[2375/2503] Linking target test-resolve
+[2376/2503] Linking target test-varlink
+[2377/2503] Linking target test-varlink-idl
+[2378/2503] Linking target fuzz-bus-match
+[2379/2503] Linking target fuzz-bus-message
+[2380/2503] Linking target fuzz-hwdb
+[2381/2503] Linking target fuzz-bootspec
+[2382/2503] Linking target fuzz-bus-label
+[2383/2503] Linking target fuzz-catalog
+[2384/2503] Linking target fuzz-calendarspec
+[2385/2503] Linking target fuzz-env-file
+[2386/2503] Linking target fuzz-hostname-setup
+[2387/2503] Linking target fuzz-pe-binary
+[2388/2503] Linking target fuzz-json
+[2389/2503] Linking target fuzz-time-util
+[2390/2503] Linking target fuzz-udev-database
+[2391/2503] Linking target fuzz-user-record
+[2392/2503] Linking target fuzz-varlink
+[2393/2503] Linking target fuzz-varlink-idl
+[2394/2503] Linking target fuzz-compress
+[2395/2503] Linking target libnss_myhostname.so.2
+[2396/2503] Linking target libnss_mymachines.so.2
+[2397/2503] Linking target libnss_resolve.so.2
+[2398/2503] Linking target libnss_systemd.so.2
+[2399/2503] Generating rules.d/50-udev-default.rules with a custom command
+[2400/2503] Generating rules.d/60-persistent-storage.rules with a custom command
+[2401/2503] Generating rules.d/64-btrfs.rules with a custom command
+[2402/2503] Generating rules.d/99-systemd.rules with a custom command
+[2403/2503] Generating rules.d/70-uaccess.rules with a custom command
+[2404/2503] Generating rules.d/71-seat.rules with a custom command
+[2405/2503] Generating rules.d/73-seat-late.rules with a custom command
+[2406/2503] Generating rules.d/90-vconsole.rules with a custom command
+[2407/2503] Generating hwdb.d/60-autosuspend-chromiumos.hwdb with a custom command (wrapped by meson to capture output)
+[2408/2503] Generating shell-completion/bash/systemctl with a custom command
+[2409/2503] Generating shell-completion/zsh/_systemctl with a custom command
+[2410/2503] Generating sysctl.d/50-coredump.conf with a custom command
+[2411/2503] Generating tmpfiles.d/20-systemd-shell-extra.conf with a custom command
+[2412/2503] Generating tmpfiles.d/20-systemd-osc-context.conf with a custom command
+[2413/2503] Generating tmpfiles.d/20-systemd-ssh-generator.conf with a custom command
+[2414/2503] Generating tmpfiles.d/20-systemd-stub.conf with a custom command
+[2415/2503] Generating tmpfiles.d/20-systemd-userdb.conf with a custom command
+[2416/2503] Generating tmpfiles.d/etc.conf with a custom command
+[2417/2503] Generating tmpfiles.d/legacy.conf with a custom command
+[2418/2503] Generating tmpfiles.d/static-nodes-permissions.conf with a custom command
+[2419/2503] Generating tmpfiles.d/systemd.conf with a custom command
+[2420/2503] Generating tmpfiles.d/var.conf with a custom command
+[2421/2503] Generating units/breakpoint-pre-basic.service with a custom command
+[2422/2503] Generating units/breakpoint-pre-mount.service with a custom command
+[2423/2503] Generating units/breakpoint-pre-switch-root.service with a custom command
+[2424/2503] Generating units/breakpoint-pre-udev.service with a custom command
+[2425/2503] Generating units/capsule@.service with a custom command
+[2426/2503] Generating units/console-getty.service with a custom command
+[2427/2503] Generating units/container-getty@.service with a custom command
+[2428/2503] Generating units/debug-shell.service with a custom command
+[2429/2503] Generating units/emergency.service with a custom command
+[2430/2503] Generating units/getty@.service with a custom command
+[2431/2503] Generating units/systemd-battery-check.service with a custom command
+[2432/2503] Generating units/initrd-parse-etc.service with a custom command
+[2433/2503] Generating units/kmod-static-nodes.service with a custom command
+[2434/2503] Generating units/quotaon-root.service with a custom command
+[2435/2503] Generating units/quotaon@.service with a custom command
+[2436/2503] Generating units/rescue.service with a custom command
+[2437/2503] Generating units/serial-getty@.service with a custom command
+[2438/2503] Generating units/systemd-backlight@.service with a custom command
+[2439/2503] Generating units/systemd-binfmt.service with a custom command
+[2440/2503] Generating units/systemd-boot-check-no-failures.service with a custom command
+[2441/2503] Generating units/systemd-coredump@.service with a custom command
+[2442/2503] Generating units/systemd-factory-reset@.service with a custom command
+[2443/2503] Generating units/systemd-factory-reset-complete.service with a custom command
+[2444/2503] Generating units/systemd-factory-reset-request.service with a custom command
+[2445/2503] Generating units/systemd-fsck-root.service with a custom command
+[2446/2503] Generating units/systemd-fsck@.service with a custom command
+[2447/2503] Generating units/systemd-growfs-root.service with a custom command
+[2448/2503] Generating units/systemd-growfs@.service with a custom command
+[2449/2503] Generating units/systemd-hibernate-clear.service with a custom command
+[2450/2503] Generating units/systemd-hibernate-resume.service with a custom command
+[2451/2503] Generating units/systemd-hibernate.service with a custom command
+[2452/2503] Generating units/systemd-hostnamed.service with a custom command
+[2453/2503] Generating units/systemd-hwdb-update.service with a custom command
+[2454/2503] Generating units/systemd-hybrid-sleep.service with a custom command
+[2455/2503] Generating units/systemd-journald.service with a custom command
+[2456/2503] Generating units/systemd-journald@.service with a custom command
+[2457/2503] Generating units/systemd-localed.service with a custom command
+[2458/2503] Generating units/systemd-logind.service with a custom command
+[2459/2503] Generating units/systemd-machined.service with a custom command
+[2460/2503] Generating units/systemd-modules-load.service with a custom command
+[2461/2503] Generating units/systemd-network-generator.service with a custom command
+[2462/2503] Generating units/systemd-networkd-wait-online.service with a custom command
+[2463/2503] Generating units/systemd-networkd-wait-online@.service with a custom command
+[2464/2503] Generating units/systemd-networkd.service with a custom command
+[2465/2503] Generating units/systemd-nspawn@.service with a custom command
+[2466/2503] Generating units/systemd-oomd.service with a custom command
+[2467/2503] Generating units/systemd-report-basic@.service with a custom command
+[2468/2503] Generating units/systemd-pstore.service with a custom command
+[2469/2503] Generating units/systemd-portabled.service with a custom command
+[2470/2503] Generating units/systemd-quotacheck@.service with a custom command
+[2471/2503] Generating units/systemd-quotacheck-root.service with a custom command
+[2472/2503] Generating units/systemd-remount-fs.service with a custom command
+[2473/2503] Generating units/systemd-random-seed.service with a custom command
+[2474/2503] Generating units/systemd-report-cgroup@.service with a custom command
+[2475/2503] Generating units/systemd-resolved.service with a custom command
+[2476/2503] Generating units/systemd-rfkill.service with a custom command
+[2477/2503] Generating units/systemd-suspend-then-hibernate.service with a custom command
+[2478/2503] Generating units/systemd-suspend.service with a custom command
+[2479/2503] Generating units/systemd-sysctl.service with a custom command
+[2480/2503] Generating units/systemd-storage-block@.service with a custom command
+[2481/2503] Generating units/systemd-storage-fs@.service with a custom command
+[2482/2503] Generating units/systemd-storagetm.service with a custom command
+[2483/2503] Generating units/systemd-time-wait-sync.service with a custom command
+[2484/2503] Generating units/systemd-timedated.service with a custom command
+[2485/2503] Generating units/systemd-timesyncd.service with a custom command
+[2486/2503] Generating units/systemd-update-done.service with a custom command
+[2487/2503] Generating units/systemd-udevd.service with a custom command
+[2488/2503] Generating units/systemd-update-utmp.service with a custom command
+[2489/2503] Generating units/systemd-userdbd.service with a custom command
+[2490/2503] Generating units/systemd-mountfsd.service with a custom command
+[2491/2503] Generating units/systemd-nsresourced.service with a custom command
+[2492/2503] Generating units/systemd-validatefs@.service with a custom command
+[2493/2503] Generating units/systemd-vconsole-setup.service with a custom command
+[2494/2503] Generating units/systemd-volatile-root.service with a custom command
+[2495/2503] Generating units/user-runtime-dir@.service with a custom command
+[2496/2503] Generating units/user@.service with a custom command
+[2497/2503] Generating units/user/systemd-machined.service with a custom command
+[2498/2503] Generating units/user/systemd-portabled.service with a custom command
+[2499/2503] Generating units/user/systemd-storage-fs@.service with a custom command
+[2500/2503] Generating units/user/systemd-nspawn@.service with a custom command
+[2501/2503] Generating factory/templates/locale.conf with a custom command
+[2502/2503] Generating factory/templates/vconsole.conf with a custom command
+[2503/2503] Generating export-dbus-interfaces with a custom command

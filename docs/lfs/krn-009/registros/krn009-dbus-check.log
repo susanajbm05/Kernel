@@ -1,0 +1,12 @@
+[0/1] Running all tests
+1/6 dbus - dbus:atomic         OK              0.02s   2 subtests passed
+2/6 dbus - dbus:misc-internals OK              0.10s   7 subtests passed
+3/6 dbus - dbus:shell          OK              0.10s   11 subtests passed
+4/6 dbus - dbus:strings        OK              0.02s   1 subtests passed
+5/6 dbus - dbus:printf         OK              0.01s   8 subtests passed
+6/6 dbus - dbus:hash           OK              0.42s   1 subtests passed
+
+Ok:                6   
+Fail:              0   
+
+Full log written to /sources/dbus-1.16.2/build/meson-logs/testlog.txt

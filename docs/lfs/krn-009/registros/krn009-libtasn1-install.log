@@ -1,0 +1,122 @@
+make  install-recursive
+make[1]: Entering directory '/sources/libtasn1-4.21.0'
+Making install in lib
+make[2]: Entering directory '/sources/libtasn1-4.21.0/lib'
+Making install in gl
+make[3]: Entering directory '/sources/libtasn1-4.21.0/lib/gl'
+make  install-recursive
+make[4]: Entering directory '/sources/libtasn1-4.21.0/lib/gl'
+make[5]: Entering directory '/sources/libtasn1-4.21.0/lib/gl'
+make[6]: Entering directory '/sources/libtasn1-4.21.0/lib/gl'
+make[6]: Nothing to be done for 'install-exec-am'.
+make[6]: Leaving directory '/sources/libtasn1-4.21.0/lib/gl'
+make[5]: Leaving directory '/sources/libtasn1-4.21.0/lib/gl'
+make[4]: Leaving directory '/sources/libtasn1-4.21.0/lib/gl'
+make[3]: Leaving directory '/sources/libtasn1-4.21.0/lib/gl'
+make[3]: Entering directory '/sources/libtasn1-4.21.0/lib'
+make[4]: Entering directory '/sources/libtasn1-4.21.0/lib'
+ /usr/bin/mkdir -p '/usr/lib'
+ /bin/sh ../libtool   --mode=install /usr/bin/install -c   libtasn1.la '/usr/lib'
+libtool: install: /usr/bin/install -c .libs/libtasn1.so.6.6.5 /usr/lib/libtasn1.so.6.6.5
+libtool: install: (cd /usr/lib && { ln -s -f libtasn1.so.6.6.5 libtasn1.so.6 || { rm -f libtasn1.so.6 && ln -s libtasn1.so.6.6.5 libtasn1.so.6; }; })
+libtool: install: (cd /usr/lib && { ln -s -f libtasn1.so.6.6.5 libtasn1.so || { rm -f libtasn1.so && ln -s libtasn1.so.6.6.5 libtasn1.so; }; })
+libtool: install: /usr/bin/install -c .libs/libtasn1.lai /usr/lib/libtasn1.la
+libtool: finish: PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin:/sbin" ldconfig -n /usr/lib
+----------------------------------------------------------------------
+Libraries have been installed in:
+   /usr/lib
+
+If you ever happen to want to link against installed libraries
+in a given directory, LIBDIR, you must either use libtool, and
+specify the full pathname of the library, or use the '-LLIBDIR'
+flag during linking and do at least one of the following:
+   - add LIBDIR to the 'LD_LIBRARY_PATH' environment variable
+     during execution
+   - add LIBDIR to the 'LD_RUN_PATH' environment variable
+     during linking
+   - use the '-Wl,-rpath -Wl,LIBDIR' linker flag
+
+See any operating system documentation about shared libraries for
+more information, such as the ld(1) and ld.so(8) manual pages.
+----------------------------------------------------------------------
+ /usr/bin/mkdir -p '/usr/include'
+ /usr/bin/install -c -m 644 includes/libtasn1.h '/usr/include'
+ /usr/bin/mkdir -p '/usr/lib/pkgconfig'
+ /usr/bin/install -c -m 644 libtasn1.pc '/usr/lib/pkgconfig'
+make[4]: Leaving directory '/sources/libtasn1-4.21.0/lib'
+make[3]: Leaving directory '/sources/libtasn1-4.21.0/lib'
+make[2]: Leaving directory '/sources/libtasn1-4.21.0/lib'
+Making install in src
+make[2]: Entering directory '/sources/libtasn1-4.21.0/src'
+Making install in gl
+make[3]: Entering directory '/sources/libtasn1-4.21.0/src/gl'
+make  install-recursive
+make[4]: Entering directory '/sources/libtasn1-4.21.0/src/gl'
+make[5]: Entering directory '/sources/libtasn1-4.21.0/src/gl'
+make[6]: Entering directory '/sources/libtasn1-4.21.0/src/gl'
+make[6]: Nothing to be done for 'install-exec-am'.
+make[6]: Leaving directory '/sources/libtasn1-4.21.0/src/gl'
+make[5]: Leaving directory '/sources/libtasn1-4.21.0/src/gl'
+make[4]: Leaving directory '/sources/libtasn1-4.21.0/src/gl'
+make[3]: Leaving directory '/sources/libtasn1-4.21.0/src/gl'
+make[3]: Entering directory '/sources/libtasn1-4.21.0/src'
+make[4]: Entering directory '/sources/libtasn1-4.21.0/src'
+ /usr/bin/mkdir -p '/usr/bin'
+  /bin/sh ../libtool   --mode=install /usr/bin/install -c asn1Parser asn1Coding asn1Decoding '/usr/bin'
+libtool: install: /usr/bin/install -c .libs/asn1Parser /usr/bin/asn1Parser
+libtool: install: /usr/bin/install -c .libs/asn1Coding /usr/bin/asn1Coding
+libtool: install: /usr/bin/install -c .libs/asn1Decoding /usr/bin/asn1Decoding
+make[4]: Nothing to be done for 'install-data-am'.
+make[4]: Leaving directory '/sources/libtasn1-4.21.0/src'
+make[3]: Leaving directory '/sources/libtasn1-4.21.0/src'
+make[2]: Leaving directory '/sources/libtasn1-4.21.0/src'
+Making install in doc
+make[2]: Entering directory '/sources/libtasn1-4.21.0/doc'
+make[3]: Entering directory '/sources/libtasn1-4.21.0/doc'
+make[4]: Entering directory '/sources/libtasn1-4.21.0/doc'
+make[4]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/usr/share/info'
+ /usr/bin/install -c -m 644 ./libtasn1.info '/usr/share/info'
+ install-info --info-dir='/usr/share/info' '/usr/share/info/libtasn1.info'
+ /usr/bin/mkdir -p '/usr/share/man/man1'
+ /usr/bin/install -c -m 644 asn1Parser.1 asn1Coding.1 asn1Decoding.1 '/usr/share/man/man1'
+ /usr/bin/mkdir -p '/usr/share/man/man3'
+ /usr/bin/install -c -m 644 man/asn1_get_length_der.3 man/asn1_get_tag_der.3 man/asn1_get_length_ber.3 man/asn1_get_octet_der.3 man/asn1_get_object_id_der.3 man/asn1_get_bit_der.3 man/asn1_der_decoding2.3 man/asn1_der_decoding.3 man/asn1_der_decoding_element.3 man/asn1_der_decoding_startEnd.3 man/asn1_expand_any_defined_by.3 man/asn1_expand_octet_string.3 man/asn1_decode_simple_der.3 man/asn1_decode_simple_ber.3 man/asn1_perror.3 man/asn1_strerror.3 man/asn1_find_node.3 man/asn1_length_der.3 man/asn1_octet_der.3 man/asn1_encode_simple_der.3 man/asn1_object_id_der.3 man/asn1_bit_der.3 man/asn1_der_coding.3 man/asn1_write_value.3 man/asn1_read_value.3 man/asn1_read_value_type.3 man/asn1_read_tag.3 man/asn1_read_node_value.3 man/asn1_array2tree.3 man/asn1_delete_structure.3 man/asn1_delete_structure2.3 man/asn1_delete_element.3 man/asn1_create_element.3 man/asn1_print_structure.3 man/asn1_number_of_elements.3 man/asn1_find_structure_from_oid.3 man/asn1_copy_node.3 man/asn1_dup_node.3 man/asn1_parser2tree.3 man/asn1_parser2array.3 '/usr/share/man/man3'
+ /usr/bin/install -c -m 644 man/asn1_check_version.3 '/usr/share/man/man3'
+make[4]: Leaving directory '/sources/libtasn1-4.21.0/doc'
+make[3]: Leaving directory '/sources/libtasn1-4.21.0/doc'
+make[2]: Leaving directory '/sources/libtasn1-4.21.0/doc'
+Making install in examples
+make[2]: Entering directory '/sources/libtasn1-4.21.0/examples'
+make  install-am
+make[3]: Entering directory '/sources/libtasn1-4.21.0/examples'
+make[4]: Entering directory '/sources/libtasn1-4.21.0/examples'
+make[4]: Nothing to be done for 'install-exec-am'.
+make[4]: Nothing to be done for 'install-data-am'.
+make[4]: Leaving directory '/sources/libtasn1-4.21.0/examples'
+make[3]: Leaving directory '/sources/libtasn1-4.21.0/examples'
+make[2]: Leaving directory '/sources/libtasn1-4.21.0/examples'
+Making install in fuzz
+make[2]: Entering directory '/sources/libtasn1-4.21.0/fuzz'
+make[3]: Entering directory '/sources/libtasn1-4.21.0/fuzz'
+make[3]: Nothing to be done for 'install-exec-am'.
+make[3]: Nothing to be done for 'install-data-am'.
+make[3]: Leaving directory '/sources/libtasn1-4.21.0/fuzz'
+make[2]: Leaving directory '/sources/libtasn1-4.21.0/fuzz'
+Making install in tests
+make[2]: Entering directory '/sources/libtasn1-4.21.0/tests'
+make  install-am
+make[3]: Entering directory '/sources/libtasn1-4.21.0/tests'
+make[4]: Entering directory '/sources/libtasn1-4.21.0/tests'
+make[4]: Nothing to be done for 'install-exec-am'.
+make[4]: Nothing to be done for 'install-data-am'.
+make[4]: Leaving directory '/sources/libtasn1-4.21.0/tests'
+make[3]: Leaving directory '/sources/libtasn1-4.21.0/tests'
+make[2]: Leaving directory '/sources/libtasn1-4.21.0/tests'
+make[2]: Entering directory '/sources/libtasn1-4.21.0'
+make[3]: Entering directory '/sources/libtasn1-4.21.0'
+make[3]: Nothing to be done for 'install-exec-am'.
+make[3]: Nothing to be done for 'install-data-am'.
+make[3]: Leaving directory '/sources/libtasn1-4.21.0'
+make[2]: Leaving directory '/sources/libtasn1-4.21.0'
+make[1]: Leaving directory '/sources/libtasn1-4.21.0'

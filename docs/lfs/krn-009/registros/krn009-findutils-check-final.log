@@ -1,0 +1,1311 @@
+Making check in gl
+make[1]: Entering directory '/sources/findutils-4.11.0/gl'
+Making check in lib
+make[2]: Entering directory '/sources/findutils-4.11.0/gl/lib'
+make  check-recursive
+make[3]: Entering directory '/sources/findutils-4.11.0/gl/lib'
+make[4]: Entering directory '/sources/findutils-4.11.0/gl/lib'
+make[4]: Nothing to be done for 'check-am'.
+make[4]: Leaving directory '/sources/findutils-4.11.0/gl/lib'
+make[3]: Leaving directory '/sources/findutils-4.11.0/gl/lib'
+make[2]: Leaving directory '/sources/findutils-4.11.0/gl/lib'
+make[2]: Entering directory '/sources/findutils-4.11.0/gl'
+make[2]: Nothing to be done for 'check-am'.
+make[2]: Leaving directory '/sources/findutils-4.11.0/gl'
+make[1]: Leaving directory '/sources/findutils-4.11.0/gl'
+Making check in build-aux
+make[1]: Entering directory '/sources/findutils-4.11.0/build-aux'
+make[1]: Nothing to be done for 'check'.
+make[1]: Leaving directory '/sources/findutils-4.11.0/build-aux'
+Making check in lib
+make[1]: Entering directory '/sources/findutils-4.11.0/lib'
+make  regexprops test_splitstring check-regexprops
+make[2]: Entering directory '/sources/findutils-4.11.0/lib'
+make[2]: 'regexprops' is up to date.
+make[2]: 'test_splitstring' is up to date.
+make[2]: 'check-regexprops' is up to date.
+make[2]: Leaving directory '/sources/findutils-4.11.0/lib'
+make  check-TESTS
+make[2]: Entering directory '/sources/findutils-4.11.0/lib'
+make[3]: Entering directory '/sources/findutils-4.11.0/lib'
+PASS: check-regexprops
+PASS: test_splitstring
+============================================================================
+Testsuite summary for GNU findutils 4.11.0
+============================================================================
+# TOTAL: 2
+# PASS:  2
+# SKIP:  0
+# XFAIL: 0
+# FAIL:  0
+# XPASS: 0
+# ERROR: 0
+============================================================================
+make[3]: Leaving directory '/sources/findutils-4.11.0/lib'
+make[2]: Leaving directory '/sources/findutils-4.11.0/lib'
+make[1]: Leaving directory '/sources/findutils-4.11.0/lib'
+Making check in find
+make[1]: Entering directory '/sources/findutils-4.11.0/find'
+Making check in .
+make[2]: Entering directory '/sources/findutils-4.11.0/find'
+make[2]: Nothing to be done for 'check-am'.
+make[2]: Leaving directory '/sources/findutils-4.11.0/find'
+Making check in testsuite
+make[2]: Entering directory '/sources/findutils-4.11.0/find/testsuite'
+make  check-DEJAGNU check-local
+make[3]: Entering directory '/sources/findutils-4.11.0/find/testsuite'
+srcdir='.'; export srcdir; \
+EXPECT=expect; export EXPECT; \
+if /bin/sh -c "runtest --version" > /dev/null 2>&1; then \
+  exit_status=0; l='find'; for tool in $l; do \
+    if runtest --tool $tool --srcdir $srcdir  ; \
+    then :; else exit_status=1; fi; \
+  done; \
+else echo "WARNING: could not find 'runtest'" 1>&2; :;\
+fi; \
+exit $exit_status
+WARNING: Couldn't find the global config file.
+WARNING: Couldn't find tool init file
+Test run by root on Sun Nov 29 03:52:00 2026
+Native configuration is x86_64-pc-linux-gnu
+
+		=== find tests ===
+
+Schedule of variations:
+    unix
+
+Running target unix
+Using /usr/share/dejagnu/baseboards/unix.exp as board description file for target.
+Using /usr/share/dejagnu/config/unix.exp as generic interface file for target.
+Using /sources/findutils-4.11.0/find/testsuite/config/unix.exp as tool-and-target-specific interface file.
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/access.exp ...
+WARNING: You have superuser privileges, skipping this test.
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/comma.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/delete.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/deletedir.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/deletefile.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/depth-d.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/depth.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/empty.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/exec-many-rtn-failure.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/exec-many-rtn-success.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/exec-one-rtn-fail.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/exec-one-rtn-success.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/execdir-hier.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/execdir-in-unreadable.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/execdir-multiple.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/execdir-one.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/execdir-pwd.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/execdir-pwd1.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/execdir-root-only.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/false.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/follow-arg-parent-symlink.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/follow-basic.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/fprint-unwritable.exp ...
+WARNING: You have superuser privileges, skipping this test.
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/fprint0_stdout.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/fprintf-samefile.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/gnu-or.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/gnuand.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/gnunot.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/ilname.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/iname.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/inum.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/ipath.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/iregex1.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/iwholename.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/lname.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/mindepth-arg.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/mindepth-badarg.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/name-opt.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/name-period.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/name-slash.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/no-fdleak-test.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/path.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/perm-slash.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/perm.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/perm000.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/posix-dflt.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/posix-h.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/posix-l.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/posix-perminvalid.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/print0.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/print_stdout.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/printf-h.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/printf-nonlocal-symlink.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/printf-reserved.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/printf-slash.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/printf-symlink.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/printf.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/printfHdfl.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/prune-default-print.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/quit.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/regex1.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/regex2.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/samefile-copy.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/samefile-link.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/samefile-missing.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/samefile-p-brokenlink.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/samefile-same.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/samefile-symlink.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/sv-bug-12230.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/sv-bug-17477.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/sv-bug-17490.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/sv-bug-17782.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/sv-bug-18222.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/sv-bug-24169.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/sv-bug-27563-execdir.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/true.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/used-invarg.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/used-missing.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/user-invalid.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/wholename.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/xtype-symlink.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.gnu/xtype.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/and.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/bracket-depth.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/depth1.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/dotdotfiles.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/empty-parens.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/exec-nogaps.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/exec-one.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/files-not-expressions1.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/files-not-expressions2.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/files-not-expressions3.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/group-empty.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/group-missing.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/grouping.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/links.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/mtime0.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/name-missing.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/name.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/nameslash.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/parent.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/perm-X.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/perm-vanilla.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/posixnot.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/prune-result.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/prune-stat.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/prune.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/size-invalid.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/size-missing.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/sizes.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/sizetype.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/sv-bug-11175.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/sv-bug-12181.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/sv-bug-15235.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/sv-bug-19605.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/sv-bug-19613.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/sv-bug-19617.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/sv-bug-25359.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/sv-bug-27563-exec.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/sv-bug-30777.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/typearg.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/typesize.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/user-empty.exp ...
+Running /sources/findutils-4.11.0/find/testsuite/find.posix/user-missing.exp ...
+
+		=== find Summary ===
+
+# of expected passes		479
+# of untested testcases		2
+find (GNU findutils) 4.11.0
+/usr/bin/python3 ./checklists.py configured-testfiles.txt . config find.gnu find.posix
+220 test files configured for find, 220 files on-diskmake[3]: Leaving directory '/sources/findutils-4.11.0/find/testsuite'
+make[2]: Leaving directory '/sources/findutils-4.11.0/find/testsuite'
+make[1]: Leaving directory '/sources/findutils-4.11.0/find'
+Making check in xargs
+make[1]: Entering directory '/sources/findutils-4.11.0/xargs'
+Making check in .
+make[2]: Entering directory '/sources/findutils-4.11.0/xargs'
+make[2]: Nothing to be done for 'check-am'.
+make[2]: Leaving directory '/sources/findutils-4.11.0/xargs'
+Making check in testsuite
+make[2]: Entering directory '/sources/findutils-4.11.0/xargs/testsuite'
+make  check-DEJAGNU
+make[3]: Entering directory '/sources/findutils-4.11.0/xargs/testsuite'
+srcdir='.'; export srcdir; \
+EXPECT=expect; export EXPECT; \
+if /bin/sh -c "runtest --version" > /dev/null 2>&1; then \
+  exit_status=0; l='xargs'; for tool in $l; do \
+    if runtest --tool $tool --srcdir $srcdir  ; \
+    then :; else exit_status=1; fi; \
+  done; \
+else echo "WARNING: could not find 'runtest'" 1>&2; :;\
+fi; \
+exit $exit_status
+WARNING: Couldn't find the global config file.
+WARNING: Couldn't find tool init file
+Test run by root on Sun Nov 29 03:52:30 2026
+Native configuration is x86_64-pc-linux-gnu
+
+		=== xargs tests ===
+
+Schedule of variations:
+    unix
+
+Running target unix
+Using /usr/share/dejagnu/baseboards/unix.exp as board description file for target.
+Using /usr/share/dejagnu/config/unix.exp as generic interface file for target.
+Using /sources/findutils-4.11.0/xargs/testsuite/config/unix.exp as tool-and-target-specific interface file.
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.gnu/0n3.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.gnu/E_-0.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.gnu/L2-0.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.gnu/L2_2-0.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.gnu/L3-0.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.gnu/P3-n1-IARG.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.gnu/delim-o.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.gnu/empty-r.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.gnu/empty_def-r.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.gnu/idef-0.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.gnu/idef-s26-0.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.gnu/l1-0.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.gnu/l1_2-0.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.gnu/n1-0.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.gnu/n2-0.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.gnu/n2-s21-0.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.gnu/n2-s21-x-0.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.gnu/n3-0.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.gnu/n3-s31-0.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.gnu/noeof-0.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.gnu/nothing.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.gnu/r.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.gnu/s118-0.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.gnu/s14-0.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.gnu/s14_2-0.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.gnu/s15-0.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.gnu/s25-0.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.gnu/space-0.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.gnu/space-r.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.gnu/space-t-0.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/EEOF.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/EEOFb.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/EEOFe.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/E_-IARG.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/E_.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/IARG-E_.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/IARG-s15.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/IARG.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/L2-n2.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/L2_2.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/L3.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/arg_max_32bit_linux_bug.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/arg_max_64bit_linux_bug.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/childfail.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/empty.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/empty_def.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/hithere.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/n1.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/n2-s21-x.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/n2-s21.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/n2.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/n3-s31.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/n3.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/noeof.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/quotes.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/rc-123.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/rc-124.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/rc-125.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/rc-126.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/rc-127.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/s118.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/s14.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/s14_2.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/s15.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/s25.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/s42.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/s470.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/s48.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/s6.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/savannah-11865.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/space-I.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/space.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/sv-bug-18714.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/sv-bug-18714b.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/sv-bug-20273.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/uc_L2.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/unmatched-n2-x.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/unmatched.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.posix/unmatched2.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.sysv/e.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.sysv/eEOF.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.sysv/empty-t.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.sysv/empty_def-t.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.sysv/eof1.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.sysv/iARG.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.sysv/idef-s26.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.sysv/idef.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.sysv/iquotes.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.sysv/l1.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.sysv/l1_2.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.sysv/l1n4.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.sysv/lc_l2.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.sysv/s25-t.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.sysv/space-t.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.sysv/sv-bug-18713.exp ...
+Running /sources/findutils-4.11.0/xargs/testsuite/xargs.sysv/trace.exp ...
+
+		=== xargs Summary ===
+
+# of expected passes		96
+xargs (GNU findutils) 4.11.0
+make[3]: Leaving directory '/sources/findutils-4.11.0/xargs/testsuite'
+make[2]: Leaving directory '/sources/findutils-4.11.0/xargs/testsuite'
+make[1]: Leaving directory '/sources/findutils-4.11.0/xargs'
+Making check in locate
+make[1]: Entering directory '/sources/findutils-4.11.0/locate'
+echo '@set LOCATE_DB /var/lib/locate/locatedb' > dblocation.texi.tmp
+if test -f dblocation.texi && cmp dblocation.texi.tmp dblocation.texi >/dev/null ; then \
+    rm dblocation.texi.tmp ; \
+else \
+    mv dblocation.texi.tmp dblocation.texi ; \
+fi
+make  check-recursive
+make[2]: Entering directory '/sources/findutils-4.11.0/locate'
+Making check in .
+make[3]: Entering directory '/sources/findutils-4.11.0/locate'
+make[3]: Nothing to be done for 'check-am'.
+make[3]: Leaving directory '/sources/findutils-4.11.0/locate'
+Making check in testsuite
+make[3]: Entering directory '/sources/findutils-4.11.0/locate/testsuite'
+make  check-DEJAGNU
+make[4]: Entering directory '/sources/findutils-4.11.0/locate/testsuite'
+srcdir='.'; export srcdir; \
+EXPECT=expect; export EXPECT; \
+if /bin/sh -c "runtest --version" > /dev/null 2>&1; then \
+  exit_status=0; l='locate'; for tool in $l; do \
+    if runtest --tool $tool --srcdir $srcdir  ; \
+    then :; else exit_status=1; fi; \
+  done; \
+else echo "WARNING: could not find 'runtest'" 1>&2; :;\
+fi; \
+exit $exit_status
+WARNING: Couldn't find the global config file.
+WARNING: Couldn't find tool init file
+Test run by root on Sun Nov 29 03:52:35 2026
+Native configuration is x86_64-pc-linux-gnu
+
+		=== locate tests ===
+
+Schedule of variations:
+    unix
+
+Running target unix
+Using /usr/share/dejagnu/baseboards/unix.exp as board description file for target.
+Using /usr/share/dejagnu/config/unix.exp as generic interface file for target.
+Using /sources/findutils-4.11.0/locate/testsuite/config/unix.exp as tool-and-target-specific interface file.
+Running /sources/findutils-4.11.0/locate/testsuite/locate.gnu/bigendian.exp ...
+Running /sources/findutils-4.11.0/locate/testsuite/locate.gnu/bigprefix1.exp ...
+Running /sources/findutils-4.11.0/locate/testsuite/locate.gnu/exceedshort.exp ...
+Running /sources/findutils-4.11.0/locate/testsuite/locate.gnu/exists1.exp ...
+Running /sources/findutils-4.11.0/locate/testsuite/locate.gnu/exists2.exp ...
+Running /sources/findutils-4.11.0/locate/testsuite/locate.gnu/exists3.exp ...
+Running /sources/findutils-4.11.0/locate/testsuite/locate.gnu/ignore_case1.exp ...
+Running /sources/findutils-4.11.0/locate/testsuite/locate.gnu/ignore_case2.exp ...
+Running /sources/findutils-4.11.0/locate/testsuite/locate.gnu/ignore_case3.exp ...
+Running /sources/findutils-4.11.0/locate/testsuite/locate.gnu/littleendian.exp ...
+Running /sources/findutils-4.11.0/locate/testsuite/locate.gnu/notexists1.exp ...
+Running /sources/findutils-4.11.0/locate/testsuite/locate.gnu/notexists2.exp ...
+Running /sources/findutils-4.11.0/locate/testsuite/locate.gnu/notexists3.exp ...
+Running /sources/findutils-4.11.0/locate/testsuite/locate.gnu/regex1.exp ...
+Running /sources/findutils-4.11.0/locate/testsuite/locate.gnu/slocate.exp ...
+Running /sources/findutils-4.11.0/locate/testsuite/locate.gnu/space1st.exp ...
+Running /sources/findutils-4.11.0/locate/testsuite/locate.gnu/sv-bug-14535.exp ...
+WARNING: Four tests have been skipped because I cannot find a UTF-8 locale configured on your system
+
+		=== locate Summary ===
+
+# of expected passes		28
+locate (GNU findutils) 4.11.0
+make[4]: Leaving directory '/sources/findutils-4.11.0/locate/testsuite'
+make[3]: Leaving directory '/sources/findutils-4.11.0/locate/testsuite'
+make[2]: Leaving directory '/sources/findutils-4.11.0/locate'
+make[1]: Leaving directory '/sources/findutils-4.11.0/locate'
+Making check in doc
+make[1]: Entering directory '/sources/findutils-4.11.0/doc'
+make  check-am
+make[2]: Entering directory '/sources/findutils-4.11.0/doc'
+make[2]: Nothing to be done for 'check-am'.
+make[2]: Leaving directory '/sources/findutils-4.11.0/doc'
+make[1]: Leaving directory '/sources/findutils-4.11.0/doc'
+Making check in po
+make[1]: Entering directory '/sources/findutils-4.11.0/po'
+make[1]: Nothing to be done for 'check'.
+make[1]: Leaving directory '/sources/findutils-4.11.0/po'
+Making check in m4
+make[1]: Entering directory '/sources/findutils-4.11.0/m4'
+make[1]: Nothing to be done for 'check'.
+make[1]: Leaving directory '/sources/findutils-4.11.0/m4'
+Making check in gnulib-tests
+make[1]: Entering directory '/sources/findutils-4.11.0/gnulib-tests'
+make  check-recursive
+make[2]: Entering directory '/sources/findutils-4.11.0/gnulib-tests'
+Making check in .
+make[3]: Entering directory '/sources/findutils-4.11.0/gnulib-tests'
+## ---------------------------------------------------------------------- ##
+## ---------------------------- Gnulib tests ---------------------------- ##
+## Please report test failures in this directory to <bug-gnulib@gnu.org>. ##
+## ---------------------------------------------------------------------- ##
+make  test-accept test-access test-alignasof test-alloca-opt test-areadlink test-areadlinkat test-argmatch test-argv-iter test-arpa_inet-h test-assert test-binary-io test-bind test-bitrotate test-bool test-btoc32 test-btowc test-byteswap test-c-ctype test-c-strcasecmp test-c-strcasestr test-c-strncasecmp test-c-strstr test-c32_apply_type_test test-c32_get_type_test test-c32isalnum test-c32isalpha test-c32isblank test-c32iscntrl test-c32isdigit test-c32isgraph test-c32islower test-c32isprint test-c32ispunct test-c32isspace test-c32isupper test-c32isxdigit test-c32rtomb test-c32rtomb-w32 test-c32tolower test-c32toupper test-c32width test-calloc-gnu test-calloc-posix test-canonicalize test-chdir test-cloexec test-close test-closein test-connect test-creat test-ctype-h test-dirent-h test-dirent-safer test-dirfd test-dirname test-dup test-dup2 test-endian test-environ test-errno-h test-error test-euidaccess test-faccessat test-fchdir test-fcntl-h test-fcntl-safer test-fcntl test-fdopen test-fdopendir test-fflush test-fflush2 test-fgetc test-filemode test-float-h test-fnmatch-h test-fnmatch test-fnmatch-w32 test-fopen-gnu test-fopen-safer test-fopen test-fpending test-fpurge test-fputc test-fread test-freadahead test-freading test-free test-frexp test-frexpl test-fseek test-fseeko test-fseeko3 test-fseeko4 test-fseterr test-fstat test-fstatat test-ftell test-ftell3 test-ftello test-ftello3 test-ftello4 test-ftruncate test-fwrite test-getcwd-lgpl test-getcwd test-getdelim test-getdtablesize test-getgroups test-gethostname test-getline test-getopt-gnu test-getopt-posix test-getprogname test-getrandom test-gettext-h test-gettimeofday test-dynarray test-scratch-buffer test-hard-locale test-hash test-i-ring test-ignore-value test-inet_pton test-intprops test-inttostr test-inttypes-h test-ioctl test-isblank test-isfinite test-isinf test-isnand-nolibm test-isnanf-nolibm test-isnanl-nolibm test-iswblank test-iswctype test-iswdigit test-iswpunct test-iswxdigit test-langinfo-h test-largefile test-limits-h test-listen test-locale-h test-localeconv test-localeconv-mt test-localename test-rwlock1 test-lock test-lseek test-lstat test-malloc-gnu test-malloc-posix test-malloca test-math-h test-mbrtoc32-regular test-mbrtoc32 test-mbrtoc32-w32 test-mbrtowc test-mbrtowc-w32 test-mbscasestr1 test-mbscasestr2 test-mbscasestr3 test-mbscasestr4 test-mbsinit test-mbslen test-mbsnlen test-mbsrtoc32s test-mbsrtowcs test-mbsstr1 test-mbsstr2 test-mbsstr3 test-memchr test-memrchr test-mkdir test-mkfifo test-modf test-mountlist test-nanosleep test-netinet_in-h test-next-prime test-nl_langinfo1 test-nl_langinfo2 test-nl_langinfo-mt test-nstrftime test-nstrftime-DE test-nstrftime-TH test-nstrftime-IR test-nstrftime-ET test-once1 test-once2 test-open test-openat-safer test-openat test-parse-datetime test-pathmax test-perror test-perror2 test-pipe test-priv-set test-pselect test-pthread-cond test-pthread test-pthread-mutex test-pthread-mutex-type test-pthread-once1 test-pthread-once2 test-pthread-rwlock test-pthread-thread test-pthread_sigmask1 test-pthread_sigmask2 test-putenv test-qsort_r test-quotearg-simple test-raise test-random test-random-mt test-random_r test-rawmemchr test-read test-readlink test-readlinkat test-realloc-posix test-reallocarray test-regex test-regex-el test-regex-en test-regex-tr test-rmdir test-savedir test-sched-h test-select test-select-fd test-select-stdin test-selinux-context-h test-selinux-label-h test-selinux-selinux-h test-setenv test-setlocale_null test-setlocale_null-mt-one test-setlocale_null-mt-all test-setlocale_null-unlocked test-setlocale1 test-setlocale2 test-setlocale-w32 test-setsockopt test-signal-h test-signbit test-sigprocmask test-sleep test-snprintf test-sockets test-stat test-stat-time test-stdbit-h test-stdc_memreverse8u test-stdckdint-h test-stdcountof-h test-stddef-h test-stdint-h test-stdio-h test-stdlib-h test-str_endswith test-str_startswith test-strcasestr test-strerror test-strerror_r test-string-h test-strings-h test-strncasecmp test-strncpy test-strndup test-strnlen test-strnul test-strstr test-strtod test-strtod1 test-strtoll test-strtoull test-strtoumax test-symlink test-symlinkat test-sys_ioctl-h test-sys_random-h test-sys_select-h test-sys_socket-h test-sys_stat-h test-sys_time-h test-sys_types-h test-sys_uio-h test-sys_utsname-h test-sys_wait-h test-thread-optim1 test-thread-optim2 test-thread_self test-thread_create test-time-h test-time test-gmtime_r test-gmtime_r-mt test-localtime_r test-localtime_r-mt test-timespec test-trunc1 test-trunc2 test-truncl test-uchar-h test-uname test-unicase-h test-uc_tolower test-uc_toupper test-unictype-h test-ctype_alnum test-ctype_alpha test-ctype_blank test-ctype_cntrl test-ctype_digit test-ctype_graph test-ctype_lower test-ctype_print test-ctype_punct test-ctype_space test-ctype_upper test-ctype_xdigit test-uninorm-h test-unistd-h test-dup-safer test-unistr-h test-u32-chr test-u32-cpy test-u32-pcpy test-u32-set test-u32-strcat test-u32-strlen test-uniwidth-h test-uc_width test-uc_width2 test-unlink test-unlinkat test-unsetenv test-usleep test-vasnprintf test-verify test-version-etc test-wchar-h test-wcrtomb test-wcrtomb-w32 test-wctype-h test-wctype test-wcwidth test-windows-mutex-type test-windows-recmutex-type test-windows-timedmutex-type test-windows-timedrecmutex-type test-wmemchr test-xalloc-die test-xstrtod test-xstrtol test-xstrtoul test-xstrtoumax test-yesno libtests.a
+make[4]: Entering directory '/sources/findutils-4.11.0/gnulib-tests'
+make[4]: 'test-accept' is up to date.
+make[4]: 'test-access' is up to date.
+make[4]: 'test-alignasof' is up to date.
+make[4]: 'test-alloca-opt' is up to date.
+make[4]: 'test-areadlink' is up to date.
+make[4]: 'test-areadlinkat' is up to date.
+make[4]: 'test-argmatch' is up to date.
+make[4]: 'test-argv-iter' is up to date.
+make[4]: 'test-arpa_inet-h' is up to date.
+make[4]: 'test-assert' is up to date.
+make[4]: 'test-binary-io' is up to date.
+make[4]: 'test-bind' is up to date.
+make[4]: 'test-bitrotate' is up to date.
+make[4]: 'test-bool' is up to date.
+make[4]: 'test-btoc32' is up to date.
+make[4]: 'test-btowc' is up to date.
+make[4]: 'test-byteswap' is up to date.
+make[4]: 'test-c-ctype' is up to date.
+make[4]: 'test-c-strcasecmp' is up to date.
+make[4]: 'test-c-strcasestr' is up to date.
+make[4]: 'test-c-strncasecmp' is up to date.
+make[4]: 'test-c-strstr' is up to date.
+make[4]: 'test-c32_apply_type_test' is up to date.
+make[4]: 'test-c32_get_type_test' is up to date.
+make[4]: 'test-c32isalnum' is up to date.
+make[4]: 'test-c32isalpha' is up to date.
+make[4]: 'test-c32isblank' is up to date.
+make[4]: 'test-c32iscntrl' is up to date.
+make[4]: 'test-c32isdigit' is up to date.
+make[4]: 'test-c32isgraph' is up to date.
+make[4]: 'test-c32islower' is up to date.
+make[4]: 'test-c32isprint' is up to date.
+make[4]: 'test-c32ispunct' is up to date.
+make[4]: 'test-c32isspace' is up to date.
+make[4]: 'test-c32isupper' is up to date.
+make[4]: 'test-c32isxdigit' is up to date.
+make[4]: 'test-c32rtomb' is up to date.
+make[4]: 'test-c32rtomb-w32' is up to date.
+make[4]: 'test-c32tolower' is up to date.
+make[4]: 'test-c32toupper' is up to date.
+make[4]: 'test-c32width' is up to date.
+make[4]: 'test-calloc-gnu' is up to date.
+make[4]: 'test-calloc-posix' is up to date.
+make[4]: 'test-canonicalize' is up to date.
+make[4]: 'test-chdir' is up to date.
+make[4]: 'test-cloexec' is up to date.
+make[4]: 'test-close' is up to date.
+make[4]: 'test-closein' is up to date.
+make[4]: 'test-connect' is up to date.
+make[4]: 'test-creat' is up to date.
+make[4]: 'test-ctype-h' is up to date.
+make[4]: 'test-dirent-h' is up to date.
+make[4]: 'test-dirent-safer' is up to date.
+make[4]: 'test-dirfd' is up to date.
+make[4]: 'test-dirname' is up to date.
+make[4]: 'test-dup' is up to date.
+make[4]: 'test-dup2' is up to date.
+make[4]: 'test-endian' is up to date.
+make[4]: 'test-environ' is up to date.
+make[4]: 'test-errno-h' is up to date.
+make[4]: 'test-error' is up to date.
+make[4]: 'test-euidaccess' is up to date.
+make[4]: 'test-faccessat' is up to date.
+make[4]: 'test-fchdir' is up to date.
+make[4]: 'test-fcntl-h' is up to date.
+make[4]: 'test-fcntl-safer' is up to date.
+make[4]: 'test-fcntl' is up to date.
+make[4]: 'test-fdopen' is up to date.
+make[4]: 'test-fdopendir' is up to date.
+make[4]: 'test-fflush' is up to date.
+make[4]: 'test-fflush2' is up to date.
+make[4]: 'test-fgetc' is up to date.
+make[4]: 'test-filemode' is up to date.
+make[4]: 'test-float-h' is up to date.
+make[4]: 'test-fnmatch-h' is up to date.
+make[4]: 'test-fnmatch' is up to date.
+make[4]: 'test-fnmatch-w32' is up to date.
+make[4]: 'test-fopen-gnu' is up to date.
+make[4]: 'test-fopen-safer' is up to date.
+make[4]: 'test-fopen' is up to date.
+make[4]: 'test-fpending' is up to date.
+make[4]: 'test-fpurge' is up to date.
+make[4]: 'test-fputc' is up to date.
+make[4]: 'test-fread' is up to date.
+make[4]: 'test-freadahead' is up to date.
+make[4]: 'test-freading' is up to date.
+make[4]: 'test-free' is up to date.
+make[4]: 'test-frexp' is up to date.
+make[4]: 'test-frexpl' is up to date.
+make[4]: 'test-fseek' is up to date.
+make[4]: 'test-fseeko' is up to date.
+make[4]: 'test-fseeko3' is up to date.
+make[4]: 'test-fseeko4' is up to date.
+make[4]: 'test-fseterr' is up to date.
+make[4]: 'test-fstat' is up to date.
+make[4]: 'test-fstatat' is up to date.
+make[4]: 'test-ftell' is up to date.
+make[4]: 'test-ftell3' is up to date.
+make[4]: 'test-ftello' is up to date.
+make[4]: 'test-ftello3' is up to date.
+make[4]: 'test-ftello4' is up to date.
+make[4]: 'test-ftruncate' is up to date.
+make[4]: 'test-fwrite' is up to date.
+make[4]: 'test-getcwd-lgpl' is up to date.
+make[4]: 'test-getcwd' is up to date.
+make[4]: 'test-getdelim' is up to date.
+make[4]: 'test-getdtablesize' is up to date.
+make[4]: 'test-getgroups' is up to date.
+make[4]: 'test-gethostname' is up to date.
+make[4]: 'test-getline' is up to date.
+make[4]: 'test-getopt-gnu' is up to date.
+make[4]: 'test-getopt-posix' is up to date.
+make[4]: 'test-getprogname' is up to date.
+make[4]: 'test-getrandom' is up to date.
+make[4]: 'test-gettext-h' is up to date.
+make[4]: 'test-gettimeofday' is up to date.
+make[4]: 'test-dynarray' is up to date.
+make[4]: 'test-scratch-buffer' is up to date.
+make[4]: 'test-hard-locale' is up to date.
+make[4]: 'test-hash' is up to date.
+make[4]: 'test-i-ring' is up to date.
+make[4]: 'test-ignore-value' is up to date.
+make[4]: 'test-inet_pton' is up to date.
+make[4]: 'test-intprops' is up to date.
+make[4]: 'test-inttostr' is up to date.
+make[4]: 'test-inttypes-h' is up to date.
+make[4]: 'test-ioctl' is up to date.
+make[4]: 'test-isblank' is up to date.
+make[4]: 'test-isfinite' is up to date.
+make[4]: 'test-isinf' is up to date.
+make[4]: 'test-isnand-nolibm' is up to date.
+make[4]: 'test-isnanf-nolibm' is up to date.
+make[4]: 'test-isnanl-nolibm' is up to date.
+make[4]: 'test-iswblank' is up to date.
+make[4]: 'test-iswctype' is up to date.
+make[4]: 'test-iswdigit' is up to date.
+make[4]: 'test-iswpunct' is up to date.
+make[4]: 'test-iswxdigit' is up to date.
+make[4]: 'test-langinfo-h' is up to date.
+make[4]: 'test-largefile' is up to date.
+make[4]: 'test-limits-h' is up to date.
+make[4]: 'test-listen' is up to date.
+make[4]: 'test-locale-h' is up to date.
+make[4]: 'test-localeconv' is up to date.
+make[4]: 'test-localeconv-mt' is up to date.
+make[4]: 'test-localename' is up to date.
+make[4]: 'test-rwlock1' is up to date.
+make[4]: 'test-lock' is up to date.
+make[4]: 'test-lseek' is up to date.
+make[4]: 'test-lstat' is up to date.
+make[4]: 'test-malloc-gnu' is up to date.
+make[4]: 'test-malloc-posix' is up to date.
+make[4]: 'test-malloca' is up to date.
+make[4]: 'test-math-h' is up to date.
+make[4]: 'test-mbrtoc32-regular' is up to date.
+make[4]: 'test-mbrtoc32' is up to date.
+make[4]: 'test-mbrtoc32-w32' is up to date.
+make[4]: 'test-mbrtowc' is up to date.
+make[4]: 'test-mbrtowc-w32' is up to date.
+make[4]: 'test-mbscasestr1' is up to date.
+make[4]: 'test-mbscasestr2' is up to date.
+make[4]: 'test-mbscasestr3' is up to date.
+make[4]: 'test-mbscasestr4' is up to date.
+make[4]: 'test-mbsinit' is up to date.
+make[4]: 'test-mbslen' is up to date.
+make[4]: 'test-mbsnlen' is up to date.
+make[4]: 'test-mbsrtoc32s' is up to date.
+make[4]: 'test-mbsrtowcs' is up to date.
+make[4]: 'test-mbsstr1' is up to date.
+make[4]: 'test-mbsstr2' is up to date.
+make[4]: 'test-mbsstr3' is up to date.
+make[4]: 'test-memchr' is up to date.
+make[4]: 'test-memrchr' is up to date.
+make[4]: 'test-mkdir' is up to date.
+make[4]: 'test-mkfifo' is up to date.
+make[4]: 'test-modf' is up to date.
+make[4]: 'test-mountlist' is up to date.
+make[4]: 'test-nanosleep' is up to date.
+make[4]: 'test-netinet_in-h' is up to date.
+make[4]: 'test-next-prime' is up to date.
+make[4]: 'test-nl_langinfo1' is up to date.
+make[4]: 'test-nl_langinfo2' is up to date.
+make[4]: 'test-nl_langinfo-mt' is up to date.
+make[4]: 'test-nstrftime' is up to date.
+make[4]: 'test-nstrftime-DE' is up to date.
+make[4]: 'test-nstrftime-TH' is up to date.
+make[4]: 'test-nstrftime-IR' is up to date.
+make[4]: 'test-nstrftime-ET' is up to date.
+make[4]: 'test-once1' is up to date.
+make[4]: 'test-once2' is up to date.
+make[4]: 'test-open' is up to date.
+make[4]: 'test-openat-safer' is up to date.
+make[4]: 'test-openat' is up to date.
+make[4]: 'test-parse-datetime' is up to date.
+make[4]: 'test-pathmax' is up to date.
+make[4]: 'test-perror' is up to date.
+make[4]: 'test-perror2' is up to date.
+make[4]: 'test-pipe' is up to date.
+make[4]: 'test-priv-set' is up to date.
+make[4]: 'test-pselect' is up to date.
+make[4]: 'test-pthread-cond' is up to date.
+make[4]: 'test-pthread' is up to date.
+make[4]: 'test-pthread-mutex' is up to date.
+make[4]: 'test-pthread-mutex-type' is up to date.
+make[4]: 'test-pthread-once1' is up to date.
+make[4]: 'test-pthread-once2' is up to date.
+make[4]: 'test-pthread-rwlock' is up to date.
+make[4]: 'test-pthread-thread' is up to date.
+make[4]: 'test-pthread_sigmask1' is up to date.
+make[4]: 'test-pthread_sigmask2' is up to date.
+make[4]: 'test-putenv' is up to date.
+make[4]: 'test-qsort_r' is up to date.
+make[4]: 'test-quotearg-simple' is up to date.
+make[4]: 'test-raise' is up to date.
+make[4]: 'test-random' is up to date.
+make[4]: 'test-random-mt' is up to date.
+make[4]: 'test-random_r' is up to date.
+make[4]: 'test-rawmemchr' is up to date.
+make[4]: 'test-read' is up to date.
+make[4]: 'test-readlink' is up to date.
+make[4]: 'test-readlinkat' is up to date.
+make[4]: 'test-realloc-posix' is up to date.
+make[4]: 'test-reallocarray' is up to date.
+make[4]: 'test-regex' is up to date.
+make[4]: 'test-regex-el' is up to date.
+make[4]: 'test-regex-en' is up to date.
+make[4]: 'test-regex-tr' is up to date.
+make[4]: 'test-rmdir' is up to date.
+make[4]: 'test-savedir' is up to date.
+make[4]: 'test-sched-h' is up to date.
+make[4]: 'test-select' is up to date.
+make[4]: 'test-select-fd' is up to date.
+make[4]: 'test-select-stdin' is up to date.
+make[4]: 'test-selinux-context-h' is up to date.
+make[4]: 'test-selinux-label-h' is up to date.
+make[4]: 'test-selinux-selinux-h' is up to date.
+make[4]: 'test-setenv' is up to date.
+make[4]: 'test-setlocale_null' is up to date.
+make[4]: 'test-setlocale_null-mt-one' is up to date.
+make[4]: 'test-setlocale_null-mt-all' is up to date.
+make[4]: 'test-setlocale_null-unlocked' is up to date.
+make[4]: 'test-setlocale1' is up to date.
+make[4]: 'test-setlocale2' is up to date.
+make[4]: 'test-setlocale-w32' is up to date.
+make[4]: 'test-setsockopt' is up to date.
+make[4]: 'test-signal-h' is up to date.
+make[4]: 'test-signbit' is up to date.
+make[4]: 'test-sigprocmask' is up to date.
+make[4]: 'test-sleep' is up to date.
+make[4]: 'test-snprintf' is up to date.
+make[4]: 'test-sockets' is up to date.
+make[4]: 'test-stat' is up to date.
+make[4]: 'test-stat-time' is up to date.
+make[4]: 'test-stdbit-h' is up to date.
+make[4]: 'test-stdc_memreverse8u' is up to date.
+make[4]: 'test-stdckdint-h' is up to date.
+make[4]: 'test-stdcountof-h' is up to date.
+make[4]: 'test-stddef-h' is up to date.
+make[4]: 'test-stdint-h' is up to date.
+make[4]: 'test-stdio-h' is up to date.
+make[4]: 'test-stdlib-h' is up to date.
+make[4]: 'test-str_endswith' is up to date.
+make[4]: 'test-str_startswith' is up to date.
+make[4]: 'test-strcasestr' is up to date.
+make[4]: 'test-strerror' is up to date.
+make[4]: 'test-strerror_r' is up to date.
+make[4]: 'test-string-h' is up to date.
+make[4]: 'test-strings-h' is up to date.
+make[4]: 'test-strncasecmp' is up to date.
+make[4]: 'test-strncpy' is up to date.
+make[4]: 'test-strndup' is up to date.
+make[4]: 'test-strnlen' is up to date.
+make[4]: 'test-strnul' is up to date.
+make[4]: 'test-strstr' is up to date.
+make[4]: 'test-strtod' is up to date.
+make[4]: 'test-strtod1' is up to date.
+make[4]: 'test-strtoll' is up to date.
+make[4]: 'test-strtoull' is up to date.
+make[4]: 'test-strtoumax' is up to date.
+make[4]: 'test-symlink' is up to date.
+make[4]: 'test-symlinkat' is up to date.
+make[4]: 'test-sys_ioctl-h' is up to date.
+make[4]: 'test-sys_random-h' is up to date.
+make[4]: 'test-sys_select-h' is up to date.
+make[4]: 'test-sys_socket-h' is up to date.
+make[4]: 'test-sys_stat-h' is up to date.
+make[4]: 'test-sys_time-h' is up to date.
+make[4]: 'test-sys_types-h' is up to date.
+make[4]: 'test-sys_uio-h' is up to date.
+make[4]: 'test-sys_utsname-h' is up to date.
+make[4]: 'test-sys_wait-h' is up to date.
+make[4]: 'test-thread-optim1' is up to date.
+make[4]: 'test-thread-optim2' is up to date.
+make[4]: 'test-thread_self' is up to date.
+make[4]: 'test-thread_create' is up to date.
+make[4]: 'test-time-h' is up to date.
+make[4]: 'test-time' is up to date.
+make[4]: 'test-gmtime_r' is up to date.
+make[4]: 'test-gmtime_r-mt' is up to date.
+make[4]: 'test-localtime_r' is up to date.
+make[4]: 'test-localtime_r-mt' is up to date.
+make[4]: 'test-timespec' is up to date.
+make[4]: 'test-trunc1' is up to date.
+make[4]: 'test-trunc2' is up to date.
+make[4]: 'test-truncl' is up to date.
+make[4]: 'test-uchar-h' is up to date.
+make[4]: 'test-uname' is up to date.
+make[4]: 'test-unicase-h' is up to date.
+make[4]: 'test-uc_tolower' is up to date.
+make[4]: 'test-uc_toupper' is up to date.
+make[4]: 'test-unictype-h' is up to date.
+make[4]: 'test-ctype_alnum' is up to date.
+make[4]: 'test-ctype_alpha' is up to date.
+make[4]: 'test-ctype_blank' is up to date.
+make[4]: 'test-ctype_cntrl' is up to date.
+make[4]: 'test-ctype_digit' is up to date.
+make[4]: 'test-ctype_graph' is up to date.
+make[4]: 'test-ctype_lower' is up to date.
+make[4]: 'test-ctype_print' is up to date.
+make[4]: 'test-ctype_punct' is up to date.
+make[4]: 'test-ctype_space' is up to date.
+make[4]: 'test-ctype_upper' is up to date.
+make[4]: 'test-ctype_xdigit' is up to date.
+make[4]: 'test-uninorm-h' is up to date.
+make[4]: 'test-unistd-h' is up to date.
+make[4]: 'test-dup-safer' is up to date.
+make[4]: 'test-unistr-h' is up to date.
+make[4]: 'test-u32-chr' is up to date.
+make[4]: 'test-u32-cpy' is up to date.
+make[4]: 'test-u32-pcpy' is up to date.
+make[4]: 'test-u32-set' is up to date.
+make[4]: 'test-u32-strcat' is up to date.
+make[4]: 'test-u32-strlen' is up to date.
+make[4]: 'test-uniwidth-h' is up to date.
+make[4]: 'test-uc_width' is up to date.
+make[4]: 'test-uc_width2' is up to date.
+make[4]: 'test-unlink' is up to date.
+make[4]: 'test-unlinkat' is up to date.
+make[4]: 'test-unsetenv' is up to date.
+make[4]: 'test-usleep' is up to date.
+make[4]: 'test-vasnprintf' is up to date.
+make[4]: 'test-verify' is up to date.
+make[4]: 'test-version-etc' is up to date.
+make[4]: 'test-wchar-h' is up to date.
+make[4]: 'test-wcrtomb' is up to date.
+make[4]: 'test-wcrtomb-w32' is up to date.
+make[4]: 'test-wctype-h' is up to date.
+make[4]: 'test-wctype' is up to date.
+make[4]: 'test-wcwidth' is up to date.
+make[4]: 'test-windows-mutex-type' is up to date.
+make[4]: 'test-windows-recmutex-type' is up to date.
+make[4]: 'test-windows-timedmutex-type' is up to date.
+make[4]: 'test-windows-timedrecmutex-type' is up to date.
+make[4]: 'test-wmemchr' is up to date.
+make[4]: 'test-xalloc-die' is up to date.
+make[4]: 'test-xstrtod' is up to date.
+make[4]: 'test-xstrtol' is up to date.
+make[4]: 'test-xstrtoul' is up to date.
+make[4]: 'test-xstrtoumax' is up to date.
+make[4]: 'test-yesno' is up to date.
+make[4]: 'libtests.a' is up to date.
+make[4]: Leaving directory '/sources/findutils-4.11.0/gnulib-tests'
+make  check-TESTS
+make[4]: Entering directory '/sources/findutils-4.11.0/gnulib-tests'
+make[5]: Entering directory '/sources/findutils-4.11.0/gnulib-tests'
+PASS: test-accept
+PASS: test-access
+PASS: test-alignasof
+PASS: test-alloca-opt
+PASS: test-areadlink
+PASS: test-areadlinkat
+PASS: test-argmatch
+PASS: test-argv-iter
+PASS: test-arpa_inet-h
+PASS: test-assert
+PASS: test-binary-io.sh
+PASS: test-bind
+PASS: test-bitrotate
+PASS: test-bool
+PASS: test-btoc32-1.sh
+SKIP: test-btoc32-2.sh
+SKIP: test-btoc32-3.sh
+PASS: test-btowc-1.sh
+SKIP: test-btowc-2.sh
+SKIP: test-btowc-3.sh
+PASS: test-byteswap
+PASS: test-c-ctype
+PASS: test-c-strcasecmp.sh
+PASS: test-c-strcasestr
+PASS: test-c-strncasecmp.sh
+PASS: test-c-strstr
+PASS: test-c32_apply_type_test
+PASS: test-c32_get_type_test
+PASS: test-c32isalnum.sh
+PASS: test-c32isalpha.sh
+PASS: test-c32isblank.sh
+PASS: test-c32iscntrl.sh
+PASS: test-c32isdigit.sh
+PASS: test-c32isgraph.sh
+PASS: test-c32islower.sh
+PASS: test-c32isprint.sh
+PASS: test-c32ispunct.sh
+PASS: test-c32isspace.sh
+PASS: test-c32isupper.sh
+PASS: test-c32isxdigit.sh
+PASS: test-c32rtomb.sh
+SKIP: test-c32rtomb-w32-2.sh
+SKIP: test-c32rtomb-w32-3.sh
+SKIP: test-c32rtomb-w32-4.sh
+SKIP: test-c32rtomb-w32-5.sh
+SKIP: test-c32rtomb-w32-6.sh
+SKIP: test-c32rtomb-w32-7.sh
+SKIP: test-c32rtomb-w32-8.sh
+PASS: test-c32tolower.sh
+PASS: test-c32toupper.sh
+PASS: test-c32width
+PASS: test-calloc-gnu
+PASS: test-calloc-posix
+PASS: test-canonicalize
+PASS: test-chdir
+PASS: test-cloexec
+PASS: test-close
+PASS: test-closein.sh
+PASS: test-connect
+PASS: test-creat
+PASS: test-ctype-h
+PASS: test-dirent-h
+PASS: test-dirent-safer
+PASS: test-dirfd
+PASS: test-dirname
+PASS: test-dup
+PASS: test-dup2
+PASS: test-endian
+PASS: test-environ
+PASS: test-errno-h
+PASS: test-error.sh
+PASS: test-euidaccess
+PASS: test-faccessat
+PASS: test-fchdir
+PASS: test-fcntl-h
+PASS: test-fcntl-safer
+PASS: test-fcntl
+PASS: test-fdopen
+PASS: test-fdopendir
+PASS: test-fflush
+PASS: test-fflush2.sh
+PASS: test-fgetc
+PASS: test-filemode
+PASS: test-float-h
+PASS: test-fnmatch-h
+PASS: test-fnmatch-1.sh
+SKIP: test-fnmatch-2.sh
+SKIP: test-fnmatch-3.sh
+SKIP: test-fnmatch-4.sh
+SKIP: test-fnmatch-5.sh
+SKIP: test-fnmatch-w32-2.sh
+SKIP: test-fnmatch-w32-3.sh
+SKIP: test-fnmatch-w32-4.sh
+SKIP: test-fnmatch-w32-5.sh
+SKIP: test-fnmatch-w32-6.sh
+SKIP: test-fnmatch-w32-7.sh
+SKIP: test-fnmatch-w32-8.sh
+PASS: test-fopen-gnu
+PASS: test-fopen-safer
+PASS: test-fopen
+PASS: test-fpending.sh
+PASS: test-fpurge
+PASS: test-fputc
+PASS: test-fread
+PASS: test-freadahead.sh
+PASS: test-freading
+PASS: test-free
+PASS: test-frexp
+PASS: test-frexpl
+PASS: test-fseek.sh
+PASS: test-fseek2.sh
+PASS: test-fseeko.sh
+PASS: test-fseeko2.sh
+PASS: test-fseeko3.sh
+PASS: test-fseeko4.sh
+PASS: test-fseterr
+PASS: test-fstat
+PASS: test-fstatat
+PASS: test-ftell.sh
+PASS: test-ftell2.sh
+PASS: test-ftell3
+PASS: test-ftello.sh
+PASS: test-ftello2.sh
+PASS: test-ftello3
+PASS: test-ftello4.sh
+PASS: test-ftruncate.sh
+PASS: test-fwrite
+PASS: test-getcwd-lgpl
+PASS: test-getcwd.sh
+PASS: test-getdelim
+PASS: test-getdtablesize
+PASS: test-getgroups
+PASS: test-gethostname
+PASS: test-getline
+PASS: test-getopt-gnu
+PASS: test-getopt-posix
+PASS: test-getprogname
+PASS: test-getrandom
+PASS: test-gettext-h
+PASS: test-gettimeofday
+PASS: test-dynarray
+PASS: test-scratch-buffer
+PASS: test-hard-locale
+PASS: test-hash
+PASS: test-i-ring
+PASS: test-ignore-value
+PASS: test-inet_pton
+PASS: test-intprops
+PASS: test-inttostr
+PASS: test-inttypes-h
+PASS: test-ioctl
+PASS: test-isblank
+PASS: test-isfinite
+PASS: test-isinf
+PASS: test-isnand-nolibm
+PASS: test-isnanf-nolibm
+PASS: test-isnanl-nolibm
+PASS: test-iswblank
+PASS: test-iswctype
+PASS: test-iswdigit.sh
+PASS: test-iswpunct.sh
+PASS: test-iswxdigit.sh
+PASS: test-langinfo-h
+PASS: test-largefile
+PASS: test-limits-h
+PASS: test-listen
+PASS: test-locale-h
+PASS: test-localeconv
+SKIP: test-localeconv-mt
+PASS: test-localename
+PASS: test-rwlock1
+PASS: test-lock
+PASS: test-lseek.sh
+PASS: test-lstat
+PASS: test-malloc-gnu
+PASS: test-malloc-posix
+PASS: test-malloca
+PASS: test-math-h
+SKIP: test-mbrtoc32-regular
+PASS: test-mbrtoc32-1.sh
+SKIP: test-mbrtoc32-2.sh
+SKIP: test-mbrtoc32-3.sh
+SKIP: test-mbrtoc32-4.sh
+SKIP: test-mbrtoc32-5.sh
+SKIP: test-mbrtoc32-w32-2.sh
+SKIP: test-mbrtoc32-w32-3.sh
+SKIP: test-mbrtoc32-w32-4.sh
+SKIP: test-mbrtoc32-w32-5.sh
+SKIP: test-mbrtoc32-w32-6.sh
+SKIP: test-mbrtoc32-w32-7.sh
+SKIP: test-mbrtoc32-w32-8.sh
+PASS: test-mbrtowc-1.sh
+SKIP: test-mbrtowc-2.sh
+SKIP: test-mbrtowc-3.sh
+SKIP: test-mbrtowc-4.sh
+SKIP: test-mbrtowc-5.sh
+SKIP: test-mbrtowc-w32-2.sh
+SKIP: test-mbrtowc-w32-3.sh
+SKIP: test-mbrtowc-w32-4.sh
+SKIP: test-mbrtowc-w32-5.sh
+SKIP: test-mbrtowc-w32-6.sh
+SKIP: test-mbrtowc-w32-7.sh
+SKIP: test-mbrtowc-w32-8.sh
+PASS: test-mbscasestr1
+SKIP: test-mbscasestr2.sh
+SKIP: test-mbscasestr3.sh
+SKIP: test-mbscasestr4.sh
+SKIP: test-mbsinit.sh
+SKIP: test-mbslen.sh
+SKIP: test-mbsnlen.sh
+PASS: test-mbsrtoc32s-1.sh
+SKIP: test-mbsrtoc32s-2.sh
+SKIP: test-mbsrtoc32s-3.sh
+SKIP: test-mbsrtoc32s-4.sh
+SKIP: test-mbsrtoc32s-5.sh
+PASS: test-mbsrtowcs-1.sh
+SKIP: test-mbsrtowcs-2.sh
+SKIP: test-mbsrtowcs-3.sh
+SKIP: test-mbsrtowcs-4.sh
+SKIP: test-mbsrtowcs-5.sh
+PASS: test-mbsstr1
+SKIP: test-mbsstr2.sh
+SKIP: test-mbsstr3.sh
+PASS: test-memchr
+PASS: test-memrchr
+PASS: test-mkdir
+PASS: test-mkfifo
+PASS: test-modf
+PASS: test-mountlist
+PASS: test-nanosleep
+PASS: test-netinet_in-h
+PASS: test-next-prime
+PASS: test-nl_langinfo1.sh
+SKIP: test-nl_langinfo2.sh
+SKIP: test-nl_langinfo-mt
+PASS: test-nstrftime-1.sh
+SKIP: test-nstrftime-2.sh
+SKIP: test-nstrftime-DE
+SKIP: test-nstrftime-TH
+SKIP: test-nstrftime-IR
+SKIP: test-nstrftime-ET
+PASS: test-once1
+PASS: test-once2
+PASS: test-open
+PASS: test-openat-safer
+PASS: test-openat
+PASS: test-parse-datetime
+PASS: test-pathmax
+PASS: test-perror.sh
+PASS: test-perror2
+PASS: test-pipe
+PASS: test-priv-set
+PASS: test-pselect
+PASS: test-pthread-cond
+PASS: test-pthread
+PASS: test-pthread-mutex
+PASS: test-pthread-mutex-type
+PASS: test-pthread-once1
+PASS: test-pthread-once2
+PASS: test-pthread-rwlock
+PASS: test-pthread-thread
+PASS: test-pthread_sigmask1
+PASS: test-pthread_sigmask2
+PASS: test-putenv
+PASS: test-qsort_r
+PASS: test-quotearg-simple
+PASS: test-raise
+PASS: test-random
+PASS: test-random-mt
+PASS: test-random_r
+PASS: test-rawmemchr
+PASS: test-read
+PASS: test-readlink
+PASS: test-readlinkat
+PASS: test-realloc-posix
+PASS: test-reallocarray
+PASS: test-regex
+SKIP: test-regex-el
+SKIP: test-regex-en
+SKIP: test-regex-tr
+PASS: test-rmdir
+PASS: test-savedir
+PASS: test-sched-h
+PASS: test-select
+PASS: test-select-in.sh
+PASS: test-select-out.sh
+PASS: test-selinux-context-h
+PASS: test-selinux-label-h
+PASS: test-selinux-selinux-h
+PASS: test-setenv
+PASS: test-setlocale_null
+SKIP: test-setlocale_null-mt-one
+SKIP: test-setlocale_null-mt-all
+PASS: test-setlocale_null-unlocked
+SKIP: test-setlocale1.sh
+PASS: test-setlocale2.sh
+SKIP: test-setlocale-w32
+PASS: test-setsockopt
+PASS: test-signal-h
+PASS: test-signbit
+PASS: test-sigprocmask
+PASS: test-sleep
+PASS: test-snprintf
+PASS: test-sockets
+PASS: test-stat
+PASS: test-stat-time
+PASS: test-stdbit-h
+PASS: test-stdc_memreverse8u
+PASS: test-stdckdint-h
+PASS: test-stdcountof-h
+PASS: test-stddef-h
+PASS: test-stdint-h
+PASS: test-stdio-h
+PASS: test-stdlib-h
+PASS: test-str_endswith
+PASS: test-str_startswith
+PASS: test-strcasestr
+PASS: test-strerror
+PASS: test-strerror_r
+PASS: test-string-h
+PASS: test-strings-h
+PASS: test-strncasecmp-1.sh
+SKIP: test-strncasecmp-2.sh
+PASS: test-strncpy
+PASS: test-strndup
+PASS: test-strnlen
+PASS: test-strnul
+PASS: test-strstr
+PASS: test-strtod
+SKIP: test-strtod1.sh
+PASS: test-strtoll
+PASS: test-strtoull
+PASS: test-strtoumax
+PASS: test-symlink
+PASS: test-symlinkat
+PASS: test-sys_ioctl-h
+PASS: test-sys_random-h
+PASS: test-sys_select-h
+PASS: test-sys_socket-h
+PASS: test-sys_stat-h
+PASS: test-sys_time-h
+PASS: test-sys_types-h
+PASS: test-sys_uio-h
+PASS: test-sys_utsname-h
+PASS: test-sys_wait-h
+PASS: test-init.sh
+PASS: test-thread-optim1
+PASS: test-thread-optim2
+PASS: test-thread_self
+PASS: test-thread_create
+PASS: test-time-h
+PASS: test-time
+PASS: test-gmtime_r
+PASS: test-gmtime_r-mt
+SKIP: test-localtime_r
+SKIP: test-localtime_r-mt
+PASS: test-timespec
+PASS: test-trunc1
+PASS: test-trunc2
+PASS: test-truncl
+PASS: test-uchar-h
+PASS: test-uname
+PASS: test-unicase-h
+PASS: test-uc_tolower
+PASS: test-uc_toupper
+PASS: test-unictype-h
+PASS: test-ctype_alnum
+PASS: test-ctype_alpha
+PASS: test-ctype_blank
+PASS: test-ctype_cntrl
+PASS: test-ctype_digit
+PASS: test-ctype_graph
+PASS: test-ctype_lower
+PASS: test-ctype_print
+PASS: test-ctype_punct
+PASS: test-ctype_space
+PASS: test-ctype_upper
+PASS: test-ctype_xdigit
+PASS: test-uninorm-h
+PASS: test-unistd-h
+PASS: test-dup-safer
+PASS: test-unistr-h
+PASS: test-u32-chr
+PASS: test-u32-cpy
+PASS: test-u32-pcpy
+PASS: test-u32-set
+PASS: test-u32-strcat
+PASS: test-u32-strlen
+PASS: test-uniwidth-h
+PASS: test-uc_width
+PASS: uniwidth/test-uc_width2.sh
+PASS: test-unlink
+PASS: test-unlinkat
+PASS: test-unsetenv
+PASS: test-update-copyright.sh
+PASS: test-usleep
+PASS: test-vasnprintf
+SKIP: test-vc-list-files-git.sh
+SKIP: test-vc-list-files-cvs.sh
+PASS: test-verify
+PASS: test-verify.sh
+PASS: test-version-etc.sh
+PASS: test-wchar-h
+PASS: test-wcrtomb.sh
+SKIP: test-wcrtomb-w32-2.sh
+SKIP: test-wcrtomb-w32-3.sh
+SKIP: test-wcrtomb-w32-4.sh
+SKIP: test-wcrtomb-w32-5.sh
+SKIP: test-wcrtomb-w32-6.sh
+SKIP: test-wcrtomb-w32-7.sh
+SKIP: test-wcrtomb-w32-8.sh
+PASS: test-wctype-h
+PASS: test-wctype
+PASS: test-wcwidth
+SKIP: test-windows-mutex-type
+SKIP: test-windows-recmutex-type
+SKIP: test-windows-timedmutex-type
+SKIP: test-windows-timedrecmutex-type
+PASS: test-wmemchr
+PASS: test-xalloc-die.sh
+PASS: test-xstrtod
+PASS: test-xstrtol.sh
+PASS: test-xstrtoumax.sh
+PASS: test-yesno.sh
+============================================================================
+Testsuite summary for GNU findutils 4.11.0
+============================================================================
+# TOTAL: 424
+# PASS:  331
+# SKIP:  93
+# XFAIL: 0
+# FAIL:  0
+# XPASS: 0
+# ERROR: 0
+============================================================================
+make[5]: Leaving directory '/sources/findutils-4.11.0/gnulib-tests'
+make[4]: Leaving directory '/sources/findutils-4.11.0/gnulib-tests'
+make[3]: Leaving directory '/sources/findutils-4.11.0/gnulib-tests'
+make[2]: Leaving directory '/sources/findutils-4.11.0/gnulib-tests'
+make[1]: Leaving directory '/sources/findutils-4.11.0/gnulib-tests'
+make[1]: Entering directory '/sources/findutils-4.11.0'
+make  tests/xargs/test-sigusr
+make[2]: Entering directory '/sources/findutils-4.11.0'
+  CC       tests/xargs/test-sigusr.o
+  CCLD     tests/xargs/test-sigusr
+make[2]: Leaving directory '/sources/findutils-4.11.0'
+make  check-TESTS
+make[2]: Entering directory '/sources/findutils-4.11.0'
+make[3]: Entering directory '/sources/findutils-4.11.0'
+PASS: tests/misc/help-version.sh
+depth-unreadable-dir.sh: skipped test: must be run as non-root
+SKIP: tests/find/depth-unreadable-dir.sh
+inode-zero.sh: skipped test: no file with inode number 0 here
+SKIP: tests/find/inode-zero.sh
+many-dir-entries-vs-OOM.sh: skipped test: expensive: disabled by default
+SKIP: tests/find/many-dir-entries-vs-OOM.sh
+PASS: tests/find/name-lbracket-literal.sh
+PASS: tests/find/name-slash.sh
+PASS: tests/find/printf_escapechars.sh
+PASS: tests/find/printf_escape_c.sh
+PASS: tests/find/printf_inode.sh
+PASS: tests/find/operators-wrong-with-dash.sh
+PASS: tests/find/execdir-fd-leak.sh
+PASS: tests/find/exec-plus-last-file.sh
+PASS: tests/find/files0-from.sh
+PASS: tests/find/refuse-noop.sh
+PASS: tests/find/debug-missing-arg.sh
+PASS: tests/find/used.sh
+PASS: tests/find/newer.sh
+PASS: tests/find/opt-numeric-arg.sh
+PASS: tests/find/sv-bug-66365-exec.sh
+PASS: tests/find/readdir_race.sh
+PASS: tests/find/user-group-max.sh
+PASS: tests/xargs/conflicting_opts.sh
+PASS: tests/xargs/verbose-quote.sh
+PASS: tests/find/arg-nan.sh
+PASS: tests/find/mount-vs-xdev.sh
+PASS: tests/find/type_list.sh
+PASS: tests/find/mount-vs-xdev-bind.sh
+PASS: tests/find/mount-vs-xdev-other-fs.sh
+PASS: tests/xargs/test-sigusr
+============================================================================
+Testsuite summary for GNU findutils 4.11.0
+============================================================================
+# TOTAL: 29
+# PASS:  26
+# SKIP:  3
+# XFAIL: 0
+# FAIL:  0
+# XPASS: 0
+# ERROR: 0
+============================================================================
+make[3]: Leaving directory '/sources/findutils-4.11.0'
+make[2]: Leaving directory '/sources/findutils-4.11.0'
+make[1]: Leaving directory '/sources/findutils-4.11.0'
+  GEN      public-submodule-commit

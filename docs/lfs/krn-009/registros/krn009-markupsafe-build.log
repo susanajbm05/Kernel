@@ -1,0 +1,9 @@
+Processing ./sources/markupsafe-3.0.3.tar.gz
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: MarkupSafe
+  Building wheel for MarkupSafe (pyproject.toml): started
+  Building wheel for MarkupSafe (pyproject.toml): finished with status 'done'
+  Created wheel for MarkupSafe: filename=markupsafe-3.0.3-cp314-cp314-linux_x86_64.whl size=23287 sha256=79a23123df4a68f1d39308daa41291247f2bcdd7f951451b893edbaae827fdda
+  Stored in directory: /tmp/pip-ephem-wheel-cache-tdkc1dks/wheels/74/21/62/443711754c818b664c0ca6148b8b75dcb14abf9c46532d269d
+Successfully built MarkupSafe

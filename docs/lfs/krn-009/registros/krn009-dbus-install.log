@@ -1,0 +1,68 @@
+[0/1] Installing files
+Not installing /usr/libexec/dbus-daemon-launch-helper binary setuid!
+The dbus_user messagebus does not exist!
+Installing dbus/libdbus-1.so.3.38.3 to /usr/lib
+Installing bus/dbus-daemon to /usr/bin
+Installing bus/dbus-daemon-launch-helper to /usr/libexec
+Installing tools/dbus-cleanup-sockets to /usr/bin
+Installing tools/dbus-launch to /usr/bin
+Installing tools/dbus-monitor to /usr/bin
+Installing tools/dbus-run-session to /usr/bin
+Installing tools/dbus-send to /usr/bin
+Installing tools/dbus-test-tool to /usr/bin
+Installing tools/dbus-update-activation-environment to /usr/bin
+Installing tools/dbus-uuidgen to /usr/bin
+Installing /sources/dbus-1.16.2/dbus/dbus-address.h to /usr/include/dbus-1.0/dbus
+Installing /sources/dbus-1.16.2/dbus/dbus-bus.h to /usr/include/dbus-1.0/dbus
+Installing /sources/dbus-1.16.2/dbus/dbus-connection.h to /usr/include/dbus-1.0/dbus
+Installing /sources/dbus-1.16.2/dbus/dbus-errors.h to /usr/include/dbus-1.0/dbus
+Installing /sources/dbus-1.16.2/dbus/dbus-macros.h to /usr/include/dbus-1.0/dbus
+Installing /sources/dbus-1.16.2/dbus/dbus-memory.h to /usr/include/dbus-1.0/dbus
+Installing /sources/dbus-1.16.2/dbus/dbus-message.h to /usr/include/dbus-1.0/dbus
+Installing /sources/dbus-1.16.2/dbus/dbus-misc.h to /usr/include/dbus-1.0/dbus
+Installing /sources/dbus-1.16.2/dbus/dbus-pending-call.h to /usr/include/dbus-1.0/dbus
+Installing /sources/dbus-1.16.2/dbus/dbus-protocol.h to /usr/include/dbus-1.0/dbus
+Installing /sources/dbus-1.16.2/dbus/dbus-server.h to /usr/include/dbus-1.0/dbus
+Installing /sources/dbus-1.16.2/dbus/dbus-shared.h to /usr/include/dbus-1.0/dbus
+Installing /sources/dbus-1.16.2/dbus/dbus-signature.h to /usr/include/dbus-1.0/dbus
+Installing /sources/dbus-1.16.2/dbus/dbus-syntax.h to /usr/include/dbus-1.0/dbus
+Installing /sources/dbus-1.16.2/dbus/dbus-threads.h to /usr/include/dbus-1.0/dbus
+Installing /sources/dbus-1.16.2/dbus/dbus-types.h to /usr/include/dbus-1.0/dbus
+Installing /sources/dbus-1.16.2/dbus/dbus.h to /usr/include/dbus-1.0/dbus
+Installing new directory /usr/share/dbus-1/session.d
+Installing new directory /usr/share/dbus-1/services
+Installing new directory /run/dbus
+Installing new directory /usr/share/dbus-1/system.d
+Installing new directory /usr/share/dbus-1/system-services
+Installing new directory /var/lib/dbus
+Installing /sources/dbus-1.16.2/build/dbus/dbus-arch-deps.h to /usr/lib/dbus-1.0/include/dbus
+Installing /sources/dbus-1.16.2/build/bus/session.conf to /usr/share/dbus-1
+Installing /sources/dbus-1.16.2/build/bus/system.conf to /usr/share/dbus-1
+Installing /sources/dbus-1.16.2/build/bus/example-system-enable-stats.conf to /usr/share/doc/dbus/examples
+Installing /sources/dbus-1.16.2/build/bus/example-session-disable-stats.conf to /usr/share/doc/dbus/examples
+Installing /sources/dbus-1.16.2/bus/example-system-hardening-without-traditional-activation.conf to /usr/share/doc/dbus/examples
+Installing /sources/dbus-1.16.2/build/bus/dbus.service to /usr/lib/systemd/system
+Installing /sources/dbus-1.16.2/build/bus/dbus.socket to /usr/lib/systemd/system
+Installing /sources/dbus-1.16.2/build/bus/sysusers.d/dbus.conf to /usr/lib/sysusers.d
+Installing /sources/dbus-1.16.2/build/bus/tmpfiles.d/dbus.conf to /usr/lib/tmpfiles.d
+Installing /sources/dbus-1.16.2/build/bus/systemd-user/dbus.service to /usr/lib/systemd/user
+Installing /sources/dbus-1.16.2/build/bus/systemd-user/dbus.socket to /usr/lib/systemd/user
+Installing /sources/dbus-1.16.2/build/bus/legacy-config/system.conf to /etc/dbus-1
+Installing /sources/dbus-1.16.2/build/bus/legacy-config/session.conf to /etc/dbus-1
+Installing /sources/dbus-1.16.2/tools/GetAllMatchRules.py to /usr/share/doc/dbus/examples
+Installing /sources/dbus-1.16.2/doc/system-activation.txt to /usr/share/doc/dbus
+Installing /sources/dbus-1.16.2/doc/diagram.png to /usr/share/doc/dbus
+Installing /sources/dbus-1.16.2/doc/diagram.svg to /usr/share/doc/dbus
+Installing /sources/dbus-1.16.2/build/doc/index.html to /usr/share/doc/dbus
+Installing /sources/dbus-1.16.2/doc/busconfig.dtd to /usr/share/xml/dbus-1
+Installing /sources/dbus-1.16.2/doc/introspect.dtd to /usr/share/xml/dbus-1
+Installing /sources/dbus-1.16.2/build/doc/catalog.xml to /usr/share/xml/dbus-1
+Installing /sources/dbus-1.16.2/build/cmake/DBus1Config.cmake to /usr/lib/cmake/DBus1
+Installing /sources/dbus-1.16.2/build/cmake/DBus1ConfigVersion.cmake to /usr/lib/cmake/DBus1
+Installing /sources/dbus-1.16.2/build/meson-private/dbus-1.pc to /usr/lib/pkgconfig
+Installing symlink pointing to libdbus-1.so.3.38.3 to /usr/lib/libdbus-1.so.3
+Installing symlink pointing to libdbus-1.so.3 to /usr/lib/libdbus-1.so
+Installing symlink pointing to ../dbus.service to /usr/lib/systemd/system/multi-user.target.wants/dbus.service
+Installing symlink pointing to ../dbus.socket to /usr/lib/systemd/system/sockets.target.wants/dbus.socket
+Installing symlink pointing to ../dbus.socket to /usr/lib/systemd/user/sockets.target.wants/dbus.socket
+Running custom install script '/sources/dbus-1.16.2/meson_post_install.py false'

@@ -1,0 +1,379 @@
+make  all-recursive
+make[1]: Entering directory '/sources/kbd-2.10.0'
+Making all in src
+make[2]: Entering directory '/sources/kbd-2.10.0/src'
+Making all in libcommon
+make[3]: Entering directory '/sources/kbd-2.10.0/src/libcommon'
+  CC       getfd.o
+  CC       error.o
+  CC       version.o
+  AR       libcommon.a
+make[3]: Leaving directory '/sources/kbd-2.10.0/src/libcommon'
+Making all in libkbdfile
+make[3]: Entering directory '/sources/kbd-2.10.0/src/libkbdfile'
+  CC       libkbdfile_la-init.lo
+  CC       libkbdfile_la-elf-note.lo
+  CC       libkbdfile_la-kbdfile.lo
+  CC       libkbdfile_la-kbdfile-zlib.lo
+kbdfile.c: In function 'findfile_in_dir':
+kbdfile.c:352:12: warning: assignment discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  352 |         ff = strchr(fnam, '/');
+      |            ^
+  CC       libkbdfile_la-kbdfile-bzip2.lo
+  CC       libkbdfile_la-kbdfile-lzma.lo
+  CC       libkbdfile_la-kbdfile-zstd.lo
+  CCLD     libkbdfile.la
+make[3]: Leaving directory '/sources/kbd-2.10.0/src/libkbdfile'
+Making all in libkfont
+make[3]: Entering directory '/sources/kbd-2.10.0/src/libkfont'
+  CC       psffontop.lo
+  CC       psfxtable.lo
+  CC       context.lo
+  CC       unicode.lo
+  CC       utf8.lo
+  CC       kdmapop.lo
+  CC       loadunimap.lo
+  CC       mapscrn.lo
+  CC       setfont.lo
+  CC       kdfontop.lo
+  CCLD     libkfont.la
+make[3]: Leaving directory '/sources/kbd-2.10.0/src/libkfont'
+Making all in libkeymap
+make[3]: Entering directory '/sources/kbd-2.10.0/src/libkeymap'
+make  all-am
+make[4]: Entering directory '/sources/kbd-2.10.0/src/libkeymap'
+  CC       array.lo
+  CC       common.lo
+  CC       kernel.lo
+  CC       dump.lo
+  CC       kmap.lo
+  CC       diacr.lo
+  CC       func.lo
+  CC       summary.lo
+  CC       loadkeys.lo
+  CC       parser.lo
+parser.c: In function 'yyparse':
+parser.c:1462:9: warning: variable 'yynerrs' set but not used [-Wunused-but-set-variable=]
+ 1462 |     int yynerrs = 0;
+      |         ^~~~~~~
+  CC       analyze.lo
+  CC       modifiers.lo
+  CC       ksyms.lo
+  CCLD     libkeymap.la
+make[4]: Leaving directory '/sources/kbd-2.10.0/src/libkeymap'
+make[3]: Leaving directory '/sources/kbd-2.10.0/src/libkeymap'
+Making all in vlock
+make[3]: Entering directory '/sources/kbd-2.10.0/src/vlock'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/sources/kbd-2.10.0/src/vlock'
+make[3]: Entering directory '/sources/kbd-2.10.0/src'
+  CC       mapscrn.o
+  CC       loadunimap.o
+  CC       dumpkeys.o
+  CC       loadkeys-loadkeys.o
+  CC       showkey.o
+  CC       setfont.o
+  CC       showconsolefont.o
+  CC       setleds.o
+  CC       setmetamode.o
+  CC       kbd_mode.o
+  CC       psfxtable.o
+  CC       fgconsole.o
+  CC       kbdrate.o
+  CC       chvt.o
+  CC       deallocvt.o
+  CC       openvt.o
+  CC       kbdinfo.o
+openvt.c: In function 'proc_pid_stat':
+openvt.c:65:15: warning: unused variable 'lp' [-Wunused-variable]
+   65 |         char *lp, *rp;
+      |               ^~
+  CC       setvtrgb.o
+  CC       getkeycodes.o
+  CC       setkeycodes.o
+  CC       resizecons.o
+  CC       setlogcons.o
+  CC       setvesablank.o
+  CC       getunimap-getunimap.o
+  CC       clrunimap.o
+  CC       outpsfheader.o
+  CC       setpalette.o
+  CC       screendump.o
+  CC       spawn_console-spawn_command.o
+  CC       spawn_login-spawn_command.o
+  CCLD     mapscrn
+  CCLD     loadunimap
+  CCLD     dumpkeys
+  CCLD     loadkeys
+  CCLD     showkey
+  CCLD     setfont
+  CCLD     showconsolefont
+  CCLD     setleds
+  CCLD     setmetamode
+  CCLD     kbd_mode
+  CCLD     psfxtable
+  CCLD     fgconsole
+  CCLD     kbdrate
+  CCLD     chvt
+  CCLD     deallocvt
+  CCLD     openvt
+  CCLD     kbdinfo
+  CCLD     setvtrgb
+  CCLD     getkeycodes
+  CCLD     setkeycodes
+  CCLD     resizecons
+  CCLD     setlogcons
+  CCLD     setvesablank
+  CCLD     getunimap
+  CCLD     clrunimap
+  CCLD     outpsfheader
+  CCLD     setpalette
+  CCLD     screendump
+  CCLD     spawn_console
+  CCLD     spawn_login
+make[3]: Leaving directory '/sources/kbd-2.10.0/src'
+make[2]: Leaving directory '/sources/kbd-2.10.0/src'
+Making all in data
+make[2]: Entering directory '/sources/kbd-2.10.0/data'
+  PACK     keymaps_Z
+  PACK     consolefonts_Z
+  PACK     partialfonts_Z
+make[2]: Leaving directory '/sources/kbd-2.10.0/data'
+Making all in po
+make[2]: Entering directory '/sources/kbd-2.10.0/po'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/sources/kbd-2.10.0/po'
+Making all in docs
+make[2]: Entering directory '/sources/kbd-2.10.0/docs'
+Making all in man
+make[3]: Entering directory '/sources/kbd-2.10.0/docs/man'
+Making all in man1
+make[4]: Entering directory '/sources/kbd-2.10.0/docs/man/man1'
+  SED      dumpkeys.1
+  SED      loadkeys.1
+make[4]: Leaving directory '/sources/kbd-2.10.0/docs/man/man1'
+Making all in man5
+make[4]: Entering directory '/sources/kbd-2.10.0/docs/man/man5'
+make[4]: Nothing to be done for 'all'.
+make[4]: Leaving directory '/sources/kbd-2.10.0/docs/man/man5'
+Making all in man8
+make[4]: Entering directory '/sources/kbd-2.10.0/docs/man/man8'
+  SED      loadunimap.8
+  SED      mapscrn.8
+  SED      setfont.8
+make[4]: Leaving directory '/sources/kbd-2.10.0/docs/man/man8'
+Making all in man1misc
+make[4]: Entering directory '/sources/kbd-2.10.0/docs/man/man1misc'
+make[4]: Nothing to be done for 'all'.
+make[4]: Leaving directory '/sources/kbd-2.10.0/docs/man/man1misc'
+Making all in man8misc
+make[4]: Entering directory '/sources/kbd-2.10.0/docs/man/man8misc'
+make[4]: Nothing to be done for 'all'.
+make[4]: Leaving directory '/sources/kbd-2.10.0/docs/man/man8misc'
+make[4]: Entering directory '/sources/kbd-2.10.0/docs/man'
+make[4]: Nothing to be done for 'all-am'.
+make[4]: Leaving directory '/sources/kbd-2.10.0/docs/man'
+make[3]: Leaving directory '/sources/kbd-2.10.0/docs/man'
+Making all in reference
+make[3]: Entering directory '/sources/kbd-2.10.0/docs/reference'
+make[4]: Entering directory '/sources/kbd-2.10.0/docs/reference'
+make[4]: Nothing to be done for 'all-am'.
+make[4]: Leaving directory '/sources/kbd-2.10.0/docs/reference'
+make[3]: Leaving directory '/sources/kbd-2.10.0/docs/reference'
+make[3]: Entering directory '/sources/kbd-2.10.0/docs'
+make[3]: Nothing to be done for 'all-am'.
+make[3]: Leaving directory '/sources/kbd-2.10.0/docs'
+make[2]: Leaving directory '/sources/kbd-2.10.0/docs'
+Making all in tests
+make[2]: Entering directory '/sources/kbd-2.10.0/tests'
+:;{ \
+    echo '# Signature of the current package.';                       \
+    echo 'm4_define([AT_PACKAGE_NAME],      [kbd])';      \
+    echo 'm4_define([AT_PACKAGE_TARNAME],   [kbd])';   \
+    echo 'm4_define([AT_PACKAGE_VERSION],   [2.10.0])';   \
+    echo 'm4_define([AT_PACKAGE_STRING],    [kbd 2.10.0])';    \
+    echo 'm4_define([AT_PACKAGE_BUGREPORT], [gladkov.alexey@gmail.com])'; \
+    echo 'm4_define([AT_PACKAGE_URL],       [https://kbd-project.org/])';       \
+} >'/sources/kbd-2.10.0/tests/atpackage'
+/bin/sh ../config/missing --run autom4te --language=autotest -I '.' -o - testsuite.at > /sources/kbd-2.10.0/tests/testsuite
+Making all in helpers
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LANGUAGE = (unset),
+	LC_ALL = (unset),
+	LC_CTYPE = (unset),
+	LC_NUMERIC = "es_HN.UTF-8",
+	LC_COLLATE = (unset),
+	LC_TIME = "es_HN.UTF-8",
+	LC_MESSAGES = (unset),
+	LC_MONETARY = "es_HN.UTF-8",
+	LC_ADDRESS = "es_HN.UTF-8",
+	LC_IDENTIFICATION = "es_HN.UTF-8",
+	LC_MEASUREMENT = "es_HN.UTF-8",
+	LC_PAPER = "es_HN.UTF-8",
+	LC_TELEPHONE = "es_HN.UTF-8",
+	LC_NAME = "es_HN.UTF-8",
+	LANG = "es_ES.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+make[3]: Entering directory '/sources/kbd-2.10.0/tests/helpers'
+  CC       libkeymap-bkeymap.o
+  CC       libkeymap-dumpkeys.o
+  CC       libkeymap-mktable.o
+  CC       libkeymap-showmaps.o
+  CCLD     libkeymap-bkeymap
+  CCLD     libkeymap-dumpkeys
+  CCLD     libkeymap-mktable
+  CCLD     libkeymap-showmaps
+make[3]: Leaving directory '/sources/kbd-2.10.0/tests/helpers'
+Making all in libcommon
+make[3]: Entering directory '/sources/kbd-2.10.0/tests/libcommon'
+  CC       libcommon-test01.o
+  CC       libcommon-test02.o
+  CC       libcommon-test03.o
+  CCLD     libcommon-test02
+  CCLD     libcommon-test01
+  CCLD     libcommon-test03
+make[3]: Leaving directory '/sources/kbd-2.10.0/tests/libcommon'
+Making all in libkfont
+make[3]: Entering directory '/sources/kbd-2.10.0/tests/libkfont'
+  CC       libkfont-test01.o
+  CC       libkfont-test05.o
+  CC       libkfont-test08.o
+  CC       libkfont-test13.o
+  CC       libkfont-test14.o
+  CC       libkfont-test15.o
+  CC       libkfont_test16-libkfont-test16.o
+  CC       libkfont_test17-libkfont-test17.o
+  CC       ../../src/libkfont/libkfont_test17-context.o
+  CC       ../../src/libkfont/libkfont_test17-psffontop.o
+  CC       ../../src/libkfont/libkfont_test17-unicode.o
+  CC       ../../src/libkfont/libkfont_test17-utf8.o
+  CC       libkfont-test18.o
+  CC       libkfont-test19.o
+  CC       libkfont_test24-libkfont-test24.o
+libkfont-test24.c: In function 'capture_logger':
+libkfont-test24.c:25:9: warning: function 'capture_logger' might be a candidate for 'gnu_printf' format attribute [-Wsuggest-attribute=format]
+   25 |         vsnprintf(last_message, sizeof(last_message), format, args);
+      |         ^~~~~~~~~
+  CC       ../../src/libkfont/libkfont_test24-context.o
+  CC       ../../src/libkfont/libkfont_test24-kdfontop.o
+  CCLD     libkfont-test01
+  CCLD     libkfont-test05
+  CCLD     libkfont-test08
+  CCLD     libkfont-test13
+  CCLD     libkfont-test14
+  CCLD     libkfont-test15
+  CC       ../../src/libkfont/libkfont_test16-context.o
+  CC       ../../src/libkfont/libkfont_test16-psffontop.o
+  CC       ../../src/libkfont/libkfont_test16-unicode.o
+  CC       ../../src/libkfont/libkfont_test16-utf8.o
+  CCLD     libkfont-test17
+  CCLD     libkfont-test18
+  CCLD     libkfont-test19
+  CCLD     libkfont-test24
+  CCLD     libkfont-test16
+make[3]: Leaving directory '/sources/kbd-2.10.0/tests/libkfont'
+Making all in libkbdfile
+make[3]: Entering directory '/sources/kbd-2.10.0/tests/libkbdfile'
+  CC       libkbdfile-test02.o
+  CC       libkbdfile-test01.o
+  CC       libkbdfile-test03.o
+  CC       libkbdfile-test14.o
+  CC       libkbdfile-test16.o
+  CCLD     libkbdfile-test01
+  CCLD     libkbdfile-test02
+  CCLD     libkbdfile-test03
+  CCLD     libkbdfile-test14
+  CC       ../../src/libkbdfile/elf-note.o
+  CCLD     libkbdfile-test16
+make[3]: Leaving directory '/sources/kbd-2.10.0/tests/libkbdfile'
+Making all in libkeymap
+make[3]: Entering directory '/sources/kbd-2.10.0/tests/libkeymap'
+  CC       libkeymap-test01.o
+  CC       libkeymap-test02.o
+  CC       libkeymap-test03.o
+  CC       libkeymap-test04.o
+  CC       libkeymap-test05.o
+  CC       libkeymap-test06.o
+  CC       libkeymap-test07.o
+  CC       libkeymap-test08.o
+  CC       libkeymap-test09.o
+  CC       libkeymap-test10.o
+  CC       libkeymap-test11.o
+  CC       libkeymap-test12.o
+  CC       libkeymap-test13.o
+  CC       libkeymap-test14.o
+  CC       libkeymap-test15.o
+  CC       libkeymap-test16.o
+  CC       libkeymap-test17.o
+  CC       libkeymap-test18.o
+  CC       libkeymap-test19.o
+  CC       libkeymap-test20.o
+  CC       libkeymap-test21.o
+  CC       libkeymap-test22.o
+  CC       libkeymap-test23.o
+  CC       libkeymap-test24.o
+  CC       libkeymap-test25.o
+  CC       libkeymap-test26.o
+  CC       libkeymap-test27.o
+  CC       libkeymap-test28.o
+  CC       libkeymap-test29.o
+  CC       libkeymap-test30.o
+  CC       libkeymap-test31.o
+  CC       libkeymap-test32.o
+  CC       libkeymap-test43.o
+  CC       libkeymap_test44-libkeymap-test44.o
+  CC       libkeymap-test45.o
+  CC       libkeymap-test50.o
+  CC       libkeymap-test51.o
+  CC       libkeymap-test52.o
+  CC       libkeymap-test53.o
+  CCLD     libkeymap-test01
+  CCLD     libkeymap-test02
+  CCLD     libkeymap-test03
+  CCLD     libkeymap-test04
+  CCLD     libkeymap-test05
+  CCLD     libkeymap-test06
+  CCLD     libkeymap-test07
+  CCLD     libkeymap-test08
+  CCLD     libkeymap-test09
+  CCLD     libkeymap-test10
+  CCLD     libkeymap-test11
+  CCLD     libkeymap-test12
+  CCLD     libkeymap-test13
+  CCLD     libkeymap-test14
+  CCLD     libkeymap-test15
+  CCLD     libkeymap-test16
+  CCLD     libkeymap-test17
+  CCLD     libkeymap-test18
+  CCLD     libkeymap-test19
+  CCLD     libkeymap-test20
+  CCLD     libkeymap-test21
+  CCLD     libkeymap-test22
+  CCLD     libkeymap-test23
+  CCLD     libkeymap-test24
+  CCLD     libkeymap-test25
+  CCLD     libkeymap-test26
+  CCLD     libkeymap-test27
+  CCLD     libkeymap-test28
+  CCLD     libkeymap-test29
+  CCLD     libkeymap-test30
+  CCLD     libkeymap-test31
+  CCLD     libkeymap-test32
+  CCLD     libkeymap-test43
+  CC       ../../src/libkeymap/libkeymap_test44-ksyms.o
+  CCLD     libkeymap-test45
+  CCLD     libkeymap-test50
+  CCLD     libkeymap-test51
+  CCLD     libkeymap-test52
+  CCLD     libkeymap-test53
+  CCLD     libkeymap-test44
+make[3]: Leaving directory '/sources/kbd-2.10.0/tests/libkeymap'
+make[3]: Entering directory '/sources/kbd-2.10.0/tests'
+make[3]: Nothing to be done for 'all-am'.
+make[3]: Leaving directory '/sources/kbd-2.10.0/tests'
+make[2]: Leaving directory '/sources/kbd-2.10.0/tests'
+make[2]: Entering directory '/sources/kbd-2.10.0'
+make[2]: Leaving directory '/sources/kbd-2.10.0'
+make[1]: Leaving directory '/sources/kbd-2.10.0'

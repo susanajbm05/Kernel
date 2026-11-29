@@ -1,0 +1,459 @@
+make  check-recursive
+make[1]: Entering directory '/sources/texinfo-7.3'
+Making check in gnulib/lib
+make[2]: Entering directory '/sources/texinfo-7.3/gnulib/lib'
+make  check-recursive
+make[3]: Entering directory '/sources/texinfo-7.3/gnulib/lib'
+make[4]: Entering directory '/sources/texinfo-7.3/gnulib/lib'
+make[4]: Nothing to be done for 'check-am'.
+make[4]: Leaving directory '/sources/texinfo-7.3/gnulib/lib'
+make[3]: Leaving directory '/sources/texinfo-7.3/gnulib/lib'
+make[2]: Leaving directory '/sources/texinfo-7.3/gnulib/lib'
+Making check in info
+make[2]: Entering directory '/sources/texinfo-7.3/info'
+make  check-am
+make[3]: Entering directory '/sources/texinfo-7.3/info'
+make  pseudotty \
+  t/config/texinfo/info-hooks/manual-not-found t/config/texinfo/info-hooks/manual-not-found.cmd
+make[4]: Entering directory '/sources/texinfo-7.3/info'
+gcc -DHAVE_CONFIG_H -I. -I..  -I.. -I../gnulib/lib -I../gnulib/lib -DLOCALEDIR=\"/usr/share/locale\" -DINFODIR=\"/usr/share/info\" -DINFODIR2=\"/usr/share/info\" -DSYSCONFDIR=\"/usr/etc\" -DPKGDATADIR=\"/usr/share/texinfo\"   -g -O2 -MT pseudotty.o -MD -MP -MF .deps/pseudotty.Tpo -c -o pseudotty.o pseudotty.c
+mv -f .deps/pseudotty.Tpo .deps/pseudotty.Po
+gcc  -g -O2   -o pseudotty pseudotty.o ../gnulib/lib/libgnu.a -lncurses         
+make[4]: Nothing to be done for 't/config/texinfo/info-hooks/manual-not-found'.
+make[4]: Nothing to be done for 't/config/texinfo/info-hooks/manual-not-found.cmd'.
+make[4]: Leaving directory '/sources/texinfo-7.3/info'
+make  check-TESTS
+make[4]: Entering directory '/sources/texinfo-7.3/info'
+make[5]: Entering directory '/sources/texinfo-7.3/info'
+PASS: t/file.sh
+PASS: t/file-node.sh
+PASS: t/file-nodes.sh
+PASS: t/file-node-with-dot.sh
+PASS: t/file-index.sh
+PASS: t/file-index-colons.sh
+PASS: t/file-file-with-dot.sh
+PASS: t/no-file.sh
+PASS: t/node-no-file.sh
+PASS: t/split.sh
+PASS: t/relative-path.sh
+PASS: t/file-relative-path.sh
+PASS: t/dir.sh
+PASS: t/dir-file.sh
+PASS: t/dir-file-sloppily.sh
+PASS: t/dir-nondir.sh
+PASS: t/dir-no-file.sh
+PASS: t/dir-file-menu.sh
+PASS: t/dir-file-no-menu.sh
+PASS: t/dir-file-node.sh
+PASS: t/dir-file-index.sh
+PASS: t/dir-3-menus.sh
+PASS: t/dir-menus-sloppily.sh
+PASS: t/where-dir-file.sh
+PASS: t/dir-dangling-entry.sh
+PASS: t/spec-file-node.sh
+PASS: t/spec-no-node.sh
+PASS: t/spec-menu.sh
+PASS: t/empty.sh
+PASS: t/index-paren.sh
+PASS: t/help.sh
+PASS: t/adjust-anchors.sh
+PASS: t/all-only.sh
+PASS: t/anchor-positions.sh
+PASS: t/body-start.sh
+PASS: t/close-window-after-search.sh
+PASS: t/c-u-m-x-scroll-forward.sh
+PASS: t/dir-entry-to-subdir.sh
+PASS: t/dir-merge.sh
+PASS: t/echo-area-no-completions.sh
+PASS: t/empty-infopath.sh
+PASS: t/end-of-line.sh
+PASS: t/follow-path.sh
+PASS: t/follow-remain.sh
+PASS: t/follow-remain-other-dir.sh
+PASS: t/gc-split.sh
+PASS: t/goal-column.sh
+PASS: t/goto-quoted.sh
+PASS: t/inc-sea-bs.sh
+PASS: t/inc-sea-forward-nonregex.sh
+PASS: t/inc-sea-forward.sh
+PASS: t/inc-sea-history.sh
+PASS: t/inc-sea-insensitive.sh
+PASS: t/index-apropos.sh
+PASS: t/index-completing.sh
+PASS: t/index-long-nodeline.sh
+PASS: t/index-search.sh
+PASS: t/index.sh
+PASS: t/last-node-not-top-level.sh
+PASS: t/last-no-history.sh
+PASS: t/malformed-split.sh
+PASS: t/menu-sequence.sh
+PASS: t/multiple-completions.sh
+PASS: t/next-quoted.sh
+PASS: t/no-index.sh
+PASS: t/quoted-label-and-target.sh
+PASS: t/quoted-label-as-target.sh
+PASS: t/quoted-manual-in-label.sh
+PASS: t/quoted-manual-in-target.sh
+PASS: t/quoted-target.sh
+PASS: t/recode-C-locale.sh
+PASS: t/relative-reference.sh
+PASS: t/replace-viewed.sh
+PASS: t/resize-in-completions.sh
+PASS: t/search-after-tag.sh
+PASS: t/search-empty.sh
+PASS: t/search-skip-screen.sh
+PASS: t/search-split-after-index.sh
+PASS: t/split-file-menu.sh
+PASS: t/split-footnotes.sh
+PASS: t/split-index.sh
+PASS: t/star-note-non-whitespace.sh
+PASS: t/tab-argument.sh
+PASS: t/tab-no-xref.sh
+PASS: t/tab.sh
+PASS: t/tab-skip-node.sh
+PASS: t/window-split-dir.sh
+PASS: t/xref-across-lines-2.sh
+PASS: t/xref-across-lines.sh
+PASS: t/xref-to-anchor.sh
+============================================================================
+Testsuite summary for GNU Texinfo 7.3
+============================================================================
+# TOTAL: 90
+# PASS:  90
+# SKIP:  0
+# XFAIL: 0
+# FAIL:  0
+# XPASS: 0
+# ERROR: 0
+============================================================================
+make[5]: Leaving directory '/sources/texinfo-7.3/info'
+make[4]: Leaving directory '/sources/texinfo-7.3/info'
+make[3]: Leaving directory '/sources/texinfo-7.3/info'
+make[2]: Leaving directory '/sources/texinfo-7.3/info'
+Making check in install-info
+make[2]: Entering directory '/sources/texinfo-7.3/install-info'
+Making check in .
+make[3]: Entering directory '/sources/texinfo-7.3/install-info'
+make[3]: Nothing to be done for 'check-am'.
+make[3]: Leaving directory '/sources/texinfo-7.3/install-info'
+Making check in tests
+make[3]: Entering directory '/sources/texinfo-7.3/install-info/tests'
+make  check-TESTS
+make[4]: Entering directory '/sources/texinfo-7.3/install-info/tests'
+make[5]: Entering directory '/sources/texinfo-7.3/install-info/tests'
+PASS: ii-0001-test
+PASS: ii-0002-test
+PASS: ii-0003-test
+PASS: ii-0004-test
+PASS: ii-0005-test
+PASS: ii-0006-test
+PASS: ii-0007-test
+PASS: ii-0008-test
+PASS: ii-0009-test
+PASS: ii-0010-test
+PASS: ii-0011-test
+PASS: ii-0012-test
+PASS: ii-0013-test
+PASS: ii-0014-test
+PASS: ii-0015-test
+PASS: ii-0016-test
+PASS: ii-0017-test
+PASS: ii-0018-test
+PASS: ii-0019-test
+PASS: ii-0020-test
+PASS: ii-0021-test
+PASS: ii-0022-test
+PASS: ii-0023-test
+PASS: ii-0024-test
+PASS: ii-0025-test
+PASS: ii-0026-test
+PASS: ii-0027-test
+PASS: ii-0028-test
+PASS: ii-0029-test
+PASS: ii-0030-test
+PASS: ii-0031-test
+PASS: ii-0032-test
+PASS: ii-0033-test
+PASS: ii-0034-test
+PASS: ii-0035-test
+PASS: ii-0036-test
+PASS: ii-0037-test
+PASS: ii-0038-test
+PASS: ii-0039-test
+PASS: ii-0040-test
+PASS: ii-0041-test
+PASS: ii-0042-test
+PASS: ii-0043-test
+PASS: ii-0044-test
+PASS: ii-0045-test
+PASS: ii-0046-test
+PASS: ii-0047-test
+PASS: ii-0048-test
+PASS: ii-0049-test
+PASS: ii-0050-test
+PASS: ii-0051-test
+PASS: ii-0052-test
+PASS: ii-0053-test
+PASS: ii-0054-test
+PASS: ii-0055-test
+PASS: ii-0056-test
+PASS: ii-0057-test
+PASS: ii-0058-test
+PASS: ii-0059-test
+PASS: ii-0060-test
+============================================================================
+Testsuite summary for GNU Texinfo 7.3
+============================================================================
+# TOTAL: 60
+# PASS:  60
+# SKIP:  0
+# XFAIL: 0
+# FAIL:  0
+# XPASS: 0
+# ERROR: 0
+============================================================================
+make[5]: Leaving directory '/sources/texinfo-7.3/install-info/tests'
+make[4]: Leaving directory '/sources/texinfo-7.3/install-info/tests'
+make[3]: Leaving directory '/sources/texinfo-7.3/install-info/tests'
+make[2]: Leaving directory '/sources/texinfo-7.3/install-info'
+Making check in po
+make[2]: Entering directory '/sources/texinfo-7.3/po'
+make[2]: Nothing to be done for 'check'.
+make[2]: Leaving directory '/sources/texinfo-7.3/po'
+Making check in po_document
+make[2]: Entering directory '/sources/texinfo-7.3/po_document'
+make[2]: Nothing to be done for 'check'.
+make[2]: Leaving directory '/sources/texinfo-7.3/po_document'
+Making check in tta
+make[2]: Entering directory '/sources/texinfo-7.3/tta'
+Making check in gnulib/lib
+make[3]: Entering directory '/sources/texinfo-7.3/tta/gnulib/lib'
+make  check-recursive
+make[4]: Entering directory '/sources/texinfo-7.3/tta/gnulib/lib'
+make[5]: Entering directory '/sources/texinfo-7.3/tta/gnulib/lib'
+make[5]: Nothing to be done for 'check-am'.
+make[5]: Leaving directory '/sources/texinfo-7.3/tta/gnulib/lib'
+make[4]: Leaving directory '/sources/texinfo-7.3/tta/gnulib/lib'
+make[3]: Leaving directory '/sources/texinfo-7.3/tta/gnulib/lib'
+Making check in C
+make[3]: Entering directory '/sources/texinfo-7.3/tta/C'
+make  check-am
+make[4]: Entering directory '/sources/texinfo-7.3/tta/C'
+make[4]: Nothing to be done for 'check-am'.
+make[4]: Leaving directory '/sources/texinfo-7.3/tta/C'
+make[3]: Leaving directory '/sources/texinfo-7.3/tta/C'
+Making check in .
+make[3]: Entering directory '/sources/texinfo-7.3/tta'
+make[3]: Leaving directory '/sources/texinfo-7.3/tta'
+Making check in perl
+make[3]: Entering directory '/sources/texinfo-7.3/tta/perl'
+Making check in XSTexinfo
+make[4]: Entering directory '/sources/texinfo-7.3/tta/perl/XSTexinfo'
+make[4]: Nothing to be done for 'check'.
+make[4]: Leaving directory '/sources/texinfo-7.3/tta/perl/XSTexinfo'
+make[4]: Entering directory '/sources/texinfo-7.3/tta/perl'
+make  check-TESTS
+make[5]: Entering directory '/sources/texinfo-7.3/tta/perl'
+make[6]: Entering directory '/sources/texinfo-7.3/tta/perl'
+============================================================================
+Testsuite summary for GNU Texinfo 7.3
+============================================================================
+# TOTAL: 0
+# PASS:  0
+# SKIP:  0
+# XFAIL: 0
+# FAIL:  0
+# XPASS: 0
+# ERROR: 0
+============================================================================
+make[6]: Leaving directory '/sources/texinfo-7.3/tta/perl'
+make[5]: Leaving directory '/sources/texinfo-7.3/tta/perl'
+make[4]: Leaving directory '/sources/texinfo-7.3/tta/perl'
+make[3]: Leaving directory '/sources/texinfo-7.3/tta/perl'
+Making check in tests
+make[3]: Entering directory '/sources/texinfo-7.3/tta/tests'
+Making check in .
+make[4]: Entering directory '/sources/texinfo-7.3/tta/tests'
+make  input_file_names_recoded_stamp.txt non_ascii_extracted_stamp.txt
+make[5]: Entering directory '/sources/texinfo-7.3/tta/tests'
+mkdir -p built_input ; if /usr/bin/perl ./../maintain/copy_change_file_name_encoding.pl ./input/included_latin1.texi built_input ; then echo 'OK' > input_file_names_recoded_stamp.txt ; else echo 'FAILED' > input_file_names_recoded_stamp.txt ; fi
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LANGUAGE = (unset),
+	LC_ALL = (unset),
+	LC_CTYPE = (unset),
+	LC_NUMERIC = "es_HN.UTF-8",
+	LC_COLLATE = (unset),
+	LC_TIME = "es_HN.UTF-8",
+	LC_MESSAGES = (unset),
+	LC_MONETARY = "es_HN.UTF-8",
+	LC_ADDRESS = "es_HN.UTF-8",
+	LC_IDENTIFICATION = "es_HN.UTF-8",
+	LC_MEASUREMENT = "es_HN.UTF-8",
+	LC_PAPER = "es_HN.UTF-8",
+	LC_TELEPHONE = "es_HN.UTF-8",
+	LC_NAME = "es_HN.UTF-8",
+	LANG = "es_ES.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+rm -rf built_input/non_ascii && mkdir -p built_input/non_ascii && \
+cd built_input && \
+tar xmf "/sources/texinfo-7.3/tta/tests/input/non_ascii.tar" && \
+echo OK > ../non_ascii_extracted_stamp.txt
+make[5]: Leaving directory '/sources/texinfo-7.3/tta/tests'
+make  check-TESTS
+make[5]: Entering directory '/sources/texinfo-7.3/tta/tests'
+make[6]: Entering directory '/sources/texinfo-7.3/tta/tests'
+PASS: test_scripts/formatting_split_nocopying_split_dev_null.sh
+PASS: test_scripts/formatting_simplest_test_css.sh
+PASS: test_scripts/formatting_defcondx_Dbar.sh
+PASS: test_scripts/formatting_defcondx_Ubar.sh
+FAIL: test_scripts/formatting_documentlanguage_cmdline.sh
+FAIL: test_scripts/formatting_cpp_lines.sh
+PASS: test_scripts/formatting_no_content.sh
+PASS: test_scripts/formatting_no_content_separate.sh
+PASS: test_scripts/formatting_no_content_do_contents_separate.sh
+PASS: test_scripts/formatting_no_content_do_contents.sh
+PASS: test_scripts/formatting_no_content_inline.sh
+PASS: test_scripts/formatting_no_content_do_contents_inline.sh
+PASS: test_scripts/formatting_indices_in_begin_tables_lists.sh
+PASS: test_scripts/formatting_indices_in_begin_tables_lists_latex.sh
+PASS: test_scripts/formatting_formatting_customizations_input_raw_text.sh
+PASS: test_scripts/formatting_index_entries_relate_to_item.sh
+PASS: test_scripts/formatting_info_extension_warning.sh
+PASS: test_scripts/formatting_js_license_reuse_output_file.sh
+PASS: test_scripts/formatting_reuse_macro_expand_file.sh
+FAIL: test_scripts/encoded_non_ascii_command_line.sh
+PASS: test_scripts/encoded_non_ascii_test_epub.sh
+PASS: test_scripts/encoded_non_ascii_test_rawtext.sh
+PASS: test_scripts/encoded_non_ascii_no_setfilename_test_rawtext.sh
+PASS: test_scripts/encoded_non_ascii_test_info.sh
+PASS: test_scripts/encoded_non_ascii_test_latex.sh
+PASS: test_scripts/encoded_manual_include_accented_file_name_latin1.sh
+PASS: test_scripts/encoded_manual_include_accented_file_name_latin1_explicit_encoding.sh
+PASS: test_scripts/encoded_manual_include_accented_file_name_latin1_use_locale_encoding.sh
+PASS: test_scripts/encoded_verbatiminclude_names_latin1_html.sh
+PASS: test_scripts/encoded_verbatiminclude_names_latin1_html_explicit_encoding.sh
+PASS: test_scripts/encoded_verbatiminclude_names_latin1_rawtext.sh
+PASS: test_scripts/encoded_verbatiminclude_names_latin1_explicit_encoding_rawtext.sh
+PASS: test_scripts/nested_formats_texi_nested_formats.sh
+PASS: test_scripts/nested_formats_nested_group.sh
+PASS: test_scripts/nested_formats_nested_itemize.sh
+PASS: test_scripts/nested_formats_nested_menu.sh
+PASS: test_scripts/nested_formats_nested_table.sh
+PASS: test_scripts/nested_formats_nested_flushright.sh
+PASS: test_scripts/nested_formats_nested_multitable.sh
+PASS: test_scripts/nested_formats_nested_cartouche.sh
+PASS: test_scripts/nested_formats_nested_enumerate.sh
+PASS: test_scripts/nested_formats_nested_deffn.sh
+PASS: test_scripts/nested_formats_nested_example.sh
+PASS: test_scripts/nested_formats_nested_quotation.sh
+PASS: test_scripts/customization_texi_ignore_and_comments.sh
+PASS: test_scripts/customization_ignore_and_comments_output.sh
+PASS: test_scripts/customization_test_redefine_need.sh
+PASS: test_scripts/customization_sectioning_directions.sh
+PASS: test_scripts/customization_sectioning_directions_split_chapter.sh
+PASS: test_scripts/customization_sectioning_without_anchors.sh
+PASS: test_scripts/customization_double_contents_book.sh
+PASS: test_scripts/customization_double_contents_after_title_book.sh
+PASS: test_scripts/customization_double_contents_after_title_book_chapter.sh
+PASS: test_scripts/customization_simplest_stage_handler_bad_return.sh
+PASS: test_scripts/customization_simplest_stage_handler_undef_return.sh
+PASS: test_scripts/coverage_formatting_macro_expand.sh
+PASS: test_scripts/coverage_formatting_info.sh
+PASS: test_scripts/coverage_formatting_plaintext.sh
+PASS: test_scripts/coverage_formatting_docbook.sh
+PASS: test_scripts/coverage_formatting_xml.sh
+PASS: test_scripts/coverage_formatting_html_no_split.sh
+PASS: test_scripts/coverage_formatting_latex.sh
+PASS: test_scripts/coverage_formatting_epub.sh
+PASS: test_scripts/coverage_formatting_textcontent.sh
+PASS: test_scripts/coverage_formatting_rawtext.sh
+PASS: test_scripts/coverage_formatting_html32.sh
+PASS: test_scripts/coverage_formatting_xhtml.sh
+PASS: test_scripts/coverage_formatting_chm.sh
+PASS: test_scripts/coverage_formatting_regions.sh
+PASS: test_scripts/layout_formatting_texi2html.sh
+PASS: test_scripts/layout_formatting_texi2html_nodes.sh
+PASS: test_scripts/layout_formatting_info_ascii_punctuation.sh
+PASS: test_scripts/layout_formatting_info_disable_encoding.sh
+PASS: test_scripts/layout_formatting_plaintext_ascii_punctuation.sh
+PASS: test_scripts/layout_formatting_sort_element_counts.sh
+PASS: test_scripts/layout_formatting_mathjax.sh
+PASS: test_scripts/layout_formatting_weird_quotes.sh
+PASS: test_scripts/layout_formatting_numerical_entities.sh
+PASS: test_scripts/layout_formatting_enable_encoding.sh
+PASS: test_scripts/layout_formatting_exotic.sh
+PASS: test_scripts/layout_formatting_inline_css.sh
+FAIL: test_scripts/layout_formatting_fr.sh
+FAIL: test_scripts/layout_formatting_fr_info.sh
+FAIL: test_scripts/layout_formatting_fr_icons.sh
+PASS: test_scripts/layout_formatting_epub_nodes.sh
+SKIP: test_scripts/tex_html_block_EOL_tex.sh
+SKIP: test_scripts/tex_html_simplest_httex.sh
+SKIP: test_scripts/tex_html_tex_notex.sh
+SKIP: test_scripts/tex_html_tex.sh
+SKIP: test_scripts/tex_html_tex_l2h_latex.sh
+SKIP: test_scripts/tex_html_tex_l2h_tex_latex.sh
+SKIP: test_scripts/tex_html_tex_httex.sh
+SKIP: test_scripts/tex_html_tex_httex_latex.sh
+SKIP: test_scripts/tex_html_tex_httex_latex_math.sh
+SKIP: test_scripts/tex_html_tex_httex_tex_latex.sh
+SKIP: test_scripts/tex_html_tex_httex_tex_latex_math.sh
+SKIP: test_scripts/tex_html_tex_accents_httex.sh
+SKIP: test_scripts/tex_html_tex_accents_l2h.sh
+SKIP: test_scripts/tex_html_tex_gdef_httex.sh
+SKIP: test_scripts/tex_html_tex_gdef_l2h.sh
+SKIP: test_scripts/tex_html_tex_mathjax.sh
+SKIP: test_scripts/tex_html_tex_gdef_mathjax.sh
+SKIP: test_scripts/tex_html_tex_complex_httex.sh
+SKIP: test_scripts/tex_html_tex_complex_l2h.sh
+SKIP: test_scripts/tex_html_tex_eqalign_httex.sh
+SKIP: test_scripts/tex_html_tex_eqalign_l2h.sh
+SKIP: test_scripts/tex_html_math_not_closed.sh
+SKIP: test_scripts/tex_html_tex_not_closed.sh
+SKIP: test_scripts/tex_html_tex_in_copying.sh
+SKIP: test_scripts/tex_html_tex_encoded_utf8_l2h.sh
+SKIP: test_scripts/tex_html_tex_encoded_utf8_httex.sh
+SKIP: test_scripts/tex_html_tex_encoded_latin1_l2h.sh
+SKIP: test_scripts/tex_html_tex_encoded_latin1_httex.sh
+SKIP: test_scripts/tex_html_formatting_singular.sh
+SKIP: test_scripts/other_highlight_syntax_example.sh
+SKIP: test_scripts/other_highlight_syntax_example_pygments.sh
+SKIP: test_scripts/other_highlight_syntax_example_highlight.sh
+SKIP: test_scripts/other_highlight_syntax_example_default_language.sh
+SKIP: test_scripts/other_highlight_syntax_example_latin9.sh
+SKIP: test_scripts/other_index_collation_test_plaintext.sh
+SKIP: test_scripts/other_index_collation_test_collation_language.sh
+SKIP: test_scripts/other_index_collation_test_collation_locale_en.sh
+SKIP: test_scripts/other_index_collation_test_collation_locale_en_US.sh
+SKIP: test_scripts/other_index_collation_test_collation_locale_sv.sh
+SKIP: test_scripts/other_index_collation_test_documentlanguage_collation.sh
+SKIP: test_scripts/other_accented_lang_index_collation_documentlanguage_collation.sh
+SKIP: test_scripts/info_tex_tex_math_info_math_images.sh
+============================================================================
+Testsuite summary for GNU Texinfo 7.3
+============================================================================
+# TOTAL: 127
+# PASS:  79
+# SKIP:  42
+# XFAIL: 0
+# FAIL:  6
+# XPASS: 0
+# ERROR: 0
+============================================================================
+See tests/test-suite.log for debugging.
+============================================================================
+make[6]: *** [Makefile:2260: test-suite.log] Error 1
+make[6]: Leaving directory '/sources/texinfo-7.3/tta/tests'
+make[5]: *** [Makefile:2395: check-TESTS] Error 2
+make[5]: Leaving directory '/sources/texinfo-7.3/tta/tests'
+make[4]: *** [Makefile:3375: check-am] Error 2
+make[4]: Leaving directory '/sources/texinfo-7.3/tta/tests'
+make[3]: *** [Makefile:2153: check-recursive] Error 1
+make[3]: Leaving directory '/sources/texinfo-7.3/tta/tests'
+make[2]: *** [Makefile:1891: check-recursive] Error 1
+make[2]: Leaving directory '/sources/texinfo-7.3/tta'
+make[1]: *** [Makefile:2005: check-recursive] Error 1
+make[1]: Leaving directory '/sources/texinfo-7.3'
+make: *** [Makefile:2308: check] Error 2

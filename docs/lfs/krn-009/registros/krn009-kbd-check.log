@@ -1,0 +1,219 @@
+Making check in src
+make[1]: Entering directory '/sources/kbd-2.10.0/src'
+Making check in libcommon
+make[2]: Entering directory '/sources/kbd-2.10.0/src/libcommon'
+make[2]: Nothing to be done for 'check'.
+make[2]: Leaving directory '/sources/kbd-2.10.0/src/libcommon'
+Making check in libkbdfile
+make[2]: Entering directory '/sources/kbd-2.10.0/src/libkbdfile'
+make[2]: Nothing to be done for 'check'.
+make[2]: Leaving directory '/sources/kbd-2.10.0/src/libkbdfile'
+Making check in libkfont
+make[2]: Entering directory '/sources/kbd-2.10.0/src/libkfont'
+make[2]: Nothing to be done for 'check'.
+make[2]: Leaving directory '/sources/kbd-2.10.0/src/libkfont'
+Making check in libkeymap
+make[2]: Entering directory '/sources/kbd-2.10.0/src/libkeymap'
+make  check-am
+make[3]: Entering directory '/sources/kbd-2.10.0/src/libkeymap'
+make[3]: Leaving directory '/sources/kbd-2.10.0/src/libkeymap'
+make[2]: Leaving directory '/sources/kbd-2.10.0/src/libkeymap'
+Making check in vlock
+make[2]: Entering directory '/sources/kbd-2.10.0/src/vlock'
+make[2]: Nothing to be done for 'check'.
+make[2]: Leaving directory '/sources/kbd-2.10.0/src/vlock'
+make[2]: Entering directory '/sources/kbd-2.10.0/src'
+make[2]: Nothing to be done for 'check-am'.
+make[2]: Leaving directory '/sources/kbd-2.10.0/src'
+make[1]: Leaving directory '/sources/kbd-2.10.0/src'
+Making check in data
+make[1]: Entering directory '/sources/kbd-2.10.0/data'
+make[1]: Nothing to be done for 'check'.
+make[1]: Leaving directory '/sources/kbd-2.10.0/data'
+Making check in po
+make[1]: Entering directory '/sources/kbd-2.10.0/po'
+make[1]: Nothing to be done for 'check'.
+make[1]: Leaving directory '/sources/kbd-2.10.0/po'
+Making check in docs
+make[1]: Entering directory '/sources/kbd-2.10.0/docs'
+Making check in man
+make[2]: Entering directory '/sources/kbd-2.10.0/docs/man'
+Making check in man1
+make[3]: Entering directory '/sources/kbd-2.10.0/docs/man/man1'
+make[3]: Nothing to be done for 'check'.
+make[3]: Leaving directory '/sources/kbd-2.10.0/docs/man/man1'
+Making check in man5
+make[3]: Entering directory '/sources/kbd-2.10.0/docs/man/man5'
+make[3]: Nothing to be done for 'check'.
+make[3]: Leaving directory '/sources/kbd-2.10.0/docs/man/man5'
+Making check in man8
+make[3]: Entering directory '/sources/kbd-2.10.0/docs/man/man8'
+make[3]: Nothing to be done for 'check'.
+make[3]: Leaving directory '/sources/kbd-2.10.0/docs/man/man8'
+Making check in man1misc
+make[3]: Entering directory '/sources/kbd-2.10.0/docs/man/man1misc'
+make[3]: Nothing to be done for 'check'.
+make[3]: Leaving directory '/sources/kbd-2.10.0/docs/man/man1misc'
+Making check in man8misc
+make[3]: Entering directory '/sources/kbd-2.10.0/docs/man/man8misc'
+make[3]: Nothing to be done for 'check'.
+make[3]: Leaving directory '/sources/kbd-2.10.0/docs/man/man8misc'
+make[3]: Entering directory '/sources/kbd-2.10.0/docs/man'
+make[3]: Nothing to be done for 'check-am'.
+make[3]: Leaving directory '/sources/kbd-2.10.0/docs/man'
+make[2]: Leaving directory '/sources/kbd-2.10.0/docs/man'
+Making check in reference
+make[2]: Entering directory '/sources/kbd-2.10.0/docs/reference'
+make[3]: Entering directory '/sources/kbd-2.10.0/docs/reference'
+make[3]: Nothing to be done for 'check-am'.
+make[3]: Leaving directory '/sources/kbd-2.10.0/docs/reference'
+make[2]: Leaving directory '/sources/kbd-2.10.0/docs/reference'
+make[2]: Entering directory '/sources/kbd-2.10.0/docs'
+make[2]: Nothing to be done for 'check-am'.
+make[2]: Leaving directory '/sources/kbd-2.10.0/docs'
+make[1]: Leaving directory '/sources/kbd-2.10.0/docs'
+Making check in tests
+make[1]: Entering directory '/sources/kbd-2.10.0/tests'
+Making check in helpers
+make[2]: Entering directory '/sources/kbd-2.10.0/tests/helpers'
+make[2]: Nothing to be done for 'check'.
+make[2]: Leaving directory '/sources/kbd-2.10.0/tests/helpers'
+Making check in libcommon
+make[2]: Entering directory '/sources/kbd-2.10.0/tests/libcommon'
+make[2]: Nothing to be done for 'check'.
+make[2]: Leaving directory '/sources/kbd-2.10.0/tests/libcommon'
+Making check in libkfont
+make[2]: Entering directory '/sources/kbd-2.10.0/tests/libkfont'
+make[2]: Nothing to be done for 'check'.
+make[2]: Leaving directory '/sources/kbd-2.10.0/tests/libkfont'
+Making check in libkbdfile
+make[2]: Entering directory '/sources/kbd-2.10.0/tests/libkbdfile'
+make[2]: Nothing to be done for 'check'.
+make[2]: Leaving directory '/sources/kbd-2.10.0/tests/libkbdfile'
+Making check in libkeymap
+make[2]: Entering directory '/sources/kbd-2.10.0/tests/libkeymap'
+make[2]: Nothing to be done for 'check'.
+make[2]: Leaving directory '/sources/kbd-2.10.0/tests/libkeymap'
+make[2]: Entering directory '/sources/kbd-2.10.0/tests'
+make  check-local
+make[3]: Entering directory '/sources/kbd-2.10.0/tests'
+/bin/sh '/sources/kbd-2.10.0/tests/testsuite'  --keywords=unittest  
+## ---------------------- ##
+## kbd 2.10.0 test suite. ##
+## ---------------------- ##
+
+utilities unit tests
+
+  1: loadkeys mutually exclusive options             ok
+  2: loadkeys default keymap                         ok
+  3: loadkeys prefer unicode with keymap file        ok
+  4: loadkeys prefer unicode with stdin              ok
+  5: loadkeys prefer unicode with stdin file         ok
+  6: loadkeys roundtrip                              ok
+  7: loadkeys pipe tkeymap to mktable                ok
+  8: check parsing and restoration of alt_is_meta    ok
+
+libcommon unit tests
+
+  9: test options output                             ok
+ 10: test footer message                             ok
+ 11: test get console                                ok
+
+libkfont unit tests
+
+ 12: test 01 (read font and unicode maps across get paths) ok
+ 13: test 02 (write fonts across retry and tall-font paths) ok
+ 14: test 03 (read and write screen and unicode maps) ok
+ 15: test 04 (read minimal PSF1 font image)          ok
+ 16: test 05 (load console maps from symbolic and binary inputs) ok
+ 17: test 06 (read PSF2 font with unicode table and sequence) ok
+ 18: test 07 (write PSF1 and PSF2 font images)       ok
+ 19: test 08 (reject malformed PSF2 utf8 table)      ok
+ 20: test 09 (reject malformed PSF font metadata)    ok
+ 21: test 10 (save console maps and report write failures) ok
+ 22: test 11 (exercise context logging and kdfontop helpers) ok
+
+libkeymap unit tests
+
+ 23: test 01 (parse charset from keymap)             ok
+ 24: test 02 (default charset without declarations)  ok
+ 25: test 03 (set context options and logging)       ok
+ 26: test 04 (free valid and null contexts)          ok
+ 27: test 05 (resolve key symbols and codes)         ok
+ 28: test 06 (read shifted key values)               ok
+ 29: test 07 (propagate key across all maps)         ok
+ 30: test 08 (read per-map alphabet entries)         ok
+ 31: test 09 (resolve include files from env path)   ok
+ 32: test 10 (iterate and delete functions)          ok
+ 33: test 11 (reject missing functions)              ok
+ 34: test 12 (add duplicate and large map indices)   ok
+ 35: test 13 (count maps in kmap info)               ok
+ 36: test 14 (accept out-of-range map and key indices) ok
+ 37: test 15 (store regular keys and holes)          ok
+ 38: test 16 (roundtrip stored key value)            ok
+ 39: test 17 (add function strings)                  ok
+ 40: test 18 (append many accent entries)            ok
+ 41: test 19 (render summary and symbol tables)      ok
+ 42: test 20 (edit compose table entries)            ok
+ 43: test 21 (load accent table from kernel ioctl)   ok
+ 44: test 22 (load function strings from kernel ioctl) ok
+ 45: test 23 (load keymap entries from kernel ioctl) ok
+ 46: test 24 (load keymaps with manual clear fallback) ok
+ 47: test 25 (switch keyboard mode during Unicode load) ok
+ 48: test 26 (abort when Unicode mode switch fails)  ok
+ 49: test 27 (abort on KDSKBENT permission errors)   ok
+ 50: test 28 (abort on KDSKBENT I/O errors)          ok
+ 51: test 29 (load and clear function strings)       ok
+ 52: test 30 (load compose definitions through KDSKBDIACR) ok
+ 53: test 31 (parse valid in-memory keymap definitions) ok
+ 54: test 32 (reject invalid in-memory keymap definitions) ok
+ 55: test 33 (render alt-is-meta maps)               ok
+ 56: test 34 (dump binary defkeymap)                 skipped (libkeymap.at:180)
+ 57: test 35 (generate keymap table source)          ok
+ 58: test 36 (dump full table in numeric mode)       ok
+ 59: test 37 (dump full table in default mode)       ok
+ 60: test 38 (dump full table as separate lines)     ok
+ 61: test 39 (build binary keymap us.map)            skipped (libkeymap.at:234)
+ 62: test 40 (build binary keymap pt-latin9.map)     skipped (libkeymap.at:244)
+ 63: test 41 (build binary keymap cz.map)            skipped (libkeymap.at:254)
+ 64: test 43 (dump keymaps in supported output formats) ok
+ 65: test 44 (exercise helper and kernel-backed keymap paths) ok
+ 66: test 45 (clamp Unicode compose load below MAX_DIACR) ok
+ 67: test 50 (parse lexer-driven positive keymap edge cases) ok
+ 68: test 51 (reject lexer-driven malformed keymap input) ok
+ 69: test 52 (resolve include files across override and symlink cases) ok
+ 70: test 53 (round-trip parse and canonical dump representative keymaps) ok
+ 71: test 54 (convert XKB layouts to kernel tables)  skipped (libkeymap.at:299)
+ 72: test 55 (select compose rules by sequence and kernel form) skipped (libkeymap.at:305)
+ 73: test 56 (dump converted XKB us,ru keymap)       skipped (libkeymap.at:311)
+ 74: test 57 (dump converted XKB us intl keymap with compose) skipped (libkeymap.at:320)
+ 75: test 58 (dump converted XKB cz keymap with compose) skipped (libkeymap.at:329)
+ 76: test 59 (dump converted XKB de keymap with compose) skipped (libkeymap.at:338)
+ 77: test 60 (dump converted XKB gr keymap with compose) skipped (libkeymap.at:347)
+ 78: test 61 (xkb conversion without compose table)  skipped (libkeymap.at:356)
+ 79: test 62 (xkb key fallback across groups)        skipped (libkeymap.at:362)
+ 80: test 63 (xkb Cyrillic aliases covered by Unicode fallback) skipped (libkeymap.at:368)
+ 81: test 64 (xkb Serbian aliases covered by Unicode fallback) skipped (libkeymap.at:374)
+ 82: test 65 (use first keysym from multi-symbol XKB levels) skipped (libkeymap.at:380)
+ 83: test 66 (legacy CTRL+ALT XKB type keeps VT switching canonical) skipped (libkeymap.at:386)
+ 84: test 67 (stress four distinct XKB layouts in one keymap) skipped (libkeymap.at:392)
+
+libkbdfile unit tests
+
+ 85: test 01 (create and free kbdfile object)        ok
+ 86: test 02 (resolve keymap paths across suffix and layout variants) ok
+ 87: test 03 (open direct and compressed files through libkbdfile) ok
+ 88: test 04 (set and get logging context state)     ok
+ 89: test 05 (load shared library symbols lazily)    ok
+
+## ------------- ##
+## Test results. ##
+## ------------- ##
+
+71 tests were successful.
+18 tests were skipped.
+make[3]: Leaving directory '/sources/kbd-2.10.0/tests'
+make[2]: Leaving directory '/sources/kbd-2.10.0/tests'
+make[1]: Leaving directory '/sources/kbd-2.10.0/tests'
+make[1]: Entering directory '/sources/kbd-2.10.0'
+make[1]: Leaving directory '/sources/kbd-2.10.0'

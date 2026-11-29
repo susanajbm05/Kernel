@@ -1,0 +1,130 @@
+The Meson build system
+Version: 1.12.0
+Source dir: /sources/p11-kit-0.26.5
+Build dir: /sources/p11-kit-0.26.5/build
+Build type: native build
+Project name: p11-kit
+Project version: 0.26.5
+C compiler for the host machine: cc (gcc 16.2.0 "cc (GCC) 16.2.0")
+C linker for the host machine: cc ld.bfd 2.47.20260726
+Host machine cpu family: x86_64
+Host machine cpu: x86_64
+Has header "libintl.h" : YES 
+Library intl found: NO
+Checking for size of "unsigned long" : 8 
+Run-time dependency threads found: YES
+Checking for function "pthread_create" with dependency threads: YES 
+Checking for function "nanosleep" : YES 
+Checking for function "dlopen" : YES 
+Library nsl found: NO
+Has header "locale.h" : YES 
+Checking for type "locale_t" : YES 
+Checking for function "newlocale" : YES 
+Checking for function "strerror_l" : YES 
+Has header "sys/resource.h" : YES 
+Has header "sys/un.h" : YES 
+Has header "ucred.h" : NO 
+Checking for function "fdwalk" : NO 
+Checking for function "getexecname" : NO 
+Checking for function "getpeereid" : NO 
+Checking for function "getpeerucred" : NO 
+Checking for function "getprogname" : NO 
+Checking for function "getresuid" : YES 
+Checking for function "isatty" : YES 
+Checking for function "issetugid" : NO 
+Checking for function "mkdtemp" : YES 
+Checking for function "mkstemp" : YES 
+Checking for function "readpassphrase" : NO 
+Checking for function "secure_getenv" : YES 
+Checking for function "strndup" : YES 
+Checking for function "strnstr" : NO 
+Checking for function "getauxval" : YES 
+Checking whether type "struct dirent" has member "d_type" : YES 
+Checking if "thread-local storage class" compiles: YES 
+Checking for function "gmtime_r" : YES 
+Checking if "program_invocation_short_name_test_code" links: YES 
+Checking if "__libc_enable_secure" links: YES 
+Checking if "vsock_test" compiles: YES 
+Checking for type "sighandler_t" : NO 
+Checking for type "sig_t" : NO 
+Checking for type "__sighandler_t" : NO 
+Checking for type "sighandler_t" : NO 
+Checking for type "sig_t" : YES 
+Checking for type "__sighandler_t" : YES 
+Has header "stdbool.h" : YES 
+Checking for function "asprintf" : YES 
+Checking for function "basename" : YES 
+Checking for function "memdup" : NO 
+Checking for function "reallocarray" : YES 
+Checking for function "secure_getenv" : YES (cached)
+Checking for function "setenv" : YES 
+Checking for function "strnstr" : NO (cached)
+Checking for function "vasprintf" : YES 
+Checking for function "strerror_r" : YES 
+Checking if "GNU strerror_r check" compiles: YES 
+Header "errno.h" has symbol "program_invocation_short_name" : YES 
+Header "stdio.h" has symbol "asprintf" : YES 
+Header "stdio.h" has symbol "vasprintf" : YES 
+Header "stdlib.h" has symbol "reallocarray" : YES 
+Found pkg-config: YES (/usr/bin/pkg-config) 3.0.5
+Run-time dependency libffi found: YES 3.8.0
+Run-time dependency libtasn1 found: YES 4.21.0
+Program asn1Parser found: YES (/usr/bin/asn1Parser)
+Dependency systemd for host machine skipped: feature systemd disabled
+Configuring config.h using configuration
+Program python3 found: YES (/usr/bin/python3)
+
+Executing subproject pkcs11-json for machine: host 
+
+pkcs11-json| Project name: pkcs11-json
+pkcs11-json| Project version: undefined
+pkcs11-json| Program castxml found: NO
+pkcs11-json| Program cp found: YES (/usr/bin/cp)
+pkcs11-json| Build targets in project: 0
+pkcs11-json| Subproject pkcs11-json finished.
+
+Checking for function "readpassphrase" : NO (cached)
+Configuring test-init.sh using configuration
+Configuring version.h using configuration
+Compiler for C supports link arguments -Wl,--version-script,/sources/p11-kit-0.26.5/p11-kit/libp11-kit.map: YES 
+Compiler for C supports link arguments -Wl,-z,nodelete: YES 
+Compiler for C supports link arguments -Wl,--version-script,/sources/p11-kit-0.26.5/p11-kit/p11-module.map: YES 
+Program gen-pkcs11-gnu.sh found: YES (/sources/p11-kit-0.26.5/p11-kit/gen-pkcs11-gnu.sh)
+Program test-objects.sh found: YES (/sources/p11-kit-0.26.5/p11-kit/test-objects.sh)
+Program test-lists.sh found: YES (/sources/p11-kit-0.26.5/p11-kit/test-lists.sh)
+Program test-messages.sh found: YES (/sources/p11-kit-0.26.5/p11-kit/test-messages.sh)
+Program test-server.sh found: YES (/sources/p11-kit-0.26.5/p11-kit/test-server.sh)
+Program test-list-mechanisms.sh found: YES (/sources/p11-kit-0.26.5/p11-kit/test-list-mechanisms.sh)
+Program test-list-tokens.sh found: YES (/sources/p11-kit-0.26.5/p11-kit/test-list-tokens.sh)
+Program test-generate-keypair.sh found: YES (/sources/p11-kit-0.26.5/p11-kit/test-generate-keypair.sh)
+Program test-export-public.sh found: YES (/sources/p11-kit-0.26.5/p11-kit/test-export-public.sh)
+Program test-import-public.sh found: YES (/sources/p11-kit-0.26.5/p11-kit/test-import-public.sh)
+Program test-profiles.sh found: YES (/sources/p11-kit-0.26.5/p11-kit/test-profiles.sh)
+Found pkg-config: YES (/usr/bin/pkg-config) 3.0.5
+Configuring pkcs11.conf.example using configuration
+Program msgfmt found: YES (/usr/bin/msgfmt)
+Program msginit found: YES (/usr/bin/msginit)
+Program msgmerge found: YES (/usr/bin/msgmerge)
+Program xgettext found: YES (/usr/bin/xgettext)
+Did not find CMake 'cmake'
+Found CMake: NO
+Run-time dependency bash-completion found: NO  (tried pkg-config and cmake)
+bash-completion/meson.build:7: WARNING: Will not install bash completion due to missing dependencies!
+Build targets in project: 200
+NOTICE: Future-deprecated features used:
+ * 1.12.0: {'"shared_module" keyword argument "name_suffix" of type list'}
+
+p11-kit 0.26.5
+
+  Subprojects (for host machine)
+    pkcs11-json: YES
+
+  User defined options
+    buildtype  : release
+    gtk_doc    : false
+    man        : false
+    prefix     : /usr
+    systemd    : disabled
+    trust_paths: /etc/pki/anchors
+
+Found ninja-1.13.2 at /usr/bin/ninja

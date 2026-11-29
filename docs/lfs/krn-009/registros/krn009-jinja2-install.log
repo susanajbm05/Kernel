@@ -1,0 +1,6 @@
+Looking in links: /tmp/krn009-python-wheels
+Processing ./tmp/krn009-python-wheels/jinja2-3.1.6-py3-none-any.whl
+Requirement already satisfied: MarkupSafe>=2.0 in ./usr/lib/python3.14/site-packages (from Jinja2==3.1.6) (3.0.3)
+Installing collected packages: Jinja2
+Successfully installed Jinja2-3.1.6
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.

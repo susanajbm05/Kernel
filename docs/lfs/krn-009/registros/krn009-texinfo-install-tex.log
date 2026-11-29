@@ -1,0 +1,10 @@
+cd doc && make TEXMF=/usr/share/texmf install-tex
+make[1]: Entering directory '/sources/texinfo-7.3/doc'
+test -n "/usr/share/texmf" || (echo "TEXMF must be set." >&2; exit 1)
+/bin/sh /sources/texinfo-7.3/build-aux/install-sh -d /usr/share/texmf/tex/texinfo /usr/share/texmf/tex/generic/epsf
+/usr/bin/install -c -m 644 ./texinfo.tex /usr/share/texmf/tex/texinfo/texinfo.tex
+/usr/bin/install -c -m 644 ./texinfo-ja.tex /usr/share/texmf/tex/texinfo/texinfo-ja.tex
+/usr/bin/install -c -m 644 ./epsf.tex /usr/share/texmf/tex/generic/epsf/epsf.tex
+for f in txi-ca.tex txi-cs.tex txi-de.tex txi-en.tex txi-es.tex txi-fi.tex txi-fr.tex txi-hu.tex txi-is.tex txi-it.tex txi-ja.tex txi-nb.tex txi-nl.tex txi-nn.tex txi-pl.tex txi-pt.tex txi-pt_BR.tex txi-ru.tex txi-sr.tex txi-tr.tex txi-uk.tex txi-zh.tex; do \
+  /usr/bin/install -c -m 644 ./$f /usr/share/texmf/tex/texinfo/$f; done
+make[1]: Leaving directory '/sources/texinfo-7.3/doc'
