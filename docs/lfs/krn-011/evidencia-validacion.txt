@@ -1,0 +1,21 @@
+======================================
+ KRN-011 - Validación del kernel Linux
+ LFS: /mnt/lfs
+ Kernel: 7.1.8
+======================================
+
+===== ARCHIVOS DEL KERNEL =====
+[OK] /mnt/lfs/boot/vmlinuz-7.1.8-onyx
+[OK] /mnt/lfs/boot/System.map-7.1.8
+[OK] /mnt/lfs/boot/config-7.1.8
+
+===== MÓDULOS =====
+[OK] /mnt/lfs/lib/modules/7.1.8
+
+===== CONFIGURACIÓN DRM =====
+[OK] CONFIG_DRM=y
+[OK] CONFIG_DRM_SIMPLEDRM=y
+[OK] CONFIG_DRM_VMWGFX=y
+[OK] CONFIG_FRAMEBUFFER_CONSOLE=y
+
+[OK] Validación KRN-011 completada correctamente.
