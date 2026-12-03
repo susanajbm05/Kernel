@@ -1,69 +1,42 @@
 # Auditoría y validación de KRN-010
 
-La auditoría cruza el código, el [registro histórico](README.md#evidencia-del-cierre-técnico)
-y la [captura offline del estado activo](evidencia-krn010.txt). Las dos
-aplicaciones históricas fueron `--system-config` e
-`--initialize-auth --preserve-public-auth`. La captura nueva registra el
-estado observado y complementa el historial de aplicación y simulaciones.
+Las aplicaciones históricas fueron `--system-config` e
+`--initialize-auth --preserve-public-auth`. El [historial de aplicación](README.md#evidencia-del-cierre-técnico)
+documenta esas fases y sus simulaciones.
 
-## Evidencia offline del estado activo
+## Verificaciones offline reportadas por el usuario
 
-| Dato | Valor |
+Los resultados corresponden al estado activo de `Onyx-KRN010` inspeccionado
+desde Ubuntu Live. [evidencia-krn010.txt](evidencia-krn010.txt) recoge el reporte
+y conserva por separado el extracto que ya figuraba en el repositorio. Los
+registros originales de terminal de la validación y el inventario original
+de VirtualBox siguen pendientes de adjuntar.
+
+| Dato | Resultado reportado |
 | --- | --- |
-| Fecha de la captura | `2026-12-03T04:45:07+00:00` (2 de diciembre de 2026, 22:45:07 en Tegucigalpa) |
-| VM | `Onyx-KRN010` |
-| VDI base informado por el equipo | `C:\Users\50497\Downloads\ONYX-LFS-KRN009.vdi` |
-| VDI diferencial activo informado por el equipo | `e229c8cc-500f-45b3-9ab5-4d1db8486c00` |
-| Instantáneas informadas por el equipo | `Base-KRN009`, `Pre-Aplicacion-KRN010`, `Post-SystemConfig-KRN010` |
-| Volumen y montaje | `/dev/sda1`, ext4, `/mnt/onyx`, opciones `ro,relatime,norecovery` |
-| UUID del sistema de archivos | `35aff4c3-b09a-4f70-ba0c-ee1608655e6d` |
-| PARTUUID y tamaño de bloque | `dab3c6e7-0516-43c4-a678-85680a959bf7`, 4096 bytes |
-| Archivos verificados, todos `root:root` | `0644` para `fstab`, `hostname`, `hosts`, `nsswitch.conf` y `locale.conf`. `0600` para `shadow` y `gshadow`. |
-| Comprobación de cuentas | `pwck -r` y `grpck -r` devolvieron código `0`. |
-| systemd e init | La captura registra `systemd=0` en la comprobación de presencia y el enlace `/sbin/init → ../lib/systemd/systemd`. |
-| Locale declarado | `LANG=es_HN.UTF-8` en `locale.conf`. |
-| Locale compilado y probado offline | Dentro del chroot de LFS, `locale -a` listó `es_HN.utf8`. Al ejecutar `locale` con `env -i` y `LANG=es_HN.UTF-8`, las doce categorías `LC_*` usaron ese locale, `LC_ALL` quedó vacío y no se reportaron advertencias. El montaje permaneció en solo lectura con `norecovery`. |
-
-SHA-256 de archivos completos, transcritos de la captura.
-
-| Archivo | SHA-256 |
-| --- | --- |
-| `/mnt/onyx/etc/passwd` | `caede135f9ca7ec1f62392f6f61ab03a3f4c2f95edf7c7dc0e9fe072d9218e40` |
-| `/mnt/onyx/etc/group` | `300b46a7d633c4d98844597e197a0a11b40ab43bff499746ef2b4f8b35d8bddd` |
-| `/mnt/onyx/etc/shadow` | `c260d422a04eca3357be86c93a445c04b5142f0836296c075c318db66818fb3c` |
-| `/mnt/onyx/etc/gshadow` | `4226c54512faf05bd63af664d2d82ef3925617f8e82901e6c3ab4a1727aaa710` |
-
-La captura aporta cuatro hashes de cuentas. La comparación con respaldos de
-`passwd` y `group`, los hashes de los cuatro archivos de sistema y las
-simulaciones sin cambios siguen respaldados por el reporte histórico.
-La captura nueva no incluye esas salidas.
-
-## Requisitos y estado
-
-| Requisito | Estado | Evidencia y comprobación pendiente |
-| --- | --- | --- |
-| systemd e init | Parcialmente validado | Presencia del binario y destino del enlace confirmados offline. El plan general comprueba estáticamente el destino y las unidades requeridas. Las dos fases aplicadas no configuran systemd. Faltan PID 1, objetivo efectivo y unidades al arrancar. |
-| Usuarios y grupos | Parcialmente validado | La captura incluye hashes de `passwd` y `group`, y las comprobaciones offline de coherencia dieron código 0. La conservación frente a respaldos fue reportada en la sesión anterior. Falta comprobar NSS de cuentas y grupos y el acceso de la cuenta prevista. |
-| shadow y gshadow | Validado offline | Presencia, propietario `root:root`, modo `0600`, hashes y coherencia estática confirmados. El inicio de sesión queda pendiente. |
-| fstab | Implementado y presente offline | El código genera o conserva la entrada compatible y el historial reporta su aplicación. La captura confirma presencia y metadatos. Falta contrastar el contenido y los montajes efectivos. |
-| Hostname | Implementado y presente offline | El historial reporta `onyx` y la captura confirma el archivo. Falta confirmar el nombre efectivo. |
-| hosts y nsswitch.conf | Implementados y presentes offline | El historial reporta la aplicación y la captura confirma los archivos. Falta comprobar los módulos requeridos en el estado activo y la resolución efectiva. |
-| es_HN.UTF-8 | Validado offline en chroot | Se confirmó la declaración, la disponibilidad del locale compilado y su uso en las doce categorías al fijar `LANG` en un entorno limpio. Falta comprobar que una sesión normal de Onyx herede y use ese locale tras el arranque. |
-| Generar locales, instalar o habilitar unidades, preparar credenciales o restaurar instantáneas | Fuera del alcance de esta corrección | La revisión documenta los componentes y su validación. |
+| Cadena diferencial de VirtualBox | VDI base `C:\Users\50497\Downloads\ONYX-LFS-KRN009.vdi` y VDI diferencial activo `{e229c8cc-500f-45b3-9ab5-4d1db8486c00}.vdi`. |
+| Instantáneas existentes | `Base-KRN009`, `Pre-Aplicacion-KRN010`, `Post-SystemConfig-KRN010`. |
+| Volumen | `/dev/sda1`, ext4, UUID `35aff4c3-b09a-4f70-ba0c-ee1608655e6d`, montado en `/mnt/onyx` con `ro,noload`. `findmnt` reportó `ro,relatime,norecovery`. |
+| Presencia y permisos | `/etc/fstab`, `/etc/hostname`, `/etc/hosts`, `/etc/nsswitch.conf` y `/etc/locale.conf` presentes con modo `0644`. `/etc/shadow` y `/etc/gshadow` presentes con modo `0600`. Todos pertenecen a `root:root`. |
+| Identidad local | `/etc/hostname` contiene `onyx`. `/etc/hosts` contiene localhost y `127.0.1.1 onyx`. |
+| Locale | `/etc/locale.conf` declara `LANG=es_HN.UTF-8` y `locale -a` incluye `es_HN.utf8`. `chroot /mnt/onyx /usr/bin/env -i LANG=es_HN.UTF-8 /usr/bin/locale` terminó con código `0` y sin advertencias. |
+| init y unidades | `/sbin/init` enlaza a `../lib/systemd/systemd`. Presentes `default.target`, `multi-user.target`, `systemd-journald.service` y `systemd-udevd.service`. |
+| Coherencia de cuentas | `pwck -r` y `grpck -r` terminaron con código `0`. |
+| Validación de fstab | `findmnt --verify --tab-file /mnt/onyx/etc/fstab --verbose` terminó con código `0`, sin errores ni advertencias. El UUID de la raíz se resolvió a `/dev/sda1`, de tipo ext4. |
+| SHA-256 de cuentas | El usuario reportó que se calcularon durante la validación anterior. Los valores de `passwd`, `group`, `shadow` y `gshadow` se conservan en el extracto previo del repositorio. |
 
 ## Estado de las observaciones
 
 | Frente de revisión | Estado |
 | --- | --- |
-| Prueba dependiente del punto de montaje | Corregida. El caso de identidad simula `Path.stat()` y `Path.is_dir()`. La suite pasó 27 de 27 en Ubuntu WSL. |
-| Lanzadores dependientes de una máquina | Corregido. Los valores del volumen y el hostname se pasan explícitamente. La aplicación conserva las comprobaciones y requiere autorización explícita e interactiva. |
-| Cobertura de los requisitos de KRN-010 | Auditada. El locale compilado y su uso en chroot quedaron verificados. La comprobación offline de systemd e init establece presencia y destino del enlace. Las pruebas de arranque se indican abajo. |
-| Discrepancia del volumen | Los archivos están presentes en el estado activo. Sigue pendiente identificar la instantánea o copia que examinó el revisor y explicar la diferencia. |
-| Evidencias reproducibles | Captura offline incorporada y cotejada con los cuatro SHA-256. Se documentaron por separado el historial de aplicación, la recaptura y las comprobaciones funcionales pendientes. |
+| Prueba dependiente del punto de montaje | El caso de identidad simula `Path.stat()` y `Path.is_dir()`. |
+| Lanzadores dependientes de una máquina | Los puntos de entrada delegan en el lanzador común y reciben explícitamente los datos del volumen y, cuando corresponde, el hostname. La aplicación exige `--apply` y una terminal interactiva. |
+| Discrepancia del volumen | El usuario reportó la presencia de los archivos en el estado activo. Sigue pendiente identificar la instantánea o copia que examinó el revisor y explicar la diferencia. |
+| Registros reproducibles | Se conserva el extracto previo. Está pendiente adjuntar las salidas originales, incluidos los comandos y códigos de salida, los SHA-256 de la validación anterior y la identificación de la cadena de medios. |
 
 ## Comparar estados sin escribir en LFS
 
-El estado activo de `Onyx-KRN010` contiene los archivos que el revisor
+Según el reporte, el estado activo de `Onyx-KRN010` contiene los archivos que el revisor
 encontró ausentes. Sigue abierta la procedencia de aquel resultado de cinco
 ausencias y siete puntos por revisar. No se ha demostrado qué instantánea o
 copia examinó el revisor ni la causa de la discrepancia. Para atribuirla,
@@ -160,9 +133,11 @@ de medios. El UUID de ext4 puede repetirse en copias de la misma instalación.
    cuando las salidas originales o recapturadas se vinculan con dos estados
    identificados y la comparación reproduce las diferencias por archivo.
 
-## Validación posterior al arranque
+## KRN-012 — Validación pendiente tras el arranque
 
-Pendiente. Arranca una copia apta para pruebas con autorización separada,
+El arranque de LFS y las comprobaciones de systemd como PID 1, las
+dependencias operativas de servicios y el inicio de sesión están pendientes.
+Arranca una copia apta para pruebas con autorización separada,
 porque el arranque puede escribir el journal y otros archivos. Captura hora,
 identidad del medio y salidas con códigos por un canal externo.
 
@@ -172,6 +147,7 @@ readlink -f /proc/1/exe
 systemctl get-default
 systemctl is-system-running
 systemctl --failed
+systemctl list-dependencies --all default.target
 systemctl status systemd-journald.service systemd-udevd.service getty@tty1.service
 findmnt --mountpoint / -o TARGET,SOURCE,FSTYPE,UUID,VFS-OPTIONS,FS-OPTIONS
 hostnamectl --static
@@ -187,8 +163,8 @@ locale charmap
 LC_ALL=es_HN.UTF-8 locale -k LC_TIME
 ```
 
-Contrasta PID 1 con el binario systemd, el objetivo con las unidades activas,
-la raíz con el UUID de `fstab`, el hostname con `/etc/hostname` y su resolución
+Contrasta PID 1 con el binario systemd, el objetivo con las unidades activas
+y sus dependencias efectivas. Contrasta la raíz con el UUID de `fstab`, el hostname con `/etc/hostname` y su resolución
 IPv4 con `/etc/hosts`. Para locale, busca `es_HN.utf8` o su grafía equivalente,
 comprueba que la sesión herede `LANG=es_HN.UTF-8` y que use UTF-8 y datos de
 `LC_TIME` sin errores. Ejecuta las comprobaciones de locale en la sesión de

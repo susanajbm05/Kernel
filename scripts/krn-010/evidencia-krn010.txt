@@ -1,3 +1,43 @@
+KRN-010 — Evidencia de validación offline
+
+=== RESULTADOS REPORTADOS POR EL USUARIO ===
+Entorno: Ubuntu Live, VM Onyx-KRN010.
+VDI base: C:\Users\50497\Downloads\ONYX-LFS-KRN009.vdi
+VDI diferencial activo: {e229c8cc-500f-45b3-9ab5-4d1db8486c00}.vdi
+Instantáneas: Base-KRN009, Pre-Aplicacion-KRN010, Post-SystemConfig-KRN010.
+Volumen: /dev/sda1, ext4, UUID 35aff4c3-b09a-4f70-ba0c-ee1608655e6d.
+Montaje: /mnt/onyx con ro,noload. findmnt reportó ro,relatime,norecovery.
+
+Presentes, root:root, modo 0644: /etc/fstab, /etc/hostname, /etc/hosts,
+ /etc/nsswitch.conf y /etc/locale.conf.
+Presentes, root:root, modo 0600: /etc/shadow y /etc/gshadow.
+/etc/hostname: onyx.
+/etc/hosts: contiene localhost y 127.0.1.1 onyx.
+/etc/locale.conf: LANG=es_HN.UTF-8.
+locale -a: incluye es_HN.utf8.
+chroot /mnt/onyx /usr/bin/env -i LANG=es_HN.UTF-8 /usr/bin/locale
+  Código 0, sin advertencias.
+/sbin/init: enlace a ../lib/systemd/systemd.
+Presentes: default.target, multi-user.target, systemd-journald.service
+ y systemd-udevd.service.
+pwck -r: código 0.
+grpck -r: código 0.
+findmnt --verify --tab-file /mnt/onyx/etc/fstab --verbose
+  Código 0, sin errores ni advertencias. El UUID de la raíz se resolvió
+  a /dev/sda1, de tipo ext4.
+SHA-256 de passwd, group, shadow y gshadow: calculados durante la
+validación anterior. El extracto previo de abajo conserva los valores
+que ya figuraban en el repositorio.
+
+=== REGISTROS ORIGINALES PENDIENTES DE ADJUNTAR ===
+Salidas originales de terminal con comandos y códigos de salida, registro
+original de los SHA-256 e inventario original de medios de VirtualBox.
+
+=== KRN-012 — PENDIENTE TRAS EL ARRANQUE ===
+Arranque de LFS, systemd como PID 1, objetivo efectivo, dependencias
+operativas y estado de servicios, e inicio de sesión de la cuenta prevista.
+
+=== EXTRACTO PREVIO CONSERVADO EN EL REPOSITORIO ===
 === FECHA ===
 2026-12-03T04:45:07+00:00
 === VOLUMEN ===
