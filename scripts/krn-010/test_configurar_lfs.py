@@ -43,22 +43,20 @@ class Identidad(unittest.TestCase):
         self.assertIn("Permission denied", str(fallo.exception))
         self.assertNotIn("/ruta/privada", str(fallo.exception))
 
-    def test_uuid_del_lanzador_llega_intacto_a_la_validacion_del_volumen(self):
-        lanzador = Path(__file__).with_name("ejecutar-dry-run.sh").read_bytes()
-        argumento = lanzador.split(b"--uuid ", 1)[1].split(b"\n", 1)[0].decode("ascii")
-        self.assertEqual(argumento, UUID)
+    def test_uuid_explicito_llega_intacto_a_la_validacion_del_volumen(self):
+        uuid = "01234567-89ab-cdef-0123-456789abcdef"
         base = Path(Path.cwd().anchor)
-        raiz, dispositivo = base / "mnt/onyx", base / "dev/sda1"
+        raiz, dispositivo = base / "mnt/lfs-prueba", base / "dev/sdz9"
         argv = ["configurar", "--dry-run", "--root", str(raiz),
-                "--device", str(dispositivo), "--uuid", argumento]
+                "--device", str(dispositivo), "--uuid", uuid]
         with (patch.object(sys, "argv", argv), patch.object(sys, "platform", "linux"),
               patch.object(os, "geteuid", return_value=0, create=True),
               patch.object(Path, "resolve", lambda ruta, strict: ruta),
               patch.object(lfs, "identidad", side_effect=lfs.Bloqueo("Volumen simulado")) as identidad):
             with self.assertRaisesRegex(lfs.Bloqueo, "Volumen simulado"):
                 lfs.main()
-            identidad.assert_called_once_with(raiz, dispositivo, UUID, "ro")
-            argv[-1] = UUID + "\r"
+            identidad.assert_called_once_with(raiz, dispositivo, uuid, "ro")
+            argv[-1] = uuid + "\r"
             identidad.reset_mock()
             with self.assertRaisesRegex(lfs.Bloqueo, "UUID inválido"):
                 lfs.main()
@@ -77,6 +75,7 @@ class Identidad(unittest.TestCase):
         superblock = f"UUID={UUID}\nTYPE=ext4\n"
         inventario = f"8:1 {UUID}\n"
         with (patch.object(Path, "stat", lambda ruta: metadatos[ruta]),
+              patch.object(Path, "is_dir", lambda ruta: ruta == raiz),
               patch.object(os, "major", return_value=8, create=True),
               patch.object(os, "minor", return_value=1, create=True),
               patch.object(lfs, "consultar", side_effect=[montaje, "8:1\n", superblock, inventario,

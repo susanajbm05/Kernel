@@ -1,0 +1,46 @@
+=== FECHA ===
+2026-12-03T04:45:07+00:00
+=== VOLUMEN ===
+/dev/sda1 ext4 ro,relatime,norecovery
+/dev/sda1: UUID="35aff4c3-b09a-4f70-ba0c-ee1608655e6d" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="dab3c6e7-0516-43c4-a678-85680a959bf7"
+=== ARCHIVOS ===
+/mnt/onyx/etc/fstab | 644 | root:root
+/mnt/onyx/etc/hostname | 644 | root:root
+/mnt/onyx/etc/hosts | 644 | root:root
+/mnt/onyx/etc/nsswitch.conf | 644 | root:root
+/mnt/onyx/etc/shadow | 600 | root:root
+/mnt/onyx/etc/gshadow | 600 | root:root
+/mnt/onyx/etc/locale.conf | 644 | root:root
+=== SHA256 ===
+caede135f9ca7ec1f62392f6f61ab03a3f4c2f95edf7c7dc0e9fe072d9218e40  /mnt/onyx/etc/passwd
+300b46a7d633c4d98844597e197a0a11b40ab43bff499746ef2b4f8b35d8bddd  /mnt/onyx/etc/group
+c260d422a04eca3357be86c93a445c04b5142f0836296c075c318db66818fb3c  /mnt/onyx/etc/shadow
+4226c54512faf05bd63af664d2d82ef3925617f8e82901e6c3ab4a1727aaa710  /mnt/onyx/etc/gshadow
+=== CUENTAS ===
+pwck=0
+grpck=0
+=== SYSTEMD ===
+systemd=0
+../lib/systemd/systemd
+=== LOCALE ===
+LANG=es_HN.UTF-8
+=== VALIDACIÓN LOCALE COMPILADO ===
+C
+es_ES.utf8
+es_HN.utf8
+POSIX
+=== VALIDACIÓN LOCALE SIN VARIABLES HEREDADAS ===
+LANG=es_HN.UTF-8
+LC_CTYPE="es_HN.UTF-8"
+LC_NUMERIC="es_HN.UTF-8"
+LC_TIME="es_HN.UTF-8"
+LC_COLLATE="es_HN.UTF-8"
+LC_MONETARY="es_HN.UTF-8"
+LC_MESSAGES="es_HN.UTF-8"
+LC_PAPER="es_HN.UTF-8"
+LC_NAME="es_HN.UTF-8"
+LC_ADDRESS="es_HN.UTF-8"
+LC_TELEPHONE="es_HN.UTF-8"
+LC_MEASUREMENT="es_HN.UTF-8"
+LC_IDENTIFICATION="es_HN.UTF-8"
+LC_ALL=

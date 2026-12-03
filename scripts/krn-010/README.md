@@ -18,10 +18,30 @@ de esa sesión no se adjuntaron al repositorio.
 | Pruebas en Ubuntu Live | 27 de 27 aprobadas. |
 | Recuperación | Instantáneas disponibles según el equipo: `Base-KRN009`, `Pre-Aplicacion-KRN010` y `Post-SystemConfig-KRN010`. |
 
-En la revisión local de Windows pasaron 25 de 27 pruebas. Se omitieron la
-prueba de enlaces simbólicos por falta de privilegios y la de propiedad
-POSIX por requerir `chown`. Los siete scripts Bash pasaron `bash -n` y la
-comprobación de finales LF. Las pruebas locales usaron raíces temporales.
+### Nueva validación offline del estado activo
+
+La [captura de Onyx-KRN010](evidencia-krn010.txt) registra el volumen ext4
+`/dev/sda1` montado en `/mnt/onyx` con `ro,relatime,norecovery`. Confirma la
+presencia de `fstab`, `hostname`, `hosts`, `nsswitch.conf`, `shadow`,
+`gshadow` y `locale.conf`, todos de `root:root`. Las bases protegidas tienen
+modo `0600` y ambos verificadores, `pwck -r` y `grpck -r`, devolvieron `0`.
+
+El estado activo contiene los archivos que el revisor encontró ausentes.
+Sigue pendiente identificar la instantánea o copia que examinó. La captura
+confirma la presencia de systemd, el destino de `/sbin/init` y la declaración
+`LANG=es_HN.UTF-8`. Dentro del chroot de LFS, `locale -a` listó
+`es_HN.utf8` y `locale`, ejecutado con `env -i` y `LANG=es_HN.UTF-8`,
+mostró las doce categorías con ese valor y sin advertencias. El volumen
+permaneció en solo lectura con `norecovery`. Falta comprobar que una sesión
+normal de Onyx herede y use el locale después del arranque.
+La [auditoría](validacion.md#evidencia-offline-del-estado-activo)
+recoge la identidad de los medios, los SHA-256 exactos y el alcance de cada
+comprobación.
+
+Las pruebas automatizadas de esta revisión se ejecutaron en Ubuntu WSL,
+con raíces temporales. Pasaron las 27, incluidas las pruebas POSIX. La
+[auditoría y el protocolo de recaptura](validacion.md) distinguen esta
+ejecución, las comprobaciones offline reportadas y las pendientes al arrancar.
 
 ### Alcance del cierre
 
@@ -45,14 +65,43 @@ sistema. Para conservar esa fase al revertir la inicialización, verifica
 que `Post-SystemConfig-KRN010` corresponda al estado posterior a la
 configuración general y anterior a la inicialización de autenticación.
 
+## Lanzadores con parámetros explícitos
+
+En Ubuntu Live, define las variables con los valores del volumen identificado
+mediante `lsblk`, `blkid -p` y `findmnt`. El ejemplo lee los valores desde la
+terminal y los pasa como argumentos. Usa el hostname aplicado si buscas
+comprobar idempotencia. Conserva juntos los archivos de `scripts/krn-010/`
+en un directorio de confianza, incluido `lanzador-lfs.sh`.
+
+```bash
+read -r -p 'Punto de montaje exacto: ' LFS_ROOT
+read -r -p 'Dispositivo de bloques: ' LFS_DEVICE
+read -r -p 'UUID ext4 verificado: ' LFS_UUID
+read -r -p 'Hostname previsto: ' LFS_HOSTNAME
+
+sudo bash scripts/krn-010/ejecutar-dry-run.sh \
+  --root "$LFS_ROOT" --device "$LFS_DEVICE" --uuid "$LFS_UUID"
+sudo bash scripts/krn-010/ejecutar-system-dry-run.sh \
+  --root "$LFS_ROOT" --device "$LFS_DEVICE" --uuid "$LFS_UUID" --hostname "$LFS_HOSTNAME"
+sudo bash scripts/krn-010/ejecutar-auth-dry-run.sh \
+  --root "$LFS_ROOT" --device "$LFS_DEVICE" --uuid "$LFS_UUID"
+```
+
+Las simulaciones requieren un montaje de solo lectura y rechazan `--apply`.
+La simulación de autenticación exige conservar `passwd` y `group`, al igual
+que su aplicación. Los lanzadores de aplicación requieren `--apply`, una
+terminal interactiva y las confirmaciones descritas abajo. Consulta el
+[protocolo de validación](validacion.md) para inspeccionar una copia con
+protección de bloque y sin reproducir el journal.
+
 ## Diagnóstico de la raíz
 
 Desde Ubuntu Live, con la raíz de LFS 13.1-systemd ya montada en **solo lectura**
-en `/mnt/onyx`, ejecuta desde la raíz del repositorio:
+en `$LFS_ROOT`, ejecuta desde la raíz del repositorio:
 
 ```bash
-findmnt -lnR -o TARGET,SOURCE,FSTYPE,UUID,VFS-OPTIONS --mountpoint /mnt/onyx
-sudo bash scripts/krn-010/diagnostico-lfs.sh /mnt/onyx
+findmnt -lnR -o TARGET,SOURCE,FSTYPE,UUID,VFS-OPTIONS,FS-OPTIONS --mountpoint "$LFS_ROOT"
+sudo bash scripts/krn-010/diagnostico-lfs.sh "$LFS_ROOT"
 ```
 
 Confirma que el origen corresponde al disco entregado para KRN-009. Su entorno
@@ -107,9 +156,7 @@ montada en solo lectura. Para el UUID registrado en KRN-009:
 
 ```bash
 sudo bash scripts/krn-010/configurar-lfs.sh --dry-run \
-  --root /mnt/onyx \
-  --device /dev/disk/by-uuid/35aff4c3-b09a-4f70-ba0c-ee1608655e6d \
-  --uuid 35aff4c3-b09a-4f70-ba0c-ee1608655e6d
+  --root "$LFS_ROOT" --device "$LFS_DEVICE" --uuid "$LFS_UUID"
 ```
 
 Para previsualizar también la cuenta y el hostname, añade
@@ -175,17 +222,15 @@ Desde Ubuntu Live, con la raíz de KRN-009 ya montada en solo lectura:
 
 ```bash
 sudo bash scripts/krn-010/configurar-lfs.sh --dry-run --system-config \
-  --root /mnt/onyx --device /dev/sda1 \
-  --uuid 35aff4c3-b09a-4f70-ba0c-ee1608655e6d --hostname onyx
+  --root "$LFS_ROOT" --device "$LFS_DEVICE" --uuid "$LFS_UUID" --hostname "$LFS_HOSTNAME"
 ```
 
 #### Aplicación autorizada en Ubuntu Live
 
-El [lanzador de aplicación](ejecutar-system-apply.sh) fija `/dev/sda1`,
-`/mnt/onyx`, el UUID de KRN-009 y el hostname definitivo `onyx`. Guárdalo
-junto con `configurar-lfs.sh` y `configurar_lfs.py` en un directorio de
-confianza. Si el dispositivo o UUID cambian en una copia de prueba, usa el
-configurador directamente con los valores verificados de esa copia.
+Usa el [lanzador de aplicación](ejecutar-system-apply.sh) desde una copia
+completa y de confianza del directorio. Pasa los mismos valores verificados
+durante la simulación. La opción explícita `--apply` habilita la solicitud
+interactiva de confirmación.
 
 1. Confirma el hostname y la autorización para cambiar el montaje. Identifica
    la instantánea previa a la aplicación, conserva la base de KRN-009 y
@@ -198,18 +243,19 @@ configurador directamente con los valores verificados de esa copia.
    arranque el lanzador.
 
    ```bash
-   sudo umount /mnt/onyx
-   sudo mount -t ext4 -o rw /dev/sda1 /mnt/onyx
+   sudo umount -- "$LFS_ROOT"
+   sudo mount -t ext4 -o rw -- "$LFS_DEVICE" "$LFS_ROOT"
    ```
 
-3. Ejecuta desde el directorio que contiene los tres archivos:
+3. Ejecuta desde la raíz del repositorio:
 
    ```bash
-   sudo bash ejecutar-system-apply.sh
+   sudo bash scripts/krn-010/ejecutar-system-apply.sh --apply \
+     --root "$LFS_ROOT" --device "$LFS_DEVICE" --uuid "$LFS_UUID" --hostname "$LFS_HOSTNAME"
    ```
 
    El lanzador comprueba el montaje, el tipo y el UUID del superblock y
-   pide escribir `onyx`. El configurador presenta el plan y, si hay
+   pide escribir el hostname elegido. El configurador presenta el plan y, si hay
    cambios, solicita el UUID completo antes de crear el respaldo. El
    lanzador no cambia montajes. Conserva la ruta del manifiesto que
    imprime el configurador.
@@ -251,12 +297,11 @@ una base protegida parcial, un respaldo local, un campo vacío o inesperado,
 o una incoherencia de cuentas y grupos, el modo se detiene. Recupera
 credenciales existentes cuando sea posible.
 
-Con `/mnt/onyx` en solo lectura, para previsualizar exclusivamente las bases:
+Con `$LFS_ROOT` en solo lectura, para previsualizar exclusivamente las bases:
 
 ```bash
 sudo bash scripts/krn-010/configurar-lfs.sh --dry-run --initialize-auth --preserve-public-auth \
-  --root /mnt/onyx --device /dev/sda1 \
-  --uuid 35aff4c3-b09a-4f70-ba0c-ee1608655e6d
+  --root "$LFS_ROOT" --device "$LFS_DEVICE" --uuid "$LFS_UUID"
 ```
 
 Usa el dispositivo y UUID reales si cambian en una copia de prueba. Con
@@ -269,9 +314,8 @@ Una segunda inspección con ambas bases presentes y coherentes muestra un
 plan sin cambios.
 
 **Aplicación offline.** Para el volumen confirmado de KRN-009, usa
-[`ejecutar-auth-apply.sh`](ejecutar-auth-apply.sh) junto con
-`configurar-lfs.sh` y la versión actualizada de `configurar_lfs.py` en un
-directorio de confianza. El lanzador activa `--preserve-public-auth`.
+[`ejecutar-auth-apply.sh`](ejecutar-auth-apply.sh) desde una copia completa
+y de confianza del directorio. El lanzador activa `--preserve-public-auth`.
 Si el plan requiere escribir `passwd` o `group`, se detiene. El modo
 rechaza `--hostname` y `--user` y mantiene fuera de su alcance los archivos
 del modo `--system-config` y `locale.conf`.
@@ -284,7 +328,13 @@ del modo `--system-config` y `locale.conf`.
    Usa el procedimiento de montaje de la sección anterior. El montaje
    puede reproducir el journal. Mantén el volumen offline y sin
    submontajes ni editores concurrentes.
-3. Desde el directorio de confianza, ejecuta `sudo bash ejecutar-auth-apply.sh`.
+3. Desde la raíz del repositorio, ejecuta:
+
+   ```bash
+   sudo bash scripts/krn-010/ejecutar-auth-apply.sh --apply \
+     --root "$LFS_ROOT" --device "$LFS_DEVICE" --uuid "$LFS_UUID"
+   ```
+
    Revisa que el plan solo proponga crear `/etc/shadow` y `/etc/gshadow`.
    Escribe el UUID completo y luego `INICIALIZAR SIN RECUPERAR CREDENCIALES`
    para autorizar la creación con contraseñas bloqueadas y confirmar que
@@ -362,7 +412,7 @@ Si falla la reversión o se pierde la ejecución:
 ### Pruebas sin el VDI
 
 ```bash
-bash -n scripts/krn-010/configurar-lfs.sh
+for script in scripts/krn-010/*.sh; do bash -n "$script" || exit; done
 sudo python3 -B scripts/krn-010/test_configurar_lfs.py -v
 ```
 
