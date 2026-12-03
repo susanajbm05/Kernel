@@ -22,3 +22,36 @@
 [OK] CONFIG_FRAMEBUFFER_CONSOLE=y
 
 [OK] Validación KRN-011 completada correctamente.
+
+===== EVIDENCIA DETALLADA DE INSTALACIÓN =====
+-rw-r--r-- 1 root root 9.0M Dec  2 17:24 /mnt/lfs/boot/System.map-7.1.8
+-rw-r--r-- 1 root root 145K Dec  2 17:24 /mnt/lfs/boot/config-7.1.8
+-rw-r--r-- 1 root root  15M Dec  2 17:24 /mnt/lfs/boot/vmlinuz-7.1.8-onyx
+-rw-r--r-- 1 root root  15M Dec  2 17:13 /mnt/lfs/sources/linux-7.1.8/arch/x86/boot/bzImage
+
+===== MÓDULOS .ko INSTALADOS =====
+/mnt/lfs/lib/modules/7.1.8/kernel/fs/efivarfs/efivarfs.ko
+/mnt/lfs/lib/modules/7.1.8/kernel/drivers/thermal/intel/x86_pkg_temp_thermal.ko
+/mnt/lfs/lib/modules/7.1.8/kernel/net/ipv6/sit.ko
+/mnt/lfs/lib/modules/7.1.8/kernel/net/ipv6/netfilter/nf_reject_ipv6.ko
+/mnt/lfs/lib/modules/7.1.8/kernel/net/ipv4/ip_tunnel.ko
+/mnt/lfs/lib/modules/7.1.8/kernel/net/ipv4/tunnel4.ko
+/mnt/lfs/lib/modules/7.1.8/kernel/net/ipv4/netfilter/nf_reject_ipv4.ko
+/mnt/lfs/lib/modules/7.1.8/kernel/net/netfilter/xt_mark.ko
+/mnt/lfs/lib/modules/7.1.8/kernel/net/netfilter/xt_LOG.ko
+/mnt/lfs/lib/modules/7.1.8/kernel/net/netfilter/xt_addrtype.ko
+/mnt/lfs/lib/modules/7.1.8/kernel/net/netfilter/nf_log_syslog.ko
+/mnt/lfs/lib/modules/7.1.8/kernel/net/netfilter/xt_MASQUERADE.ko
+
+===== MODINFO DE MÓDULO =====
+filename:       /mnt/lfs/lib/modules/7.1.8/kernel/fs/efivarfs/efivarfs.ko
+alias:          fs-efivarfs
+license:        GPL
+description:    EFI Variable Filesystem
+author:         Matthew Garrett, Jeremy Kerr
+import_ns:      EFIVAR
+depends:        
+intree:         Y
+name:           efivarfs
+retpoline:      Y
+vermagic:       7.1.8 SMP preempt mod_unload 
