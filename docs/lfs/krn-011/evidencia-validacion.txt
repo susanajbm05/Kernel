@@ -11,6 +11,9 @@
 
 ===== MÓDULOS =====
 [OK] /mnt/lfs/lib/modules/7.1.8
+[OK] Se encontraron 12 módulos .ko
+[OK] /mnt/lfs/lib/modules/7.1.8/modules.dep
+[OK] modinfo puede inspeccionar módulos
 
 ===== CONFIGURACIÓN DRM =====
 [OK] CONFIG_DRM=y

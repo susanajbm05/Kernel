@@ -1,13 +1,20 @@
 #!/bin/bash
 
-set -e
+set -euo pipefail
 
 KERNEL_VERSION="7.1.8"
+JOBS="${JOBS:-2}"
 KERNEL_DIR="/sources/linux-$KERNEL_VERSION"
+
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
+VERSIONED_CONFIG="$REPO_ROOT/configs/krn-011/kernel-$KERNEL_VERSION.config"
 
 echo "============================================"
 echo " KRN-011 - Configuración y compilación Kernel"
 echo " Kernel Linux: $KERNEL_VERSION"
+echo " Trabajos paralelos: $JOBS"
+echo " Repositorio: $REPO_ROOT"
 echo "============================================"
 echo
 
@@ -16,16 +23,22 @@ if [ ! -d "$KERNEL_DIR" ]; then
     exit 1
 fi
 
+if [ ! -f "$VERSIONED_CONFIG" ]; then
+    echo "[ERROR] No existe la configuración versionada:"
+    echo "        $VERSIONED_CONFIG"
+    exit 1
+fi
+
 cd "$KERNEL_DIR"
 
-echo "===== CONFIGURACIÓN BASE ====="
+echo "===== CONFIGURACIÓN VERSIONADA ====="
 
-if [ ! -f .config ]; then
-    echo "[INFO] Generando configuración x86_64 por defecto..."
-    make defconfig
-else
-    echo "[OK] Se encontró una configuración existente."
-fi
+cp -v "$VERSIONED_CONFIG" .config
+
+make olddefconfig
+
+echo "[OK] Configuración versionada aplicada:"
+echo "     $VERSIONED_CONFIG"
 
 echo
 echo "===== CONFIGURACIÓN DRM / VIRTUALBOX ====="
@@ -38,12 +51,19 @@ echo "===== CONFIGURACIÓN DRM / VIRTUALBOX ====="
 
 make olddefconfig
 
-echo "[OK] Configuración del kernel actualizada."
+echo "[OK] Configuración del kernel validada."
 
 echo
 echo "===== COMPILACIÓN DEL KERNEL ====="
 
-make
+make -j"$JOBS"
+
+if [ ! -f arch/x86/boot/bzImage ]; then
+    echo "[ERROR] No se generó arch/x86/boot/bzImage"
+    exit 1
+fi
+
+echo "[OK] bzImage generado correctamente."
 
 echo
 echo "===== INSTALACIÓN DE MÓDULOS ====="
