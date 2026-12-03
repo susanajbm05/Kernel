@@ -1,35 +1,34 @@
 ======================================
  KRN-011 - Validación del kernel Linux
- LFS: /mnt/lfs
- Kernel: 7.1.8
 ======================================
+
+LFS:             /mnt/lfs
+Kernel:          7.1.8
+BOOT_DIR:        /mnt/lfs/boot
+MODULE_DIR:      /mnt/lfs/lib/modules/7.1.8
+CONFIG:          /mnt/lfs/boot/config-7.1.8
+
+===== IDENTIDAD DEL SISTEMA =====
+NAME="Linux From Scratch"
+
+[OK] Raíz Linux From Scratch verificada.
 
 ===== ARCHIVOS DEL KERNEL =====
 [OK] /mnt/lfs/boot/vmlinuz-7.1.8-onyx
 [OK] /mnt/lfs/boot/System.map-7.1.8
 [OK] /mnt/lfs/boot/config-7.1.8
 
+Detalle de archivos instalados:
+-rw-r--r-- 1 root root 9.0M Dec  2 23:26 /mnt/lfs/boot/System.map-7.1.8
+-rw-r--r-- 1 root root 145K Dec  2 23:26 /mnt/lfs/boot/config-7.1.8
+-rw-r--r-- 1 root root  15M Dec  2 23:26 /mnt/lfs/boot/vmlinuz-7.1.8-onyx
+
 ===== MÓDULOS =====
 [OK] /mnt/lfs/lib/modules/7.1.8
 [OK] Se encontraron 12 módulos .ko
 [OK] /mnt/lfs/lib/modules/7.1.8/modules.dep
-[OK] modinfo puede inspeccionar módulos
 
-===== CONFIGURACIÓN DRM =====
-[OK] CONFIG_DRM=y
-[OK] CONFIG_DRM_SIMPLEDRM=y
-[OK] CONFIG_DRM_VMWGFX=y
-[OK] CONFIG_FRAMEBUFFER_CONSOLE=y
-
-[OK] Validación KRN-011 completada correctamente.
-
-===== EVIDENCIA DETALLADA DE INSTALACIÓN =====
--rw-r--r-- 1 root root 9.0M Dec  2 17:24 /mnt/lfs/boot/System.map-7.1.8
--rw-r--r-- 1 root root 145K Dec  2 17:24 /mnt/lfs/boot/config-7.1.8
--rw-r--r-- 1 root root  15M Dec  2 17:24 /mnt/lfs/boot/vmlinuz-7.1.8-onyx
--rw-r--r-- 1 root root  15M Dec  2 17:13 /mnt/lfs/sources/linux-7.1.8/arch/x86/boot/bzImage
-
-===== MÓDULOS .ko INSTALADOS =====
+Módulos .ko instalados:
 /mnt/lfs/lib/modules/7.1.8/kernel/fs/efivarfs/efivarfs.ko
 /mnt/lfs/lib/modules/7.1.8/kernel/drivers/thermal/intel/x86_pkg_temp_thermal.ko
 /mnt/lfs/lib/modules/7.1.8/kernel/net/ipv6/sit.ko
@@ -43,7 +42,12 @@
 /mnt/lfs/lib/modules/7.1.8/kernel/net/netfilter/nf_log_syslog.ko
 /mnt/lfs/lib/modules/7.1.8/kernel/net/netfilter/xt_MASQUERADE.ko
 
-===== MODINFO DE MÓDULO =====
+===== MODINFO =====
+[OK] modinfo puede inspeccionar módulos.
+
+Módulo utilizado para la validación:
+/mnt/lfs/lib/modules/7.1.8/kernel/fs/efivarfs/efivarfs.ko
+
 filename:       /mnt/lfs/lib/modules/7.1.8/kernel/fs/efivarfs/efivarfs.ko
 alias:          fs-efivarfs
 license:        GPL
@@ -55,3 +59,33 @@ intree:         Y
 name:           efivarfs
 retpoline:      Y
 vermagic:       7.1.8 SMP preempt mod_unload 
+
+===== CONFIGURACIÓN DRM =====
+[OK] CONFIG_DRM=y
+[OK] CONFIG_DRM_SIMPLEDRM=y
+[OK] CONFIG_DRM_VMWGFX=y
+[OK] CONFIG_DRM_FBDEV_EMULATION=y
+[OK] CONFIG_FRAMEBUFFER_CONSOLE=y
+
+===== SOPORTE BÁSICO DEL SISTEMA =====
+[OK] CONFIG_EXT4_FS=y
+[OK] CONFIG_ATA=y
+[OK] CONFIG_SATA_AHCI=y
+[OK] CONFIG_ATA_PIIX=y
+[OK] CONFIG_DEVTMPFS=y
+[OK] CONFIG_PROC_FS=y
+[OK] CONFIG_SYSFS=y
+[OK] CONFIG_TMPFS=y
+
+===== RESULTADO =====
+[OK] Kernel instalado: /mnt/lfs/boot/vmlinuz-7.1.8-onyx
+[OK] System.map instalado: /mnt/lfs/boot/System.map-7.1.8
+[OK] Configuración instalada: /mnt/lfs/boot/config-7.1.8
+[OK] Directorio de módulos: /mnt/lfs/lib/modules/7.1.8
+[OK] Módulos .ko encontrados: 12
+[OK] modules.dep verificado
+[OK] modinfo verificado
+[OK] Configuración DRM verificada
+[OK] Soporte básico del sistema verificado
+
+[OK] Validación KRN-011 completada correctamente.
