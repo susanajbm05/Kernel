@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
 set -euo pipefail
-
-sudo bash /tmp/configurar-lfs.sh --dry-run \
-  --root /mnt/onyx \
-  --device /dev/sda1 \
-  --uuid 35aff4c3-b09a-4f70-ba0c-ee1608655e6d
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+base=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
+exec /bin/bash "$base/lanzador-lfs.sh" dry-run general "$@"
