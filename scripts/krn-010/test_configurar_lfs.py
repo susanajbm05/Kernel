@@ -16,7 +16,7 @@ from unittest.mock import patch
 import configurar_lfs as lfs
 
 
-UUID = "35aff4c3-b09a-4f70-ba0c-ee1608655e6d"
+UUID = "12345678-abcd-4321-9876-123456789abc"
 
 
 @unittest.skipUnless(os.name in {"nt", "posix"}, "Requiere sistema de archivos local.")
@@ -71,7 +71,8 @@ class Identidad(unittest.TestCase):
             Path("/"): SimpleNamespace(st_dev=80),
         }
         montaje = json.dumps({"filesystems": [{"target": str(raiz), "fsroot": "/",
-            "fstype": "ext4", "maj:min": "8:1", "vfs-options": "ro,relatime", "id": 12}]})
+            "fstype": "ext4", "maj:min": "8:1", "vfs-options": "ro,relatime",
+            "fs-options": "ro,norecovery", "id": 12}]})
         superblock = f"UUID={UUID}\nTYPE=ext4\n"
         inventario = f"8:1 {UUID}\n"
         with (patch.object(Path, "stat", lambda ruta: metadatos[ruta]),
@@ -98,6 +99,7 @@ class Configuracion(unittest.TestCase):
         self.raiz = Path(temporal.name)
         for carpeta in ("etc", "home", "bin"):
             (self.raiz / carpeta).mkdir()
+        self.archivo("etc/lfs-release", "13.1-systemd\n")
         self.archivo("etc/passwd", "root:!:0:0:root:/root:/bin/bash\n")
         self.archivo("etc/group", "root::0:\n")
         self.archivo("etc/hosts", "127.0.0.1 localhost\n")
@@ -371,6 +373,123 @@ class Configuracion(unittest.TestCase):
         self.assertEqual(identidad.call_args.args[-1], "ro")
         aplicar.assert_not_called()
         self.assertEqual(self.estado(), inicial)
+
+    def test_exige_version_exacta(self):
+        lfs.verificar_version(self.raiz)
+        for version in ("13.0-systemd", "13.1", "13.1-systemd-rc2", ""):
+            with self.subTest(version=version):
+                self.archivo("etc/lfs-release", version)
+                with self.assertRaisesRegex(lfs.Bloqueo, "13.1-systemd"):
+                    lfs.verificar_version(self.raiz)
+
+    def test_auditoria_detecta_duplicados_en_ambas_bases(self):
+        self.archivo("etc/passwd", "root:!:0:0::/:/bin/bash\nroot:!:00:0::/:/bin/bash\n")
+        self.archivo("etc/group", "root::0:\nroot::000:\n")
+        _, _, errores = lfs.auditar(self.raiz)
+        for esperado in ("UID duplicado 0", "GID duplicado 0", "passwd: nombre duplicado",
+                         "group: nombre duplicado"):
+            self.assertIn(esperado, "\n".join(errores))
+
+    def test_onyx_y_referencias_invalidas_bloquean(self):
+        self.archivo("etc/group", "root::0:\nusb::14:\ninput::16:\nkvm::17:\nrender::18:\n")
+        self.archivo("etc/passwd", "root:!:0:0::/:/bin/bash\notro:!:18:99::/:/bin/bash\n")
+        _, _, errores = lfs.auditar(self.raiz)
+        for esperado in ("14: usb", "16: input", "kvm: ID existente 17", "18: render",
+                         "UID 18: otro", "otro: GID primario"):
+            self.assertIn(esperado, "\n".join(errores))
+
+    def test_solo_altas_requeridas_y_conserva_credenciales_y_configs(self):
+        self.archivo("etc/passwd", "root:x:0:0:root:/root:/bin/bash\nkiara:x:1000:1000::/home/kiara:/bin/bash\n")
+        self.archivo("etc/group", "root:x:0:\nlocal:x:1000:kiara\n")
+        self.archivo("etc/shadow", "root:!:::::::\nkiara:!::::100:::\n", 0o600)
+        self.archivo("etc/gshadow", "root:!::\nlocal:!:kiara:kiara\n", 0o600)
+        servicios = self.raiz / "usr/lib/systemd/system"
+        servicios.mkdir(parents=True)
+        self.archivo("usr/lib/systemd/system/ejemplo.service",
+                     "[Service]\nUser=systemd-network\nSupplementaryGroups=systemd-journal\n")
+        self.archivo("usr/lib/systemd/system/dinamico.service",
+                     "[Service]\nDynamicUser=yes\nUser=systemd-resolve\n")
+        ajustes = self.raiz / "etc/systemd/system/ejemplo.service.d"
+        ajustes.mkdir(parents=True)
+        self.archivo("etc/systemd/system/ejemplo.service.d/override.conf",
+                     "[Service]\nUser=uuidd\nSupplementaryGroups=\n")
+        (self.raiz / "usr/bin").mkdir()
+        self.archivo("usr/bin/false", "ejecutable simulado", 0o755)
+        alta, notas, errores = lfs.auditar(self.raiz)
+        self.assertFalse(errores)
+        self.assertEqual(set(alta[0]), {"uuidd"})
+        self.assertEqual(set(alta[1]), {"uuidd"})
+        self.assertIn("dinamico.service: DynamicUser activo.", notas)
+        anteriores, cambios = lfs.planificar_cuentas(self.raiz, alta)
+        self.assertEqual(set(cambios), set(lfs.BASES_CUENTAS))
+        self.aplicar_fixture(anteriores, cambios)
+        for nombre, anterior in anteriores.items():
+            archivo = self.raiz / nombre
+            self.assertTrue(archivo.read_bytes().startswith(anterior.datos))
+            if os.name == "posix":
+                self.assertEqual((archivo.stat().st_uid, archivo.stat().st_gid), (0, 0))
+                self.assertEqual(stat.S_IMODE(archivo.stat().st_mode),
+                                 0o600 if nombre in lfs.BASES_CUENTAS[2:] else 0o644)
+        self.assertEqual((self.raiz / "etc/locale.conf").read_bytes(), b"LANG=es_HN.UTF-8\n")
+        alta, _, errores = lfs.auditar(self.raiz)
+        self.assertFalse(errores)
+        self.assertFalse(lfs.planificar_cuentas(self.raiz, alta)[1])
+
+    @unittest.skipUnless(sys.platform == "linux", "Requiere flock y procfs del anfitrión Linux.")
+    def test_cli_cuentas_simula_bloquea_y_aplica(self):
+        servicios = self.raiz / "usr/lib/systemd/system"
+        servicios.mkdir(parents=True)
+        self.archivo("usr/lib/systemd/system/uuidd.service", "[Service]\nUser=uuidd\n")
+        (self.raiz / "usr/bin").mkdir()
+        self.archivo("usr/bin/false", "ejecutable simulado", 0o755)
+        self.archivo("etc/group", "root::0:\nusb::14:\n")
+        argv = ["configurar", "--apply", "--service-accounts", "--root", str(self.raiz),
+                "--device", str(self.raiz), "--uuid", UUID]
+        volumen = self.raiz.stat()
+        with (patch.object(sys, "argv", argv),
+              patch.object(lfs, "identidad", return_value=(volumen.st_dev, volumen.st_ino, 3)),
+              patch.object(lfs, "verificar_systemd"),
+              patch.object(sys.stdin, "isatty", return_value=True),
+              patch("builtins.input", side_effect=[UUID, "REVISÉ IDENTIDADES Y REFERENCIAS"]) as confirmar,
+              redirect_stdout(io.StringIO()) as salida):
+            self.assertEqual(lfs.main(), 2)
+            confirmar.assert_not_called()
+            self.assertIn("usb ocupa el ID reservado", salida.getvalue())
+            self.assertFalse(list(self.raiz.glob(".krn-010-*")))
+            self.archivo("etc/group", "root::0:\n")
+            inicial = self.estado()
+            argv[1] = "--dry-run"
+            self.assertEqual(lfs.main(), 0)
+            self.assertEqual(self.estado(), inicial)
+            confirmar.assert_not_called()
+            argv[1] = "--apply"
+            self.assertEqual(lfs.main(), 0)
+            self.assertIn(b"uuidd:x:80:80:", (self.raiz / "etc/passwd").read_bytes())
+            self.assertIn(b"uuidd:!:::::::", (self.raiz / "etc/shadow").read_bytes())
+            self.assertEqual(len(list(self.raiz.glob(".krn-010-respaldo-*"))), 1)
+            self.assertEqual(confirmar.call_count, 2)
+            self.assertEqual(lfs.main(), 0)
+            self.assertEqual(confirmar.call_count, 2)
+
+    def test_detecta_usuario_del_daemon_dbus_instalado(self):
+        for carpeta in ("usr/lib/systemd/system", "usr/bin", "usr/share/dbus-1"):
+            (self.raiz / carpeta).mkdir(parents=True)
+        self.archivo("usr/bin/dbus-daemon", "ejecutable simulado", 0o755)
+        self.archivo("usr/share/dbus-1/system.conf", "<busconfig><user>messagebus</user></busconfig>")
+        self.archivo("usr/lib/systemd/system/dbus.service",
+                     "[Service]\nExecStart=/usr/bin/dbus-daemon --system\n")
+        altas, _, errores = lfs.auditar(self.raiz)
+        self.assertFalse(errores)
+        self.assertEqual(altas[0]["messagebus"], [18, "messagebus", "/run/dbus"])
+        self.assertEqual(altas[1], {"messagebus": 18})
+
+    def test_rechaza_requisito_desconocido_y_discierne_socket(self):
+        (self.raiz / "etc/systemd/system").mkdir(parents=True)
+        self.archivo("etc/systemd/system/ejemplo.socket",
+                     "[Socket]\nSocketUser=desconocido\nSocketGroup=clock\n")
+        alta, _, errores = lfs.auditar(self.raiz)
+        self.assertEqual(alta[1], {"clock": 14})
+        self.assertTrue(any("desconocido ausente" in e for e in errores))
 
     def test_bloquea_enlace_en_ruta_administrada(self):
         ruta = self.raiz / "etc/fstab"

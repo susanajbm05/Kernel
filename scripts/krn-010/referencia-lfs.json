@@ -1,0 +1,31 @@
+{
+  "version": "13.1-systemd",
+  "fuente": "https://www.linuxfromscratch.org/lfs/view/13.1-systemd/chapter07/createfiles.html",
+  "grupos": {
+    "root": 0, "bin": 1, "sys": 2, "kmem": 3, "tape": 4, "tty": 5,
+    "daemon": 6, "floppy": 7, "disk": 8, "lp": 9, "dialout": 10,
+    "audio": 11, "video": 12, "utmp": 13, "clock": 14, "cdrom": 15,
+    "adm": 16, "messagebus": 18, "systemd-journal": 23, "input": 24,
+    "mail": 34, "kvm": 61, "systemd-journal-gateway": 73,
+    "systemd-journal-remote": 74, "systemd-journal-upload": 75,
+    "systemd-network": 76, "systemd-resolve": 77, "systemd-timesync": 78,
+    "systemd-coredump": 79, "uuidd": 80, "systemd-oom": 81,
+    "wheel": 97, "users": 999, "nogroup": 65534
+  },
+  "cuentas_uid_grupo_hogar": {
+    "root": [0, "root", "/root"],
+    "bin": [1, "bin", "/dev/null"],
+    "daemon": [6, "daemon", "/dev/null"],
+    "messagebus": [18, "messagebus", "/run/dbus"],
+    "systemd-journal-gateway": [73, "systemd-journal-gateway", "/"],
+    "systemd-journal-remote": [74, "systemd-journal-remote", "/"],
+    "systemd-journal-upload": [75, "systemd-journal-upload", "/"],
+    "systemd-network": [76, "systemd-network", "/"],
+    "systemd-resolve": [77, "systemd-resolve", "/"],
+    "systemd-timesync": [78, "systemd-timesync", "/"],
+    "systemd-coredump": [79, "systemd-coredump", "/"],
+    "uuidd": [80, "uuidd", "/dev/null"],
+    "systemd-oom": [81, "systemd-oom", "/"],
+    "nobody": [65534, "nogroup", "/dev/null"]
+  }
+}

@@ -1,5 +1,14 @@
 # KRN-010 — Configuración de la raíz LFS
 
+Para integrar esta entrega en la copia de Kiara, sigue la
+[guía de integración de LFS 13.1-systemd](integracion-kiara.md). Incluye el
+diagnóstico de las cuatro bases, la revisión de UID/GID y el alcance de
+cuentas de servicio. La [referencia de cuentas y grupos](referencia-lfs.json)
+contiene únicamente nombres, identificadores y metadatos de referencia.
+
+Los registros históricos de ONYX que siguen corresponden a otra copia y
+deben interpretarse según su procedencia en [validación](validacion.md).
+
 ## Evidencia del cierre técnico
 
 Consolidación del 2 de diciembre de 2026 a partir de los resultados reportados
@@ -397,8 +406,8 @@ Si falla la reversión o se pierde la ejecución:
    Confirma que el volumen está offline. Identifica el respaldo de la
    ejecución interrumpida por la ruta que imprimió el script.
 2. Usa el manifiesto en orden inverso. Para una ruta con copia, compara su
-   estado actual con el respaldo y con la suma aplicada. Si coincide con el
-   contenido aplicado, restaura la copia mediante un temporal en el mismo
+   estado actual con el respaldo y con la suma y los metadatos aplicados.
+   Si coincide con el estado aplicado, restaura la copia mediante un temporal en el mismo
    directorio, aplicando el UID, GID y modo del manifiesto antes de renombrar.
    Si ya está en el estado anterior, consérvala. Ante una versión distinta,
    detente y revisa los cambios posteriores.
