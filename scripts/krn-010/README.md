@@ -9,6 +9,27 @@ contiene únicamente nombres, identificadores y metadatos de referencia.
 Los registros históricos de ONYX que siguen corresponden a otra copia y
 deben interpretarse según su procedencia en [validación](validacion.md).
 
+## Versión del destino y consola
+
+El bloqueo anterior ocurría antes de inspeccionar el destino porque exigía
+/etc/lfs-release. El [capítulo 11.1](https://www.linuxfromscratch.org/lfs/view/13.1-systemd/chapter11/theend.html)
+lo recomienda como marcador opcional. Diagnóstico y simulación pueden continuar
+si falta. El configurador consulta también /etc/os-release, /usr/lib/os-release y
+/etc/lsb-release. Una contradicción se reporta y hace que la comprobación falle.
+
+Para aplicar se necesita una declaración exacta de LFS 13.1-systemd en al menos
+una fuente protegida, sin declaraciones incompatibles, y un init que resuelva
+al ELF de systemd instalado. El configurador repite la comprobación tras la
+confirmación y con la raíz fijada. La presencia de systemd por sí sola deja la
+versión indeterminada. Si falta identificación suficiente, recupera las fuentes
+originales de la instalación antes de aplicar.
+
+El diagnóstico de consola informa sobre unidades, enlaces, nologin, PAM,
+ejecutables, dependencias ELF directas y el estado de contraseña de cada cuenta.
+Shadow sin PAM es la primera ruta que debe evaluarse para la consola de Kiara.
+El [procedimiento](integracion-kiara.md) separa esa comprobación offline de
+la evidencia que deberá obtenerse tras un arranque para KRN-012.
+
 ## Evidencia del cierre técnico
 
 Consolidación del 2 de diciembre de 2026 a partir de los resultados reportados

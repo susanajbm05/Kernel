@@ -1,5 +1,29 @@
 # Resultados de verificación de KRN-010
 
+## Revisión de observaciones del 5 de diciembre de 2026
+
+| Verificación | Entorno y resultado |
+| --- | --- |
+| python3 -B -m unittest -v | Ubuntu WSL, 41 aprobadas, incluidas las 34 anteriores. Raíces temporales, montajes simulados y fixtures para los metadatos ELF de consola. |
+| bash configurar-lfs.sh --help | Ubuntu WSL, código 0, con importación aislada del configurador y sus módulos. |
+| bash -n | Git Bash, 8 scripts aprobados. |
+| git diff --check | Windows, código 0. |
+| Escaneo de credenciales | Sin coincidencias de los patrones de claves privadas, tokens GitHub ni hashes de contraseña modulares. |
+
+Las regresiones cubren la ausencia del marcador, una fuente alternativa válida,
+versiones contradictorias, evidencia insuficiente, init ajeno a systemd y un
+cambio de versión entre la confirmación y la escritura. También cubren las
+unidades de consola presentes o ausentes, dependencias, indicadores de PAM,
+metadatos de un login sin enlace directo a PAM y contraseñas bloqueadas sin
+exponer su contenido. Se conservan las pruebas anteriores de UID/GID y
+autenticación.
+
+El arranque, la detección de dependencias en la instalación de Kiara y el
+inicio de sesión real quedan pendientes de KRN-012. Esta revisión se ejecutó
+sin montar ni modificar la VM o el VDI.
+
+## Entrega anterior
+
 Fecha de entrega en Tegucigalpa: 2026-12-04.
 
 | Verificación | Entorno y resultado |

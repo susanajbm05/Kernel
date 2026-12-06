@@ -1,11 +1,13 @@
 # Integración KRN-010 en la copia de Kiara
 
-Usa Linux From Scratch **13.1-systemd**. Contrasta el marcador /etc/lfs-release,
-los campos ID y VERSION de /etc/os-release si existe, y el registro de compilación
-de la copia contra [el capítulo 11.1](https://www.linuxfromscratch.org/lfs/view/13.1-systemd/chapter11/theend.html).
-Comprueba que /sbin/init resuelve al binario systemd de esa raíz. Si falta el
-marcador, recupera la evidencia de compilación para identificar la copia antes de
-continuar.
+Usa Linux From Scratch **13.1-systemd**. Diagnóstico y simulación se pueden
+ejecutar con /etc/lfs-release ausente. Contrasta la identificación alternativa
+de /etc/os-release, /usr/lib/os-release o /etc/lsb-release con los registros de
+compilación de la copia y con [el capítulo 11.1](https://www.linuxfromscratch.org/lfs/view/13.1-systemd/chapter11/theend.html).
+Comprueba que /sbin/init resuelve al binario systemd de esa raíz. Ante evidencia
+insuficiente o contradictoria, conserva el montaje en solo lectura y recupera
+los metadatos originales de la instalación. Un marcador recién escrito sin
+una fuente verificable no constituye evidencia.
 
 ## Diagnóstico y simulación
 
@@ -97,6 +99,40 @@ inventario numérico de propietarios y ACL. Los contenidos de shadow y gshadow
 permanecen en el destino. Los registros pueden contener rutas o datos locales:
 revísalos antes de adjuntarlos.
 
+## Decisión de consola para KRN-012
+
+Prioriza el login de Shadow sin PAM indicado en el [capítulo 8.30](https://www.linuxfromscratch.org/lfs/view/13.1-systemd/chapter08/shadow.html)
+si coincide con la compilación instalada. El [capítulo 8.81 de Util-linux](https://www.linuxfromscratch.org/lfs/view/13.1-systemd/chapter08/util-linux.html)
+deshabilita su propio login para esa instalación. Coteja el registro de
+configuración e instalación de Shadow y, desde Ubuntu Live, examina el ELF con
+readelf del anfitrión. Revisa el intérprete y las dependencias directas y
+transitivas dentro de la raíz de Kiara. Un enlace directo a libpam obliga a
+revisar esa dependencia, /etc/pam.d y el perfil efectivo de login, incluidos
+los archivos de proveedor, includes y módulos. La ausencia de un perfil suelto
+o de un enlace directo no decide por sí sola todo el mecanismo de autenticación.
+
+Para una consola local se necesitan systemd como PID 1, un objetivo efectivo
+que alcance una instancia Getty de la TTY elegida, el agetty y el login
+efectivos, sus bibliotecas, y una cuenta válida con shell ejecutable, hogar
+accesible y contraseña configurada. Verifica ExecStart, los drop-ins y los
+enlaces que incorporan la instancia al objetivo. Una plantilla disponible
+permite resolver getty@tty1.service pero no prueba que se active. No pruebes
+la autenticación con opciones de autologin ni cambies las unidades en KRN-010.
+
+Revisa /etc/login.defs y su NOLOGINS_FILE para Shadow sin PAM. Si el login
+usa PAM, revisa pam_nologin junto con /etc/nologin, /run/nologin,
+systemd-nologin.conf y systemd-user-sessions.service. El /run observado offline
+puede diferir del tmpfs durante el arranque. La [tabla de validación](validacion.md#observaciones-del-supervisor-sobre-consola)
+resume la función de cada componente.
+
+Si la cuenta elegida tiene la contraseña bloqueada, pide a su responsable
+aprovisionarla en una sesión administrativa autorizada sobre el destino,
+mediante passwd interactivo para esa cuenta. Usa una cuenta local ordinaria
+cuando sea viable. Introduce la contraseña únicamente en el prompt de passwd.
+Registra estado con passwd -S o con el diagnóstico, sin guardar el secreto ni
+leer los campos protegidos en pantalla. Conserva el estado actual de root.
+Una cuenta necesaria para un servicio puede seguir bloqueada.
+
 ## Aplicación y validación
 
 1. Tras la revisión, desmonta y monta la misma partición en rw con recuperación
@@ -122,8 +158,13 @@ Los modos esperados para las bases públicas son 0644 y para las protegidas 0600
 con UID/GID 0:0. Revisa también hostname, hosts, locale y la política NSS.
 Contrasta las dependencias y cuenta efectiva de cada unidad requerida con
 systemctl cat, systemctl show y systemctl list-dependencies desde el LFS
-arrancado cuando su responsable habilite esa ventana. Esa verificación es
-de lectura. Deja el arranque y la activación de servicios en el flujo KRN-012.
+arrancado cuando su responsable habilite esa ventana. Deja el arranque y la
+activación de servicios en el flujo KRN-012. Registra PID 1, objetivo alcanzado,
+estado y resultado de getty@tty1.service, unidades fallidas, estado efectivo de
+/run/nologin y, si la cuenta está aprovisionada, entrada manual en tty1.
+Ya dentro de la sesión, registra id, tty, HOME, pwd y la salida de sesión.
+Consulta journalctl -b -u getty@tty1.service para investigar fallos sin publicar
+datos privados. La evidencia offline por sí sola deja el acceso pendiente.
 
 Si necesitas revertir, sigue [Reversión](README.md#reversión). Identifica el
 respaldo de esa ejecución y comprueba cada estado contra su manifiesto antes de

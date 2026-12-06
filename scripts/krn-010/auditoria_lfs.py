@@ -17,6 +17,7 @@ RUTAS_UNIDADES = (
     "/usr/local/lib/systemd/system", "/usr/lib/systemd/system", "/lib/systemd/system",
 )
 CAMPOS_SERVICIO = {"User", "Group", "SupplementaryGroups", "DynamicUser", "PAMName", "ExecStart"}
+CAMPOS_UNIDAD = {"Requires", "Requisite", "BindsTo", "Wants", "After", "Before"}
 CAMPOS_SOCKET = {"SocketUser", "SocketGroup"}
 
 
@@ -65,7 +66,25 @@ def directivas(ruta, seccion, campos):
                 yield clave, valor
 
 
+def archivo_unidad(raiz, resolver, nombre):
+    for base in RUTAS_UNIDADES:
+        padre = resolver(raiz, base)
+        if os.path.lexists(padre / nombre):
+            return resolver(raiz, f"{base}/{nombre}")
+    return None
+
+
+def unidad_valida(raiz, ruta):
+    return ruta is not None and ruta != raiz / "dev/null" and ruta.is_file() and ruta.stat().st_size > 0
+
+
 def unidades(raiz, resolver):
+    for nombre in sorted(nombres_instalados(raiz, resolver)):
+        archivo, valores = configuracion_unidad(raiz, resolver, nombre)
+        yield nombre, archivo, valores
+
+
+def nombres_instalados(raiz, resolver):
     bases = [(base, resolver(raiz, base)) for base in RUTAS_UNIDADES]
     nombres = sorted({entrada.name for _, base in bases if base.is_dir()
                       for entrada in base.iterdir()
@@ -79,47 +98,46 @@ def unidades(raiz, resolver):
                     instancias.update(p.name for p in directorio.iterdir()
                                       if "@" in p.name and not p.name.endswith("@.service")
                                       and p.name.endswith(".service"))
-    for nombre in sorted(set(nombres) | instancias):
-        prefijo, _, resto = nombre.partition("@")
-        plantilla = prefijo + "@." + nombre.rsplit(".", 1)[1] if resto else nombre
-        candidatos = (nombre, plantilla) if nombre != plantilla else (nombre,)
-        archivo = next((resolver(raiz, f"{base}/{candidato}")
-                        for candidato in candidatos for base, ruta in bases
-                        if os.path.lexists(ruta / candidato)), None)
-        if archivo == raiz / "dev/null":
+    return set(nombres) | instancias
+
+
+def configuracion_unidad(raiz, resolver, nombre):
+    bases = RUTAS_UNIDADES
+    prefijo, _, resto = nombre.partition("@")
+    plantilla = prefijo + "@." + nombre.rsplit(".", 1)[1] if resto else nombre
+    candidatos = (nombre, plantilla) if nombre != plantilla else (nombre,)
+    archivo = next((ruta for candidato in candidatos
+                    if (ruta := archivo_unidad(raiz, resolver, candidato)) is not None), None)
+    if not unidad_valida(raiz, archivo):
+        return archivo, None
+    tipo = nombre.rsplit(".", 1)[1]
+    niveles = [tipo + ".d"]
+    trozos = prefijo.split("-") if resto else nombre.split("-")
+    niveles.extend("-".join(trozos[:i]) + f"-.{tipo}.d" for i in range(1, len(trozos)))
+    niveles.append(plantilla + ".d")
+    if nombre != plantilla:
+        niveles.append(nombre + ".d")
+    ajustes = {}
+    for nivel in niveles:
+        for base in reversed(bases):
+            ruta = resolver(raiz, f"{base}/{nivel}")
+            if ruta.is_dir():
+                for entrada in sorted(ruta.glob("*.conf")):
+                    ajustes[entrada.name] = resolver(raiz, f"{base}/{nivel}/{entrada.name}")
+    valores = {}
+    for ruta in (archivo, *(ajustes[n] for n in sorted(ajustes))):
+        if ruta == raiz / "dev/null":
             continue
-        if archivo is None or not archivo.is_file():
-            yield nombre, None, {}
-            continue
-        if archivo.stat().st_size == 0:
-            continue
-        tipo = nombre.rsplit(".", 1)[1]
-        niveles = [tipo + ".d"]
-        trozos = prefijo.split("-") if resto else nombre.split("-")
-        niveles.extend("-".join(trozos[:i]) + f"-.{tipo}.d" for i in range(1, len(trozos)))
-        niveles.append(plantilla + ".d")
-        if nombre != plantilla:
-            niveles.append(nombre + ".d")
-        ajustes = {}
-        for nivel in niveles:
-            for base, _ in reversed(bases):
-                ruta = resolver(raiz, f"{base}/{nivel}")
-                if ruta.is_dir():
-                    for entrada in sorted(ruta.glob("*.conf")):
-                        ajustes[entrada.name] = resolver(raiz, f"{base}/{nivel}/{entrada.name}")
-        valores = {}
-        for ruta in (archivo, *(ajustes[n] for n in sorted(ajustes))):
-            if ruta == raiz / "dev/null":
-                continue
-            if not ruta.is_file():
-                valores = None
-                break
-            seccion, campos = ("Service", CAMPOS_SERVICIO) if tipo == "service" else ("Socket", CAMPOS_SOCKET)
-            for clave, valor in directivas(ruta, seccion, campos):
-                if clave == "SupplementaryGroups" and valor:
+        if not ruta.is_file():
+            valores = None
+            break
+        seccion, campos = ("Service", CAMPOS_SERVICIO) if tipo == "service" else ("Socket", CAMPOS_SOCKET)
+        for bloque, llaves in (("Unit", CAMPOS_UNIDAD), (seccion, campos)):
+            for clave, valor in directivas(ruta, bloque, llaves):
+                if clave in CAMPOS_UNIDAD or (clave == "SupplementaryGroups" and valor):
                     valor = " ".join(filter(None, (valores.get(clave), valor)))
                 valores[clave] = valor
-        yield nombre, archivo, valores
+    return archivo, valores
 
 
 def requisitos(raiz, resolver):
@@ -127,6 +145,8 @@ def requisitos(raiz, resolver):
     for nombre, archivo, valores in unidades(raiz, resolver):
         if not re.fullmatch(r"[a-zA-Z0-9_.@:\\-]+", nombre):
             errores.append("Nombre de unidad no interpretable.")
+            continue
+        if archivo == raiz / "dev/null" or (archivo and archivo.is_file() and archivo.stat().st_size == 0):
             continue
         if valores is None or archivo is None:
             errores.append(f"{nombre}: archivo o drop-in no resoluble.")

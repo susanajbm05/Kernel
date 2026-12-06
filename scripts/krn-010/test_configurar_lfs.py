@@ -97,8 +97,10 @@ class Configuracion(unittest.TestCase):
         temporal = tempfile.TemporaryDirectory()
         self.addCleanup(temporal.cleanup)
         self.raiz = Path(temporal.name)
-        for carpeta in ("etc", "home", "bin"):
-            (self.raiz / carpeta).mkdir()
+        for carpeta in ("etc", "home", "bin", "sbin", "usr/lib/systemd"):
+            (self.raiz / carpeta).mkdir(parents=True)
+        self.archivo("usr/lib/systemd/systemd", "\x7fELF systemd simulado", 0o755)
+        os.link(self.raiz / "usr/lib/systemd/systemd", self.raiz / "sbin/init")
         self.archivo("etc/lfs-release", "13.1-systemd\n")
         self.archivo("etc/passwd", "root:!:0:0:root:/root:/bin/bash\n")
         self.archivo("etc/group", "root::0:\n")
@@ -366,7 +368,7 @@ class Configuracion(unittest.TestCase):
             argv[-1] = "onyx"
             self.assertEqual(lfs.main(), 2)
             self.assertIn("No se encontró el módulo NSS", salida.getvalue())
-            (self.raiz / "usr/lib").mkdir(parents=True)
+            (self.raiz / "usr/lib").mkdir(parents=True, exist_ok=True)
             for modulo in ("systemd", "mymachines", "resolve", "myhostname"):
                 self.archivo(f"usr/lib/libnss_{modulo}.so.2", "módulo de prueba")
             self.assertEqual(lfs.main(), 0)
@@ -381,6 +383,148 @@ class Configuracion(unittest.TestCase):
                 self.archivo("etc/lfs-release", version)
                 with self.assertRaisesRegex(lfs.Bloqueo, "13.1-systemd"):
                     lfs.verificar_version(self.raiz)
+
+    def test_dry_run_y_diagnostico_sin_marcador(self):
+        (self.raiz / "etc/lfs-release").unlink()
+        original = self.estado()
+        argumentos = ["configurar", "--dry-run", "--initialize-auth", "--root", str(self.raiz),
+                      "--device", str(self.raiz), "--uuid", UUID]
+        with (patch.object(sys, "argv", argumentos), patch.object(sys, "platform", "linux"),
+              patch.object(os, "geteuid", return_value=0, create=True),
+              patch.object(lfs, "identidad", return_value=(7, 11, 3)),
+              patch.object(lfs, "verificar_systemd"), patch.object(lfs.consola, "diagnosticar", return_value=[]),
+              patch.object(lfs, "aplicar") as aplicar, redirect_stdout(io.StringIO()) as salida):
+            self.assertEqual(lfs.main(), 0)
+            self.assertIn("lfs-release ausente (opcional", salida.getvalue())
+            self.assertIn("Evidencia insuficiente", salida.getvalue())
+            argumentos[1:3] = ["--diagnose"]
+            self.assertEqual(lfs.main(), 2)  # Las bases protegidas faltan en este fixture.
+            aplicar.assert_not_called()
+        self.assertEqual(self.estado(), original)
+
+    def test_contradicciones_de_version_en_todas_las_rutas_de_aplicacion(self):
+        self.archivo("etc/os-release", 'ID=lfs\nVERSION="13.0-systemd"\n')
+        original = self.estado()
+        argv = ["configurar", "--apply", "--root", str(self.raiz),
+                "--device", str(self.raiz), "--uuid", UUID]
+        for alcance in (["--service-accounts"], ["--initialize-auth"],
+                        ["--system-config", "--hostname", "onyx"],
+                        ["--hostname", "onyx", "--user", "persona"]):
+            with (self.subTest(alcance=alcance), patch.object(sys, "argv", argv + alcance),
+                  patch.object(sys, "platform", "linux"),
+                  patch.object(os, "geteuid", return_value=0, create=True),
+                  patch.object(lfs, "identidad", return_value=(7, 11, 3)),
+                  patch.object(lfs, "aplicar") as aplicar, patch("builtins.input") as confirmar,
+                  redirect_stdout(io.StringIO())):
+                with self.assertRaisesRegex(lfs.Bloqueo, "os-release.*distinta de 13.1-systemd"):
+                    lfs.main()
+                confirmar.assert_not_called()
+                aplicar.assert_not_called()
+        self.assertEqual(original, self.estado())
+
+    def test_evidencia_alternativa_y_evidencia_insuficiente(self):
+        (self.raiz / "etc/lfs-release").unlink()
+        self.archivo("etc/os-release", "ID=lfs\n")
+        with self.assertRaisesRegex(lfs.Bloqueo, "Evidencia insuficiente"):
+            lfs.verificar_version(self.raiz)
+        self.archivo("etc/os-release", 'ID=lfs\nVERSION="13.1-systemd"\n')
+        notas, conflictos = lfs.verificar_version(self.raiz)
+        self.assertIn("13.1-systemd declarado por /etc/os-release.", notas)
+        self.assertFalse(conflictos)
+        self.archivo("etc/lsb-release", 'DISTRIB_ID="Linux From Scratch"\nDISTRIB_RELEASE="13.1"\n')
+        with self.assertRaisesRegex(lfs.Bloqueo, "lsb-release.*distinta"):
+            lfs.verificar_version(self.raiz)
+        (self.raiz / "etc/os-release").unlink()
+        self.archivo("etc/lsb-release", 'DISTRIB_ID="Linux From Scratch"\nDISTRIB_RELEASE="13.1-systemd"\n')
+        self.assertIn("13.1-systemd declarado por /etc/lsb-release.", lfs.verificar_version(self.raiz)[0])
+
+    @unittest.skipUnless(sys.platform == "linux", "Requiere semántica POSIX de ejecutables.")
+    def test_aplicacion_rechaza_init_ajeno_y_evidencia_insuficiente(self):
+        argv = ["configurar", "--apply", "--initialize-auth", "--root", str(self.raiz),
+                "--device", str(self.raiz), "--uuid", UUID]
+        (self.raiz / "sbin/init").unlink()
+        self.archivo("sbin/init", "otro init", 0o755)
+        with (patch.object(sys, "argv", argv), patch.object(lfs, "identidad", return_value=(7, 11, 3)),
+              patch.object(lfs, "aplicar") as aplicar, redirect_stdout(io.StringIO())):
+            with self.assertRaisesRegex(lfs.Bloqueo, "init no apunta a systemd"):
+                lfs.main()
+            (self.raiz / "etc/lfs-release").unlink()
+            with self.assertRaisesRegex(lfs.Bloqueo, "Evidencia insuficiente"):
+                lfs.main()
+            aplicar.assert_not_called()
+
+    @unittest.skipUnless(sys.platform == "linux", "Requiere flock y procfs del anfitrión Linux.")
+    def test_revalida_version_tras_confirmar(self):
+        volumen = self.raiz.stat()
+        argv = ["configurar", "--apply", "--initialize-auth", "--root", str(self.raiz),
+                "--device", str(self.raiz), "--uuid", UUID]
+
+        def confirmar(prompt):
+            if "UUID" in prompt:
+                self.archivo("etc/os-release", 'ID=lfs\nVERSION="13.0-systemd"\n')
+                return UUID
+            return "INICIALIZAR SIN RECUPERAR CREDENCIALES"
+
+        with (patch.object(sys, "argv", argv),
+              patch.object(lfs, "identidad", return_value=(volumen.st_dev, volumen.st_ino, 3)),
+              patch.object(sys.stdin, "isatty", return_value=True),
+              patch("builtins.input", side_effect=confirmar),
+              patch.object(lfs, "aplicar") as aplicar, redirect_stdout(io.StringIO())):
+            with self.assertRaisesRegex(lfs.Bloqueo, "os-release.*distinta"):
+                lfs.main()
+            aplicar.assert_not_called()
+        self.assertFalse((self.raiz / "etc/shadow").exists())
+
+    def test_consola_distingue_plantilla_enlace_dependencias_y_pam(self):
+        for carpeta in ("usr/lib/systemd/system", "usr/lib/security", "usr/bin", "etc/pam.d", "run"):
+            (self.raiz / carpeta).mkdir(parents=True, exist_ok=True)
+        self.archivo("usr/lib/systemd/system/getty@.service",
+                     "[Unit]\nAfter=systemd-user-sessions.service\nRequires=consola.service\n"
+                     "[Service]\nExecStart=-/usr/bin/agetty -l /usr/bin/login %I\n")
+        self.archivo("usr/lib/systemd/system/systemd-logind.service", "[Service]\n")
+        self.archivo("usr/lib/security/pam_nologin.so", "fixture")
+        self.archivo("etc/pam.d/login", "fixture")
+        self.archivo("run/nologin", "mensaje privado")
+        self.archivo("etc/login.defs", "NOLOGINS_FILE /etc/nologin\n")
+        self.archivo("usr/bin/agetty", "fixture", 0o755)
+        self.archivo("usr/bin/login", "fixture", 0o755)
+        (self.raiz / "usr/lib/tmpfiles.d").mkdir()
+        self.archivo("usr/lib/tmpfiles.d/systemd-nologin.conf", "fixture")
+
+        def readelf(*orden):
+            if orden[-1].endswith("login"):
+                return "0x1 (NEEDED) Shared library: [libpam.so.0]\n"
+            return "0x1 (NEEDED) Shared library: [libc.so.6]\n"
+
+        with patch.object(lfs.consola, "ejecutable", side_effect=lambda ruta: ruta.is_file()):
+            resultado = "\n".join(lfs.consola.diagnosticar(self.raiz, lfs.resolver_lfs, readelf))
+        for esperado in ("getty@tty1.service: resuelve mediante plantilla",
+                         "systemd-user-sessions.service: ausente", "systemd-logind.service: archivo disponible",
+                         "Requires consola.service (sin archivo persistente verificable)",
+                         "systemd-nologin.conf: presente", "/run/nologin: presente", "/etc/pam.d/login: presente",
+                         "Módulos PAM: pam_nologin.so", "login enlaza con libpam",
+                         "libpam.so.0 no encontrada", "agetty: ELF inspeccionado", "bash: ELF inspeccionado"):
+            self.assertIn(esperado, resultado)
+        self.assertNotIn("mensaje privado", resultado)
+
+    def test_consola_shadow_sin_enlace_pam_y_cuentas_bloqueadas(self):
+        self.archivo("etc/passwd", "root:x:0:0::/root:/bin/bash\npersona:x:1000:0::/home/persona:/bin/bash\n")
+        self.archivo("etc/group", "root:x:0:\n")
+        self.archivo("etc/shadow", "root:!marca_privada:::::::\npersona:*:::::::\n", 0o600)
+        self.archivo("etc/gshadow", "root:!::\n", 0o600)
+        (self.raiz / "root").mkdir()
+        (self.raiz / "usr/bin").mkdir()
+        self.archivo("bin/login", "fixture", 0o755)
+        notas = "\n".join(lfs.auditar(self.raiz)[1])
+        self.assertIn("root: contraseña bloqueada", notas)
+        self.assertIn("persona: contraseña bloqueada", notas)
+        self.assertNotIn("marca_privada", notas)
+        with patch.object(lfs.consola, "ejecutable", side_effect=lambda ruta: ruta.is_file()):
+            salida = "\n".join(lfs.consola.diagnosticar(
+                self.raiz, lfs.resolver_lfs, lambda *orden: "0x1 (NEEDED) Shared library: [libcrypt.so.2]"))
+        self.assertIn("login sin enlace directo a libpam", salida)
+        self.assertIn("agetty: ejecutable ausente", salida)
+        self.assertIn("Módulos PAM: ninguno", salida)
 
     def test_auditoria_detecta_duplicados_en_ambas_bases(self):
         self.archivo("etc/passwd", "root:!:0:0::/:/bin/bash\nroot:!:00:0::/:/bin/bash\n")
@@ -457,6 +601,8 @@ class Configuracion(unittest.TestCase):
             self.assertIn("usb ocupa el ID reservado", salida.getvalue())
             self.assertFalse(list(self.raiz.glob(".krn-010-*")))
             self.archivo("etc/group", "root::0:\n")
+            (self.raiz / "etc/lfs-release").unlink()
+            self.archivo("etc/os-release", 'ID=lfs\nVERSION="13.1-systemd"\n')
             inicial = self.estado()
             argv[1] = "--dry-run"
             self.assertEqual(lfs.main(), 0)
@@ -516,6 +662,7 @@ class Configuracion(unittest.TestCase):
               patch.object(os, "geteuid", return_value=0, create=True),
               patch.object(lfs, "identidad", return_value=(7, 11, 3)) as identidad,
               patch.object(lfs, "verificar_systemd"), patch.object(lfs, "verificar_locale"),
+              patch.object(lfs, "verificar_init"),
               patch.object(lfs, "ejecutable_lfs"),
               patch.object(sys.stdin, "isatty", return_value=True),
               patch("builtins.input", return_value=UUID[:8]),

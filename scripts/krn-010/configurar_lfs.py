@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shlex
 import signal
 import stat
 import subprocess
@@ -17,6 +18,7 @@ import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import auditoria_lfs as auditoria
+import consola_lfs as consola
 
 
 LOCALE = "es_HN.UTF-8"
@@ -330,10 +332,70 @@ def planificar_autenticacion(raiz, *, conservar_publicas=False):
     return anteriores, cambios
 
 
-def verificar_version(raiz):
-    version = texto(leer(raiz, "etc/lfs-release"), "etc/lfs-release").strip()
-    exigir(version == auditoria.REFERENCIA["version"],
-           "Se requiere /etc/lfs-release con 13.1-systemd y evidencia de compilación concordante.")
+def campos_version(raiz, nombre, claves):
+    ruta = resolver_lfs(raiz, nombre)
+    if not ruta.exists():
+        exigir(not os.path.lexists(raiz / nombre), f"/{nombre} apunta a un destino ausente.")
+        return {}
+    ruta_simple(raiz, nombre)
+    contenido = texto(leer(raiz, ruta.relative_to(raiz)), nombre)
+    campos = {}
+    for linea in contenido.splitlines():
+        clave, sep, valor = linea.strip().partition("=")
+        if not sep or clave not in claves:
+            continue
+        try:
+            elementos = shlex.split(valor, comments=True)
+        except ValueError:
+            elementos = []
+        exigir(len(elementos) == 1 and clave not in campos, f"/{nombre}: campo {clave} ambiguo.")
+        campos[clave] = elementos[0]
+    return campos
+
+
+def verificar_version(raiz, aplicar=True):
+    esperada = auditoria.REFERENCIA["version"]
+    compatibles, notas, conflictos = [], [], []
+    try:
+        marcador = leer(raiz, "etc/lfs-release")
+        if marcador is None:
+            notas.append("/etc/lfs-release ausente (opcional según LFS 11.1).")
+        elif texto(marcador, "etc/lfs-release").strip() == esperada:
+            compatibles.append("/etc/lfs-release")
+        else:
+            conflictos.append(f"/etc/lfs-release declara una versión distinta de {esperada}.")
+    except (Bloqueo, OSError):
+        conflictos.append("/etc/lfs-release no se pudo verificar de forma segura.")
+
+    for nombre, clave_id, claves_version, id_lfs in (
+        ("etc/os-release", "ID", ("VERSION", "VERSION_ID"), {"lfs"}),
+        ("usr/lib/os-release", "ID", ("VERSION", "VERSION_ID"), {"lfs"}),
+        ("etc/lsb-release", "DISTRIB_ID", ("DISTRIB_RELEASE",), {"lfs", "Linux From Scratch"}),
+    ):
+        try:
+            campos = campos_version(raiz, nombre, {clave_id, *claves_version})
+        except (Bloqueo, OSError):
+            conflictos.append(f"/{nombre} no se pudo verificar de forma segura.")
+            continue
+        identidad = campos.get(clave_id)
+        versiones = {campos[clave] for clave in claves_version if clave in campos}
+        if identidad is not None and identidad not in id_lfs:
+            conflictos.append(f"/{nombre} identifica un sistema distinto de LFS.")
+        elif versiones - {esperada}:
+            conflictos.append(f"/{nombre} declara una versión distinta de {esperada}.")
+        elif identidad in id_lfs and esperada in versiones:
+            compatibles.append(f"/{nombre}")
+        elif campos:
+            notas.append(f"/{nombre} ofrece identificación incompleta.")
+
+    if compatibles and not conflictos:
+        notas.append(f"{esperada} declarado por " + ", ".join(compatibles) + ".")
+    elif not compatibles:
+        notas.append(f"Evidencia insuficiente de {esperada} para aplicar.")
+    if aplicar:
+        exigir(not conflictos, " ".join(conflictos))
+        exigir(compatibles, notas[-1])
+    return notas, conflictos
 
 
 def auditar(raiz):
@@ -356,6 +418,8 @@ def auditar(raiz):
     except Bloqueo as fallo:
         errores.append(str(fallo))
     usuarios, grupos, notas, fallos = auditoria.requisitos(raiz, resolver_lfs)
+    shadow = tabla(originales["etc/shadow"], "etc/shadow", 9)
+    notas.extend(consola.estado_cuentas(raiz, resolver_lfs, passwd, shadow))
     nuevas_u, nuevos_g, detalle, desconocidos = auditoria.altas(passwd, group, usuarios, grupos)
     notas.extend(detalle)
     for nombre, anterior in originales.items():
@@ -389,21 +453,24 @@ def directivas(contenido):
             if linea.split("#", 1)[0].strip()]
 
 
+def verificar_init(raiz):
+    systemd = ejecutable_lfs(raiz, "/usr/lib/systemd/systemd")
+    exigir(ejecutable_lfs(raiz, "/sbin/init").samefile(systemd), "/sbin/init no apunta a systemd.")
+    estado = systemd.stat()
+    if os.name == "posix":
+        exigir(estado.st_uid == 0 and not estado.st_mode & 0o022,
+               "El binario de systemd carece de protección de escritura de root.")
+    with systemd.open("rb") as binario:
+        exigir(binario.read(4) == b"\x7fELF", "El binario de systemd del destino no tiene cabecera ELF.")
+
+
 def verificar_systemd(raiz):
-    exigir(ejecutable_lfs(raiz, "/sbin/init").samefile(
-        ejecutable_lfs(raiz, "/usr/lib/systemd/systemd")), "/sbin/init no apunta a systemd.")
+    verificar_init(raiz)
     for unidad in ("default.target", "multi-user.target", "systemd-journald.service",
                    "systemd-udevd.service", "getty@.service"):
-        for base in ("/etc/systemd/system", "/usr/local/lib/systemd/system",
-                     "/usr/lib/systemd/system", "/lib/systemd/system"):
-            entrada = resolver_lfs(raiz, base) / unidad
-            if os.path.lexists(entrada):
-                destino = resolver_lfs(raiz, f"{base}/{unidad}")
-                exigir(destino.is_file() and destino.stat().st_size > 0,
-                       f"Unidad inválida o enmascarada: {unidad}.")
-                break
-        else:
-            raise Bloqueo(f"Falta la unidad systemd {unidad}.")
+        destino = auditoria.archivo_unidad(raiz, resolver_lfs, unidad)
+        exigir(destino is not None, f"Falta la unidad systemd {unidad}.")
+        exigir(auditoria.unidad_valida(raiz, destino), f"Unidad inválida o enmascarada: {unidad}.")
 
 
 def verificar_locale(raiz):
@@ -660,8 +727,22 @@ def main():
         exigir(identidad(raiz, dispositivo, args.uuid, modo) == inicial, "Cambió la identidad del montaje.")
 
     print(f"Volumen ext4 validado: {raiz} ({dispositivo}, UUID {args.uuid}, {modo}).")
-    verificar_version(raiz)
+    notas_version, conflictos_version = verificar_version(raiz, aplicar=args.apply)
+    for detalle in notas_version:
+        print(f"[VERSIÓN] {detalle}")
+    if args.apply:
+        verificar_init(raiz)
+    if args.diagnose or args.dry_run:
+        try:
+            verificar_init(raiz)
+        except (Bloqueo, OSError) as error:
+            print(f"[REVISAR] {error}")
+        else:
+            print("[VERSIÓN] /sbin/init resuelve al ELF de systemd. La edición se verifica por separado.")
+        for detalle in consola.diagnosticar(raiz, resolver_lfs, consola.consultar_elf):
+            print(f"[CONSOLA] {detalle}")
     altas, detalles, bloqueos = auditar(raiz)
+    bloqueos.extend(conflictos_version)
     for detalle in detalles:
         print(f"[AUDITORÍA] {detalle}")
     if args.diagnose or bloqueos:
@@ -669,7 +750,11 @@ def main():
             print(f"[BLOQUEADO] {bloqueo}")
         if bloqueos:
             return 2
-        verificar_systemd(raiz)
+        try:
+            verificar_systemd(raiz)
+        except (Bloqueo, OSError) as error:
+            print(f"[REVISAR] {error}")
+            return 2
         return 2 if any(altas) or any(detalle.startswith("/etc/") for detalle in detalles) else 0
     if not (args.initialize_auth or args.system_config or args.service_accounts):
         for operacion in (verificar_systemd, verificar_locale):
@@ -738,6 +823,7 @@ def main():
         signal.signal(signal.SIGTERM, interrumpir)
         raiz_fijada = Path(f"/proc/self/fd/{descriptor}")
         verificar_version(raiz_fijada)
+        verificar_init(raiz_fijada)
         altas_actuales, _, errores = auditar(raiz_fijada)
         exigir(not errores and altas_actuales == altas, "La auditoría cambió tras la confirmación.")
         if args.service_accounts:

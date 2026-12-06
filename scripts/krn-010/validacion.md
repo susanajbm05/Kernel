@@ -172,3 +172,39 @@ la cuenta prevista. Prueba el inicio de sesión desde la consola con una cuenta
 ya provisionada y autorizada, comprueba `id`, `HOME` y la salida de sesión.
 Registra cuenta y resultado sin registrar credenciales. Si todas las cuentas
 están bloqueadas, el inicio de sesión queda pendiente.
+
+
+## Observaciones del supervisor sobre consola
+
+El diagnóstico anterior terminaba al faltar /etc/lfs-release. La inspección
+de solo lectura ahora informa la evidencia que falta y continúa. Las fuentes
+de identificación protegidas y el enlace de init se revalidan antes de escribir.
+Los metadatos de systemd.pc y el Build ID ELF sirven para cotejar el paquete
+instalado con registros de compilación. Ninguno identifica por sí solo la
+edición de LFS. El registro histórico de Meson de KRN-009 identifica systemd
+261.2 y señala que no encontró PAM. Ese registro no acredita cómo se enlazó
+login en la copia de Kiara ni el estado de sus servicios.
+
+| Componente | Evaluación para la primera consola |
+| --- | --- |
+| systemd, objetivo de arranque e instancia Getty | Imprescindibles en esta ruta. Verificar que el objetivo alcanza getty@tty1.service y que el comando efectivo ejecuta agetty. La instancia puede usar getty@.service y sus drop-ins. |
+| agetty, login de Shadow, shell y bibliotecas | Imprescindibles para el acceso autenticado. Revisar el intérprete ELF, bibliotecas directas y transitivas, el perfil de login si usa PAM, la cuenta y su hogar. |
+| systemd-user-sessions.service | Gestiona /run/nologin durante el arranque y apagado para el flujo de pam_nologin. Getty upstream establece After, que solo ordena. Revisar si algún objetivo o ajuste real lo requiere. |
+| systemd-nologin.conf | Regla de tmpfiles que prepara /run/nologin durante el arranque. El nombre no identifica una unidad de servicio. |
+| /etc/nologin y /run/nologin | Comprobar ambos y NOLOGINS_FILE en login.defs. La compilación sin PAM usa el control de acceso de Shadow. Con PAM, confirmar el módulo y el comportamiento del perfil efectivo. |
+| systemd-logind.service | Gestiona sesiones, dispositivos y Getty dinámicos. Para la primera consola fija con Shadow sin PAM, no es requisito inherente a validar una contraseña. La gestión de sesiones y activación dinámica quedan para KRN-012 según el objetivo efectivo. |
+| /etc/pam.d y módulos PAM | Su presencia o ausencia aislada no determina qué usa login. Si depende de libpam, revisar configuración de proveedor, fallback e includes, clases, módulos y sus bibliotecas. |
+
+Las fuentes de referencia son [Shadow en LFS 13.1-systemd](https://www.linuxfromscratch.org/lfs/view/13.1-systemd/chapter08/shadow.html),
+[la plantilla Getty de systemd 261.2](https://raw.githubusercontent.com/systemd/systemd/v261.2/units/getty@.service.in),
+[systemd-user-sessions](https://www.freedesktop.org/software/systemd/man/latest/systemd-user-sessions.service.html)
+y [la regla tmpfiles](https://raw.githubusercontent.com/systemd/systemd/v261.2/tmpfiles.d/systemd-nologin.conf).
+
+Para el destino de Kiara todavía se desconoce la presencia y activación
+efectiva de systemd-user-sessions, el estado de nologin al arrancar y la
+compilación concreta de login. El diagnóstico estático examina configuraciones
+persistentes y bibliotecas ELF directas en rutas base. La activación por
+generadores y los objetivos, alias y dependencias efectivas se comprueban tras
+arrancar. El reporte de KRN-012 de otra copia de ONYX en su rama histórica
+documenta un Getty y un login allí; la evidencia no corresponde al destino
+de Kiara ni se reprodujo en esta revisión.
