@@ -1,0 +1,45 @@
+KRN-012 - VALIDACION FINAL DE ARRANQUE ONYX OS
+
+Primer arranque independiente:
+- Disco Ubuntu desconectado de la VM.
+- ONYX OS arrancó únicamente desde su propio disco virtual.
+- GRUB cargó correctamente el kernel.
+- Se presentó consola de login funcional.
+- Inicio de sesión como root exitoso.
+
+Validaciones ejecutadas dentro de ONYX OS:
+
+uname -r
+Resultado:
+7.1.8
+
+hostname
+Resultado:
+onyx
+
+whoami
+Resultado:
+root
+
+findmnt /
+Resultado:
+La raíz se encuentra montada desde /dev/sda1 con sistema de archivos ext4.
+
+systemctl --failed
+Resultado:
+0 loaded units listed.
+
+systemctl is-system-running
+Resultado:
+running
+
+Servicios corregidos y validados:
+- dbus.service
+- getty@tty1.service
+- systemd-journal
+
+Pantalla de bienvenida:
+Welcome to ONYX OS
+
+Conclusión:
+ONYX OS inicia correctamente desde su propio disco virtual, sin depender del disco Ubuntu utilizado durante la construcción.
