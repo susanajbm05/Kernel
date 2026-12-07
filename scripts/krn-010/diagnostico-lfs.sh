@@ -8,7 +8,11 @@ ok() { printf '[OK] %s\n' "$*"; }
 falta() { printf '[FALTA] %s\n' "$*"; faltantes=$((faltantes + 1)); }
 revisar() { printf '[REVISAR] %s\n' "$*"; pendientes=$((pendientes + 1)); }
 
-[[ $# == 1 ]] || error "Uso: bash $0 /ruta/absoluta/lfs"
+if [[ $# == 3 ]]; then
+    base=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P) || exit 1
+    exec /bin/bash "$base/configurar-lfs.sh" --diagnose --root "$1" --device "$2" --uuid "$3"
+fi
+[[ $# == 1 ]] || error "Uso: bash $0 /ruta/absoluta/lfs [dispositivo UUID]"
 [[ $1 == /* ]] || error "Indica una ruta absoluta."
 for comando in realpath findmnt lsblk readlink stat awk; do
     command -v "$comando" >/dev/null || error "Falta en Ubuntu Live: $comando"
@@ -203,6 +207,7 @@ for unidad in default.target multi-user.target systemd-journald.service systemd-
         revisar "$encontrada está vacía, enmascarada o tiene un enlace sin resolver."
     fi
 done
+revisar "Para auditar versión, dependencias de consola y estado de cuentas, ejecuta este script con raíz, dispositivo y UUID."
 revisar "Confirmar objetivo, unidades, dependencias y systemd como PID 1 tras arrancar LFS."
 
 printf '\n=== Cuentas y grupos ===\n'

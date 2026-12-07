@@ -9,11 +9,16 @@ import json
 import os
 from pathlib import Path
 import re
+import shlex
 import signal
 import stat
 import subprocess
 import sys
 import tempfile
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import auditoria_lfs as auditoria
+import consola_lfs as consola
 
 
 LOCALE = "es_HN.UTF-8"
@@ -73,7 +78,7 @@ def identidad(raiz, dispositivo, uuid, modo):
     exigir(stat.S_ISBLK(estado.st_mode), "El dispositivo indicado no es de bloques.")
     exigir(estado.st_rdev != Path("/").stat().st_dev, "El dispositivo pertenece a la raíz anfitriona.")
     datos = consultar("findmnt", "--json", "--submounts", "--mountpoint", str(raiz),
-                      "-o", "TARGET,FSTYPE,FSROOT,MAJ:MIN,VFS-OPTIONS,ID")
+                      "-o", "TARGET,FSTYPE,FSROOT,MAJ:MIN,VFS-OPTIONS,FS-OPTIONS,ID")
     montajes = json.loads(datos)["filesystems"]
     exigir(len(montajes) == 1 and not montajes[0].get("children"),
            "Se requiere exactamente un montaje y ningún submontaje.")
@@ -84,7 +89,11 @@ def identidad(raiz, dispositivo, uuid, modo):
            and raiz.stat().st_dev == estado.st_rdev,
            "El montaje no corresponde a la raíz ext4 completa del dispositivo indicado.")
     opciones = montaje["vfs-options"].split(",")
-    exigir(modo in opciones, f"Se requiere un montaje en modo {modo}.")
+    opciones_fs = set(montaje["fs-options"].split(","))
+    sin_recuperacion = bool(opciones_fs & {"noload", "norecovery"})
+    exigir(modo in opciones and modo in opciones_fs, f"Se requiere un montaje en modo {modo}.")
+    exigir(sin_recuperacion == (modo == "ro"),
+           "Usa ro,noload para inspeccionar y rw con recuperación normal para aplicar.")
     vistas = consultar("findmnt", "--list", "--noheadings", "-o", "MAJ:MIN").split()
     exigir(vistas.count(numero) == 1, "El dispositivo también está montado en otra ruta.")
     campos = dict(linea.split("=", 1) for linea in
@@ -206,7 +215,7 @@ def protegida(publica, privada, protegida_existe, nombre, es_grupo, inicializar=
         exigir(privada.keys() == publica.keys(), f"Entradas huérfanas o ausentes en /etc/{nombre}.")
         for clave, fila in publica.items():
             credencial = privada[clave][1]
-            exigir(fila[1] == "x" and re.fullmatch(r"(?:[!*][!-~]*|\$[!-~]+|[./a-zA-Z0-9]{13})", credencial),
+            exigir(fila[1] == "x" and re.fullmatch(r"(?:[!*][!-~]*|\$[!-~]+|[./a-zA-Z0-9]{13})", credencial or ("!" if es_grupo else "")),
                    f"Campo de autenticación incoherente en /etc/{nombre}.")
             if es_grupo:
                 exigir(privada[clave][3] == fila[3], "Miembros divergentes entre group y gshadow.")
@@ -216,7 +225,7 @@ def protegida(publica, privada, protegida_existe, nombre, es_grupo, inicializar=
         return
     for clave, fila in publica.items():
         if inicializar:
-            exigir(fila[1] in {"x", "!", "!!", "*"},
+            exigir(fila[1] in {"x", "!", "!!", "*"} or (es_grupo and fila[1] == ""),
                    f"Campo de autenticación inesperado al inicializar /etc/{nombre}.")
         elif not (fila[1] in {"!", "!!", "*"} or (es_grupo and fila[1] == "")):
             raise Bloqueo(f"/etc/{nombre} falta y hay referencias o credenciales que requieren recuperación.")
@@ -230,7 +239,7 @@ def ejecutable_lfs(raiz, ruta):
     return destino
 
 
-def cuentas(raiz, anteriores, usuario, poner, inicializar=False):
+def cuentas(raiz, anteriores, usuario, poner, inicializar=False, altas=None):
     passwd = tabla(anteriores["etc/passwd"], "etc/passwd", 7)
     group = tabla(anteriores["etc/group"], "etc/group", 4)
     shadow = tabla(anteriores["etc/shadow"], "etc/shadow", 9)
@@ -247,6 +256,20 @@ def cuentas(raiz, anteriores, usuario, poner, inicializar=False):
             miembros = lista.split(",") if lista else []
             exigir(len(miembros) == len(set(miembros)) and all(m in passwd for m in miembros),
                    "Miembros o administradores de grupo incoherentes.")
+    if altas:
+        nuevos_u, nuevos_g = altas
+        if nuevos_u:
+            ejecutable_lfs(raiz, "/usr/bin/false")
+        for nombre, gid in sorted(nuevos_g.items()):
+            exigir(nombre not in group and gid not in gids, f"Colisión de GID al crear {nombre}.")
+            group[nombre] = [nombre, "x", str(gid), ""]
+            gshadow[nombre] = [nombre, "!", "", ""]
+            gids.add(gid)
+        for nombre, (uid, grupo, directorio) in sorted(nuevos_u.items()):
+            exigir(nombre not in passwd and uid not in uids, f"Colisión de UID al crear {nombre}.")
+            passwd[nombre] = [nombre, "x", str(uid), group[grupo][2], "", directorio, "/usr/bin/false"]
+            shadow[nombre] = [nombre, "!"] + [""] * 7
+            uids.add(uid)
     hogar = None
     if usuario:
         ejecutable_lfs(raiz, "/bin/bash")
@@ -309,26 +332,145 @@ def planificar_autenticacion(raiz, *, conservar_publicas=False):
     return anteriores, cambios
 
 
+def campos_version(raiz, nombre, claves):
+    ruta = resolver_lfs(raiz, nombre)
+    if not ruta.exists():
+        exigir(not os.path.lexists(raiz / nombre), f"/{nombre} apunta a un destino ausente.")
+        return {}
+    ruta_simple(raiz, nombre)
+    contenido = texto(leer(raiz, ruta.relative_to(raiz)), nombre)
+    campos = {}
+    for linea in contenido.splitlines():
+        clave, sep, valor = linea.strip().partition("=")
+        if not sep or clave not in claves:
+            continue
+        try:
+            elementos = shlex.split(valor, comments=True)
+        except ValueError:
+            elementos = []
+        exigir(len(elementos) == 1 and clave not in campos, f"/{nombre}: campo {clave} ambiguo.")
+        campos[clave] = elementos[0]
+    return campos
+
+
+def verificar_version(raiz, aplicar=True):
+    esperada = auditoria.REFERENCIA["version"]
+    compatibles, notas, conflictos = [], [], []
+    try:
+        marcador = leer(raiz, "etc/lfs-release")
+        if marcador is None:
+            notas.append("/etc/lfs-release ausente (opcional según LFS 11.1).")
+        elif texto(marcador, "etc/lfs-release").strip() == esperada:
+            compatibles.append("/etc/lfs-release")
+        else:
+            conflictos.append(f"/etc/lfs-release declara una versión distinta de {esperada}.")
+    except (Bloqueo, OSError):
+        conflictos.append("/etc/lfs-release no se pudo verificar de forma segura.")
+
+    for nombre, clave_id, claves_version, id_lfs in (
+        ("etc/os-release", "ID", ("VERSION", "VERSION_ID"), {"lfs"}),
+        ("usr/lib/os-release", "ID", ("VERSION", "VERSION_ID"), {"lfs"}),
+        ("etc/lsb-release", "DISTRIB_ID", ("DISTRIB_RELEASE",), {"lfs", "Linux From Scratch"}),
+    ):
+        try:
+            campos = campos_version(raiz, nombre, {clave_id, *claves_version})
+        except (Bloqueo, OSError):
+            conflictos.append(f"/{nombre} no se pudo verificar de forma segura.")
+            continue
+        identidad = campos.get(clave_id)
+        versiones = {campos[clave] for clave in claves_version if clave in campos}
+        if identidad is not None and identidad not in id_lfs:
+            conflictos.append(f"/{nombre} identifica un sistema distinto de LFS.")
+        elif versiones - {esperada}:
+            conflictos.append(f"/{nombre} declara una versión distinta de {esperada}.")
+        elif identidad in id_lfs and esperada in versiones:
+            compatibles.append(f"/{nombre}")
+        elif campos:
+            notas.append(f"/{nombre} ofrece identificación incompleta.")
+
+    if compatibles and not conflictos:
+        notas.append(f"{esperada} declarado por " + ", ".join(compatibles) + ".")
+    elif not compatibles:
+        notas.append(f"Evidencia insuficiente de {esperada} para aplicar.")
+    if aplicar:
+        exigir(not conflictos, " ".join(conflictos))
+        exigir(compatibles, notas[-1])
+    return notas, conflictos
+
+
+def auditar(raiz):
+    originales = {nombre: leer(raiz, nombre) for nombre in BASES_CUENTAS}
+    errores = []
+    for nombre, campos, indice in zip(BASES_CUENTAS, (7, 4, 9, 4), (2, 2, None, None)):
+        errores.extend(auditoria.estructura(texto(originales[nombre], nombre), campos, nombre, indice))
+    if errores:
+        return ({}, {}), [], errores
+    passwd = tabla(originales["etc/passwd"], "etc/passwd", 7)
+    group = tabla(originales["etc/group"], "etc/group", 4)
+    gids = ids(group, 2)
+    errores.extend(f"{nombre}: GID primario inválido o ausente."
+                   for nombre, fila in passwd.items()
+                   if not re.fullmatch(r"[0-9]{1,10}", fila[3]) or int(fila[3]) not in gids)
+    errores.extend(auditoria.conflictos(passwd, {n: v[0] for n, v in auditoria.USUARIOS.items()}, "UID"))
+    errores.extend(auditoria.conflictos(group, auditoria.GRUPOS, "GID"))
+    try:
+        planificar_autenticacion(raiz)
+    except Bloqueo as fallo:
+        errores.append(str(fallo))
+    usuarios, grupos, notas, fallos = auditoria.requisitos(raiz, resolver_lfs)
+    shadow = tabla(originales["etc/shadow"], "etc/shadow", 9)
+    notas.extend(consola.estado_cuentas(raiz, resolver_lfs, passwd, shadow))
+    nuevas_u, nuevos_g, detalle, desconocidos = auditoria.altas(passwd, group, usuarios, grupos)
+    notas.extend(detalle)
+    for nombre, anterior in originales.items():
+        modo = 0o644 if nombre in BASES_CUENTAS[:2] else 0o600
+        if anterior is None:
+            notas.append(f"/{nombre} ausente.")
+        elif (anterior.modo, anterior.uid, anterior.gid) != (modo, 0, 0):
+            notas.append(f"/{nombre}: revisar metadatos; se espera root:root y {modo:04o}.")
+    return (nuevas_u, nuevos_g), notas, errores + fallos + desconocidos
+
+
+def planificar_cuentas(raiz, altas):
+    anteriores = {nombre: leer(raiz, nombre) for nombre in BASES_CUENTAS}
+    cambios = {}
+
+    def poner(nombre, contenido, modo):
+        previo = anteriores[nombre]
+        datos = contenido.encode("utf-8")
+        if previo and not previo.datos.endswith(b"\n"):
+            datos = datos[:-1]
+        nuevo = Archivo(datos, modo)
+        if nuevo != previo:
+            cambios[nombre] = nuevo
+
+    cuentas(raiz, anteriores, None, poner, altas=altas)
+    return anteriores, cambios
+
+
 def directivas(contenido):
     return [linea.split("#", 1)[0].split() for linea in contenido.splitlines()
             if linea.split("#", 1)[0].strip()]
 
 
+def verificar_init(raiz):
+    systemd = ejecutable_lfs(raiz, "/usr/lib/systemd/systemd")
+    exigir(ejecutable_lfs(raiz, "/sbin/init").samefile(systemd), "/sbin/init no apunta a systemd.")
+    estado = systemd.stat()
+    if os.name == "posix":
+        exigir(estado.st_uid == 0 and not estado.st_mode & 0o022,
+               "El binario de systemd carece de protección de escritura de root.")
+    with systemd.open("rb") as binario:
+        exigir(binario.read(4) == b"\x7fELF", "El binario de systemd del destino no tiene cabecera ELF.")
+
+
 def verificar_systemd(raiz):
-    exigir(ejecutable_lfs(raiz, "/sbin/init").samefile(
-        ejecutable_lfs(raiz, "/usr/lib/systemd/systemd")), "/sbin/init no apunta a systemd.")
+    verificar_init(raiz)
     for unidad in ("default.target", "multi-user.target", "systemd-journald.service",
                    "systemd-udevd.service", "getty@.service"):
-        for base in ("/etc/systemd/system", "/usr/local/lib/systemd/system",
-                     "/usr/lib/systemd/system", "/lib/systemd/system"):
-            entrada = resolver_lfs(raiz, base) / unidad
-            if os.path.lexists(entrada):
-                destino = resolver_lfs(raiz, f"{base}/{unidad}")
-                exigir(destino.is_file() and destino.stat().st_size > 0,
-                       f"Unidad inválida o enmascarada: {unidad}.")
-                break
-        else:
-            raise Bloqueo(f"Falta la unidad systemd {unidad}.")
+        destino = auditoria.archivo_unidad(raiz, resolver_lfs, unidad)
+        exigir(destino is not None, f"Falta la unidad systemd {unidad}.")
+        exigir(auditoria.unidad_valida(raiz, destino), f"Unidad inválida o enmascarada: {unidad}.")
 
 
 def verificar_locale(raiz):
@@ -416,7 +558,8 @@ def planificar(raiz, uuid, hostname, usuario, bloqueos=None, *, solo_sistema=Fal
         if not any((ip, "localhost") in locales for ip in ("127.0.0.1", "::1")):
             nuevas.append("127.0.0.1\tlocalhost")
         entradas = [ip for ip, alias in locales if alias == hostname]
-        exigir(entradas in ([], ["127.0.1.1"]), "Asociación existente del hostname ambigua o diferente.")
+        exigir(len(set(entradas)) <= 1 and all(ipaddress.ip_address(ip).is_loopback for ip in entradas),
+               "Asociación existente del hostname ambigua o fuera del bucle local.")
         if not entradas:
             nuevas.append(f"127.0.1.1\t{hostname}")
         if nuevas:
@@ -468,7 +611,10 @@ def aplicar(raiz, anteriores, cambios, hogar, uuid, verificar, validar_resultado
         copia = f"{numero:02d}.bak" if anterior else None
         entrada = {"ruta": nombre, "copia": copia}
         if nombre in cambios:
-            entrada["sha256_aplicado"] = hashlib.sha256(cambios[nombre].datos).hexdigest()
+            nuevo = cambios[nombre]
+            entrada.update(sha256_aplicado=hashlib.sha256(nuevo.datos).hexdigest(),
+                           modo_aplicado=f"{nuevo.modo:04o}",
+                           uid_aplicado=nuevo.uid, gid_aplicado=nuevo.gid)
         else:
             entrada["modificado"] = False
         if anterior:
@@ -534,12 +680,15 @@ def main():
     modos = parser.add_mutually_exclusive_group(required=True)
     modos.add_argument("--dry-run", action="store_true")
     modos.add_argument("--apply", action="store_true")
+    modos.add_argument("--diagnose", action="store_true", help="Audita la raíz en solo lectura.")
     parser.add_argument("--root", required=True, type=Path)
     parser.add_argument("--device", required=True, type=Path)
     parser.add_argument("--uuid", required=True, type=str.lower)
     parser.add_argument("--hostname")
     parser.add_argument("--user")
     alcance = parser.add_mutually_exclusive_group()
+    alcance.add_argument("--service-accounts", action="store_true",
+                         help="Completa las identidades requeridas por unidades instaladas.")
     alcance.add_argument("--initialize-auth", action="store_true",
                          help="Inicializa exclusivamente las bases protegidas de autenticación.")
     alcance.add_argument("--system-config", action="store_true",
@@ -559,7 +708,10 @@ def main():
                "Nombre de cuenta normal inválido.")
     exigir(not args.preserve_public_auth or args.initialize_auth,
            "--preserve-public-auth requiere --initialize-auth.")
-    if args.initialize_auth:
+    if args.service_accounts or args.diagnose:
+        exigir(args.hostname is None and args.user is None and not args.initialize_auth and not args.system_config,
+               "El alcance seleccionado solo opera sobre las bases de cuentas.")
+    elif args.initialize_auth:
         exigir(args.hostname is None and args.user is None,
                "--initialize-auth solo opera sobre las bases de cuentas.")
     elif args.system_config:
@@ -568,24 +720,56 @@ def main():
         exigir(args.dry_run or (args.hostname and args.user), "--apply requiere --hostname y --user.")
     raiz = args.root.resolve(strict=True)
     dispositivo = args.device.resolve(strict=True)
-    modo = "ro" if args.dry_run else "rw"
+    modo = "ro" if args.dry_run or args.diagnose else "rw"
     inicial = identidad(raiz, dispositivo, args.uuid, modo)
 
     def verificar():
         exigir(identidad(raiz, dispositivo, args.uuid, modo) == inicial, "Cambió la identidad del montaje.")
 
     print(f"Volumen ext4 validado: {raiz} ({dispositivo}, UUID {args.uuid}, {modo}).")
-    bloqueos = []
-    if not (args.initialize_auth or args.system_config):
+    notas_version, conflictos_version = verificar_version(raiz, aplicar=args.apply)
+    for detalle in notas_version:
+        print(f"[VERSIÓN] {detalle}")
+    if args.apply:
+        verificar_init(raiz)
+    if args.diagnose or args.dry_run:
+        try:
+            verificar_init(raiz)
+        except (Bloqueo, OSError) as error:
+            print(f"[REVISAR] {error}")
+        else:
+            print("[VERSIÓN] /sbin/init resuelve al ELF de systemd. La edición se verifica por separado.")
+        for detalle in consola.diagnosticar(raiz, resolver_lfs, consola.consultar_elf):
+            print(f"[CONSOLA] {detalle}")
+    altas, detalles, bloqueos = auditar(raiz)
+    bloqueos.extend(conflictos_version)
+    for detalle in detalles:
+        print(f"[AUDITORÍA] {detalle}")
+    if args.diagnose or bloqueos:
+        for bloqueo in bloqueos:
+            print(f"[BLOQUEADO] {bloqueo}")
+        if bloqueos:
+            return 2
+        try:
+            verificar_systemd(raiz)
+        except (Bloqueo, OSError) as error:
+            print(f"[REVISAR] {error}")
+            return 2
+        return 2 if any(altas) or any(detalle.startswith("/etc/") for detalle in detalles) else 0
+    if not (args.initialize_auth or args.system_config or args.service_accounts):
         for operacion in (verificar_systemd, verificar_locale):
             try:
                 operacion(raiz)
             except (Bloqueo, OSError, subprocess.SubprocessError) as error:
                 bloqueos.append(str(error))
-    if not args.initialize_auth:
+    if not (args.initialize_auth or args.service_accounts):
         bloqueos.extend(modulos_nss_faltantes(raiz))
     try:
-        if args.initialize_auth:
+        if args.service_accounts:
+            verificar_systemd(raiz)
+            anteriores, cambios = planificar_cuentas(raiz, altas)
+            hogar, mensajes = None, []
+        elif args.initialize_auth:
             anteriores, cambios = planificar_autenticacion(
                 raiz, conservar_publicas=args.preserve_public_auth)
             hogar, mensajes = None, []
@@ -606,7 +790,7 @@ def main():
             print(f"[REVISAR] {mensaje}")
         if not cambios and not hogar:
             print("[PLAN] Sin cambios de archivos.")
-    if not (args.initialize_auth or args.system_config):
+    if not (args.initialize_auth or args.system_config or args.service_accounts):
         for parametro, opcion in ((args.hostname, "--hostname"), (args.user, "--user")):
             if parametro is None:
                 print(f"[REVISAR] Define {opcion} antes de aplicar.")
@@ -618,6 +802,10 @@ def main():
         return 0
     exigir(sys.stdin.isatty(), "La confirmación exige una terminal interactiva.")
     exigir(input("Escribe el UUID completo para aplicar: ") == args.uuid, "Confirmación incorrecta.")
+    if args.service_accounts and any(altas):
+        frase = "REVISÉ IDENTIDADES Y REFERENCIAS"
+        exigir(input(f"Confirma el inventario de servicios, propietarios y ACL escribiendo {frase}: ") == frase,
+               "Revisión de identidades sin confirmar.")
     if args.initialize_auth:
         frase = "INICIALIZAR SIN RECUPERAR CREDENCIALES"
         print("Confirma que autorizas crear las bases protegidas con contraseñas bloqueadas "
@@ -634,7 +822,15 @@ def main():
         verificar()
         signal.signal(signal.SIGTERM, interrumpir)
         raiz_fijada = Path(f"/proc/self/fd/{descriptor}")
-        if args.initialize_auth:
+        verificar_version(raiz_fijada)
+        verificar_init(raiz_fijada)
+        altas_actuales, _, errores = auditar(raiz_fijada)
+        exigir(not errores and altas_actuales == altas, "La auditoría cambió tras la confirmación.")
+        if args.service_accounts:
+            verificar_systemd(raiz_fijada)
+            exigir(planificar_cuentas(raiz_fijada, altas_actuales) == (anteriores, cambios),
+                   "El plan de cuentas cambió tras la confirmación.")
+        elif args.initialize_auth:
             exigir(planificar_autenticacion(raiz_fijada, conservar_publicas=args.preserve_public_auth)
                    == (anteriores, cambios),
                    "El plan de autenticación cambió tras la confirmación.")
@@ -646,7 +842,12 @@ def main():
             verificar_locale(raiz)
 
         def validar_resultado():
-            if args.initialize_auth:
+            if args.service_accounts:
+                pendientes, _, errores = auditar(raiz_fijada)
+                exigir(not errores and not any(pendientes), "Quedaron requisitos de cuentas pendientes.")
+                _, adicionales = planificar_cuentas(raiz_fijada, pendientes)
+                nuevo_hogar = None
+            elif args.initialize_auth:
                 _, adicionales = planificar_autenticacion(
                     raiz_fijada, conservar_publicas=args.preserve_public_auth)
                 nuevo_hogar = None
@@ -659,8 +860,10 @@ def main():
                 respaldar_todo=args.initialize_auth)
     finally:
         os.close(descriptor)
-    if args.initialize_auth:
-        print("Bases protegidas inicializadas. Las contraseñas siguen bloqueadas.")
+    if args.service_accounts:
+        print("Bases de cuentas verificadas. Las nuevas cuentas están bloqueadas.")
+    elif args.initialize_auth:
+        print("Bases protegidas inicializadas. Las nuevas credenciales están bloqueadas.")
     else:
         print("Configuración estática aplicada. Arranque e inicio de sesión pendientes de verificar.")
     return 0
