@@ -1,0 +1,42 @@
+{
+    "proyecto": "ONYX OS",
+    "incidencia": "KRN-013",
+    "lfs": "13.1-systemd",
+    "tipo": "integracion KRN-013 en Kernel",
+    "commit_final": "Consultar MANIFIESTO-PAQUETE.json en el ZIP oficial.",
+    "origen": "KRN-013-correcciones-para-rama.zip",
+    "validaciones": {
+        "fecha": "2026-12-09",
+        "python_unittest": "41/41 en Ubuntu WSL con Python 3.14.4",
+        "python_unittest_windows": "34/41, 7 errores WinError 1314 por privilegio de enlaces",
+        "bash_n": "6/6 en Git Bash 5.3.15",
+        "git_diff_check": "0, arbol de trabajo e indice",
+        "postarranque_simulado": {
+            "correcto": 0,
+            "fallos": 2,
+            "pendientes": 3,
+            "fallos_y_pendientes": 2
+        },
+        "postarranque_real": "PENDIENTE_EN_ONYX: despues de arrancar y despues de reiniciar"
+    },
+    "archivos": {
+        ".gitattributes": "ad83196a57e0c674efddfa0711adacef647a4f181a528898798f7e81edcab483",
+        "configuracion-referencia.md": "c9fe3665d213fad6b4c251e15c24e188d116c4e0ac557380a8c14d68435f64de",
+        "configurar-red.sh": "c178ca51109b9002274348f0fcc929f89cdf8da0d0f436a8056bdd8cd05bed54",
+        "diagnostico-red.sh": "9b7fa2c422b79c9ed375a63248eb948c28cbde297ed0c2a6a5070cdf64365f13",
+        "ejecutar-red-apply.sh": "c234788ab2552ed42fc92e49f446e1dd3ee0a8bd2a9648d5ce661e7c379466db",
+        "ejecutar-red-dry-run.sh": "7ad52523cd600a1ef524d3a942811361462fc4a751fdefa758b993057643ba26",
+        "evidencia-krn013.txt": "d5b630d9f3d06417157c718ac18f5e856f68966d272fdb86c7bc8c4ea3ef8e59",
+        "integracion-kiara.md": "9606dd4ab1a49ae0bdf679c5636eec0c9661465b343ba146b3191db96ca13364",
+        "lanzador-red.sh": "a65bb063f61d7bb8b05103abe0830dc614bedb014c2d44d89d7ce1bf96183a7f",
+        "README.md": "41f62352ce55aa666ea8adbc31c7c9a167f638234071ef962c36b3940079fbcf",
+        "red_lfs.py": "fcdb18a05f0cf89d94ca7cec1fd77165a96aef2b23716df5eb717645696aa00c",
+        "resultados-pruebas.md": "ed59cc6ff70aa158098ab5e96d073a0b391995953299909a9e3bd26387d825e8",
+        "servicios-systemd.md": "1ed1ea1e327bbcbdad65357e08d88aa373c72820ac88fa4fec1235185ae382a6",
+        "test_red_lfs.py": "342c6f11ae827371da67e36324e7e4ec396a36ee3544216044d6046c34eabaed",
+        "validacion.md": "11b6db7c7a391aae3f9690d626d26be538dd34935dc277dc3d257145384ca82e",
+        "verificar-postarranque.sh": "47574665501bc16b4f8f9afe90246594f1869d2bec7543009f38fc88d8b5f8d0"
+    },
+    "rama": "KRN-013",
+    "base": "950cb428da196c1fb20414c4addb98be42bfb5d8"
+}
