@@ -4,10 +4,14 @@ Las aplicaciones históricas fueron `--system-config` e
 `--initialize-auth --preserve-public-auth`. El [historial de aplicación](README.md#evidencia-del-cierre-técnico)
 documenta esas fases y sus simulaciones.
 
-## Validación de la corrección de cuentas de servicio
+## Validación de cuentas de servicio
 
-La suite en Ubuntu WSL aprobó 50 casos con raíces temporales y la
-sintaxis Bash de los ocho scripts se comprobó por separado en Git Bash.
+La suite vigente en Ubuntu WSL aprobó **75 de 75** pruebas en raíces
+temporales. Los ocho scripts pasaron `bash -n` en Git Bash. El grafo
+offline parte de `default.target` y comprueba dependencias y activación
+por eventos conocidas. Los generadores, condiciones de hardware,
+activadores externos y el estado efectivo del arranque requieren
+comprobación en el destino.
 Para aceptar la corrección en LFS 13.1-systemd real, comprobar primero
 el diagnóstico y la simulación. Revisar el UID y el GID primario de cada
 cuenta requerida junto al nombre y GID de su grupo privado. Comparar los
@@ -22,11 +26,35 @@ Los resultados de laboratorio y los históricos constan en
 
 ## Ensayo en una copia modificable autorizada
 
-**Pendiente de autorización y de identificar la copia.** Usar un clon
-independiente de LFS 13.1-systemd con su ruta, dispositivo, UUID y
-procedencia confirmados. Reservar una instantánea recuperable del clon.
-Validar primero en modo de solo lectura. Las escrituras requieren
-confirmar que el dispositivo corresponde al clon aislado.
+**Pendiente de autorización para crear e identificar el clon.**
+La consulta de VirtualBox 7.2.8 identificó `Onyx-KRN010` apagada con
+el disco diferencial `e229c8cc-500f-45b3-9ab5-4d1db8486c00` adjunto, cuya
+cadena deriva de `70829b36-67ba-4ddd-a0ed-d49ac4818770`.
+Solo se consultaron metadatos. Ese diferencial pertenece a la VM de
+revisión y quedará intacto. Falta autorizar expresamente qué estado se
+usará de origen, la ruta de destino nueva, la VM desechable y el alcance
+de escritura.
+
+Una vez aprobados, con todas las VM que usan esa cadena apagadas,
+verificar el origen con `VBoxManage showmediuminfo disk <UUID-origen>` y
+`VBoxManage showvminfo Onyx-KRN010 --machinereadable`. Confirmar que el
+destino es un archivo inexistente en un directorio aislado. Crear una
+copia completa del medio seleccionado con:
+
+```powershell
+VBoxManage clonemedium <UUID-origen-autorizado> <ruta-nueva-absoluta.vdi> disk --format=VDI --variant=Standard
+VBoxManage showmediuminfo disk <ruta-nueva-absoluta.vdi>
+```
+
+Registrar ruta, UUID nuevo y `Parent UUID: base`. Verificar que el
+clon no esté adjunto a otra VM. Adjuntar solo el clon a una VM
+desechable con Ubuntu Live. Mantener el original y los otros medios
+ONYX fuera de la VM de ensayo. Un clon puede conservar el UUID ext4
+del origen. Identificar dispositivo, VDI y partición mediante
+`lsblk`, `blkid -p` y `findmnt`, además del inventario del hipervisor.
+Montar primero con `ro,noload` en un directorio dedicado y sin
+submontajes. Guardar respaldos privados fuera del clon y usar
+`rw` solo sobre el clon y después de revisar los bloqueos.
 
 1. Ejecutar diagnóstico y simulación. Conservar la versión declarada por
    `os-release` o `lfs-release`, la verificación de `/sbin/init` y, si

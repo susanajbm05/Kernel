@@ -1,6 +1,22 @@
 # Resultados de verificación de KRN-010
 
-## Revisión posterior del supervisor sobre el PR #11
+## Resultado vigente de la revisión del grafo
+
+| Comprobación | Entorno y resultado |
+| --- | --- |
+| Suite `test_configurar_lfs.py` completa | Ubuntu WSL, Python 3.14.4. **75 de 75 aprobadas**, código 0. |
+| Regresiones del grafo y aplicación | 17 casos nuevos incluidos en la suite. Aristas directas y por evento, aliases, instancias, precedencia, ciclos, exclusión de targets ajenos, máscaras y referencias indeterminadas. |
+| Idempotencia, conservación y seguridad | Casos incluidos en la suite sobre raíces temporales y montajes simulados. Verificaron bloqueo por UID/GID o grafo indeterminado, registros protegidos, respaldo y reversión. |
+| `bash -n` | 8 de 8 en Git Bash 5.3.15, código 0. |
+| `git diff --check` y `git diff --cached --check` | Código 0. |
+| Consulta de metadatos de VirtualBox | Código 0. Se identificó la cadena de revisión y su disco conectado. No se identificó un clon aislado con autorización de escritura. |
+| Diagnóstico, simulación y aplicación sobre el clon real | Pendientes. También quedan pendientes `pwck -r`, `grpck -r` e idempotencia sobre ese clon. |
+
+Las raíces temporales contienen unidades y registros de prueba. Los
+resultados sobre un volumen real en solo lectura que aparecen en
+[validación](validacion.md) son evidencia histórica con su propio alcance.
+
+## Histórico de la revisión del supervisor anterior al grafo
 
 | Control ejecutado | Resultado |
 | --- | --- |

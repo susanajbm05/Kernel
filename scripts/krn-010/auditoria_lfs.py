@@ -1,6 +1,7 @@
 """Inventario estático de identidades para el configurador KRN-010."""
 
-from collections import Counter
+from collections import Counter, defaultdict, deque
+from dataclasses import dataclass
 import json
 import os
 from pathlib import Path
@@ -14,12 +15,20 @@ REFERENCIA = json.loads(Path(__file__).with_name("referencia-lfs.json").read_tex
 GRUPOS = REFERENCIA["grupos"]
 USUARIOS = REFERENCIA["cuentas_uid_grupo_hogar"]
 RUTAS_UNIDADES = (
-    "/etc/systemd/system.control", "/etc/systemd/system", "/etc/systemd/system.attached",
+    "/etc/systemd/system.control", "/run/systemd/system.control", "/run/systemd/transient",
+    "/run/systemd/generator.early", "/etc/systemd/system", "/etc/systemd/system.attached",
+    "/run/systemd/system", "/run/systemd/system.attached", "/run/systemd/generator",
     "/usr/local/lib/systemd/system", "/usr/lib/systemd/system", "/lib/systemd/system",
+    "/run/systemd/generator.late",
 )
-CAMPOS_SERVICIO = {"User", "Group", "SupplementaryGroups", "DynamicUser", "PAMName", "ExecStart"}
-CAMPOS_UNIDAD = {"Requires", "Requisite", "BindsTo", "Wants", "After", "Before"}
-CAMPOS_SOCKET = {"SocketUser", "SocketGroup", "Service"}
+CAMPOS_SERVICIO = {"User", "Group", "SupplementaryGroups", "DynamicUser", "PAMName", "ExecStart",
+                  "Type", "Sockets"}
+ACTIVACION = ("Wants", "Requires", "BindsTo", "Upholds")
+EVENTOS = ("OnFailure", "OnSuccess")
+CAMPOS_UNIDAD = set(ACTIVACION + EVENTOS) | {"Requisite", "After", "Before", "DefaultDependencies"}
+CAMPOS_SOCKET = {"SocketUser", "SocketGroup", "Service", "Accept"}
+NOMBRE_UNIDAD = re.compile(r"[a-zA-Z0-9_.@:\\-]{1,255}\.(?:service|socket|timer|path|target|"
+                          r"device|mount|automount|swap|slice|scope)")
 
 
 def conflictos(filas, referencia, tipo):
@@ -79,80 +88,240 @@ def unidad_valida(raiz, ruta):
     return ruta is not None and ruta != raiz / "dev/null" and ruta.is_file() and ruta.stat().st_size > 0
 
 
-def unidades(raiz, resolver):
-    for nombre in sorted(nombres_instalados(raiz, resolver)):
-        archivo, valores = configuracion_unidad(raiz, resolver, nombre)
-        yield nombre, archivo, valores
-
-
 def nombres_instalados(raiz, resolver):
-    bases = [(base, resolver(raiz, base)) for base in RUTAS_UNIDADES]
-    nombres = sorted({entrada.name for _, base in bases if base.is_dir()
-                      for entrada in base.iterdir()
-                      if entrada.name.endswith((".service", ".socket"))})
-    instancias = set()
-    for _, base in bases:
-        if base.is_dir():
-            for directorio in base.iterdir():
-                if directorio.name.endswith((".wants", ".requires", ".upholds")) and directorio.is_dir() \
-                        and not directorio.is_symlink():
-                    instancias.update(p.name for p in directorio.iterdir()
-                                      if "@" in p.name and not p.name.endswith("@.service")
-                                      and p.name.endswith(".service"))
-    return set(nombres) | instancias
+    return {entrada.name for base in RUTAS_UNIDADES
+            if (ruta := resolver(raiz, base)).is_dir()
+            for entrada in ruta.iterdir()
+            if entrada.name.endswith((".service", ".socket"))}
 
 
-def unidades_habilitadas(raiz, resolver):
-    """Resuelve enlaces de activacion y dependencias conocidas sin iniciar systemd."""
-    pendientes = {"default.target"}
+def plantilla_unidad(nombre):
+    base, tipo = nombre.rsplit(".", 1)
+    return base.partition("@")[0] + "@." + tipo if "@" in base else nombre
+
+
+def instancia_unidad(nombre):
+    return nombre.rsplit(".", 1)[0].partition("@")[2]
+
+
+def con_instancia(nombre, instancia):
+    return nombre.replace("@.", f"@{instancia}.") if instancia else nombre
+
+
+def alias_unidades(raiz, resolver, error_enlace):
+    aliases = defaultdict(set)
+    vistos = set()
     for base in RUTAS_UNIDADES:
-        directorio = resolver(raiz, base)
-        if not directorio.is_dir():
+        try:
+            ruta = resolver(raiz, base)
+            if not ruta.is_dir():
+                continue
+            for entrada in ruta.iterdir():
+                nombre = entrada.name
+                if nombre in vistos or not NOMBRE_UNIDAD.fullmatch(nombre):
+                    continue
+                vistos.add(nombre)
+                if not entrada.is_symlink():
+                    continue
+                try:
+                    destino = resolver(raiz, f"{base}/{nombre}")
+                except (OSError, error_enlace):
+                    continue
+                if nombre != destino.name and NOMBRE_UNIDAD.fullmatch(destino.name):
+                    if nombre.rsplit(".", 1)[1] == destino.suffix[1:]:
+                        aliases[destino.name].add(nombre)
+        except (OSError, error_enlace):
+            # La lectura de nombres alcanzables reportara los errores pertinentes.
             continue
-        for carpeta in directorio.iterdir():
-            if (carpeta.name.endswith((".wants", ".requires", ".upholds"))
-                    and not carpeta.is_symlink() and carpeta.is_dir()):
-                pendientes.update(p.name for p in carpeta.iterdir()
-                                  if p.is_symlink() and unidad_valida(
-                                      raiz, resolver(raiz, "/" + p.relative_to(raiz).as_posix())))
-    activas = set()
+    return aliases
+
+
+@dataclass
+class GrafoArranque:
+    configuraciones: dict
+    motivos: dict
+    indeterminadas: list
+    enmascaradas: set
+
+
+def expandir_unidad(valor, nombre):
+    completo, _ = nombre.rsplit(".", 1)
+    partes = {"i": instancia_unidad(nombre), "n": nombre, "N": completo,
+              "p": completo.partition("@")[0], "%": "%"}
+    return re.sub(r"%(.)", lambda m: partes.get(m[1], m[0]), valor)
+
+
+def enlaces_dependencia(raiz, resolver, nombres, error_enlace):
+    vistos = set()
+    for base in RUTAS_UNIDADES:
+        padre = resolver(raiz, base)
+        for nombre in nombres:
+            for sufijo in ("wants", "requires", "upholds"):
+                carpeta = f"{nombre}.{sufijo}"
+                if not os.path.lexists(padre / carpeta):
+                    continue
+                ruta = resolver(raiz, f"{base}/{carpeta}")
+                if not ruta.is_dir():
+                    raise ValueError(f"/{carpeta}: directorio de dependencias no resoluble")
+                for enlace in sorted(ruta.iterdir()):
+                    destino = enlace.name
+                    clave = sufijo, destino
+                    if clave in vistos:
+                        continue
+                    vistos.add(clave)
+                    try:
+                        archivo = resolver(raiz, f"{base}/{carpeta}/{destino}")
+                        instancia = instancia_unidad(destino)
+                        efectivo = archivo_unidad(raiz, resolver, destino)
+                        if efectivo is None:
+                            efectivo = archivo_unidad(raiz, resolver, plantilla_unidad(destino))
+                        nombres_validos = {destino}
+                        if efectivo is not None:
+                            nombres_validos.add(con_instancia(efectivo.name, instancia))
+                        valido = enlace.is_symlink() and (
+                            archivo == raiz / "dev/null"
+                            or (archivo.is_file() and con_instancia(archivo.name, instancia) in nombres_validos)
+                        )
+                    except (OSError, error_enlace):
+                        valido = False
+                    yield sufijo, destino, valido
+
+
+def unidades_habilitadas(raiz, resolver, error_enlace=RuntimeError):
+    """Recorre solo el arranque persistente y conserva las aristas que lo justifican."""
+    grafo = GrafoArranque({}, defaultdict(set), [], set())
+    aliases = alias_unidades(raiz, resolver, error_enlace)
+    pendientes = deque([("default.target", None, "objetivo inicial", False)])
+    visitados = set()
     while pendientes:
-        nombre = pendientes.pop()
-        if nombre in activas or not re.fullmatch(r"[a-zA-Z0-9_.@:-]+", nombre):
+        nombre, origen, relacion, condicional = pendientes.popleft()
+        if not NOMBRE_UNIDAD.fullmatch(nombre) or len(nombre) > 255:
+            grafo.indeterminadas.append(f"{origen}: destino no interpretable en {relacion}.")
             continue
-        _, valores = configuracion_unidad(raiz, resolver, nombre)
-        if valores is None:
+        if "@." in nombre and not (relacion == "socket" or
+                                   (relacion == "alias" and origen and "@." in origen)):
+            grafo.indeterminadas.append(f"{origen}: {nombre} carece de instancia ({relacion}).")
             continue
-        activas.add(nombre)
-        for clave in ("Wants", "Requires", "Requisite", "BindsTo"):
-            pendientes.update(valores.get(clave, "").split())
-        sufijo = nombre.rsplit(".", 1)[-1]
-        if sufijo in {"socket", "path", "timer"}:
-            clave = "Service" if sufijo == "socket" else "Unit"
-            pendientes.add(valores.get(clave) or nombre.rsplit(".", 1)[0] + ".service")
-    return activas
+        visita = nombre, condicional
+        arista = origen, relacion, condicional
+        if nombre in grafo.configuraciones:
+            grafo.motivos[nombre].add(arista)
+        if visita in visitados:
+            continue
+        visitados.add(visita)
+        if len(visitados) > 4096:
+            grafo.indeterminadas.append("Grafo indeterminado: limite de unidades/instancias superado.")
+            break
+        try:
+            archivo, valores, nombres = cargar_unidad(raiz, resolver, nombre, aliases)
+            if valor_enmascarado(raiz, archivo):
+                grafo.enmascaradas.add(nombre)
+                if relacion not in {"Wants", ".wants"}:
+                    grafo.indeterminadas.append(f"{origen or 'Arranque'}: {nombre} enmascarada ({relacion}).")
+                continue
+            if valores is None:
+                grafo.indeterminadas.append(f"{origen or 'Arranque'}: {nombre} no se pudo resolver ({relacion}).")
+                continue
+            grafo.configuraciones[nombre] = valores
+            grafo.motivos[nombre].add(arista)
+            canonico = con_instancia(archivo.name, instancia_unidad(nombre))
+            if canonico in nombres and canonico != nombre:
+                pendientes.append((canonico, nombre, "alias", condicional))
+            # After/Before and Requisite do not request another unit's start.
+            for clave in ACTIVACION + EVENTOS:
+                for destino in shlex.split(valores.get(clave, "")):
+                    pendientes.append((expandir_unidad(destino, nombre), nombre, clave,
+                                       condicional or clave in EVENTOS))
+            for relacion_enlace, destino, valido in enlaces_dependencia(raiz, resolver, nombres, error_enlace):
+                if not valido:
+                    grafo.indeterminadas.append(f"{nombre}: enlace .{relacion_enlace}/{destino!r} no resoluble.")
+                    continue
+                pendientes.append((con_instancia(destino, instancia_unidad(nombre)), nombre,
+                                   "." + relacion_enlace, condicional))
+            sufijo = nombre.rsplit(".", 1)[1]
+            if sufijo == "service" and valores.get("Type") == "dbus":
+                pendientes.append(("dbus.socket", nombre, "Type=dbus", condicional))
+            for destino in shlex.split(valores.get("Sockets", "")):
+                pendientes.append((expandir_unidad(destino, nombre), nombre, "Sockets", condicional))
+            if sufijo in {"service", "socket", "timer", "path"}:
+                sin_defecto = valores.get("DefaultDependencies", "").lower() in {"no", "off", "false", "0"}
+                if not sin_defecto:
+                    pendientes.append(("sysinit.target", nombre, "dependencia predeterminada", condicional))
+            if sufijo in {"socket", "path", "timer", "automount"}:
+                clave = "Service" if sufijo == "socket" else "Unit"
+                destino = valores.get(clave)
+                prefijo = canonico.rsplit(".", 1)[0]
+                acepta = valores.get("Accept", "").lower()
+                if sufijo == "socket" and acepta not in {"", "0", "no", "off", "false", "1", "yes", "on", "true"}:
+                    raise ValueError("Accept no interpretable")
+                if sufijo == "socket" and acepta in {"1", "yes", "on", "true"}:
+                    if destino:
+                        raise ValueError("Service junto con Accept=yes")
+                    destino = prefijo + "@.service"
+                if not destino:
+                    destino = prefijo + (".mount" if sufijo == "automount" else ".service")
+                pendientes.append((expandir_unidad(destino, nombre), nombre, sufijo, True))
+        except (OSError, ValueError, error_enlace):
+            grafo.indeterminadas.append(f"{nombre}: configuracion o dependencia no interpretable con seguridad.")
+    grafo.indeterminadas = list(dict.fromkeys(grafo.indeterminadas))
+    return grafo
+
+
+def valor_enmascarado(raiz, archivo):
+    return archivo == raiz / "dev/null" or (archivo is not None and archivo.is_file()
+                                          and archivo.stat().st_size == 0)
 
 
 def configuracion_unidad(raiz, resolver, nombre):
-    bases = RUTAS_UNIDADES
-    prefijo, _, resto = nombre.partition("@")
-    plantilla = prefijo + "@." + nombre.rsplit(".", 1)[1] if resto else nombre
-    candidatos = (nombre, plantilla) if nombre != plantilla else (nombre,)
-    archivo = next((ruta for candidato in candidatos
-                    if (ruta := archivo_unidad(raiz, resolver, candidato)) is not None), None)
-    if not unidad_valida(raiz, archivo):
-        return archivo, None
+    archivo, valores, _ = cargar_unidad(raiz, resolver, nombre, {})
+    return archivo, valores
+
+
+def cargar_unidad(raiz, resolver, nombre, aliases):
+    canonico = nombre
+    cadena = set()
+    while canonico not in cadena:
+        cadena.add(canonico)
+        plantilla = plantilla_unidad(canonico)
+        archivo = archivo_unidad(raiz, resolver, canonico)
+        if archivo is None and plantilla != canonico:
+            archivo = archivo_unidad(raiz, resolver, plantilla)
+        if not unidad_valida(raiz, archivo):
+            return archivo, None, ()
+        siguiente = con_instancia(archivo.name, instancia_unidad(canonico))
+        if siguiente == canonico:
+            break
+        if instancia_unidad(canonico) and instancia_unidad(canonico) != instancia_unidad(siguiente):
+            return archivo, None, ()
+        if not NOMBRE_UNIDAD.fullmatch(siguiente) or archivo.suffix != "." + nombre.rsplit(".", 1)[1]:
+            return archivo, None, ()
+        if archivo_unidad(raiz, resolver, siguiente) is None and siguiente == archivo.name:
+            # Un archivo enlazado fuera del directorio de busqueda puede conservar su propio nombre.
+            return archivo, None, ()
+        canonico = siguiente
+    else:
+        return archivo, None, ()
+    instancia = instancia_unidad(canonico)
+    equivalentes = sorted({*cadena, *aliases.get(canonico, ()),
+                            *(con_instancia(alias, instancia)
+                              for alias in aliases.get(plantilla_unidad(canonico), ()))})
+    plantillas = sorted({plantilla_unidad(n) for n in equivalentes})
+    nombres = tuple(dict.fromkeys(plantillas + equivalentes))
     tipo = nombre.rsplit(".", 1)[1]
     niveles = [tipo + ".d"]
-    trozos = prefijo.split("-") if resto else nombre.split("-")
-    niveles.extend("-".join(trozos[:i]) + f"-.{tipo}.d" for i in range(1, len(trozos)))
-    niveles.append(plantilla + ".d")
-    if nombre != plantilla:
-        niveles.append(nombre + ".d")
+    prefijos = set()
+    for candidato in nombres:
+        trozos = candidato.rsplit(".", 1)[0].partition("@")[0].split("-")
+        prefijos.update("-".join(trozos[:i]) + f"-.{tipo}.d" for i in range(1, len(trozos)))
+    niveles.extend(sorted(prefijos, key=lambda n: (len(n), n)))
+    niveles.extend(n + ".d" for n in nombres)
     ajustes = {}
     for nivel in niveles:
-        for base in reversed(bases):
+        for base in reversed(RUTAS_UNIDADES):
+            padre = resolver(raiz, base)
             ruta = resolver(raiz, f"{base}/{nivel}")
+            if not ruta.is_dir() and os.path.lexists(padre / nivel):
+                return archivo, None, ()
             if ruta.is_dir():
                 for entrada in sorted(ruta.glob("*.conf")):
                     ajustes[entrada.name] = resolver(raiz, f"{base}/{nivel}/{entrada.name}")
@@ -171,22 +340,17 @@ def configuracion_unidad(raiz, resolver, nombre):
         }.get(tipo, ("", set()))
         for bloque, llaves in (("Unit", CAMPOS_UNIDAD), (seccion, campos)):
             for clave, valor in directivas(ruta, bloque, llaves):
-                if clave in CAMPOS_UNIDAD or (clave == "SupplementaryGroups" and valor):
+                if (clave in CAMPOS_UNIDAD - {"DefaultDependencies"} or clave == "Sockets"
+                        or (clave == "SupplementaryGroups" and valor)):
                     valor = " ".join(filter(None, (valores.get(clave), valor)))
                 valores[clave] = valor
-    return archivo, valores
+    return archivo, valores, nombres
 
 
-def requisitos(raiz, resolver, passwd, group):
+def requisitos(raiz, resolver, passwd, group, grafo):
     usuarios, grupos, notas, errores = set(), set(), [], []
-    for nombre, archivo, valores in unidades(raiz, resolver):
-        if not re.fullmatch(r"[a-zA-Z0-9_.@:\\-]+", nombre):
-            errores.append("Nombre de unidad no interpretable.")
-            continue
-        if archivo == raiz / "dev/null" or (archivo and archivo.is_file() and archivo.stat().st_size == 0):
-            continue
-        if valores is None or archivo is None:
-            errores.append(f"{nombre}: archivo o drop-in no resoluble.")
+    for nombre, valores in sorted(grafo.configuraciones.items()):
+        if not nombre.endswith((".service", ".socket")):
             continue
         valor_dinamico = valores.get("DynamicUser", "").lower()
         if valor_dinamico not in {"", "yes", "true", "1", "on", "no", "false", "0", "off"}:
@@ -206,7 +370,7 @@ def requisitos(raiz, resolver, passwd, group):
                     elementos = [nombre.removesuffix(".service")]
                 for identidad in elementos:
                     if "%" in identidad and "@." in nombre:
-                        notas.append(f"{nombre}: revisar {clave} por instancia.")
+                        errores.append(f"{nombre}: {clave} indeterminado hasta conocer la instancia.")
                         continue
                     instancia = nombre.partition("@")[2].rsplit(".", 1)[0]
                     identidad = identidad.replace("%i", instancia) if instancia else identidad

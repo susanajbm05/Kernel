@@ -27,7 +27,7 @@ tal. Las altas requieren las bases protegidas ya inicializadas y crean
 bloqueada y `/usr/bin/false`. Se preservan las identidades, pertenencias,
 directorios y registros de autenticación preexistentes.
 
-La suite registró **58 pruebas aprobadas** en Ubuntu WSL con raíces
+La suite registró **75 de 75 pruebas aprobadas** en Ubuntu WSL con raíces
 temporales. La validación en LFS real de esta corrección sigue pendiente.
 Consulta [los resultados](resultados-pruebas.md).
 
@@ -41,11 +41,15 @@ existentes se conservan. La lectura admite algunos modos restrictivos
 para poder diagnosticar la copia, pero la aplicación exige `root:root`
 y `0644` para las bases públicas y `0600` para las protegidas.
 
-Las altas se limitan a unidades con activación identificada offline por
-enlaces o dependencias. Los faltantes en unidades instaladas sin
-activación confirmada quedan señalados para revisión. Para las cuentas
-estáticas se revisan también la shell y el directorio. Un directorio de
-ejecución ausente se revisa tras el arranque.
+Las altas parten del `default.target` efectivo. El diagnóstico muestra
+qué unidad y qué relación justifican cada servicio de arranque o
+activado por evento. Los enlaces persistentes se consideran solo
+para targets alcanzados. Las unidades ajenas quedan fuera de las altas.
+Una referencia relevante que no puede resolverse, una máscara
+obligatoria o una instancia requerida que no puede identificarse
+reporta un grafo indeterminado y bloquea el alcance de cuentas.
+Para las cuentas estáticas alcanzables se revisan shell y directorio.
+Los directorios de ejecución se comprueban tras el arranque.
 
 Ante colisiones GID, el diagnóstico lista el identificador afectado, el
 grupo y las referencias encontradas a propietarios numéricos, ACL,
@@ -111,7 +115,7 @@ La [auditoría](validacion.md#evidencia-offline-del-estado-activo)
 recoge la identidad de los medios, los SHA-256 exactos y el alcance de cada
 comprobación.
 
-Las pruebas automatizadas de esta revisión se ejecutaron en Ubuntu WSL,
+Las pruebas automatizadas de esa revisión histórica se ejecutaron en Ubuntu WSL,
 con raíces temporales. Pasaron las 27, incluidas las pruebas POSIX. La
 [auditoría y el protocolo de recaptura](validacion.md) distinguen esta
 ejecución, las comprobaciones offline reportadas y las pendientes al arrancar.

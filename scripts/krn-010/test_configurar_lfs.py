@@ -101,6 +101,11 @@ class Configuracion(unittest.TestCase):
             (self.raiz / carpeta).mkdir(parents=True)
         self.archivo("usr/lib/systemd/systemd", "\x7fELF systemd simulado", 0o755)
         os.link(self.raiz / "usr/lib/systemd/systemd", self.raiz / "sbin/init")
+        unidades = self.raiz / "usr/local/lib/systemd/system"
+        unidades.mkdir(parents=True)
+        self.archivo("usr/local/lib/systemd/system/multi-user.target", "[Unit]\n")
+        self.archivo("usr/local/lib/systemd/system/sysinit.target", "[Unit]\n")
+        (unidades / "default.target").symlink_to("multi-user.target")
         self.archivo("etc/lfs-release", "13.1-systemd\n")
         self.archivo("etc/passwd", "root:!:0:0:root:/root:/bin/bash\n")
         self.archivo("etc/group", "root::0:\n")
@@ -547,6 +552,215 @@ class Configuracion(unittest.TestCase):
         enlaces.mkdir(parents=True, exist_ok=True)
         (enlaces / unidad).symlink_to(base + "/" + unidad)
 
+    def unidad_fixture(self, nombre, contenido="[Unit]\n", base="etc/systemd/system"):
+        (self.raiz / base / nombre).parent.mkdir(parents=True, exist_ok=True)
+        self.archivo(f"{base}/{nombre}", contenido)
+
+    def grafo_fixture(self):
+        return lfs.auditoria.unidades_habilitadas(self.raiz, lfs.resolver_lfs, lfs.Bloqueo)
+
+    def test_grafo_default_alias_y_wants(self):
+        self.unidad_fixture("multi-user.target", "[Unit]\nWants=directo.service\n")
+        self.unidad_fixture("directo.service")
+        grafo = self.grafo_fixture()
+        self.assertFalse(grafo.indeterminadas)
+        self.assertIn(("default.target", "alias", False), grafo.motivos["multi-user.target"])
+        self.assertIn(("multi-user.target", "Wants", False), grafo.motivos["directo.service"])
+
+    def test_grafo_recorre_targets_transitivos(self):
+        self.unidad_fixture("multi-user.target", "[Unit]\nRequires=intermedio.target\n")
+        self.unidad_fixture("intermedio.target", "[Unit]\nBindsTo=final.target\n")
+        self.unidad_fixture("final.target", "[Unit]\nUpholds=servicio.service\n")
+        self.unidad_fixture("servicio.service")
+        grafo = self.grafo_fixture()
+        self.assertFalse(grafo.indeterminadas)
+        self.assertIn(("final.target", "Upholds", False), grafo.motivos["servicio.service"])
+
+    def test_grafo_excluye_enlaces_de_target_ajeno_y_wantedby(self):
+        self.unidad_fixture("ajeno.target")
+        self.unidad_fixture("externo.service", "[Install]\nWantedBy=multi-user.target\n")
+        carpeta = self.raiz / "etc/systemd/system/ajeno.target.wants"
+        carpeta.mkdir()
+        (carpeta / "externo.service").symlink_to("../externo.service")
+        grafo = self.grafo_fixture()
+        self.assertFalse(grafo.indeterminadas)
+        self.assertNotIn("ajeno.target", grafo.configuraciones)
+        self.assertNotIn("externo.service", grafo.configuraciones)
+
+    def test_grafo_after_before_y_requisite_no_activan(self):
+        self.unidad_fixture("multi-user.target", "[Unit]\nWants=orden.service\n")
+        self.unidad_fixture("orden.service", "[Unit]\nAfter=solo.service\nBefore=solo.service\nRequisite=solo.service\n")
+        self.unidad_fixture("solo.service")
+        self.assertNotIn("solo.service", self.grafo_fixture().configuraciones)
+
+    def test_grafo_lee_wants_y_requires_de_nombres_efectivos(self):
+        for directorio, unidad in (("default.target.wants", "local.service"),
+                                    ("multi-user.target.requires", "paquete.service")):
+            base = "usr/lib/systemd/system"
+            self.unidad_fixture(unidad, base=base)
+            carpeta = self.raiz / base / directorio
+            carpeta.mkdir()
+            (carpeta / unidad).symlink_to("../" + unidad)
+        grafo = self.grafo_fixture()
+        self.assertFalse(grafo.indeterminadas)
+        self.assertIn(".wants", {motivo[1] for motivo in grafo.motivos["local.service"]})
+        self.assertIn(".requires", {motivo[1] for motivo in grafo.motivos["paquete.service"]})
+
+    def test_grafo_alias_abs_y_override_del_destino(self):
+        self.unidad_fixture("multi-user.target", "[Unit]\nWants=alias.service\n")
+        self.unidad_fixture("real.service", "[Service]\nUser=messagebus\n", "usr/lib/systemd/system")
+        self.unidad_fixture("real.service", "[Service]\nUser=uuidd\n")
+        alias = self.raiz / "etc/systemd/system/alias.service"
+        alias.symlink_to("/usr/lib/systemd/system/real.service")
+        self.unidad_fixture("alias.service.d/20-extra.conf", "[Unit]\nWants=adicional.service\n")
+        self.unidad_fixture("adicional.service")
+        grafo = self.grafo_fixture()
+        self.assertFalse(grafo.indeterminadas)
+        self.assertEqual(grafo.configuraciones["alias.service"]["User"], "uuidd")
+        self.assertIn("adicional.service", grafo.configuraciones)
+        self.assertEqual(set(lfs.auditar(self.raiz)[0][0]), {"uuidd"})
+
+    def test_grafo_ciclos_y_aristas_multiples(self):
+        self.unidad_fixture("multi-user.target", "[Unit]\nWants=ciclo.target comun.service\n")
+        self.unidad_fixture("ciclo.target", "[Unit]\nRequires=default.target comun.service\n")
+        self.unidad_fixture("comun.service")
+        grafo = self.grafo_fixture()
+        self.assertFalse(grafo.indeterminadas)
+        self.assertEqual(set(grafo.configuraciones),
+                         {"default.target", "multi-user.target", "ciclo.target", "comun.service", "sysinit.target"})
+        self.assertIn(("ciclo.target", "Requires", False), grafo.motivos["comun.service"])
+
+    def test_grafo_dropin_mascara_por_precedencia_y_agrega_dependencia(self):
+        self.unidad_fixture("multi-user.target.d/10-extra.conf", "[Unit]\nWants=vendor.service\n",
+                            "usr/lib/systemd/system")
+        self.unidad_fixture("multi-user.target.d/10-extra.conf", "[Unit]\nWants=local.service\n")
+        self.unidad_fixture("multi-user.target.d/20-extra.conf", "[Unit]\nWants=\n")
+        self.unidad_fixture("vendor.service")
+        self.unidad_fixture("local.service")
+        grafo = self.grafo_fixture()
+        self.assertFalse(grafo.indeterminadas)
+        self.assertIn("local.service", grafo.configuraciones)
+        self.assertNotIn("vendor.service", grafo.configuraciones)
+
+    def test_grafo_mascaras_y_dependencias_rotas_o_ciclos_de_enlace(self):
+        self.unidad_fixture("multi-user.target", "[Unit]\nWants=mascara.service rota.service bucle.service\n")
+        carpeta = self.raiz / "etc/systemd/system"
+        (carpeta / "mascara.service").symlink_to("/dev/null")
+        (carpeta / "rota.service").symlink_to("/usr/lib/systemd/system/ausente.service")
+        (carpeta / "bucle.service").symlink_to("bucle.service")
+        grafo = self.grafo_fixture()
+        self.assertIn("mascara.service", grafo.enmascaradas)
+        self.assertNotIn("mascara.service", grafo.configuraciones)
+        for nombre in ("rota.service", "bucle.service"):
+            self.assertIn(nombre, "\n".join(grafo.indeterminadas))
+        self.assertIn("Grafo indeterminado", "\n".join(lfs.auditar(self.raiz)[2]))
+
+    def test_grafo_instancias_propagadas_y_dynamicuser(self):
+        self.unidad_fixture("multi-user.target", "[Unit]\nWants=perfil@uuidd.target dinamico.service\n")
+        self.unidad_fixture("perfil@.target")
+        self.unidad_fixture("cuenta@.service", "[Service]\nUser=%i\n")
+        self.unidad_fixture("dinamico.service", "[Service]\nUser=systemd-resolve\nDynamicUser=true\n")
+        carpeta = self.raiz / "etc/systemd/system/perfil@.target.wants"
+        carpeta.mkdir()
+        (carpeta / "cuenta@.service").symlink_to("../cuenta@.service")
+        grafo = self.grafo_fixture()
+        self.assertFalse(grafo.indeterminadas)
+        self.assertIn("cuenta@uuidd.service", grafo.configuraciones)
+        altas, _, errores = lfs.auditar(self.raiz)
+        self.assertFalse(errores)
+        self.assertEqual(set(altas[0]), {"uuidd"})
+
+    def test_grafo_socket_timer_path_y_activacion_condicional(self):
+        self.unidad_fixture("multi-user.target", "[Unit]\nWants=puerta.socket reloj.timer vigila.path\n")
+        self.unidad_fixture("puerta.socket", "[Socket]\nService=servidor.service\n")
+        self.unidad_fixture("reloj.timer", "[Timer]\nUnit=tarea.service\n")
+        self.unidad_fixture("vigila.path", "[Path]\nUnit=tarea.service\n")
+        self.unidad_fixture("servidor.service", "[Service]\nUser=uuidd\n")
+        self.unidad_fixture("tarea.service", "[Service]\nUser=systemd-resolve\n")
+        grafo = self.grafo_fixture()
+        self.assertFalse(grafo.indeterminadas)
+        self.assertIn(("puerta.socket", "socket", True), grafo.motivos["servidor.service"])
+        self.assertEqual(grafo.motivos["tarea.service"],
+                         {("reloj.timer", "timer", True), ("vigila.path", "path", True)})
+        self.assertEqual(set(lfs.auditar(self.raiz)[0][0]), {"uuidd", "systemd-resolve"})
+
+    def test_grafo_socket_accept_usa_plantilla_y_confirma_usuario_fijo(self):
+        self.unidad_fixture("multi-user.target", "[Unit]\nWants=puerta.socket\n")
+        self.unidad_fixture("puerta.socket", "[Socket]\nAccept=yes\n")
+        self.unidad_fixture("puerta@.service", "[Service]\nUser=uuidd\n")
+        altas, _, errores = lfs.auditar(self.raiz)
+        self.assertFalse(errores)
+        self.assertEqual(set(altas[0]), {"uuidd"})
+        self.unidad_fixture("puerta@.service", "[Service]\nUser=%i\n")
+        self.assertIn("indeterminado", "\n".join(lfs.auditar(self.raiz)[2]))
+        self.unidad_fixture("multi-user.target", "[Unit]\nWants=puerta@.service\n")
+        self.assertIn("carece de instancia", "\n".join(self.grafo_fixture().indeterminadas))
+
+    def test_grafo_cuentas_ajenas_sin_altas_y_colisiones_siguen_bloqueadas(self):
+        self.unidad_fixture("multi-user.target", "[Unit]\nWants=alcanzable.service\n")
+        self.unidad_fixture("alcanzable.service", "[Service]\nUser=uuidd\n")
+        self.unidad_fixture("ajeno.service", "[Service]\nUser=systemd-oom\n")
+        self.unidad_fixture("ajeno.target", "[Unit]\nWants=ajeno.service\n")
+        altas, _, errores = lfs.auditar(self.raiz)
+        self.assertFalse(errores)
+        self.assertEqual(set(altas[0]), {"uuidd"})
+        self.archivo("etc/passwd", "root:!:0:0::/root:/bin/bash\najeno:!:80:0::/:/usr/bin/false\n")
+        self.archivo("etc/group", "root::0:\najeno::80:\n")
+        salida = "\n".join(lfs.auditar(self.raiz)[2])
+        self.assertIn("UID 80: ajeno", salida)
+        self.assertIn("GID 80: ajeno", salida)
+
+    def test_grafo_resuelve_cadena_de_alias_y_override_intermedio(self):
+        self.unidad_fixture("multi-user.target", "[Unit]\nWants=alias.service\n")
+        self.unidad_fixture("medio.service", "[Service]\nUser=messagebus\n", "usr/lib/systemd/system")
+        self.unidad_fixture("real.service", "[Service]\nUser=uuidd\n")
+        carpeta = self.raiz / "etc/systemd/system"
+        (carpeta / "alias.service").symlink_to("/usr/lib/systemd/system/medio.service")
+        (carpeta / "medio.service").symlink_to("real.service")
+        grafo = self.grafo_fixture()
+        self.assertFalse(grafo.indeterminadas)
+        self.assertEqual(grafo.configuraciones["alias.service"]["User"], "uuidd")
+        self.assertIn("real.service", grafo.configuraciones)
+
+    def test_grafo_dependencia_predeterminada_y_mascara_obligatoria(self):
+        self.unidad_fixture("multi-user.target", "[Unit]\nRequires=arranque.service\n")
+        self.unidad_fixture("arranque.service")
+        self.unidad_fixture("sysinit.target", "[Unit]\nRequires=deshabilitada.service\n")
+        (self.raiz / "etc/systemd/system/deshabilitada.service").symlink_to("/dev/null")
+        grafo = self.grafo_fixture()
+        self.assertIn(("arranque.service", "dependencia predeterminada", False),
+                      grafo.motivos["sysinit.target"])
+        self.assertIn("deshabilitada.service enmascarada", "\n".join(grafo.indeterminadas))
+
+    def test_grafo_enlace_con_destino_incongruente_es_indeterminado(self):
+        self.unidad_fixture("bueno.service")
+        self.unidad_fixture("otro.service")
+        carpeta = self.raiz / "etc/systemd/system/multi-user.target.wants"
+        carpeta.mkdir()
+        (carpeta / "bueno.service").symlink_to("../otro.service")
+        grafo = self.grafo_fixture()
+        self.assertIn("bueno.service", "\n".join(grafo.indeterminadas))
+        self.assertNotIn("bueno.service", grafo.configuraciones)
+
+    @unittest.skipUnless(sys.platform == "linux", "Requiere plataforma Linux.")
+    def test_cli_grafo_indeterminado_bloquea_antes_de_confirmar(self):
+        self.unidad_fixture("multi-user.target", "[Unit]\nRequires=ausente.service\n")
+        argv = ["configurar", "--apply", "--service-accounts", "--root", str(self.raiz),
+                "--device", str(self.raiz), "--uuid", UUID]
+        inicial = self.estado_archivos_cuentas()
+        with (patch.object(sys, "argv", argv), patch.object(lfs, "identidad"),
+              patch("builtins.input") as confirmar, patch.object(lfs, "aplicar") as aplicar,
+              redirect_stdout(io.StringIO()) as salida):
+            self.assertEqual(lfs.main(), 2)
+        confirmar.assert_not_called()
+        aplicar.assert_not_called()
+        self.assertIn("Grafo indeterminado", salida.getvalue())
+        self.assertEqual(self.estado_archivos_cuentas(), inicial)
+
+    def estado_archivos_cuentas(self):
+        return {nombre: (self.raiz / nombre).read_bytes()
+                for nombre in lfs.BASES_CUENTAS if (self.raiz / nombre).is_file()}
+
     def servicio_uuidd(self, directivas="User=uuidd"):
         (self.raiz / "usr/lib/systemd/system").mkdir()
         self.archivo("usr/lib/systemd/system/uuidd.service",
@@ -794,6 +1008,7 @@ class Configuracion(unittest.TestCase):
         self.archivo("usr/lib/systemd/system/dinamico.service",
                      "[Service]\nDynamicUser=yes\nUser=systemd-resolve\n")
         self.habilitar_fixture("ejemplo.service")
+        self.habilitar_fixture("dinamico.service")
         ajustes = self.raiz / "etc/systemd/system/ejemplo.service.d"
         ajustes.mkdir(parents=True)
         self.archivo("etc/systemd/system/ejemplo.service.d/override.conf",

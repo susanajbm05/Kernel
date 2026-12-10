@@ -463,7 +463,7 @@ def verificar_version(raiz, aplicar=True):
     return notas, conflictos
 
 
-def auditar(raiz, *, inventario_gid=False):
+def auditar(raiz, *, inventario_gid=False, exigir_grafo=True):
     originales, errores = {}, []
     for nombre in BASES_CUENTAS:
         try:
@@ -495,11 +495,29 @@ def auditar(raiz, *, inventario_gid=False):
     except Bloqueo as fallo:
         if not errores or not any("campo protegido" in error for error in errores):
             errores.append(str(fallo))
-    usuarios, grupos, notas, fallos = auditoria.requisitos(raiz, resolver_lfs, passwd, group)
+    grafo = auditoria.unidades_habilitadas(raiz, resolver_lfs, Bloqueo)
+    usuarios, grupos, notas, fallos = auditoria.requisitos(raiz, resolver_lfs, passwd, group, grafo)
+    if exigir_grafo:
+        errores.extend(f"Grafo indeterminado: {fallo}" for fallo in grafo.indeterminadas)
+    else:
+        notas.extend(f"Grafo indeterminado: {fallo}" for fallo in grafo.indeterminadas)
+    for nombre in sorted(grafo.enmascaradas):
+        notas.append(f"{nombre}: excluida del grafo por mascara.")
+    for nombre, motivos in sorted(grafo.motivos.items()):
+        if nombre.endswith((".service", ".socket")):
+            modo = "por evento" if all(condicional for _, _, condicional in motivos) else "en arranque"
+            aristas = ", ".join(f"{origen or 'arranque'} ({tipo})"
+                                for origen, tipo, _ in sorted(motivos))
+            notas.append(f"{nombre}: alcanzable {modo} desde {aristas}.")
+    if not grafo.indeterminadas:
+        for nombre in sorted(auditoria.nombres_instalados(raiz, resolver_lfs) - grafo.configuraciones.keys()
+                             - grafo.enmascaradas):
+            if "@." not in nombre:
+                notas.append(f"{nombre}: activacion no confirmada desde default.target.")
     shadow = tabla(originales["etc/shadow"], "etc/shadow", 9)
     notas.extend(consola.estado_cuentas(raiz, resolver_lfs, passwd, shadow))
-    habilitadas = auditoria.unidades_habilitadas(raiz, resolver_lfs) if usuarios or grupos else set()
-    nuevas_u, nuevos_g, detalle, desconocidos = auditoria.altas(passwd, group, usuarios, grupos, habilitadas)
+    nuevas_u, nuevos_g, detalle, desconocidos = auditoria.altas(
+        passwd, group, usuarios, grupos, grafo.configuraciones)
     por_uid = {int(fila[2]): nombre for nombre, fila in passwd.items()}
     for unidad, identidad in sorted(usuarios):
         nombre = por_uid.get(int(identidad)) if identidad.isdecimal() else identidad
@@ -842,9 +860,13 @@ def main():
             print(f"[REVISAR] {error}")
         else:
             print("[VERSIÓN] /sbin/init resuelve al ELF de systemd. La edición se verifica por separado.")
-        for detalle in consola.diagnosticar(raiz, resolver_lfs, consola.consultar_elf):
-            print(f"[CONSOLA] {detalle}")
-    altas, detalles, bloqueos = auditar(raiz, inventario_gid=args.diagnose)
+        try:
+            for detalle in consola.diagnosticar(raiz, resolver_lfs, consola.consultar_elf):
+                print(f"[CONSOLA] {detalle}")
+        except (Bloqueo, OSError):
+            print("[REVISAR] No fue posible resolver la configuracion de consola de forma segura.")
+    altas, detalles, bloqueos = auditar(raiz, inventario_gid=args.diagnose,
+                                         exigir_grafo=args.diagnose or args.service_accounts)
     bloqueos.extend(conflictos_version)
     for detalle in detalles:
         print(f"[AUDITORÍA] {detalle}")
@@ -928,7 +950,7 @@ def main():
         raiz_fijada = Path(f"/proc/self/fd/{descriptor}")
         verificar_version(raiz_fijada)
         verificar_init(raiz_fijada)
-        altas_actuales, _, errores = auditar(raiz_fijada)
+        altas_actuales, _, errores = auditar(raiz_fijada, exigir_grafo=args.service_accounts)
         exigir(not errores, "La auditoría detectó conflictos tras la confirmación: " + " ".join(errores))
         exigir(altas_actuales == altas, "La auditoría cambió tras la confirmación.")
         if args.service_accounts:
