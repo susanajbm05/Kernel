@@ -8,6 +8,10 @@ La validación tiene dos niveles que no deben confundirse:
 2. **Postarranque:** dentro de Onyx arrancado se comprueba DHCP, rutas, DNS,
    NTP, servicios y administración. Es la evidencia de aceptación.
 
+> **La aplicación sobre LFS no está autorizada.** Los pasos de escritura
+> quedan pendientes de autorización expresa. La conectividad real de ONYX
+> sigue pendiente. Consulta [los resultados de laboratorio](resultados-pruebas.md).
+
 ## Evidencia offline de esta revisión
 
 Ejecutada en Windows con Python 3.13.14 y Git Bash 5.2.37, sin montar la VM ni
@@ -78,13 +82,15 @@ Criterios:
 
 ## Evidencia postarranque
 
-Dentro de Onyx:
+Dentro de ONYX arrancado, guardar la primera salida y su código.
 
 ```bash
-sudo bash scripts/krn-013/verificar-postarranque.sh \
-  | tee /root/evidencia-krn013.txt
-printf 'codigo=%s\n' "${PIPESTATUS[0]}"
+sudo bash scripts/krn-013/verificar-postarranque.sh 2>&1 | tee evidencia-postarranque-1.txt
+printf 'codigo_verificador=%s\n' "${PIPESTATUS[0]}" | tee -a evidencia-postarranque-1.txt
 ```
+
+Tras reiniciar ONYX, repetir con `evidencia-postarranque-2.txt` y guardar
+su código de salida independiente. Mantener ambas evidencias.
 
 El script no modifica nada. Registra:
 
@@ -104,9 +110,20 @@ El script no modifica nada. Registra:
 | Administración | `loginctl`; `localectl`; `journalctl --disk-usage` | servicios activos y journal persistente |
 | Elevación | `command -v run0 sudo su`; `getent group wheel` | al menos una vía local |
 
-`verificar-postarranque.sh` devuelve `2` si falta un servicio, una ruta, DNS o
-sincronización. Un `[REVISAR]` no es un fallo por sí solo, pero debe explicarse
-en la entrega.
+El verificador devuelve `0` si todas las comprobaciones pasan, `2` si
+hay fallos y `3` si solo hay pendientes. Prioriza `2` si coinciden fallos y
+pendientes.
+
+Para revisar la procedencia de DNS, conservar la configuración global de
+resolved y sus fragmentos, el DNS por enlace, el archivo `.network` que
+seleccionó networkd y los DNS del lease DHCP cuya dirección coincide con la
+IPv4 activa. Revisar también los drop-ins del archivo `.network`. Que un DNS
+del lease aparezca en resolved documenta la coincidencia entre ambas
+fuentes y permite investigar el origen efectivo.
+
+Para resolver un `[Match]` indeterminado, registrar el nombre, tipo, MAC,
+driver y ruta de la interfaz real mediante `networkctl status`,
+`ip link show`, `udevadm info` y `ethtool -i` cuando esté disponible.
 
 ## Trazabilidad que debe acompañar la evidencia
 

@@ -281,6 +281,86 @@ class Bloqueos(Base):
         plan = self.plan()
         self.assertTrue(any("05-otra.network" in b for b in plan.bloqueos))
 
+    def test_match_mac_sin_nombre_anterior_es_indeterminado(self):
+        escribir(self.raiz / "etc/systemd/network/05-mac.network",
+                 "[Match]\nMACAddress=aa:bb:cc:dd:ee:ff\n")
+        plan = self.plan()
+        self.assertTrue(any("indeterminado" in b and "05-mac" in b for b in plan.bloqueos))
+
+    def test_match_driver_sin_nombre_anterior_es_indeterminado(self):
+        escribir(self.raiz / "etc/systemd/network/05-driver.network",
+                 "[Match]\nDriver=e1000\n")
+        plan = self.plan()
+        self.assertTrue(any("indeterminado" in b for b in plan.bloqueos))
+
+    def test_match_path_sin_nombre_anterior_es_indeterminado(self):
+        escribir(self.raiz / "etc/systemd/network/05-path.network",
+                 "[Match]\nPath=pci-0000:*\n")
+        plan = self.plan()
+        self.assertTrue(any("indeterminado" in b for b in plan.bloqueos))
+
+    def test_match_varios_criterios_conocidos_y_desconocidos(self):
+        escribir(self.raiz / "etc/systemd/network/05-combinado.network",
+                 "[Match]\nType=ether\nName=enp0s3\nMACAddress=aa:bb:cc:dd:ee:ff\n")
+        plan = self.plan(interfaz="enp0s3")
+        self.assertTrue(any("indeterminado" in b for b in plan.bloqueos))
+
+    def test_match_incompatible_nombre_explicito_descarta(self):
+        escribir(self.raiz / "etc/systemd/network/05-no.network",
+                 "[Match]\nName=ens999\nDriver=e1000\n")
+        plan = self.plan(interfaz="enp0s3")
+        self.assertEqual(plan.bloqueos, [])
+        self.assertFalse(any("05-no" in m for m in plan.mensajes))
+
+    def test_match_incompatible_tipo_descarta(self):
+        escribir(self.raiz / "etc/systemd/network/05-no.network",
+                 "[Match]\nType=bridge\nMACAddress=aa:bb:cc:dd:ee:ff\n")
+        plan = self.plan()
+        self.assertEqual(plan.bloqueos, [])
+
+    def test_match_criterio_desconocido_no_se_ignora(self):
+        escribir(self.raiz / "etc/systemd/network/05-unknown.network",
+                 "[Match]\nProperty=ID_NET_MANAGED_BY=foo\n")
+        plan = self.plan()
+        self.assertTrue(any("indeterminado" in b for b in plan.bloqueos))
+
+    def test_match_indeterminado_posterior_advierte(self):
+        escribir(self.raiz / "etc/systemd/network/20-path.network",
+                 "[Match]\nPath=pci-0000:*\n")
+        plan = self.plan()
+        self.assertEqual(plan.bloqueos, [])
+        self.assertTrue(any("indeterminado" in m and "20-path" in m for m in plan.mensajes))
+
+    def test_match_multiple_criterios_cierran_incompatibilidad(self):
+        self.assertIs(red._coincide_match({"Name": "ens999", "Path": "pci-*"},
+                                          opciones(interfaz="enp0s3")), False)
+
+    def test_match_repetido_no_descarta_sin_conocer_semantica(self):
+        escribir(self.raiz / "etc/systemd/network/05-repetido.network",
+                 "[Match]\nName=enp0s3\nName=ens999\n")
+        plan = self.plan(interfaz="enp0s3")
+        self.assertTrue(any("indeterminado" in b for b in plan.bloqueos))
+
+    def test_match_varias_claves_repetidas_no_descartan(self):
+        escribir(self.raiz / "etc/systemd/network/05-repetido.network",
+                 "[Match]\nType=ether\nType=bridge\nName=enp0s3\nName=ens999\n")
+        self.assertTrue(any("indeterminado" in b for b in self.plan().bloqueos))
+
+    def test_match_tipo_con_interfaz_explicita_requiere_revision(self):
+        escribir(self.raiz / "etc/systemd/network/05-tipo.network",
+                 "[Match]\nType=bridge\nName=br0\n")
+        plan = self.plan(interfaz="br0")
+        self.assertTrue(any("indeterminado" in b for b in plan.bloqueos))
+
+    def test_match_tipo_con_patron_puede_coincidir(self):
+        self.assertIs(red._coincide_match({"Type": "eth*"}, opciones()), True)
+
+    def test_match_vacio_puede_coincidir_con_todas(self):
+        escribir(self.raiz / "etc/systemd/network/05-vacio.network",
+                 "[Match]\n[Network]\nDHCP=no\n")
+        plan = self.plan()
+        self.assertTrue(any("05-vacio" in b for b in plan.bloqueos))
+
     def test_falta_resolved(self):
         (self.raiz / "usr/lib/systemd/system/systemd-resolved.service").unlink()
         plan = self.plan()

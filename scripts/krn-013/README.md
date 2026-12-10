@@ -10,12 +10,12 @@ resolución DNS con **systemd-resolved**, la sincronización de tiempo con
 **systemd-timesyncd** y los servicios de administración de systemd. No instala
 paquetes BLFS ni modifica el kernel, GRUB, las particiones o el cortafuegos.
 
-> Estado de esta revisión: planificación, aplicación, reversión y pruebas
-> automatizadas verificadas en raíces temporales. La conectividad, el DNS y la
-> sincronización reales solo quedan acreditados con la salida de
-> `verificar-postarranque.sh` ejecutada dentro de Onyx arrancado en dos sesiones separadas por un reinicio. El registro
-> [evidencia-krn013.txt](evidencia-krn013.txt) queda preparado para completarse
-> con esa salida.
+> **La aplicación sobre LFS no está autorizada.** Los procedimientos de
+> escritura permanecen documentados para una autorización posterior. Sigue
+> pendiente la conectividad real. Registrar la salida de
+> `verificar-postarranque.sh` dentro de ONYX tras arrancar y repetir tras
+> reiniciar. Consulta [los resultados de laboratorio](resultados-pruebas.md)
+> y conserva [la evidencia anterior](evidencia-krn013.txt).
 
 ## Decisiones de diseño
 

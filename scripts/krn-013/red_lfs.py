@@ -605,22 +605,53 @@ def _claves_match(contenido):
         if seccion != "Match" or "=" not in limpia:
             continue
         clave, valor = limpia.split("=", 1)
-        claves[clave.strip()] = valor.strip()
+        clave = clave.strip()
+        if clave in claves:
+            # No deducir incompatibilidad de una línea anterior descartada:
+            # el tratamiento de asignaciones repetidas depende de la directiva.
+            claves.setdefault("__RepeatedMatchKey__", set()).add(clave)
+        claves[clave] = valor.strip()
     return claves
 
 
 def _coincide_match(claves, opciones):
-    tipo = claves.get("Type", "")
-    if tipo and "ether" not in tipo.split():
-        return False
-    nombres = claves.get("Name", "").split()
-    if not nombres:
-        if claves.get("MACAddress") and not tipo:
+    """Resultado trivalente: True, False o None (requiere revisar interfaz).
+
+    Una negación o un criterio no modelado no prueba incompatibilidad. Si un
+    criterio conocido es definitivamente falso, toda la conjunción es falsa.
+    """
+    if not claves:
+        # systemd-networkd permite Match vacío: puede aplicar a toda interfaz.
+        return True
+    indeterminado = False
+    repetidas = claves.get("__RepeatedMatchKey__", set())
+    criterios_conocidos = {"Type", "Name"}
+    for clave, valor in claves.items():
+        if clave not in criterios_conocidos:
+            # MACAddress, Driver y Path requieren datos efectivos de la NIC;
+            # también cubre claves nuevas en futuras versiones de systemd.
+            indeterminado = True
+            continue
+        if clave in repetidas:
+            indeterminado = True
+            continue
+        patrones = valor.split()
+        if not patrones or any(x.startswith("!") for x in patrones):
+            indeterminado = True
+            continue
+        if clave == "Type":
+            # La configuración que genera KRN-013 con auto usa Type=ether.
+            # Otros tipos no pueden satisfacer la interfaz ethernet objetivo.
+            if opciones.interfaz != "auto":
+                indeterminado = True
+            elif not any(fnmatch.fnmatchcase("ether", patron) for patron in patrones):
+                return False
+        elif opciones.interfaz == "auto":
+            indeterminado = True
+        elif not any(fnmatch.fnmatchcase(opciones.interfaz, patron)
+                     for patron in patrones):
             return False
-        return True
-    if opciones.interfaz == "auto":
-        return True
-    return any(fnmatch.fnmatchcase(opciones.interfaz, patron) for patron in nombres)
+    return None if indeterminado else True
 
 
 def validar_conflictos_red(raiz, opciones, plan):
@@ -647,9 +678,15 @@ def validar_conflictos_red(raiz, opciones, plan):
             plan.mensajes.append(f"/{relativa} no es un archivo regular; revisar.")
             continue
         claves = _claves_match(ruta.read_text(encoding="utf-8", errors="replace"))
-        if not _coincide_match(claves, opciones):
+        coincidencia = _coincide_match(claves, opciones)
+        if coincidencia is False:
             continue
+        indeterminado = coincidencia is None
         if nombre < Path(nuestro).name:
+            if indeterminado:
+                exigir(False,
+                       f"/{relativa} tiene [Match] indeterminado y prioridad anterior "
+                       f"a /{nuestro}; exige revisión de la interfaz real antes de aplicar.")
             exigir(False,
                    f"/{relativa} coincide y tiene prioridad anterior a /{nuestro}; "
                    "systemd-networkd ignoraría nuestra configuración DHCP.")
@@ -657,6 +694,10 @@ def validar_conflictos_red(raiz, opciones, plan):
             plan.mensajes.append(
                 f"/{relativa} comparte nombre con /{nuestro}; /etc tiene prioridad; "
                 "verifica el archivo efectivo.")
+        elif indeterminado:
+            plan.mensajes.append(
+                f"/{relativa} tiene [Match] indeterminado, pero es posterior "
+                f"a /{nuestro}; revisa interfaz y prioridad real.")
         else:
             plan.mensajes.append(
                 f"/{relativa} coincide pero es posterior a /{nuestro}; "

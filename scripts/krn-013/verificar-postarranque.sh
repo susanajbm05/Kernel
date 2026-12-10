@@ -99,6 +99,7 @@ if [[ -n $interfaz ]]; then
         printf '[INFO] DHCP IPv4 (dirección de concesión): %s\n' "${direccion_lease:-no disponible}"
         if [[ $direccion_lease =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]] &&
            grep -Fxq -- "$direccion_lease" <<< "$ipv4_asignadas"; then
+            lease_verificado=1
             ok "Concesión DHCP IPv4 presente y dirección asignada a $interfaz."
         else
             falta "La concesión DHCP no coincide con la IPv4 de $interfaz."
@@ -149,9 +150,76 @@ if [[ $dns_codigo -ne 0 ]] || ! grep -Eq '([0-9]{1,3}\.){3}[0-9]{1,3}|(^|[[:spac
 else
     ok "resolvectl muestra servidores DNS configurados (revisar origen por enlace)."
 fi
+# Origen DNS: el estado de resolved mezcla fuentes. Separar global,
+# configuración estática del enlace y DNS confirmado en concesión DHCP.
+printf '[INFO] DNS global efectivo (no equivale a DNS entregado por DHCP):\n'
+printf '%s\n' "$dns_efectivo" | grep -E '^Global:' || \
+    revisar "resolvectl dns no permite identificar la sección Global."
 if [[ -n ${interfaz:-} ]]; then
-    printf '[INFO] DNS específico de %s (puede proceder del DHCP):\n' "$interfaz"
-    resolvectl dns "$interfaz" 2>&1 || revisar "No se pudo consultar DNS de la interfaz $interfaz."
+    printf '[INFO] DNS efectivos por enlace %s:\n' "$interfaz"
+    dns_enlace=$(resolvectl dns "$interfaz" 2>&1)
+    dns_enlace_codigo=$?
+    printf '%s\n' "$dns_enlace"
+    if (( dns_enlace_codigo != 0 )); then
+        revisar "No se pueden consultar los DNS efectivos del enlace $interfaz."
+    fi
+
+    # Solo para diagnóstico: networkctl indica el archivo realmente seleccionado.
+    archivo_red=$(sed -n 's/^.*Network File:[[:space:]]*//p' <<< "$estado_red" | head -n 1)
+    if [[ -n $archivo_red && -r $archivo_red ]]; then
+        printf '[INFO] Archivo .network efectivo: %s\n' "$archivo_red"
+        printf '[INFO] DNS= estáticos declarados en .network (no confundir con DHCP):\n'
+        awk '
+            /^[[:space:]]*\[/ { red = ($0 ~ /^[[:space:]]*\[Network\][[:space:]]*$/) }
+            red && /^[[:space:]]*DNS[[:space:]]*=/ { print; encontrado = 1 }
+            END { if (!encontrado) exit 1 }
+        ' "$archivo_red" || printf '(sin directiva DNS= en [Network] del archivo principal)\n'
+        printf '[INFO] Las directivas mostradas corresponden al archivo principal; revisa sus drop-ins.\n'
+    else
+        revisar "No se pudo identificar el archivo .network efectivo para distinguir DNS estático de DHCP."
+    fi
+
+    # Un lease DHCP real es la evidencia de lo que ofreció el servidor; la mera
+    # presencia de un DNS en resolvectl no demuestra su procedencia.
+    if [[ ${lease_verificado:-0} == 1 && -r $lease ]]; then
+        dns_lease=$(sed -n 's/^DNS=//p' "$lease" | tail -n 1)
+        printf '[INFO] DNS ofrecidos en concesión DHCP (%s): %s\n' \
+            "$lease" "${dns_lease:-ninguno registrado}"
+        if [[ -z $dns_lease ]]; then
+            revisar "La concesión DHCP no registra servidores DNS; no se atribuyen al DHCP."
+        elif (( dns_enlace_codigo == 0 )); then
+            coincidencias=0
+            faltantes=0
+            normalizado=$(printf '%s' "$dns_enlace" | tr '\n\t' '  ')
+            read -r -a servidores_lease <<< "$dns_lease"
+            for servidor in "${servidores_lease[@]}"; do
+                # Comparar tokens sin interpretar los puntos de una IP como regex.
+                if [[ " $normalizado " == *" $servidor "* ]]; then
+                    coincidencias=$((coincidencias + 1))
+                    printf '[INFO] DNS DHCP presente en resolved por enlace: %s\n' "$servidor"
+                else
+                    faltantes=$((faltantes + 1))
+                    printf '[INFO] DNS DHCP no encontrado entre DNS del enlace: %s\n' "$servidor"
+                fi
+            done
+            if (( faltantes == 0 && coincidencias > 0 )); then
+                ok "DNS entregados por DHCP presentes en los DNS efectivos de $interfaz."
+            else
+                revisar "Los DNS del lease DHCP no coinciden completamente con los DNS efectivos."
+            fi
+        else
+            revisar "No es posible correlacionar DNS de la concesión con resolved."
+        fi
+    else
+        revisar "No hay concesion DHCP verificada para correlacionar el DNS del enlace."
+    fi
+fi
+printf '[INFO] Configuración global y drop-ins de resolved (si la herramienta existe):\n'
+if command -v systemd-analyze >/dev/null 2>&1; then
+    systemd-analyze cat-config systemd/resolved.conf 2>&1 || \
+        revisar "No se puede reconstruir resolved.conf y sus drop-ins."
+else
+    revisar "systemd-analyze no disponible; se desconoce el origen de DNS global manual."
 fi
 if resolvectl query example.com >/dev/null 2>&1; then
     ok "resolvectl resuelve example.com."

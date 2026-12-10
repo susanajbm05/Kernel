@@ -110,3 +110,34 @@ arranque y repetirlo tras reiniciar. Guardar ambas salidas y sus códigos
 de salida para documentar DHCP, ruta, DNS, conectividad, NTP, servicios
 de administración y persistencia del journal. Queda pendiente la evidencia
 de ambas ejecuciones.
+
+## Revisión del supervisor en la rama del PR #10
+
+El parche aplicó limpiamente sobre `e836f1c717cbbb083c258305af9226df6d619e68`.
+El resultado coincide con los tres archivos del ZIP al normalizar los
+finales de línea. La integración añadió regresiones para claves
+repetidas, tipo desconocido con nombre explícito y patrones de tipo.
+Las pruebas de aplicación de la suite escribieron en directorios temporales.
+
+| Control ejecutado | Resultado |
+| --- | --- |
+| `python3 -B -m unittest discover -s scripts/krn-013 -p test_red_lfs.py -v` en Ubuntu WSL con Python 3.14.4 | 55 de 55 aprobadas. |
+| `bash -n` para cada uno de los seis scripts en Ubuntu WSL | 6 de 6 aprobados. |
+| `git diff --check` y `git diff --cached --check` | Código 0. |
+| Simulación completa del verificador con comandos y archivos temporales | 9 de 9 escenarios aprobados. |
+
+| Escenario del verificador | Código observado |
+| --- | --- |
+| Todo aprobado | 0 |
+| Fallo de resolución, con o sin comprobaciones pendientes | 2 |
+| IPv4 del lease distinta de la asignada | 2 |
+| Lease ausente, lease sin DNS o DNS del lease distinto del DNS efectivo | 3 |
+| Consulta DNS por enlace fallida o archivo .network imposible de identificar | 3 |
+
+La simulación confirmó la separación del DNS global, el DNS efectivo del
+enlace, el DNS declarado en `[Network]` y el del lease DHCP verificado.
+La coincidencia de direcciones permite correlacionar las fuentes.
+
+**La aplicación sobre LFS no está autorizada.** La conectividad real y la
+persistencia tras reiniciar ONYX siguen pendientes. Las dos ejecuciones
+de solo lectura y su evidencia se detallan en [validacion.md](validacion.md).
