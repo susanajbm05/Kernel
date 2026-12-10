@@ -7,8 +7,8 @@
     "origen": "KRN-013-correcciones-para-rama.zip",
     "validaciones": {
         "fecha": "2026-12-09",
-        "python_unittest": "41/41 en Ubuntu WSL con Python 3.14.4",
-        "python_unittest_windows": "34/41, 7 errores WinError 1314 por privilegio de enlaces",
+        "python_unittest": "55/55 en Ubuntu WSL con Python 3.14.4",
+        "python_unittest_windows": "Historico (suite anterior): 34/41, 7 errores WinError 1314 por privilegio de enlaces",
         "bash_n": "6/6 en Git Bash 5.3.15",
         "git_diff_check": "0, arbol de trabajo e indice",
         "postarranque_simulado": {
@@ -17,7 +17,7 @@
             "pendientes": 3,
             "fallos_y_pendientes": 2
         },
-        "postarranque_real": "PENDIENTE_EN_ONYX: despues de arrancar y despues de reiniciar"
+        "postarranque_real": "PENDIENTE_EN_ONYX: evidencia de Alejandra tras arrancar y tras reiniciar"
     },
     "archivos": {
         ".gitattributes": "ad83196a57e0c674efddfa0711adacef647a4f181a528898798f7e81edcab483",
@@ -29,12 +29,12 @@
         "evidencia-krn013.txt": "d5b630d9f3d06417157c718ac18f5e856f68966d272fdb86c7bc8c4ea3ef8e59",
         "integracion-kiara.md": "9606dd4ab1a49ae0bdf679c5636eec0c9661465b343ba146b3191db96ca13364",
         "lanzador-red.sh": "a65bb063f61d7bb8b05103abe0830dc614bedb014c2d44d89d7ce1bf96183a7f",
-        "README.md": "a582c879683a07bc3c1f641a53c114a53c3cfc62c741a807ee55e1094dce58ef",
+        "README.md": "307d9d0f8faba2e6555f0d8a1f208ce60a5bd7e646f59f3aac38277f0bac3aba",
         "red_lfs.py": "b7c1b34efe6ace5ec5ba326d40b2094023a913d5617bf05e2c24c30519ae5545",
-        "resultados-pruebas.md": "528cf6c64e5255f0994ab957f1599e7dd6b4e5b319f5eb86a5890081b6226921",
+        "resultados-pruebas.md": "6a71ab961284e490eb7ae7bdee436c78ebba67ed8d9c1492e35ec04eebd1faba",
         "servicios-systemd.md": "1ed1ea1e327bbcbdad65357e08d88aa373c72820ac88fa4fec1235185ae382a6",
         "test_red_lfs.py": "fda385bae2c1a6d19a16e642d87f979ae6bc2271dad129a43d8c479f8e964ee2",
-        "validacion.md": "39d78f74f3ef896ff38dd0b31ce3d1aff8418a38e07cf6434f06b50dfd63259f",
+        "validacion.md": "f21f241367bf825f0157832db3b105dc04b2cee33059f9a9f0265c0ebe395d17",
         "verificar-postarranque.sh": "2f1e7ced4acfeabd7e47bceb9586583c801493b1e89468dc3e8429bd405a3ac2"
     },
     "rama": "KRN-013",

@@ -10,9 +10,11 @@ La validación tiene dos niveles que no deben confundirse:
 
 > **La aplicación sobre LFS no está autorizada.** Los pasos de escritura
 > quedan pendientes de autorización expresa. La conectividad real de ONYX
-> sigue pendiente. Consulta [los resultados de laboratorio](resultados-pruebas.md).
+> sigue pendiente de la evidencia de Alejandra. La suite vigente tiene 55
+> pruebas aprobadas en Ubuntu WSL con Python 3.14.4. Consulta
+> [los resultados de laboratorio](resultados-pruebas.md).
 
-## Evidencia offline de esta revisión
+## Evidencia offline histórica del paquete original
 
 Ejecutada en Windows con Python 3.13.14 y Git Bash 5.2.37, sin montar la VM ni
 el VDI:

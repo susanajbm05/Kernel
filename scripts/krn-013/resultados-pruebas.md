@@ -141,3 +141,13 @@ La coincidencia de direcciones permite correlacionar las fuentes.
 **La aplicación sobre LFS no está autorizada.** La conectividad real y la
 persistencia tras reiniciar ONYX siguen pendientes. Las dos ejecuciones
 de solo lectura y su evidencia se detallan en [validacion.md](validacion.md).
+
+## Revalidación documental del PR #10
+
+Se repitió la suite completa en Ubuntu WSL con Python 3.14.4. Pasaron
+**55 de 55 pruebas**. Los seis scripts pasaron `bash -n` en Git Bash
+5.3.15 y `git diff --check` terminó con código 0.
+
+La evidencia de ONYX real queda pendiente de Alejandra. Debe incluir
+la salida y el código del verificador tras el arranque y tras reiniciar.
+La aplicación sobre LFS sigue sin autorización.

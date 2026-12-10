@@ -14,7 +14,8 @@ paquetes BLFS ni modifica el kernel, GRUB, las particiones o el cortafuegos.
 > escritura permanecen documentados para una autorización posterior. Sigue
 > pendiente la conectividad real. Registrar la salida de
 > `verificar-postarranque.sh` dentro de ONYX tras arrancar y repetir tras
-> reiniciar. Consulta [los resultados de laboratorio](resultados-pruebas.md)
+> reiniciar. La evidencia de ONYX real queda pendiente de Alejandra.
+> Consulta [los resultados de laboratorio](resultados-pruebas.md)
 > y conserva [la evidencia anterior](evidencia-krn013.txt).
 
 ## Decisiones de diseño
@@ -47,7 +48,7 @@ dependencia y comando de inspección está en
 | `ejecutar-red-apply.sh` | Aplicación explícita. |
 | `diagnostico-red.sh` | Auditoría de solo lectura. |
 | `verificar-postarranque.sh` | Comprobaciones de aceptación dentro de Onyx arrancado. |
-| `test_red_lfs.py` | 41 pruebas automatizadas con raíces temporales, incluidas cuatro regresiones nuevas. |
+| `test_red_lfs.py` | 55 pruebas aprobadas en Ubuntu WSL con Python 3.14.4 y raíces temporales. |
 | `README.md` | Este documento. |
 | `servicios-systemd.md` | Unidades, dependencias, activación y diagnóstico. |
 | `configuracion-referencia.md` | Contenido exacto de los archivos administrados. |
