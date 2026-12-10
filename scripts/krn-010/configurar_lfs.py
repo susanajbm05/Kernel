@@ -267,7 +267,10 @@ def cuentas(raiz, anteriores, usuario, poner, inicializar=False, altas=None):
             gids.add(gid)
         for nombre, (uid, grupo, directorio) in sorted(nuevos_u.items()):
             exigir(nombre not in passwd and uid not in uids, f"Colisión de UID al crear {nombre}.")
-            passwd[nombre] = [nombre, "x", str(uid), group[grupo][2], "", directorio, "/usr/bin/false"]
+            gid = auditoria.GRUPOS[grupo]
+            exigir(grupo in group and int(group[grupo][2]) == gid,
+                   f"No se puede crear {nombre}: {grupo} debe tener el GID {gid}.")
+            passwd[nombre] = [nombre, "x", str(uid), str(gid), "", directorio, "/usr/bin/false"]
             shadow[nombre] = [nombre, "!"] + [""] * 7
             uids.add(uid)
     hogar = None
@@ -417,7 +420,7 @@ def auditar(raiz):
         planificar_autenticacion(raiz)
     except Bloqueo as fallo:
         errores.append(str(fallo))
-    usuarios, grupos, notas, fallos = auditoria.requisitos(raiz, resolver_lfs)
+    usuarios, grupos, notas, fallos = auditoria.requisitos(raiz, resolver_lfs, passwd, group)
     shadow = tabla(originales["etc/shadow"], "etc/shadow", 9)
     notas.extend(consola.estado_cuentas(raiz, resolver_lfs, passwd, shadow))
     nuevas_u, nuevos_g, detalle, desconocidos = auditoria.altas(passwd, group, usuarios, grupos)
@@ -433,6 +436,8 @@ def auditar(raiz):
 
 def planificar_cuentas(raiz, altas):
     anteriores = {nombre: leer(raiz, nombre) for nombre in BASES_CUENTAS}
+    exigir(all(anteriores[nombre] is not None for nombre in BASES_CUENTAS[2:]),
+           "El alcance de cuentas de servicio requiere shadow y gshadow inicializados.")
     cambios = {}
 
     def poner(nombre, contenido, modo):
@@ -825,7 +830,8 @@ def main():
         verificar_version(raiz_fijada)
         verificar_init(raiz_fijada)
         altas_actuales, _, errores = auditar(raiz_fijada)
-        exigir(not errores and altas_actuales == altas, "La auditoría cambió tras la confirmación.")
+        exigir(not errores, "La auditoría detectó conflictos tras la confirmación: " + " ".join(errores))
+        exigir(altas_actuales == altas, "La auditoría cambió tras la confirmación.")
         if args.service_accounts:
             verificar_systemd(raiz_fijada)
             exigir(planificar_cuentas(raiz_fijada, altas_actuales) == (anteriores, cambios),

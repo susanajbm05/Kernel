@@ -9,6 +9,28 @@ contiene únicamente nombres, identificadores y metadatos de referencia.
 Los registros históricos de ONYX que siguen corresponden a otra copia y
 deben interpretarse según su procedencia en [validación](validacion.md).
 
+## Identidades de servicio en LFS 13.1-systemd
+
+Para cada cuenta estática requerida, la auditoría comprueba que el UID y
+el GID primario de `/etc/passwd` concuerden con el usuario y el grupo
+privado de `referencia-lfs.json`. El grupo debe existir con ese GID en
+`/etc/group`. Se comprueban las colisiones y la coherencia con
+`shadow` y `gshadow`. Un grupo privado ausente para una cuenta existente,
+una discrepancia de identificador o una cuenta requerida sin referencia
+bloquean el plan y requieren revisión manual.
+
+El diagnóstico y la aplicación comparten la auditoría, que se repite
+tras confirmar. Las cuentas dinámicas quedan a cargo de systemd. Si
+`DynamicUser=` reutiliza una cuenta estática detectada, se valida como
+tal. Las altas requieren las bases protegidas ya inicializadas y crean
+únicamente las identidades estáticas necesarias, con contraseña
+bloqueada y `/usr/bin/false`. Se preservan las identidades, pertenencias,
+directorios y registros de autenticación preexistentes.
+
+La suite registró **50 pruebas aprobadas** en Ubuntu WSL con raíces
+temporales. La validación en LFS real de esta corrección sigue pendiente.
+Consulta [los resultados](resultados-pruebas.md).
+
 ## Versión del destino y consola
 
 El bloqueo anterior ocurría antes de inspeccionar el destino porque exigía

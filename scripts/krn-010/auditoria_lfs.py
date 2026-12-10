@@ -140,7 +140,7 @@ def configuracion_unidad(raiz, resolver, nombre):
     return archivo, valores
 
 
-def requisitos(raiz, resolver):
+def requisitos(raiz, resolver, passwd, group):
     usuarios, grupos, notas, errores = set(), set(), [], []
     for nombre, archivo, valores in unidades(raiz, resolver):
         if not re.fullmatch(r"[a-zA-Z0-9_.@:\\-]+", nombre):
@@ -157,19 +157,25 @@ def requisitos(raiz, resolver):
             continue
         dinamico = valor_dinamico in {"yes", "true", "1", "on"}
         try:
-            for clave, destino in (("User", usuarios), ("Group", grupos), ("SocketUser", usuarios),
-                                   ("SocketGroup", grupos), ("SupplementaryGroups", grupos)):
+            for clave, destino, existentes in (
+                ("User", usuarios, passwd), ("Group", grupos, group),
+                ("SocketUser", usuarios, passwd), ("SocketGroup", grupos, group),
+                ("SupplementaryGroups", grupos, group),
+            ):
                 elementos = shlex.split(valores.get(clave, ""))
                 if clave != "SupplementaryGroups" and len(elementos) > 1:
                     raise ValueError()
+                if dinamico and clave == "User" and not elementos:
+                    elementos = [valores.get("Group") or nombre.removesuffix(".service")]
                 for identidad in elementos:
-                    if dinamico and clave in {"User", "Group"} and not identidad.isdecimal():
-                        continue
                     if "%" in identidad and "@." in nombre:
                         notas.append(f"{nombre}: revisar {clave} por instancia.")
                         continue
                     instancia = nombre.partition("@")[2].rsplit(".", 1)[0]
                     identidad = identidad.replace("%i", instancia) if instancia else identidad
+                    if (dinamico and clave in {"User", "Group"}
+                            and not identidad.isdecimal() and identidad not in existentes):
+                        continue
                     if not re.fullmatch(r"[a-zA-Z0-9_.-]+\$?", identidad):
                         raise ValueError()
                     destino.add((nombre, identidad))
@@ -201,23 +207,53 @@ def requisitos(raiz, resolver):
     return usuarios, grupos, notas, errores
 
 
+def conflictos_cuenta(nombre, fila, group):
+    """Comprueba la identidad estatica contra la referencia LFS."""
+    uid, grupo, _ = USUARIOS[nombre]
+    gid = GRUPOS[grupo]
+    if fila is not None:
+        if int(fila[2]) != uid:
+            yield f"{nombre}: UID existente {fila[2]}, LFS requiere {uid}."
+        if not re.fullmatch(r"[0-9]{1,10}", fila[3]):
+            yield f"{nombre}: GID primario inválido, LFS requiere {gid} ({grupo})."
+        elif int(fila[3]) != gid:
+            yield f"{nombre}: GID primario existente {int(fila[3])}, LFS requiere {gid} ({grupo})."
+        if grupo not in group:
+            yield f"{nombre}: falta su grupo privado {grupo} (GID esperado {gid})."
+    if grupo in group and int(group[grupo][2]) != gid:
+        yield f"{nombre}: grupo privado {grupo} con GID {group[grupo][2]}, LFS requiere {gid}."
+
+
 def altas(passwd, group, usuarios, grupos):
-    """Planea únicamente nombres de referencia requeridos por unidades instaladas."""
+    """Planea solo las identidades de referencia requeridas y compatibles."""
     pendientes_u, pendientes_g, errores, notas = {}, {}, [], []
-    for requisitos_tipo, existentes, referencia, pendientes, tipo in (
-        (usuarios, passwd, USUARIOS, pendientes_u, "usuario"),
-        (grupos, group, GRUPOS, pendientes_g, "grupo"),
-    ):
-        ids = {int(fila[2]) for fila in existentes.values()}
-        for unidad, nombre in sorted(requisitos_tipo):
-            if nombre in existentes or (nombre.isdecimal() and int(nombre) in ids):
-                notas.append(f"{unidad}: {tipo} {nombre} presente.")
-            elif nombre in referencia and not nombre.isdecimal():
-                pendientes[nombre] = referencia[nombre]
-                notas.append(f"{unidad}: requiere alta de {tipo} {nombre}.")
-            else:
-                errores.append(f"{unidad}: {tipo} {nombre} ausente, requiere revisión manual.")
-    for nombre, (_, grupo, _) in pendientes_u.items():
+    por_uid = {int(fila[2]): nombre for nombre, fila in passwd.items()}
+    for unidad, identidad in sorted(usuarios):
+        nombre = por_uid.get(int(identidad)) if identidad.isdecimal() else identidad
+        if nombre not in passwd and (nombre not in USUARIOS or identidad.isdecimal()):
+            errores.append(f"{unidad}: usuario {identidad} ausente, requiere revisión manual.")
+            continue
+        if nombre not in USUARIOS:
+            errores.append(f"{unidad}: usuario {nombre} sin referencia LFS, requiere revisión manual.")
+            continue
+        fallos = list(conflictos_cuenta(nombre, passwd.get(nombre), group))
+        if fallos:
+            errores.extend(f"{unidad}: {fallo}" for fallo in fallos)
+        elif nombre in passwd:
+            notas.append(f"{unidad}: usuario {nombre} presente y conforme.")
+        else:
+            pendientes_u[nombre] = USUARIOS[nombre]
+            notas.append(f"{unidad}: requiere alta de usuario {nombre}.")
+    gids = {int(fila[2]) for fila in group.values()}
+    for unidad, nombre in sorted(grupos):
+        if nombre in group or (nombre.isdecimal() and int(nombre) in gids):
+            notas.append(f"{unidad}: grupo {nombre} presente.")
+        elif nombre in GRUPOS:
+            pendientes_g[nombre] = GRUPOS[nombre]
+            notas.append(f"{unidad}: requiere alta de grupo {nombre}.")
+        else:
+            errores.append(f"{unidad}: grupo {nombre} ausente, requiere revisión manual.")
+    for _, grupo, _ in pendientes_u.values():
         if grupo not in group:
             pendientes_g[grupo] = GRUPOS[grupo]
     return pendientes_u, pendientes_g, notas, errores

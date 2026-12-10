@@ -542,6 +542,104 @@ class Configuracion(unittest.TestCase):
                          "UID 18: otro", "otro: GID primario"):
             self.assertIn(esperado, "\n".join(errores))
 
+    def servicio_uuidd(self, directivas="User=uuidd"):
+        (self.raiz / "usr/lib/systemd/system").mkdir()
+        self.archivo("usr/lib/systemd/system/uuidd.service",
+                     f"[Service]\n{directivas}\n")
+        (self.raiz / "usr/bin").mkdir()
+        self.archivo("usr/bin/false", "ejecutable simulado", 0o755)
+
+    def bases_uuidd(self, gid_primario=80, gid_grupo=80, uid=80):
+        self.archivo("etc/passwd",
+                     f"root:x:0:0::/root:/bin/bash\nuuidd:x:{uid}:{gid_primario}::/:/usr/bin/false\n")
+        grupo = "" if gid_grupo is None else f"uuidd:x:{gid_grupo}:\n"
+        self.archivo("etc/group", "root:x:0:\nlocal:x:1000:\n" + grupo)
+        self.archivo("etc/shadow", "root:!:::::::\nuuidd:!:::::::\n", 0o600)
+        grupo_protegido = "" if gid_grupo is None else "uuidd:!::\n"
+        self.archivo("etc/gshadow", "root:!::\nlocal:!::\n" + grupo_protegido, 0o600)
+
+    def test_cuenta_servicio_bloquea_gid_primario_distinto(self):
+        self.servicio_uuidd()
+        self.bases_uuidd(gid_primario=1000)
+        inicial = self.estado()
+        altas, _, errores = lfs.auditar(self.raiz)
+        self.assertIn("uuidd: GID primario existente 1000, LFS requiere 80", "\n".join(errores))
+        self.assertEqual(altas, ({}, {}))
+        self.assertEqual(self.estado(), inicial)
+
+    def test_cuenta_servicio_bloquea_grupo_privado_ausente(self):
+        self.servicio_uuidd()
+        self.bases_uuidd(gid_primario=1000, gid_grupo=None)
+        altas, _, errores = lfs.auditar(self.raiz)
+        self.assertIn("uuidd: falta su grupo privado uuidd (GID esperado 80)", "\n".join(errores))
+        self.assertEqual(altas, ({}, {}))
+
+    def test_cuenta_servicio_bloquea_gid_del_grupo_privado_distinto(self):
+        self.servicio_uuidd()
+        self.bases_uuidd(gid_primario=2000, gid_grupo=2000)
+        _, _, errores = lfs.auditar(self.raiz)
+        self.assertIn("uuidd: grupo privado uuidd con GID 2000, LFS requiere 80", "\n".join(errores))
+
+    def test_cuenta_servicio_bloquea_uid_distinto(self):
+        self.servicio_uuidd()
+        self.bases_uuidd(uid=2000)
+        _, _, errores = lfs.auditar(self.raiz)
+        self.assertIn("uuidd.service: uuidd: UID existente 2000, LFS requiere 80", "\n".join(errores))
+
+    def test_cuenta_y_grupo_correctos_al_resolver_uid_numerico(self):
+        self.servicio_uuidd("User=80")
+        self.bases_uuidd()
+        inicial = self.estado()
+        for _ in range(2):
+            altas, _, errores = lfs.auditar(self.raiz)
+            self.assertFalse(errores)
+            self.assertEqual(altas, ({}, {}))
+            self.assertFalse(lfs.planificar_cuentas(self.raiz, altas)[1])
+        self.assertEqual(self.estado(), inicial)
+
+    def test_dynamicuser_revisa_cuenta_estatica_reutilizada(self):
+        self.servicio_uuidd("DynamicUser=yes")
+        self.bases_uuidd(gid_primario=1000)
+        _, _, errores = lfs.auditar(self.raiz)
+        self.assertIn("uuidd: GID primario existente 1000", "\n".join(errores))
+
+    def test_cuenta_servicio_exige_registro_en_base_protegida(self):
+        self.servicio_uuidd()
+        self.bases_uuidd()
+        self.archivo("etc/gshadow", "root:!::\nlocal:!::\n", 0o600)
+        _, _, errores = lfs.auditar(self.raiz)
+        self.assertIn("/etc/gshadow", "\n".join(errores))
+
+    def test_altas_no_inicializan_bases_protegidas_ni_reescriben_registros(self):
+        self.servicio_uuidd()
+        inicial = self.estado()
+        altas, _, errores = lfs.auditar(self.raiz)
+        self.assertFalse(errores)
+        self.assertIn("uuidd", altas[0])
+        with self.assertRaisesRegex(lfs.Bloqueo, "requiere shadow y gshadow"):
+            lfs.planificar_cuentas(self.raiz, altas)
+        self.assertEqual(self.estado(), inicial)
+
+    def test_cuenta_nueva_reutiliza_grupo_correcto_sin_modificarlo(self):
+        self.servicio_uuidd()
+        self.bases_uuidd()
+        self.archivo("etc/passwd", "root:x:0:0::/root:/bin/bash\n")
+        self.archivo("etc/shadow", "root:!:::::::\n", 0o600)
+        inicial = self.estado()
+        altas, _, errores = lfs.auditar(self.raiz)
+        self.assertFalse(errores)
+        self.assertEqual(altas[1], {})
+        anteriores, cambios = lfs.planificar_cuentas(self.raiz, altas)
+        self.assertEqual(set(cambios), {"etc/passwd", "etc/shadow"})
+        self.aplicar_fixture(anteriores, cambios)
+        final = self.estado()
+        self.assertEqual(final["etc/group"], inicial["etc/group"])
+        self.assertEqual(final["etc/gshadow"], inicial["etc/gshadow"])
+        self.assertEqual(final["etc/passwd"][0], inicial["etc/passwd"][0]
+                         + b"uuidd:x:80:80::/dev/null:/usr/bin/false\n")
+        self.assertEqual(final["etc/shadow"][0], inicial["etc/shadow"][0]
+                         + b"uuidd:!:::::::\n")
+
     def test_solo_altas_requeridas_y_conserva_credenciales_y_configs(self):
         self.archivo("etc/passwd", "root:x:0:0:root:/root:/bin/bash\nkiara:x:1000:1000::/home/kiara:/bin/bash\n")
         self.archivo("etc/group", "root:x:0:\nlocal:x:1000:kiara\n")
@@ -600,7 +698,10 @@ class Configuracion(unittest.TestCase):
             confirmar.assert_not_called()
             self.assertIn("usb ocupa el ID reservado", salida.getvalue())
             self.assertFalse(list(self.raiz.glob(".krn-010-*")))
-            self.archivo("etc/group", "root::0:\n")
+            self.archivo("etc/passwd", "root:x:0:0::/root:/bin/bash\n")
+            self.archivo("etc/group", "root:x:0:\n")
+            self.archivo("etc/shadow", "root:!:::::::\n", 0o600)
+            self.archivo("etc/gshadow", "root:!::\n", 0o600)
             (self.raiz / "etc/lfs-release").unlink()
             self.archivo("etc/os-release", 'ID=lfs\nVERSION="13.1-systemd"\n')
             inicial = self.estado()
@@ -616,6 +717,14 @@ class Configuracion(unittest.TestCase):
             self.assertEqual(confirmar.call_count, 2)
             self.assertEqual(lfs.main(), 0)
             self.assertEqual(confirmar.call_count, 2)
+            self.bases_uuidd(gid_primario=1000)
+            incompatible = self.estado()
+            for modo in ("--diagnose", "--dry-run", "--apply"):
+                argv[1] = modo
+                self.assertEqual(lfs.main(), 2)
+                self.assertEqual(self.estado(), incompatible)
+            self.assertEqual(confirmar.call_count, 2)
+            self.assertEqual(salida.getvalue().count("GID primario existente 1000"), 3)
 
     def test_detecta_usuario_del_daemon_dbus_instalado(self):
         for carpeta in ("usr/lib/systemd/system", "usr/bin", "usr/share/dbus-1"):

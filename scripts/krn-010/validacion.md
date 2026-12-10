@@ -4,6 +4,22 @@ Las aplicaciones históricas fueron `--system-config` e
 `--initialize-auth --preserve-public-auth`. El [historial de aplicación](README.md#evidencia-del-cierre-técnico)
 documenta esas fases y sus simulaciones.
 
+## Validación de la corrección de cuentas de servicio
+
+La suite en Ubuntu WSL aprobó 50 casos con raíces temporales y la
+sintaxis Bash de los ocho scripts se comprobó por separado en Git Bash.
+Para aceptar la corrección en LFS 13.1-systemd real, comprobar primero
+el diagnóstico y la simulación. Revisar el UID y el GID primario de cada
+cuenta requerida junto al nombre y GID de su grupo privado. Comparar los
+resultados con `referencia-lfs.json` y comprobar la coherencia de
+`shadow` y `gshadow` sin divulgar registros protegidos. Si aparece un
+conflicto, resolverlo mediante revisión manual antes de aplicar.
+
+La segunda simulación debe quedar sin cambios tras un alta autorizada.
+La evidencia de esta corrección sobre la instalación real sigue pendiente.
+Los resultados de laboratorio y los históricos constan en
+[resultados-pruebas.md](resultados-pruebas.md).
+
 ## Verificaciones offline reportadas por el usuario
 
 Los resultados corresponden al estado activo de `Onyx-KRN010` inspeccionado

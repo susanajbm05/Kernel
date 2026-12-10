@@ -1,5 +1,26 @@
 # Resultados de verificación de KRN-010
 
+## Corrección complementaria del 10 de diciembre de 2026
+
+| Verificación | Resultado |
+| --- | --- |
+| `python3 -B -m unittest discover -s scripts/krn-010 -p test_configurar_lfs.py -q` | 50 de 50 aprobadas en Ubuntu WSL con Python 3.14.4. |
+| `bash -n` | 8 de 8 scripts aprobados en Git Bash 5.3.15. |
+| `git diff --check` y `git diff --cached --check` | Código 0. |
+
+Las nueve regresiones nuevas cubren UID incorrecto, GID primario incorrecto,
+grupo privado ausente o con GID distinto, resolución de un UID numérico
+con plan idempotente, reutilización de cuenta estática con DynamicUser,
+incoherencia con la base protegida, bloqueo antes de inicializar bases
+como efecto secundario y alta con grupo preexistente correcto.
+También se amplió la prueba de la CLI para verificar que diagnóstico,
+simulación y aplicación devuelven 2 por GID incorrecto sin pedir
+confirmación ni escribir. La suite comprobó en raíces temporales la
+conservación de registros ajenos, los permisos, el respaldo, la
+reversión y la ausencia de cambios al repetir el plan.
+
+La validación de esta corrección en LFS real queda pendiente.
+
 ## Revisión de observaciones del 5 de diciembre de 2026
 
 | Verificación | Entorno y resultado |
