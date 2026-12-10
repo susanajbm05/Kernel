@@ -27,9 +27,30 @@ tal. Las altas requieren las bases protegidas ya inicializadas y crean
 bloqueada y `/usr/bin/false`. Se preservan las identidades, pertenencias,
 directorios y registros de autenticación preexistentes.
 
-La suite registró **50 pruebas aprobadas** en Ubuntu WSL con raíces
+La suite registró **58 pruebas aprobadas** en Ubuntu WSL con raíces
 temporales. La validación en LFS real de esta corrección sigue pendiente.
 Consulta [los resultados](resultados-pruebas.md).
+
+## Diagnóstico de autenticación y conflictos GID
+
+`x` remite a la base protegida cuando aparece en `passwd` o `group`.
+Si aparece dentro de `shadow` o `gshadow`, la auditoría indica el archivo
+y la cuenta o grupo afectados. También distingue credenciales reconocibles,
+marcadores bloqueados y campos que requieren revisión. Las credenciales
+existentes se conservan. La lectura admite algunos modos restrictivos
+para poder diagnosticar la copia, pero la aplicación exige `root:root`
+y `0644` para las bases públicas y `0600` para las protegidas.
+
+Las altas se limitan a unidades con activación identificada offline por
+enlaces o dependencias. Los faltantes en unidades instaladas sin
+activación confirmada quedan señalados para revisión. Para las cuentas
+estáticas se revisan también la shell y el directorio. Un directorio de
+ejecución ausente se revisa tras el arranque.
+
+Ante colisiones GID, el diagnóstico lista el identificador afectado, el
+grupo y las referencias encontradas a propietarios numéricos, ACL,
+udev y systemd. La revisión se completa en una copia aislada mediante
+el [procedimiento de ensayo](validacion.md#ensayo-en-una-copia-modificable-autorizada).
 
 ## Versión del destino y consola
 

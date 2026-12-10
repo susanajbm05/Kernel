@@ -20,6 +20,53 @@ La evidencia de esta corrección sobre la instalación real sigue pendiente.
 Los resultados de laboratorio y los históricos constan en
 [resultados-pruebas.md](resultados-pruebas.md).
 
+## Ensayo en una copia modificable autorizada
+
+**Pendiente de autorización y de identificar la copia.** Usar un clon
+independiente de LFS 13.1-systemd con su ruta, dispositivo, UUID y
+procedencia confirmados. Reservar una instantánea recuperable del clon.
+Validar primero en modo de solo lectura. Las escrituras requieren
+confirmar que el dispositivo corresponde al clon aislado.
+
+1. Ejecutar diagnóstico y simulación. Conservar la versión declarada por
+   `os-release` o `lfs-release`, la verificación de `/sbin/init` y, si
+   existen, el registro de construcción y las versiones en
+   `systemd.pc` y `libsystemd.pc`. La referencia del repositorio está en
+   `referencia-lfs.json`. Una versión de componente complementa la
+   identificación de la copia. La aplicación requiere una declaración
+   coherente de LFS 13.1-systemd.
+2. Confirmar que las cuatro bases sean archivos regulares, sin enlaces
+   ni ACL inesperadas. Registrar propietarios y permisos con
+   `stat -c '%U:%G %a %n'`. Los modos esperados son `0644` para
+   `passwd` y `group`, y `0600` para `shadow` y `gshadow`, todos
+   `root:root`. Si hay una desviación, revisar su origen y corregir
+   explícitamente solo los metadatos de esos archivos en el clon.
+3. Si una base protegida contiene `x`, respaldar las cuatro bases y
+   mantener las copias con acceso exclusivo de root. Confirmar el
+   campo previo con un respaldo confiable de la misma cuenta o grupo
+   y de la misma instalación. Con autorización expresa, restaurar solo
+   ese campo mediante `vipw -s` o `vigr -s` dentro del clon, que
+   conservan el bloqueo de edición. Si el estado anterior se desconoce,
+   detener la reparación. Mantener los registros protegidos fuera de
+   GitHub y de cualquier evidencia compartida.
+4. Para GID 14, 16, 18, 24 y 61, cruzar el informe con el inventario
+   completo del volumen mediante `find -xdev -gid` y `getfacl -n`.
+   Revisar referencias nominales y numéricas en reglas udev y unidades
+   systemd, incluidos sus drop-ins. Documentar cada dependencia, el
+   GID esperado y el estado de la resolución. La reasignación de un GID,
+   sus propietarios o ACL requiere un plan y autorización separados.
+5. Ejecutar `pwck -r -R "$LFS_ROOT"` y `grpck -r -R "$LFS_ROOT"` sobre
+   el clon y guardar sus códigos y un resumen redactado. Comprobar
+   que no haya duplicados o referencias inválidas, y que las cuentas
+   estáticas requeridas tengan UID, GID primario, grupo y shell
+   correctos. Validar directorios de ejecución tras el arranque cuando
+   proceda. Repetir la simulación tras cualquier aplicación autorizada.
+   Debe quedar sin cambios. Si persisten conflictos, conservarlos como
+   pendientes y no dar por completada la corrección.
+
+Se verificaron las bases sintéticas en WSL. La evidencia de aceptación
+del clon real aún está pendiente.
+
 ## Verificaciones offline reportadas por el usuario
 
 Los resultados corresponden al estado activo de `Onyx-KRN010` inspeccionado

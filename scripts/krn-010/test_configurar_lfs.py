@@ -542,10 +542,16 @@ class Configuracion(unittest.TestCase):
                          "UID 18: otro", "otro: GID primario"):
             self.assertIn(esperado, "\n".join(errores))
 
+    def habilitar_fixture(self, unidad, base="/usr/lib/systemd/system"):
+        enlaces = self.raiz / "usr/lib/systemd/system/multi-user.target.wants"
+        enlaces.mkdir(parents=True, exist_ok=True)
+        (enlaces / unidad).symlink_to(base + "/" + unidad)
+
     def servicio_uuidd(self, directivas="User=uuidd"):
         (self.raiz / "usr/lib/systemd/system").mkdir()
         self.archivo("usr/lib/systemd/system/uuidd.service",
                      f"[Service]\n{directivas}\n")
+        self.habilitar_fixture("uuidd.service")
         (self.raiz / "usr/bin").mkdir()
         self.archivo("usr/bin/false", "ejecutable simulado", 0o755)
 
@@ -640,6 +646,142 @@ class Configuracion(unittest.TestCase):
         self.assertEqual(final["etc/shadow"][0], inicial["etc/shadow"][0]
                          + b"uuidd:!:::::::\n")
 
+    def test_audita_x_en_ambas_bases_y_rechaza_reparacion_insegura(self):
+        self.servicio_uuidd()
+        self.bases_uuidd()
+        self.archivo("etc/shadow", "root:!:::::::\nuuidd:x:::::::\n", 0o600)
+        self.archivo("etc/gshadow", "root:!::\nlocal:!::\nuuidd:x::\n", 0o600)
+        inicial = self.estado()
+        _, _, errores = lfs.auditar(self.raiz)
+        for nombre in ("shadow", "gshadow"):
+            self.assertIn(f"/etc/{nombre}: uuidd: marcador x", "\n".join(errores))
+        with self.assertRaisesRegex(lfs.Bloqueo, "marcador x"):
+            lfs.planificar_autenticacion(self.raiz)
+        self.assertEqual(self.estado(), inicial)
+        if os.name == "posix":
+            (self.raiz / "etc/shadow").chmod(0o400)
+            _, _, errores = lfs.auditar(self.raiz)
+            for mensaje in ("modo 0400", "/etc/shadow: uuidd: marcador x",
+                            "/etc/gshadow: uuidd: marcador x"):
+                self.assertIn(mensaje, "\n".join(errores))
+
+    def test_conserva_credenciales_sinteticas_y_cuentas_bloqueadas(self):
+        self.servicio_uuidd()
+        self.bases_uuidd()
+        # Marcador sintetico de formato, sin credencial de una instalacion.
+        campo = "$" + "6" + "$" + "sal" + "$" + ("A" * 86)
+        self.archivo("etc/shadow", f"root:{campo}:::::::\nuuidd:!!:::::::\n", 0o600)
+        self.archivo("etc/gshadow", f"root:!::\nlocal:{campo}::\nuuidd:!{campo}::\n", 0o600)
+        inicial = self.estado()
+        for _ in range(2):
+            altas, _, errores = lfs.auditar(self.raiz)
+            self.assertFalse(errores)
+            self.assertFalse(lfs.planificar_cuentas(self.raiz, altas)[1])
+        self.assertEqual(self.estado(), inicial)
+        for inseguro in ("x", "!x", "$abc", ""):
+            self.assertNotIn(lfs.estado_credencial(inseguro, False),
+                             {"credencial existente", "bloqueada"})
+
+    @unittest.skipUnless(os.name == "posix", "Requiere modos y propietarios POSIX.")
+    def test_audita_0400_y_propietario_incorrecto_sin_cambiarlos(self):
+        self.bases_uuidd()
+        shadow = self.raiz / "etc/shadow"
+        shadow.chmod(0o400)
+        group = self.raiz / "etc/group"
+        os.chown(group, 0, 1000)
+        _, _, errores = lfs.auditar(self.raiz)
+        self.assertIn("modo 0400", "\n".join(errores))
+        self.assertIn("UID:GID 0:1000", "\n".join(errores))
+        with self.assertRaises(lfs.Bloqueo):
+            lfs.planificar_autenticacion(self.raiz)
+        self.assertEqual(stat.S_IMODE(shadow.stat().st_mode), 0o400)
+        self.assertEqual(group.stat().st_gid, 1000)
+        shadow.chmod(0o600)
+        os.chown(group, 0, 0)
+        self.assertFalse(lfs.auditar(self.raiz)[2])
+        self.assertFalse(lfs.planificar_autenticacion(self.raiz)[1])
+
+    def test_solo_planea_altas_con_activacion_confirmada(self):
+        self.servicio_uuidd()
+        enlace = self.raiz / "usr/lib/systemd/system/multi-user.target.wants/uuidd.service"
+        enlace.unlink()
+        altas, notas, errores = lfs.auditar(self.raiz)
+        self.assertFalse(errores)
+        self.assertEqual(altas, ({}, {}))
+        self.assertIn("activacion no confirmada", "\n".join(notas))
+        self.habilitar_fixture("uuidd.service")
+        altas, _, errores = lfs.auditar(self.raiz)
+        self.assertFalse(errores)
+        self.assertEqual(set(altas[0]), {"uuidd"})
+        self.assertEqual(altas[1], {"uuidd": 80})
+
+    def test_altas_de_referencia_para_servicios_y_grupos_habilitados(self):
+        base = "usr/lib/systemd/system"
+        (self.raiz / base).mkdir()
+        cuentas = {
+            "messagebus": 18, "systemd-network": 76, "systemd-oom": 81,
+            "systemd-resolve": 77, "systemd-timesync": 78,
+        }
+        for nombre in cuentas:
+            unidad = nombre + ".service"
+            self.archivo(f"{base}/{unidad}", f"[Service]\nUser={nombre}\n")
+            self.habilitar_fixture(unidad)
+        self.archivo(f"{base}/systemd-journald.service", "[Service]\n")
+        self.habilitar_fixture("systemd-journald.service")
+        altas, _, errores = lfs.auditar(self.raiz)
+        self.assertFalse(errores)
+        self.assertEqual({nombre: ficha[0] for nombre, ficha in altas[0].items()}, cuentas)
+        self.assertEqual(altas[1], cuentas | {"systemd-journal": 23})
+
+    def test_gid_reservados_y_referencias_udev_systemd(self):
+        self.archivo("etc/group", "root::0:\nusb::14:\ninput::16:\nrender::18:\nkvm::17:\n")
+        (self.raiz / "etc/udev/rules.d").mkdir(parents=True)
+        self.archivo("etc/udev/rules.d/80-fixture.rules", 'SUBSYSTEM=="usb", GROUP="usb"\n')
+        (self.raiz / "etc/systemd/system").mkdir(parents=True)
+        self.archivo("etc/systemd/system/fixture.service", "[Service]\nSupplementaryGroups=input 18\n")
+        _, notas, errores = lfs.auditar(self.raiz, inventario_gid=True)
+        for mensaje in ("14: usb", "16: input", "18: render", "kvm: ID existente 17"):
+            self.assertIn(mensaje, "\n".join(errores))
+        for mensaje in ("GID 14: referencia udev", "GID 16: referencia systemd",
+                        "GID 18: referencia systemd", "GID 61: correccion pendiente"):
+            self.assertIn(mensaje, "\n".join(notas))
+
+    @unittest.skipUnless(sys.platform == "linux", "Requiere atributos POSIX de Linux.")
+    def test_inventario_detecta_propiedad_numerica_y_acl(self):
+        self.archivo("etc/group", "root::0:\nusb::14:\n")
+        self.archivo("etc/fixture", "contenido simulado")
+        ruta = self.raiz / "etc/fixture"
+        os.chown(ruta, 0, 14)
+        struct = lfs.auditoria.struct
+        acl = struct.pack("<I", 2) + b"".join(
+            struct.pack("<HHI", clase, permisos, gid)
+            for clase, permisos, gid in ((1, 6, 0xffffffff), (4, 4, 0xffffffff),
+                                         (8, 4, 14), (16, 4, 0xffffffff), (32, 0, 0xffffffff))
+        )
+        os.setxattr(ruta, "system.posix_acl_access", acl)
+        _, notas, errores = lfs.auditar(self.raiz, inventario_gid=True)
+        self.assertTrue(errores)
+        self.assertIn("GID 14: propietario de grupo numerico en /etc/fixture.", notas)
+        self.assertIn("GID 14: ACL POSIX de grupo en /etc/fixture.", notas)
+
+    def test_evidencia_de_construccion_y_componente_no_sustituye_version(self):
+        for carpeta in ("var/log", "usr/lib/pkgconfig"):
+            (self.raiz / carpeta).mkdir(parents=True)
+        self.archivo("usr/lib/pkgconfig/systemd.pc", "Version: 261.2\n")
+        self.archivo("var/log/lfs-build.log", "LFS_VERSION=13.1-systemd\n")
+        (self.raiz / "etc/lfs-release").unlink()
+        notas, errores = lfs.verificar_version(self.raiz, aplicar=False)
+        self.assertFalse(errores)
+        self.assertIn("version indeterminada", "\n".join(notas))
+        self.assertIn("261.2", "\n".join(notas))
+        with self.assertRaises(lfs.Bloqueo):
+            lfs.verificar_version(self.raiz)
+        self.archivo("etc/os-release", "ID=lfs\nVERSION_ID=13.1-systemd\n")
+        lfs.verificar_version(self.raiz)
+        self.archivo("var/log/lfs-build.log", "LFS_VERSION=12.4-systemd\n")
+        with self.assertRaisesRegex(lfs.Bloqueo, "construccion incompatible"):
+            lfs.verificar_version(self.raiz)
+
     def test_solo_altas_requeridas_y_conserva_credenciales_y_configs(self):
         self.archivo("etc/passwd", "root:x:0:0:root:/root:/bin/bash\nkiara:x:1000:1000::/home/kiara:/bin/bash\n")
         self.archivo("etc/group", "root:x:0:\nlocal:x:1000:kiara\n")
@@ -651,6 +793,7 @@ class Configuracion(unittest.TestCase):
                      "[Service]\nUser=systemd-network\nSupplementaryGroups=systemd-journal\n")
         self.archivo("usr/lib/systemd/system/dinamico.service",
                      "[Service]\nDynamicUser=yes\nUser=systemd-resolve\n")
+        self.habilitar_fixture("ejemplo.service")
         ajustes = self.raiz / "etc/systemd/system/ejemplo.service.d"
         ajustes.mkdir(parents=True)
         self.archivo("etc/systemd/system/ejemplo.service.d/override.conf",
@@ -682,6 +825,7 @@ class Configuracion(unittest.TestCase):
         servicios = self.raiz / "usr/lib/systemd/system"
         servicios.mkdir(parents=True)
         self.archivo("usr/lib/systemd/system/uuidd.service", "[Service]\nUser=uuidd\n")
+        self.habilitar_fixture("uuidd.service")
         (self.raiz / "usr/bin").mkdir()
         self.archivo("usr/bin/false", "ejecutable simulado", 0o755)
         self.archivo("etc/group", "root::0:\nusb::14:\n")
@@ -733,6 +877,7 @@ class Configuracion(unittest.TestCase):
         self.archivo("usr/share/dbus-1/system.conf", "<busconfig><user>messagebus</user></busconfig>")
         self.archivo("usr/lib/systemd/system/dbus.service",
                      "[Service]\nExecStart=/usr/bin/dbus-daemon --system\n")
+        self.habilitar_fixture("dbus.service")
         altas, _, errores = lfs.auditar(self.raiz)
         self.assertFalse(errores)
         self.assertEqual(altas[0]["messagebus"], [18, "messagebus", "/run/dbus"])
@@ -742,6 +887,7 @@ class Configuracion(unittest.TestCase):
         (self.raiz / "etc/systemd/system").mkdir(parents=True)
         self.archivo("etc/systemd/system/ejemplo.socket",
                      "[Socket]\nSocketUser=desconocido\nSocketGroup=clock\n")
+        self.habilitar_fixture("ejemplo.socket", "/etc/systemd/system")
         alta, _, errores = lfs.auditar(self.raiz)
         self.assertEqual(alta[1], {"clock": 14})
         self.assertTrue(any("desconocido ausente" in e for e in errores))

@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import shlex
+import struct
 from xml.etree import ElementTree
 
 
@@ -18,7 +19,7 @@ RUTAS_UNIDADES = (
 )
 CAMPOS_SERVICIO = {"User", "Group", "SupplementaryGroups", "DynamicUser", "PAMName", "ExecStart"}
 CAMPOS_UNIDAD = {"Requires", "Requisite", "BindsTo", "Wants", "After", "Before"}
-CAMPOS_SOCKET = {"SocketUser", "SocketGroup"}
+CAMPOS_SOCKET = {"SocketUser", "SocketGroup", "Service"}
 
 
 def conflictos(filas, referencia, tipo):
@@ -101,6 +102,37 @@ def nombres_instalados(raiz, resolver):
     return set(nombres) | instancias
 
 
+def unidades_habilitadas(raiz, resolver):
+    """Resuelve enlaces de activacion y dependencias conocidas sin iniciar systemd."""
+    pendientes = {"default.target"}
+    for base in RUTAS_UNIDADES:
+        directorio = resolver(raiz, base)
+        if not directorio.is_dir():
+            continue
+        for carpeta in directorio.iterdir():
+            if (carpeta.name.endswith((".wants", ".requires", ".upholds"))
+                    and not carpeta.is_symlink() and carpeta.is_dir()):
+                pendientes.update(p.name for p in carpeta.iterdir()
+                                  if p.is_symlink() and unidad_valida(
+                                      raiz, resolver(raiz, "/" + p.relative_to(raiz).as_posix())))
+    activas = set()
+    while pendientes:
+        nombre = pendientes.pop()
+        if nombre in activas or not re.fullmatch(r"[a-zA-Z0-9_.@:-]+", nombre):
+            continue
+        _, valores = configuracion_unidad(raiz, resolver, nombre)
+        if valores is None:
+            continue
+        activas.add(nombre)
+        for clave in ("Wants", "Requires", "Requisite", "BindsTo"):
+            pendientes.update(valores.get(clave, "").split())
+        sufijo = nombre.rsplit(".", 1)[-1]
+        if sufijo in {"socket", "path", "timer"}:
+            clave = "Service" if sufijo == "socket" else "Unit"
+            pendientes.add(valores.get(clave) or nombre.rsplit(".", 1)[0] + ".service")
+    return activas
+
+
 def configuracion_unidad(raiz, resolver, nombre):
     bases = RUTAS_UNIDADES
     prefijo, _, resto = nombre.partition("@")
@@ -131,7 +163,12 @@ def configuracion_unidad(raiz, resolver, nombre):
         if not ruta.is_file():
             valores = None
             break
-        seccion, campos = ("Service", CAMPOS_SERVICIO) if tipo == "service" else ("Socket", CAMPOS_SOCKET)
+        seccion, campos = {
+            "service": ("Service", CAMPOS_SERVICIO),
+            "socket": ("Socket", CAMPOS_SOCKET),
+            "path": ("Path", {"Unit"}),
+            "timer": ("Timer", {"Unit"}),
+        }.get(tipo, ("", set()))
         for bloque, llaves in (("Unit", CAMPOS_UNIDAD), (seccion, campos)):
             for clave, valor in directivas(ruta, bloque, llaves):
                 if clave in CAMPOS_UNIDAD or (clave == "SupplementaryGroups" and valor):
@@ -166,7 +203,7 @@ def requisitos(raiz, resolver, passwd, group):
                 if clave != "SupplementaryGroups" and len(elementos) > 1:
                     raise ValueError()
                 if dinamico and clave == "User" and not elementos:
-                    elementos = [valores.get("Group") or nombre.removesuffix(".service")]
+                    elementos = [nombre.removesuffix(".service")]
                 for identidad in elementos:
                     if "%" in identidad and "@." in nombre:
                         notas.append(f"{nombre}: revisar {clave} por instancia.")
@@ -185,6 +222,9 @@ def requisitos(raiz, resolver, passwd, group):
                 notas.append(f"{nombre}: revisar también las reglas PAM.")
         except ValueError:
             errores.append(f"{nombre}: directiva de identidad no interpretable.")
+        if nombre == "systemd-journald.service":
+            # Grupo de lectura de los archivos del journal, independiente de Group=.
+            grupos.add((nombre, "systemd-journal"))
         # El daemon tradicional selecciona su usuario en el XML, incluso sin User=.
         if nombre == "dbus.service" and re.match(
             r'^[-+!:@|]*"?/(?:usr/)?bin/dbus-daemon(?:"|\s|$)', valores.get("ExecStart", "")
@@ -224,12 +264,15 @@ def conflictos_cuenta(nombre, fila, group):
         yield f"{nombre}: grupo privado {grupo} con GID {group[grupo][2]}, LFS requiere {gid}."
 
 
-def altas(passwd, group, usuarios, grupos):
+def altas(passwd, group, usuarios, grupos, habilitadas):
     """Planea solo las identidades de referencia requeridas y compatibles."""
     pendientes_u, pendientes_g, errores, notas = {}, {}, [], []
     por_uid = {int(fila[2]): nombre for nombre, fila in passwd.items()}
     for unidad, identidad in sorted(usuarios):
         nombre = por_uid.get(int(identidad)) if identidad.isdecimal() else identidad
+        if nombre not in passwd and unidad not in habilitadas:
+            notas.append(f"{unidad}: usuario {identidad} ausente; activacion no confirmada, revisar.")
+            continue
         if nombre not in passwd and (nombre not in USUARIOS or identidad.isdecimal()):
             errores.append(f"{unidad}: usuario {identidad} ausente, requiere revisión manual.")
             continue
@@ -248,6 +291,8 @@ def altas(passwd, group, usuarios, grupos):
     for unidad, nombre in sorted(grupos):
         if nombre in group or (nombre.isdecimal() and int(nombre) in gids):
             notas.append(f"{unidad}: grupo {nombre} presente.")
+        elif unidad not in habilitadas:
+            notas.append(f"{unidad}: grupo {nombre} ausente; activacion no confirmada, revisar.")
         elif nombre in GRUPOS:
             pendientes_g[nombre] = GRUPOS[nombre]
             notas.append(f"{unidad}: requiere alta de grupo {nombre}.")
@@ -257,3 +302,88 @@ def altas(passwd, group, usuarios, grupos):
         if grupo not in group:
             pendientes_g[grupo] = GRUPOS[grupo]
     return pendientes_u, pendientes_g, notas, errores
+
+
+def revisar_dependencias_gid(raiz, resolver, group):
+    """Inventario acotado para diagnostico, sin mostrar contenido de archivos."""
+    reservas = {gid: nombre for nombre, gid in GRUPOS.items()}
+    afectados = {}
+    for nombre, fila in group.items():
+        gid = int(fila[2])
+        esperado = GRUPOS.get(nombre)
+        if (gid in reservas and reservas[gid] != nombre) or (esperado is not None and gid != esperado):
+            afectados.setdefault(gid, set()).add(nombre)
+            if esperado is not None:
+                afectados.setdefault(esperado, set()).add(nombre)
+            if gid in reservas:
+                afectados[gid].add(reservas[gid])
+    if not afectados:
+        return []
+    notas = [
+        f"GID {gid}: correccion pendiente; revisar propietarios, ACL, udev y unidades ({', '.join(sorted(nombres))})."
+        for gid, nombres in sorted(afectados.items())
+    ]
+    patrones = {gid: re.compile(r"(?<![a-zA-Z0-9_.-])(?:"
+                                + "|".join(map(re.escape, [str(gid), *sorted(nombres)]))
+                                + r")(?![a-zA-Z0-9_.-])")
+                for gid, nombres in afectados.items()}
+    raices = ("etc", "home", "var", "srv", "usr/lib/udev/rules.d", "usr/lib/systemd/system",
+              "usr/local/lib/systemd/system")
+    dispositivo = raiz.stat().st_dev
+    vistos = 0
+    hallazgos = Counter()
+    incompleto = False
+
+    def anotar(tipo, gid, ruta):
+        clave = tipo, gid
+        hallazgos[clave] += 1
+        if hallazgos[clave] <= 8:
+            notas.append(f"GID {gid}: {tipo} en /{ruta.relative_to(raiz).as_posix()}.")
+
+    for base in raices:
+        origen = resolver(raiz, base)
+        for carpeta, subdirs, archivos in os.walk(origen, followlinks=False):
+            padre = Path(carpeta)
+            if padre.lstat().st_dev != dispositivo:
+                subdirs.clear()
+                continue
+            subdirs.sort()
+            for ruta in [padre, *(padre / nombre for nombre in sorted(archivos))]:
+                vistos += 1
+                if vistos > 30_000:
+                    return notas + ["Inventario GID parcial por limite de recorrido; completar sobre la copia autorizada."]
+                try:
+                    estado = ruta.lstat()
+                    if ruta.is_symlink() or estado.st_dev != dispositivo:
+                        continue
+                    if estado.st_gid in afectados:
+                        anotar("propietario de grupo numerico", estado.st_gid, ruta)
+                    if hasattr(os, "getxattr"):
+                        for atributo in os.listxattr(ruta, follow_symlinks=False):
+                            if atributo not in {"system.posix_acl_access", "system.posix_acl_default"}:
+                                continue
+                            acl = os.getxattr(ruta, atributo, follow_symlinks=False)
+                            for etiqueta, _, gid in struct.iter_unpack("<HHI", acl[4:]):
+                                if etiqueta == 8 and gid in afectados:
+                                    anotar("ACL POSIX de grupo", gid, ruta)
+                    en_udev = ruta.suffix == ".rules" and "rules.d" in ruta.parts and "udev" in ruta.parts
+                    en_systemd = "systemd" in ruta.parts and ruta.suffix in {".service", ".socket", ".conf"}
+                    if estado.st_size > 256_000 or not ruta.is_file() or not (en_udev or en_systemd):
+                        continue
+                    for linea in ruta.read_text(encoding="utf-8", errors="replace").splitlines():
+                        if linea.lstrip().startswith(("#", ";")):
+                            continue
+                        expresion = (r'\bGROUP\s*(?::=|=)\s*(.*)' if en_udev else
+                                     r'^\s*(?:Group|SocketGroup|SupplementaryGroups)\s*=\s*(.*)')
+                        campo = re.search(expresion, linea)
+                        if campo:
+                            valor = campo[1].split(",", 1)[0] if en_udev else campo[1]
+                            for gid, patron in patrones.items():
+                                if patron.search(valor):
+                                    anotar("referencia udev" if en_udev else "referencia systemd", gid, ruta)
+                except (OSError, struct.error):
+                    incompleto = True
+    if incompleto or any(total > 8 for total in hallazgos.values()):
+        notas.append("Hay hallazgos omitidos o inaccesibles; completar el inventario en la copia autorizada.")
+    notas.append("El inventario offline es parcial. Revisar todas las rutas y ACL antes de resolver un GID.")
+    return notas

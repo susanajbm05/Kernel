@@ -210,13 +210,48 @@ def ids(filas, indice):
     return numeros
 
 
+def estado_credencial(valor, es_grupo):
+    """Clasifica el campo protegido sin exponer ni interpretar su contenido."""
+    if valor == "x":
+        return "marcador x"
+    if not valor:
+        return "sin clave de grupo" if es_grupo else "campo vacio"
+    if valor in {"!", "!!", "*", "!*", "*LK*"}:
+        return "bloqueada"
+    candidata = valor.lstrip("!")
+    alfabetico = r"[./a-zA-Z0-9]"
+    formatos = (
+        alfabetico + "{13}", "_" + alfabetico + "{19}",
+        r"\$1\$" + alfabetico + r"{1,8}\$" + alfabetico + "{22}",
+        r"\$5\$(?:rounds=[0-9]+\$)?" + alfabetico + r"{1,16}\$" + alfabetico + "{43}",
+        r"\$6\$(?:rounds=[0-9]+\$)?" + alfabetico + r"{1,16}\$" + alfabetico + "{86}",
+        r"\$2[abxy]\$[0-9]{2}\$" + alfabetico + "{53}",
+        r"\$(?:y|gy)\$" + alfabetico + r"+\$" + alfabetico + r"+\$" + alfabetico + "{43}",
+        r"\$7\$" + alfabetico + r"+\$" + alfabetico + "{43}",
+    )
+    if any(re.fullmatch(formato, candidata) for formato in formatos):
+        return "bloqueada" if candidata != valor else "credencial existente"
+    return "formato no verificable"
+
+
+def conflictos_metadatos_cuentas(archivos):
+    if os.name != "posix":
+        return
+    for nombre, modo in zip(BASES_CUENTAS, (0o644, 0o644, 0o600, 0o600)):
+        previo = archivos[nombre]
+        if previo and (previo.uid, previo.gid, previo.modo) != (0, 0, modo):
+            yield (f"/{nombre}: UID:GID {previo.uid}:{previo.gid}, modo {previo.modo:04o}; "
+                   f"se requiere root:root y {modo:04o}. Revisar en una copia autorizada.")
+
+
 def protegida(publica, privada, protegida_existe, nombre, es_grupo, inicializar=False):
     if protegida_existe:
         exigir(privada.keys() == publica.keys(), f"Entradas huérfanas o ausentes en /etc/{nombre}.")
         for clave, fila in publica.items():
-            credencial = privada[clave][1]
-            exigir(fila[1] == "x" and re.fullmatch(r"(?:[!*][!-~]*|\$[!-~]+|[./a-zA-Z0-9]{13})", credencial or ("!" if es_grupo else "")),
-                   f"Campo de autenticación incoherente en /etc/{nombre}.")
+            estado = estado_credencial(privada[clave][1], es_grupo)
+            exigir(fila[1] == "x", f"/etc/{nombre}: falta la referencia publica x para {clave}.")
+            exigir(estado in {"sin clave de grupo", "bloqueada", "credencial existente"},
+                   f"/etc/{nombre}: {clave}: {estado} en el campo protegido; requiere recuperacion revisada.")
             if es_grupo:
                 exigir(privada[clave][3] == fila[3], "Miembros divergentes entre group y gshadow.")
             else:
@@ -240,6 +275,8 @@ def ejecutable_lfs(raiz, ruta):
 
 
 def cuentas(raiz, anteriores, usuario, poner, inicializar=False, altas=None):
+    errores = list(conflictos_metadatos_cuentas(anteriores))
+    exigir(not errores, " ".join(errores))
     passwd = tabla(anteriores["etc/passwd"], "etc/passwd", 7)
     group = tabla(anteriores["etc/group"], "etc/group", 4)
     shadow = tabla(anteriores["etc/shadow"], "etc/shadow", 9)
@@ -391,23 +428,60 @@ def verificar_version(raiz, aplicar=True):
         elif campos:
             notas.append(f"/{nombre} ofrece identificación incompleta.")
 
+    for ruta, campo in (("usr/lib/pkgconfig/systemd.pc", "Version:"),
+                        ("usr/lib/pkgconfig/libsystemd.pc", "Version:"),
+                        ("var/log/lfs-build.log", "LFS_VERSION=")):
+        try:
+            destino = ruta_simple(raiz, ruta)
+            if destino.exists() and destino.lstat().st_size > 2_000_000:
+                notas.append(f"/{ruta}: revisar evidencia extensa por separado.")
+                continue
+            archivo = leer(raiz, ruta)
+            if archivo is None:
+                continue
+            valores = {linea[len(campo):].strip() for linea in texto(archivo, ruta).splitlines()
+                       if linea.startswith(campo)}
+        except (Bloqueo, OSError):
+            notas.append(f"/{ruta}: evidencia complementaria no verificable.")
+            continue
+        if ruta.endswith(".pc"):
+            if len(valores) == 1 and re.fullmatch(r"[0-9]+(?:[.][0-9]+)*", next(iter(valores))):
+                notas.append(f"/{ruta}: version de componente {next(iter(valores))}; evidencia complementaria.")
+        elif valores:
+            if valores != {esperada}:
+                conflictos.append(f"/{ruta}: declaracion de construccion incompatible o ambigua.")
+            else:
+                notas.append(f"/{ruta}: construccion declara {esperada}; evidencia complementaria.")
+
     if compatibles and not conflictos:
         notas.append(f"{esperada} declarado por " + ", ".join(compatibles) + ".")
     elif not compatibles:
-        notas.append(f"Evidencia insuficiente de {esperada} para aplicar.")
+        notas.append(f"Evidencia insuficiente de {esperada} para aplicar; version indeterminada.")
     if aplicar:
         exigir(not conflictos, " ".join(conflictos))
         exigir(compatibles, notas[-1])
     return notas, conflictos
 
 
-def auditar(raiz):
-    originales = {nombre: leer(raiz, nombre) for nombre in BASES_CUENTAS}
-    errores = []
+def auditar(raiz, *, inventario_gid=False):
+    originales, errores = {}, []
+    for nombre in BASES_CUENTAS:
+        try:
+            originales[nombre] = leer(raiz, nombre)
+        except (Bloqueo, OSError):
+            errores.append(f"/{nombre}: lectura segura imposible; revisar tipo, propietario o permisos.")
+    if errores:
+        return ({}, {}), [], errores
     for nombre, campos, indice in zip(BASES_CUENTAS, (7, 4, 9, 4), (2, 2, None, None)):
         errores.extend(auditoria.estructura(texto(originales[nombre], nombre), campos, nombre, indice))
     if errores:
-        return ({}, {}), [], errores
+        return ({}, {}), [], errores + list(conflictos_metadatos_cuentas(originales))
+    errores.extend(conflictos_metadatos_cuentas(originales))
+    for nombre, es_grupo in (("etc/shadow", False), ("etc/gshadow", True)):
+        for cuenta, fila in tabla(originales[nombre], nombre, 4 if es_grupo else 9).items():
+            estado = estado_credencial(fila[1], es_grupo)
+            if estado not in {"sin clave de grupo", "bloqueada", "credencial existente"}:
+                errores.append(f"/{nombre}: {cuenta}: {estado} en el campo protegido; requiere revision.")
     passwd = tabla(originales["etc/passwd"], "etc/passwd", 7)
     group = tabla(originales["etc/group"], "etc/group", 4)
     gids = ids(group, 2)
@@ -419,11 +493,35 @@ def auditar(raiz):
     try:
         planificar_autenticacion(raiz)
     except Bloqueo as fallo:
-        errores.append(str(fallo))
+        if not errores or not any("campo protegido" in error for error in errores):
+            errores.append(str(fallo))
     usuarios, grupos, notas, fallos = auditoria.requisitos(raiz, resolver_lfs, passwd, group)
     shadow = tabla(originales["etc/shadow"], "etc/shadow", 9)
     notas.extend(consola.estado_cuentas(raiz, resolver_lfs, passwd, shadow))
-    nuevas_u, nuevos_g, detalle, desconocidos = auditoria.altas(passwd, group, usuarios, grupos)
+    habilitadas = auditoria.unidades_habilitadas(raiz, resolver_lfs) if usuarios or grupos else set()
+    nuevas_u, nuevos_g, detalle, desconocidos = auditoria.altas(passwd, group, usuarios, grupos, habilitadas)
+    por_uid = {int(fila[2]): nombre for nombre, fila in passwd.items()}
+    for unidad, identidad in sorted(usuarios):
+        nombre = por_uid.get(int(identidad)) if identidad.isdecimal() else identidad
+        if nombre not in auditoria.USUARIOS or nombre == "root":
+            continue
+        if nombre in passwd:
+            hogar, shell = passwd[nombre][5:]
+            if shell not in {"/usr/bin/false", "/bin/false", "/usr/sbin/nologin", "/sbin/nologin"}:
+                errores.append(f"{unidad}: {nombre}: requiere shell no interactiva; revisar manualmente.")
+            else:
+                try:
+                    ejecutable_lfs(raiz, shell)
+                except (Bloqueo, OSError):
+                    errores.append(f"{unidad}: {nombre}: no se pudo verificar la shell no interactiva.")
+        elif nombre in nuevas_u:
+            hogar = nuevas_u[nombre][2]
+        else:
+            continue
+        if hogar != "/dev/null" and (not hogar.startswith("/") or not resolver_lfs(raiz, hogar).is_dir()):
+            notas.append(f"{unidad}: {nombre}: directorio de cuenta no disponible offline; revisar su creacion en arranque.")
+    if inventario_gid:
+        notas.extend(auditoria.revisar_dependencias_gid(raiz, resolver_lfs, group))
     notas.extend(detalle)
     for nombre, anterior in originales.items():
         modo = 0o644 if nombre in BASES_CUENTAS[:2] else 0o600
@@ -746,7 +844,7 @@ def main():
             print("[VERSIÓN] /sbin/init resuelve al ELF de systemd. La edición se verifica por separado.")
         for detalle in consola.diagnosticar(raiz, resolver_lfs, consola.consultar_elf):
             print(f"[CONSOLA] {detalle}")
-    altas, detalles, bloqueos = auditar(raiz)
+    altas, detalles, bloqueos = auditar(raiz, inventario_gid=args.diagnose)
     bloqueos.extend(conflictos_version)
     for detalle in detalles:
         print(f"[AUDITORÍA] {detalle}")
@@ -754,6 +852,7 @@ def main():
         for bloqueo in bloqueos:
             print(f"[BLOQUEADO] {bloqueo}")
         if bloqueos:
+            print("[PENDIENTE] Correccion incompleta: quedan conflictos por resolver.")
             return 2
         try:
             verificar_systemd(raiz)

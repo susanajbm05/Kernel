@@ -6,19 +6,20 @@
     "commit_publicado": "Consultar MANIFIESTO-PAQUETE.json del ZIP oficial.",
     "validaciones": {
         "fecha": "2026-12-10",
-        "python_unittest": "50/50 en Ubuntu WSL con Python 3.14.4",
+        "python_unittest": "58/58 en Ubuntu WSL con Python 3.14.4",
         "bash_n": "8/8 en Git Bash 5.3.15",
         "git_diff_check": "0",
-        "lfs_real": "PENDIENTE"
+        "lfs_real": "PENDIENTE: copia aislada identificada y autorizacion expresa",
+        "pwck_grpck": "0 y 0 en una raiz temporal con registros sinteticos"
     },
     "algoritmo": "SHA-256",
     "archivos": {
         ".gitattributes": "1d5d71dcc6ccd28ab46a335349ecc74742ca4b81f4fcad212f8d134f70f1f13e",
-        "README.md": "1814403e6218a1c2d7732e945208af21674b0aabc4f50c889d1b5aabc083f3ab",
-        "auditoria_lfs.py": "f9e7e192b3ddd50be7d0468d991506352c23eabea3508c96405c19246ab17104",
+        "README.md": "8a0402fde586cd8087f50ff28084f2744eae8a78834900c56e5389ed882d99e6",
+        "auditoria_lfs.py": "83649f7840172e90c0992bd6407fb478f64c8edc745b9a789cbd4fd1e0859086",
         "configuracion-referencia.md": "34fc8a32feec65e53f57ca4e09ec4584f140c53749eae5cc5bd3ac898f8794a5",
         "configurar-lfs.sh": "a9d2614900efa976baf5405eb235368a4d4dd78da8ec55ddec4b78503edd98d9",
-        "configurar_lfs.py": "c767e5957274083554ca6fb9b30e4f85faec8dd3d6e20fdb90231915c0fd9e1c",
+        "configurar_lfs.py": "30d6e49d2dd680d326e7a429f0ff085374a7766681d7cfe94c856426b944931c",
         "consola_lfs.py": "8b0bb6438b7029187936643d2034487a505670142cbcb40d3581d45aaa0ee7f8",
         "diagnostico-lfs.sh": "5d2a842fcde4e9a914712f8cc494c0cc1ba2e2684a968a8a49993525affba073",
         "ejecutar-auth-apply.sh": "e6a48b3f80b312793f7533b59f91c6b23e5a2f96b3cba3d1972714f2eb213351",
@@ -30,8 +31,9 @@
         "integracion-kiara.md": "4aa50707ecbe3c8b4eeb1b37f1e13ef493145b05fda975831430b9ee3b0e73e6",
         "lanzador-lfs.sh": "9c25611f6c1a8e8118561cbb16e79461f468d520091a3dcd7ceec0a0ccbd4d30",
         "referencia-lfs.json": "78ca3fd4c3deaf930a961a76c7f8abe0f8d126e3a9f8a4f755fbcd2d41b07c9e",
-        "resultados-pruebas.md": "24eac9b239d01bd043367faf45e37ac24a883d98ede5b8d04ed9945b97d26a70",
-        "test_configurar_lfs.py": "5e51bb22f29b1915daa05a3471c09d4502956e00427ffffefb49a702779561c3",
-        "validacion.md": "e7dab524264d083aba683ad29d197aecde56fc4a4819a99a666f51f32b5eb2b7"
-    }
+        "resultados-pruebas.md": "d16429fcf7e55b9a713f30e3c5ac0709762715c667fa776f25b52a6abe68f665",
+        "test_configurar_lfs.py": "f51c0ce650b6b5bf9ca2767575cfd6988133628e050689a6480fe14483459407",
+        "validacion.md": "339a35733165437e6cdbec899faf2bbef43396ed8669131cfaf3669f6cebde58"
+    },
+    "revision_anterior": "6c94cf43df96c215de6f43ca2d01ad173618774d"
 }

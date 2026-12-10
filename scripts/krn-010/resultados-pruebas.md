@@ -1,5 +1,31 @@
 # Resultados de verificación de KRN-010
 
+## Revisión posterior del supervisor sobre el PR #11
+
+| Control ejecutado | Resultado |
+| --- | --- |
+| `python3 -B -m unittest discover -s scripts/krn-010 -p test_configurar_lfs.py -q` | 58 de 58 aprobadas en Ubuntu WSL con Python 3.14.4. |
+| `bash -n` | 8 de 8 scripts aprobados en Git Bash. |
+| `git diff --check` y `git diff --cached --check` | Código 0. |
+| `pwck -r -R` y `grpck -r -R` | Código 0 en una raíz temporal con las cuatro bases sintéticas. Los archivos se conservaron. |
+
+Los 50 casos anteriores siguen en la suite. Las ocho pruebas nuevas
+cubren `x` en ambas bases protegidas, conservación de formatos de
+credenciales y bloqueos, rechazo de reparación insegura, `0400` frente
+a `0600`, propietario de grupo incorrecto, identidades estáticas
+faltantes con y sin activación, colisiones GID 14, 16 y 18, GID de
+`input` y `kvm`, propietarios numéricos, ACL, referencias udev y
+systemd, y evidencia de versión suficiente, insuficiente o incompatible.
+
+En el código anterior, `x` ya fallaba como campo protegido, con un
+mensaje genérico que no identificaba la entrada. La validación aceptaba
+otros formatos ambiguos. `0400` era un modo legible aceptado y el plan
+de inicialización dejaba intactas las bases ya presentes. El origen de
+esos valores en la copia real sigue pendiente de verificación.
+
+Los resultados de abajo son históricos. Queda pendiente ensayar esta
+revisión sobre una copia modificable autorizada de LFS.
+
 ## Corrección complementaria del 10 de diciembre de 2026
 
 | Verificación | Resultado |
