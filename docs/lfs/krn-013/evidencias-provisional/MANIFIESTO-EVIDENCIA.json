@@ -1,0 +1,38 @@
+{
+    "kit": "KRN-013-validacion",
+    "tipo": "evidencia provisional",
+    "entorno": "Ubuntu 24.04.5 LTS cloud image, kernel 6.8.0-147-generic, VirtualBox 7.2.22",
+    "fecha": "2026-12-11",
+    "boot_ids": {
+        "arranque": "5d89dfed-a64e-499d-ae66-5798715af7c5",
+        "reinicio": "526c9eb7-1115-4cf8-97dd-b36a11f8ba02"
+    },
+    "codigos": {
+        "arranque": 0,
+        "reinicio": 2
+    },
+    "resultado_red": "CONFIRMADO",
+    "resultado_global": "NO APROBADO",
+    "motivo_global": "NTP no sincronizado al ejecutar el verificador tras el reinicio; red y persistencia confirmadas",
+    "archivos": {
+        "arranque/codigo-salida.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "arranque/contexto.txt": "5abae5263ac39fcf4f54bb05d384d57000ae1ded7dee63f38e9e7f3b15733789",
+        "arranque/lease-dhcp.txt": "4223c63762df36479cfbb0231c8f8f8401255d68cc1e9044d55fdbc2eb740a4d",
+        "arranque/resumen.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "arranque/resumen.md": "f9c13e9aee92565d2638bef8adf5512a96b71501b13ce50f93549c07f6bce862",
+        "arranque/sha256.txt": "b264c1477468b978b780741264990e061451f451b0a5d38605a678beb9cf0f35",
+        "arranque/verificador.txt": "0d03580402c1a01b63ce2a96e781db722417c21cfad04ccfa8466bd6e02e010c",
+        "consola-arranque.txt": "2628890ccf0b4b008b94cde1d3338fad604cf65351e8a6e029d8836cb52ff73c",
+        "consola-reinicio.txt": "c2f47b188c9478a33d9b89e14ac6872f5eddf1876919c269126c11215cf95c80",
+        "reinicio/codigo-salida.txt": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+        "reinicio/contexto.txt": "e540667f751d286cb8229c07b204570101a8e4a5bd9d3bcd677f5ae15344ac0f",
+        "reinicio/lease-dhcp.txt": "4223c63762df36479cfbb0231c8f8f8401255d68cc1e9044d55fdbc2eb740a4d",
+        "reinicio/resumen.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "reinicio/resumen.md": "61ced201f8c67e6ce29da92376884f07b00383ad6e7a97a4f17ba65a415cd058",
+        "reinicio/sha256.txt": "8fbe365195f70cc44f3292cb40f030e57aa939a95bde9563d08ef20c04e0c8b1",
+        "reinicio/verificador.txt": "4fc781c27f7e6805acf93036df42f2af6fec88ebd380029cb5f59fa39ac57abf",
+        "resumen-arranque.md": "f9c13e9aee92565d2638bef8adf5512a96b71501b13ce50f93549c07f6bce862",
+        "resumen-final.md": "84039dc5118da33ef73e1e5ab96a5c64acee47adcf22e1f8cc1b7e5300531822",
+        "resumen-reinicio.md": "61ced201f8c67e6ce29da92376884f07b00383ad6e7a97a4f17ba65a415cd058"
+    }
+}

@@ -1,0 +1,203 @@
+KRN-013 - contexto de validación
+Fase: arranque
+Fecha: 2026-12-10T21:44:42-06:00
+Kernel: Linux 6.8.0-147-generic x86_64
+Hostname: onyx-provisional
+Boot ID: 5d89dfed-a64e-499d-ae66-5798715af7c5
+Uptime: up 1 minute
+Interfaz con ruta por defecto: enp0s3
+ifindex: 2
+Lease DHCP: /run/systemd/netif/leases/2
+
+=== /etc/os-release ===
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+
+=== systemctl is-enabled/is-active ===
+systemd-networkd.service enabled=enabled active=active
+systemd-resolved.service enabled=enabled active=active
+systemd-timesyncd.service enabled=enabled active=active
+systemd-logind.service enabled=static active=active
+systemd-journald.service enabled=static active=active
+
+=== systemctl --failed ===
+
+=== ip -brief link ===
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+enp0s3           UP             08:00:27:76:1b:ac <BROADCAST,MULTICAST,UP,LOWER_UP> 
+
+=== ip -4 address ===
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+2: enp0s3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    inet 10.0.2.15/24 metric 100 brd 10.0.2.255 scope global dynamic enp0s3
+       valid_lft 86330sec preferred_lft 86330sec
+
+=== ip -4 route ===
+default via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100 
+10.0.2.0/24 dev enp0s3 proto kernel scope link src 10.0.2.15 metric 100 
+10.0.2.2 dev enp0s3 proto dhcp scope link src 10.0.2.15 metric 100 
+208.67.220.220 via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100 
+208.67.222.222 via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100 
+
+=== ip -4 route get 1.1.1.1 ===
+1.1.1.1 via 10.0.2.2 dev enp0s3 src 10.0.2.15 uid 0 
+    cache 
+
+=== networkctl list ===
+IDX LINK   TYPE     OPERATIONAL SETUP
+  1 lo     loopback carrier     unmanaged
+  2 enp0s3 ether    routable    configured
+
+2 links listed.
+
+=== networkctl status enp0s3 ===
+* 2: enp0s3
+                   Link File: /usr/lib/systemd/network/99-default.link
+                Network File: /run/systemd/network/10-netplan-enp0s3.network
+                       State: routable (configured)
+                Online state: online
+                        Type: ether
+                        Path: pci-0000:00:03.0
+                      Driver: e1000
+                      Vendor: Intel Corporation
+                       Model: 82540EM Gigabit Ethernet Controller (PRO/1000 MT Desktop Adapter)
+            Hardware Address: 08:00:27:76:1b:ac (PCS Systemtechnik GmbH)
+                         MTU: 1500 (min: 46, max: 16110)
+                       QDisc: fq_codel
+IPv6 Address Generation Mode: eui64
+    Number of Queues (Tx/Rx): 1/1
+            Auto negotiation: yes
+                       Speed: 1Gbps
+                      Duplex: full
+                        Port: tp
+                     Address: 10.0.2.15 (DHCP4 via 10.0.2.2)
+                              fd17:625c:f037:2:a00:27ff:fe76:1bac
+                              fe80::a00:27ff:fe76:1bac
+                     Gateway: 10.0.2.2
+                              fe80::2
+                         DNS: 208.67.222.222
+                              208.67.220.220
+                              fd17:625c:f037:2::3
+           Activation Policy: up
+         Required For Online: yes
+             DHCP4 Client ID: IAID:0xe2343f3e/DUID
+           DHCP6 Client DUID: DUID-EN/Vendor:0000ab1180f434c14ec24e69
+
+Dec 10 21:43:30 onyx-provisional systemd-networkd[701]: enp0s3: Configuring with /run/systemd/network/10-netplan-enp0s3.network.
+Dec 10 21:43:30 onyx-provisional systemd-networkd[701]: enp0s3: Link UP
+Dec 10 21:43:30 onyx-provisional systemd-networkd[701]: enp0s3: Gained carrier
+Dec 10 21:43:30 onyx-provisional systemd-networkd[701]: enp0s3: DHCPv4 address 10.0.2.15/24, gateway 10.0.2.2 acquired from 10.0.2.2
+Dec 10 21:43:32 onyx-provisional systemd-networkd[701]: enp0s3: Gained IPv6LL
+
+=== /etc/resolv.conf ===
+lrwxrwxrwx 1 root root 39 Oct 17 06:55 /etc/resolv.conf -> ../run/systemd/resolve/stub-resolv.conf
+readlink -f: /run/systemd/resolve/stub-resolv.conf
+# This is /run/systemd/resolve/stub-resolv.conf managed by man:systemd-resolved(8).
+# Do not edit.
+#
+# This file might be symlinked as /etc/resolv.conf. If you're looking at
+# /etc/resolv.conf and seeing this text, you have followed the symlink.
+#
+# This is a dynamic resolv.conf file for connecting local clients to the
+# internal DNS stub resolver of systemd-resolved. This file lists all
+# configured search domains.
+#
+# Run "resolvectl status" to see details about the uplink DNS servers
+# currently in use.
+#
+# Third party programs should typically not access this file directly, but only
+# through the symlink at /etc/resolv.conf. To manage man:resolv.conf(5) in a
+# different way, replace this symlink by a static file or a different symlink.
+#
+# See man:systemd-resolved.service(8) for details about the supported modes of
+# operation for /etc/resolv.conf.
+
+nameserver 127.0.0.53
+options edns0 trust-ad
+search .
+
+=== resolvectl status ===
+Global
+         Protocols: -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+  resolv.conf mode: stub
+
+Link 2 (enp0s3)
+    Current Scopes: DNS
+         Protocols: +DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+Current DNS Server: 208.67.222.222
+       DNS Servers: 208.67.222.222 208.67.220.220 fd17:625c:f037:2::3
+
+=== resolvectl dns ===
+Global:
+Link 2 (enp0s3): 208.67.222.222 208.67.220.220 fd17:625c:f037:2::3
+
+=== resolvectl query example.com ===
+example.com: 172.66.147.243                                 -- link: enp0s3
+             104.20.23.154                                  -- link: enp0s3
+             2606:4700:10::6814:179a                        -- link: enp0s3
+             2606:4700:10::ac42:93f3                        -- link: enp0s3
+
+-- Information acquired via protocol DNS in 53.3ms.
+-- Data is authenticated: no; Data was acquired via local or encrypted transport: no
+-- Data from: network
+
+=== getent hosts example.com ===
+2606:4700:10::ac42:93f3 example.com
+2606:4700:10::6814:179a example.com
+
+=== getent hosts localhost ===
+::1             localhost ip6-localhost ip6-loopback
+
+=== ping -c 3 -W 3 1.1.1.1 ===
+PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
+64 bytes from 1.1.1.1: icmp_seq=1 ttl=58 time=8.83 ms
+64 bytes from 1.1.1.1: icmp_seq=2 ttl=58 time=11.9 ms
+64 bytes from 1.1.1.1: icmp_seq=3 ttl=58 time=8.53 ms
+
+--- 1.1.1.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2977ms
+rtt min/avg/max/mdev = 8.530/9.751/11.894/1.520 ms
+
+=== ping -c 3 -W 3 example.com ===
+PING example.com (172.66.147.243) 56(84) bytes of data.
+64 bytes from 172.66.147.243: icmp_seq=1 ttl=58 time=8.28 ms
+64 bytes from 172.66.147.243: icmp_seq=2 ttl=58 time=8.31 ms
+64 bytes from 172.66.147.243: icmp_seq=3 ttl=58 time=9.53 ms
+
+--- example.com ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 8002ms
+rtt min/avg/max/mdev = 8.277/8.705/9.532/0.584 ms
+
+=== journalctl -b -u systemd-networkd -u systemd-resolved (60 líneas) ===
+Dec 10 21:43:27 ubuntu systemd[1]: Starting systemd-resolved.service - Network Name Resolution...
+Dec 10 21:43:28 ubuntu systemd-resolved[528]: Positive Trust Anchors:
+Dec 10 21:43:28 ubuntu systemd-resolved[528]: . IN DS 20326 8 2 e06d44b80b8f1d39a95c0b0d7c65d08458e880409bbc683457104237c7f8ec8d
+Dec 10 21:43:28 ubuntu systemd-resolved[528]: . IN DS 38696 8 2 683d2d0acb8c9b712a1948b27f741219298d0a450d612c483af444a4c0fb2b16
+Dec 10 21:43:28 ubuntu systemd-resolved[528]: Negative trust anchors: home.arpa 10.in-addr.arpa 16.172.in-addr.arpa 17.172.in-addr.arpa 18.172.in-addr.arpa 19.172.in-addr.arpa 20.172.in-addr.arpa 21.172.in-addr.arpa 22.172.in-addr.arpa 23.172.in-addr.arpa 24.172.in-addr.arpa 25.172.in-addr.arpa 26.172.in-addr.arpa 27.172.in-addr.arpa 28.172.in-addr.arpa 29.172.in-addr.arpa 30.172.in-addr.arpa 31.172.in-addr.arpa 170.0.0.192.in-addr.arpa 171.0.0.192.in-addr.arpa 168.192.in-addr.arpa d.f.ip6.arpa ipv4only.arpa corp home internal intranet lan local private test
+Dec 10 21:43:28 ubuntu systemd-resolved[528]: Using system hostname 'ubuntu'.
+Dec 10 21:43:28 ubuntu systemd[1]: Started systemd-resolved.service - Network Name Resolution.
+Dec 10 21:43:29 onyx-provisional systemd-resolved[528]: System hostname changed to 'onyx-provisional'.
+Dec 10 21:43:30 onyx-provisional systemd[1]: Starting systemd-networkd.service - Network Configuration...
+Dec 10 21:43:30 onyx-provisional systemd-networkd[701]: lo: Link UP
+Dec 10 21:43:30 onyx-provisional systemd-networkd[701]: lo: Gained carrier
+Dec 10 21:43:30 onyx-provisional systemd-networkd[701]: Enumeration completed
+Dec 10 21:43:30 onyx-provisional systemd[1]: Started systemd-networkd.service - Network Configuration.
+Dec 10 21:43:30 onyx-provisional systemd-networkd[701]: enp0s3: Configuring with /run/systemd/network/10-netplan-enp0s3.network.
+Dec 10 21:43:30 onyx-provisional systemd-networkd[701]: enp0s3: Link UP
+Dec 10 21:43:30 onyx-provisional systemd-networkd[701]: enp0s3: Gained carrier
+Dec 10 21:43:30 onyx-provisional systemd-networkd[701]: enp0s3: DHCPv4 address 10.0.2.15/24, gateway 10.0.2.2 acquired from 10.0.2.2
+Dec 10 21:43:32 onyx-provisional systemd-networkd[701]: enp0s3: Gained IPv6LL
+Dec 10 21:43:38 onyx-provisional systemd-resolved[528]: Clock change detected. Flushing caches.

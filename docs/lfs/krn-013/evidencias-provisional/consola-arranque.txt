@@ -1,0 +1,354 @@
+Directorio de evidencias: /root/KRN-013-validacion/evidencias/20261210T214442-arranque
+
+=== Ejecutando verificar-postarranque.sh (arranque) ===
+KRN-013 | 2026-12-10T21:44:53-06:00 | Linux 6.8.0-147-generic x86_64
+
+=== Identidad del sistema ===
+[OK] systemd es PID 1.
+[INFO] /proc/1/exe -> /usr/lib/systemd/systemd
+[INFO] systemctl is-system-running: running
+[INFO] hostnamectl: onyx-provisional
+[INFO] /etc/hostname: onyx-provisional
+[OK] El hostname efectivo coincide con /etc/hostname.
+[OK] El hostname resuelve por NSS.
+
+Unidades fallidas:
+
+=== Servicios de red, DNS, tiempo y administración ===
+[INFO] systemd-networkd.service | enabled=enabled | active=active
+[INFO] systemd-resolved.service | enabled=enabled | active=active
+[INFO] systemd-timesyncd.service | enabled=enabled | active=active
+[INFO] systemd-logind.service | enabled=static | active=active
+[INFO] systemd-journald.service | enabled=static | active=active
+[INFO] systemd-timedated.service | active=active
+[INFO] systemd-hostnamed.service | active=active
+[INFO] systemd-localed.service | active=inactive
+[INFO] dbus.socket | active=active
+
+[INFO] Dependencias declaradas:
+systemd-networkd.service
+  RequiredBy=
+  WantedBy=multi-user.target
+  Before=multi-user.target systemd-networkd-wait-online.service update-notifier-motd.timer apt-daily-upgrade.service apt-daily.service ubuntu-advantage.service initrd-switch-root.target update-notifier-download.timer shutdown.target network.target ua-timer.service
+  After=systemd-sysctl.service network-pre.target system.slice systemd-udevd.service systemd-journald.socket systemd-networkd.socket -.mount systemd-sysusers.service
+systemd-resolved.service
+  RequiredBy=
+  WantedBy=sysinit.target
+  Before=network.target initrd-switch-root.target nss-lookup.target shutdown.target sysinit.target
+  After=systemd-sysctl.service system.slice systemd-tmpfiles-setup.service systemd-sysusers.service systemd-journald.socket tmp.mount -.mount "run-credentials-systemd\\x2dresolved.service.mount"
+systemd-timesyncd.service
+  RequiredBy=
+  WantedBy=sysinit.target
+  Before=time-set.target shutdown.target sysinit.target
+  After=system.slice tmp.mount systemd-tmpfiles-setup.service systemd-sysusers.service -.mount systemd-remount-fs.service systemd-journald.socket
+
+=== Enlaces y direccionamiento ===
+
+[INFO] Interfaces:
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+enp0s3           UP             08:00:27:76:1b:ac <BROADCAST,MULTICAST,UP,LOWER_UP> 
+
+[INFO] Direcciones IPv4:
+lo               UNKNOWN        127.0.0.1/8 
+enp0s3           UP             10.0.2.15/24 metric 100 
+
+[INFO] Rutas IPv4:
+default via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100 
+10.0.2.0/24 dev enp0s3 proto kernel scope link src 10.0.2.15 metric 100 
+10.0.2.2 dev enp0s3 proto dhcp scope link src 10.0.2.15 metric 100 
+208.67.220.220 via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100 
+208.67.222.222 via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100 
+
+[INFO] networkctl list:
+IDX LINK   TYPE     OPERATIONAL SETUP
+  1 lo     loopback carrier     unmanaged
+  2 enp0s3 ether    routable    configured
+
+2 links listed.
+[OK] Interfaz con ruta por defecto: enp0s3.
+
+[INFO] networkctl status enp0s3:
+* 2: enp0s3
+                   Link File: /usr/lib/systemd/network/99-default.link
+                Network File: /run/systemd/network/10-netplan-enp0s3.network
+                       State: routable (configured)
+                Online state: online
+                        Type: ether
+                        Path: pci-0000:00:03.0
+                      Driver: e1000
+                      Vendor: Intel Corporation
+                       Model: 82540EM Gigabit Ethernet Controller (PRO/1000 MT Desktop Adapter)
+            Hardware Address: 08:00:27:76:1b:ac (PCS Systemtechnik GmbH)
+                         MTU: 1500 (min: 46, max: 16110)
+                       QDisc: fq_codel
+IPv6 Address Generation Mode: eui64
+    Number of Queues (Tx/Rx): 1/1
+            Auto negotiation: yes
+                       Speed: 1Gbps
+                      Duplex: full
+                        Port: tp
+                     Address: 10.0.2.15 (DHCP4 via 10.0.2.2)
+                              fd17:625c:f037:2:a00:27ff:fe76:1bac
+                              fe80::a00:27ff:fe76:1bac
+                     Gateway: 10.0.2.2
+                              fe80::2
+                         DNS: 208.67.222.222
+                              208.67.220.220
+                              fd17:625c:f037:2::3
+           Activation Policy: up
+         Required For Online: yes
+             DHCP4 Client ID: IAID:0xe2343f3e/DUID
+           DHCP6 Client DUID: DUID-EN/Vendor:0000ab1180f434c14ec24e69
+
+Dec 10 21:43:30 onyx-provisional systemd-networkd[701]: enp0s3: Configuring with /run/systemd/network/10-netplan-enp0s3.network.
+Dec 10 21:43:30 onyx-provisional systemd-networkd[701]: enp0s3: Link UP
+Dec 10 21:43:30 onyx-provisional systemd-networkd[701]: enp0s3: Gained carrier
+Dec 10 21:43:30 onyx-provisional systemd-networkd[701]: enp0s3: DHCPv4 address 10.0.2.15/24, gateway 10.0.2.2 acquired from 10.0.2.2
+Dec 10 21:43:32 onyx-provisional systemd-networkd[701]: enp0s3: Gained IPv6LL
+
+[INFO] Dirección y ruta de enp0s3:
+2: enp0s3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    inet 10.0.2.15/24 metric 100 brd 10.0.2.255 scope global dynamic enp0s3
+       valid_lft 86319sec preferred_lft 86319sec
+default via 10.0.2.2 proto dhcp src 10.0.2.15 metric 100 
+10.0.2.0/24 proto kernel scope link src 10.0.2.15 metric 100 
+10.0.2.2 proto dhcp scope link src 10.0.2.15 metric 100 
+208.67.220.220 via 10.0.2.2 proto dhcp src 10.0.2.15 metric 100 
+208.67.222.222 via 10.0.2.2 proto dhcp src 10.0.2.15 metric 100 
+[OK] systemd-networkd indica enlace operativo (routable/degraded).
+[INFO] DHCP IPv4 (dirección de concesión): 10.0.2.15
+[OK] Concesión DHCP IPv4 presente y dirección asignada a enp0s3.
+[OK] La interfaz enp0s3 tiene IPv4 asignada.
+[OK] El kernel calcula una ruta IPv4 de salida.
+
+=== DNS y /etc/resolv.conf ===
+[OK] systemd-resolved está activo.
+[INFO] ls -l /etc/resolv.conf:
+lrwxrwxrwx 1 root root 39 Oct 17 06:55 /etc/resolv.conf -> ../run/systemd/resolve/stub-resolv.conf
+[INFO] readlink -f /etc/resolv.conf: /run/systemd/resolve/stub-resolv.conf
+[OK] /etc/resolv.conf enlaza al stub de systemd-resolved esperado.
+[INFO] Contenido efectivo de /etc/resolv.conf:
+# This is /run/systemd/resolve/stub-resolv.conf managed by man:systemd-resolved(8).
+# Do not edit.
+#
+# This file might be symlinked as /etc/resolv.conf. If you're looking at
+# /etc/resolv.conf and seeing this text, you have followed the symlink.
+#
+# This is a dynamic resolv.conf file for connecting local clients to the
+# internal DNS stub resolver of systemd-resolved. This file lists all
+# configured search domains.
+#
+# Run "resolvectl status" to see details about the uplink DNS servers
+# currently in use.
+#
+# Third party programs should typically not access this file directly, but only
+# through the symlink at /etc/resolv.conf. To manage man:resolv.conf(5) in a
+# different way, replace this symlink by a static file or a different symlink.
+#
+# See man:systemd-resolved.service(8) for details about the supported modes of
+# operation for /etc/resolv.conf.
+
+nameserver 127.0.0.53
+options edns0 trust-ad
+search .
+
+[INFO] resolvectl status (DNS global y por interfaz):
+Global
+         Protocols: -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+  resolv.conf mode: stub
+
+Link 2 (enp0s3)
+    Current Scopes: DNS
+         Protocols: +DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+Current DNS Server: 208.67.222.222
+       DNS Servers: 208.67.222.222 208.67.220.220 fd17:625c:f037:2::3
+
+[INFO] Servidores DNS efectivos de resolved (incluido DHCP por enlace):
+Global:
+Link 2 (enp0s3): 208.67.222.222 208.67.220.220 fd17:625c:f037:2::3
+[OK] resolvectl muestra servidores DNS configurados (revisar origen por enlace).
+[INFO] DNS global efectivo (no equivale a DNS entregado por DHCP):
+Global:
+[INFO] DNS efectivos por enlace enp0s3:
+Link 2 (enp0s3): 208.67.222.222 208.67.220.220 fd17:625c:f037:2::3
+[INFO] Archivo .network efectivo: /run/systemd/network/10-netplan-enp0s3.network
+[INFO] DNS= estáticos declarados en .network (no confundir con DHCP):
+(sin directiva DNS= en [Network] del archivo principal)
+[INFO] Las directivas mostradas corresponden al archivo principal; revisa sus drop-ins.
+[INFO] DNS ofrecidos en concesión DHCP (/run/systemd/netif/leases/2): 208.67.222.222 208.67.220.220
+[INFO] DNS DHCP presente en resolved por enlace: 208.67.222.222
+[INFO] DNS DHCP presente en resolved por enlace: 208.67.220.220
+[OK] DNS entregados por DHCP presentes en los DNS efectivos de enp0s3.
+[INFO] Configuración global y drop-ins de resolved (si la herramienta existe):
+# /etc/systemd/resolved.conf
+#  This file is part of systemd.
+#
+#  systemd is free software; you can redistribute it and/or modify it under the
+#  terms of the GNU Lesser General Public License as published by the Free
+#  Software Foundation; either version 2.1 of the License, or (at your option)
+#  any later version.
+#
+# Entries in this file show the compile time defaults. Local configuration
+# should be created by either modifying this file (or a copy of it placed in
+# /etc/ if the original file is shipped in /usr/), or by creating "drop-ins" in
+# the /etc/systemd/resolved.conf.d/ directory. The latter is generally
+# recommended. Defaults can be restored by simply deleting the main
+# configuration file and all drop-ins located in /etc/.
+#
+# Use 'systemd-analyze cat-config systemd/resolved.conf' to display the full config.
+#
+# See resolved.conf(5) for details.
+
+[Resolve]
+# Some examples of DNS servers which may be used for DNS= and FallbackDNS=:
+# Cloudflare: 1.1.1.1#cloudflare-dns.com 1.0.0.1#cloudflare-dns.com 2606:4700:4700::1111#cloudflare-dns.com 2606:4700:4700::1001#cloudflare-dns.com
+# Google:     8.8.8.8#dns.google 8.8.4.4#dns.google 2001:4860:4860::8888#dns.google 2001:4860:4860::8844#dns.google
+# Quad9:      9.9.9.9#dns.quad9.net 149.112.112.112#dns.quad9.net 2620:fe::fe#dns.quad9.net 2620:fe::9#dns.quad9.net
+#DNS=
+#FallbackDNS=
+#Domains=
+#DNSSEC=no
+#DNSOverTLS=no
+#MulticastDNS=no
+#LLMNR=no
+#Cache=no-negative
+#CacheFromLocalhost=no
+#DNSStubListener=yes
+#DNSStubListenerExtra=
+#ReadEtcHosts=yes
+#ResolveUnicastSingleLabel=no
+#StaleRetentionSec=0
+[OK] resolvectl resuelve example.com.
+[OK] getent hosts example.com resuelve por NSS.
+[OK] getent hosts localhost resuelve.
+
+=== Conectividad ===
+[OK] ping a 1.1.1.1 responde.
+[OK] ping a example.com responde (resolución y ruta).
+
+=== Tiempo y zona horaria ===
+[INFO] timedatectl:
+               Local time: Thu 2026-12-10 21:44:58 CST
+           Universal time: Fri 2026-12-11 03:44:58 UTC
+                 RTC time: Fri 2026-12-11 03:44:48
+                Time zone: America/Tegucigalpa (CST, -0600)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
+[INFO] Propiedades:
+[INFO] timesync-status:
+       Server: 162.159.200.123 (time.cloudflare.com)
+Poll interval: 1min 4s (min: 32s; max 34min 8s)
+         Leap: normal
+      Version: 4
+      Stratum: 3
+    Reference: AFB0804
+    Precision: 1us (-26)
+Root distance: 27.602ms (max: 5s)
+       Offset: -3.630ms
+        Delay: 20.303ms
+       Jitter: 1.372ms
+ Packet count: 2
+    Frequency: +0.000ppm
+[INFO] /etc/localtime -> /usr/share/zoneinfo/America/Tegucigalpa
+[INFO] /etc/adjtime:
+0.0 0 0.0
+0
+UTC
+[OK] El reloj está sincronizado por NTP.
+[OK] Zona horaria America/Tegucigalpa.
+[INFO] journalctl -b -u systemd-timesyncd.service (últimas 30 líneas):
+Dec 10 21:43:27 ubuntu systemd[1]: Starting systemd-timesyncd.service - Network Time Synchronization...
+Dec 10 21:43:28 ubuntu systemd[1]: Started systemd-timesyncd.service - Network Time Synchronization.
+Dec 10 21:43:30 onyx-provisional systemd-timesyncd[533]: Network configuration changed, trying to establish connection.
+Dec 10 21:43:32 onyx-provisional systemd-timesyncd[533]: Network configuration changed, trying to establish connection.
+Dec 10 21:43:33 onyx-provisional systemd-timesyncd[533]: Network configuration changed, trying to establish connection.
+Dec 10 21:43:36 onyx-provisional systemd-timesyncd[533]: Network configuration changed, trying to establish connection.
+Dec 10 21:43:37 onyx-provisional systemd[1]: Stopping systemd-timesyncd.service - Network Time Synchronization...
+Dec 10 21:43:37 onyx-provisional systemd[1]: systemd-timesyncd.service: Deactivated successfully.
+Dec 10 21:43:37 onyx-provisional systemd[1]: Stopped systemd-timesyncd.service - Network Time Synchronization.
+Dec 10 21:43:37 onyx-provisional systemd[1]: Starting systemd-timesyncd.service - Network Time Synchronization...
+Dec 10 21:43:37 onyx-provisional systemd[1]: Started systemd-timesyncd.service - Network Time Synchronization.
+Dec 10 21:43:38 onyx-provisional systemd-timesyncd[1056]: Contacted time server 162.159.200.123:123 (time.cloudflare.com).
+Dec 10 21:43:38 onyx-provisional systemd-timesyncd[1056]: Initial clock synchronization to Thu 2026-12-10 21:43:38.919922 CST.
+
+=== Administración y registros ===
+[INFO] localectl status:
+System Locale: LANG=C.UTF-8
+    VC Keymap: (unset)
+   X11 Layout: us
+    X11 Model: pc105
+
+[INFO] loginctl list-sessions:
+SESSION  UID USER      SEAT TTY STATE  IDLE SINCE
+      3 1000 alejandra -    -   active no   -
+
+1 sessions listed.
+
+[INFO] journalctl --disk-usage: Archived and active journals take up 16.0M in the file system.
+[INFO] /var/log/journal: root:systemd-journal 2755 /var/log/journal
+[OK] Journal persistente presente.
+[INFO] Elevación disponible: /usr/bin/sudo
+[INFO] Elevación disponible: /usr/bin/su
+[INFO] Grupo wheel: ausente
+
+[INFO] journalctl -b -p warning (últimas 40 líneas):
+Dec 10 21:43:26 ubuntu kernel: APIC calibration not consistent with PM-Timer: 117ms instead of 100ms
+Dec 10 21:43:26 ubuntu kernel: mtrr: your CPUs had inconsistent variable MTRR settings
+Dec 10 21:43:26 ubuntu kernel: acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended configuration space under this bridge
+Dec 10 21:43:26 ubuntu kernel: device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+Dec 10 21:43:26 ubuntu kernel: GPT:Primary header thinks Alt. header is not at the end of the disk.
+Dec 10 21:43:26 ubuntu kernel: GPT:7340031 != 20971519
+Dec 10 21:43:26 ubuntu kernel: GPT:Alternate GPT header not at the end of the disk.
+Dec 10 21:43:26 ubuntu kernel: GPT:7340031 != 20971519
+Dec 10 21:43:26 ubuntu kernel: GPT: Use GNU Parted to correct GPT errors.
+Dec 10 21:43:27 ubuntu kernel: vmwgfx 0000:00:02.0: [drm] *ERROR* vmwgfx seems to be running on an unsupported hypervisor.
+Dec 10 21:43:27 ubuntu kernel: vmwgfx 0000:00:02.0: [drm] *ERROR* This configuration is likely broken.
+Dec 10 21:43:27 ubuntu kernel: vmwgfx 0000:00:02.0: [drm] *ERROR* Please switch to a supported graphics device to avoid problems.
+Dec 10 21:43:34 onyx-provisional kernel: clocksource: Long readout interval, skipping watchdog check: cs_nsec: 1007011421 wd_nsec: 1007011116
+Dec 10 21:43:35 onyx-provisional (cron)[833]: cron.service: Referenced but unset environment variable evaluates to an empty string: EXTRA_OPTS
+Dec 10 21:43:35 onyx-provisional kernel: kauditd_printk_skb: 107 callbacks suppressed
+Dec 10 21:44:26 onyx-provisional kernel: clocksource: Long readout interval, skipping watchdog check: cs_nsec: 3908898771 wd_nsec: 3908897591
+
+=== Resumen ===
+Aprobadas: 20 | Fallos: 0 | Pendientes: 0
+Copia esta salida a un archivo externo y redacta datos sensibles antes de adjuntarla.
+
+Código de retorno del verificador: 0 (guardado en /root/KRN-013-validacion/evidencias/20261210T214442-arranque/codigo-salida.txt)
+
+# Resumen de validación KRN-013
+
+Generado por `analizar-evidencia.py`. Solo se marca **CONFIRMADO** cuando la evidencia contiene la línea `[OK]` correspondiente.
+
+## Ejecuciones
+
+| Fase | Fecha | Boot ID | Interfaz | Código | Aprobadas | Fallos | Pendientes |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: |
+| arranque | 2026-12-10T21:44:42-06:00 | `5d89dfed-a64` | enp0s3 | 0 | 20 | 0 | 0 |
+
+## Criterios
+
+| # | Criterio | Arranque | Reinicio | Evidencia |
+| ---: | --- | --- | --- | --- |
+| 1 | systemd-networkd y systemd-resolved activos | CONFIRMADO | PENDIENTE | Arranque: contexto: systemd-networkd.service active=active; contexto: systemd-resolved.service active=active / Reinicio: Sin ejecución de reinicio. |
+| 2 | IPv4 por DHCP con concesión válida | CONFIRMADO | PENDIENTE | Arranque: [OK] Concesión DHCP IPv4 presente y dirección asignada a enp0s3.; [OK] La interfaz enp0s3 tiene IPv4 asignada. / Reinicio: Sin ejecución de reinicio. |
+| 3 | Ruta predeterminada establecida | CONFIRMADO | PENDIENTE | Arranque: [OK] Interfaz con ruta por defecto: enp0s3.; [OK] El kernel calcula una ruta IPv4 de salida. / Reinicio: Sin ejecución de reinicio. |
+| 4 | /etc/resolv.conf enlazado al stub correcto | CONFIRMADO | PENDIENTE | Arranque: [OK] /etc/resolv.conf enlaza al stub de systemd-resolved esperado. / Reinicio: Sin ejecución de reinicio. |
+| 5 | DNS efectivos por interfaz y de DHCP | CONFIRMADO | PENDIENTE | Arranque: [OK] resolvectl muestra servidores DNS configurados (revisar origen por enlace).; [OK] DNS entregados por DHCP presentes en los DNS efectivos de enp0s3. / Reinicio: Sin ejecución de reinicio. |
+| 6 | Resolución con resolvectl query y getent | CONFIRMADO | PENDIENTE | Arranque: [OK] resolvectl resuelve example.com.; [OK] getent hosts example.com resuelve por NSS.; [OK] getent hosts localhost resuelve. / Reinicio: Sin ejecución de reinicio. |
+| 7 | Conectividad y configuración tras reiniciar | — | — | PENDIENTE: Falta una de las dos ejecuciones (arranque y reinicio). |
+
+## Conclusión
+
+**PENDIENTE**
+
+No se debe marcar KRN-013 como aprobada. Revisa los criterios en estado PENDIENTE o NO CONFIRMADO y adjunta la evidencia que falte.
+
+Códigos del verificador: arranque=0.
+
+Resultado del análisis: `3`.
+
+Evidencias guardadas en: /root/KRN-013-validacion/evidencias/20261210T214442-arranque
+Copia esa carpeta completa; no edites verificador.txt ni codigo-salida.txt.
+
+EXIT_CODE=0
