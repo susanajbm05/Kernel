@@ -11,6 +11,10 @@ una fuente verificable no constituye evidencia.
 
 ## Diagnóstico y simulación
 
+Para repetir la validación con escritura hace falta una copia aislada
+autorizada. Sigue el [procedimiento de clonación y ensayo](validacion.md#ensayo-en-una-copia-modificable-autorizada).
+La evidencia histórica de solo lectura tiene un alcance independiente.
+
 1. Trabaja desde Ubuntu Live con la copia de Kiara detenida y sin otros escritores.
    Identifica la partición con el inventario de discos y un sondeo directo del
    superblock. Monta la raíz ext4 en un directorio dedicado con ro,noload y sin
@@ -66,15 +70,16 @@ la copia real y confirmar quién consume cada identificador.
   servicios que referencie nombres o IDs. Incluye usb, input, kvm, render y
   los GID 14, 16, 17, 18, 24 y 61. Coteja también GID primarios y grupos
   suplementarios de las cuentas locales.
-- Contrasta las unidades instaladas y sus enlaces, instancias y drop-ins
-  persistentes con la salida del script. El análisis estático cubre las
-  directivas explícitas de servicio y socket, y consulta la configuración base
-  del daemon clásico D-Bus. Revisa manualmente unidades generadas o transitorias,
-  alias y sus overrides, instancias solicitadas por dependencias o activadores,
-  includes locales de D-Bus, configuraciones del daemon, PAM, políticas NSS
-  externas y referencias de udev/tmpfiles. Unidades instaladas cuentan aunque
-  estén deshabilitadas. Para servicios con DynamicUser se conservan identidades
-  existentes y se revisan los grupos suplementarios y referencias numéricas.
+- Contrasta el recorrido desde el `default.target` efectivo con las
+  aristas que reporte el diagnóstico. Revisa los enlaces de los targets
+  alcanzados, aliases, instancias y drop-ins. El diagnóstico separa el
+  arranque de la activación por socket, timer u otros eventos conocidos.
+  Las unidades instaladas ajenas al grafo quedan fuera de las altas.
+  Para servicios con DynamicUser se conservan identidades existentes
+  y se revisan grupos suplementarios y referencias numéricas.
+  Contrasta en el clon los generadores, activadores externos, configuración
+  local de D-Bus y condiciones de arranque. Si una dependencia relevante
+  es indeterminada, detener la aplicación de cuentas.
 - En los registros históricos de ONYX se identificaron dbus.service y
   getty@tty1.service. Getty no implica crear una cuenta de servicio local. La
   identidad messagebus del daemon D-Bus se verifica en el sistema destino.

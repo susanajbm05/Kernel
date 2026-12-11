@@ -4,6 +4,189 @@ Las aplicaciones históricas fueron `--system-config` e
 `--initialize-auth --preserve-public-auth`. El [historial de aplicación](README.md#evidencia-del-cierre-técnico)
 documenta esas fases y sus simulaciones.
 
+## Validación de cuentas de servicio
+
+La suite vigente en Ubuntu WSL aprobó **90 de 90** pruebas en raíces
+temporales. Los ocho scripts pasaron `bash -n` en Git Bash. El grafo
+offline parte de `default.target` y comprueba dependencias y activación
+por eventos conocidas. Los generadores, condiciones de hardware,
+activadores externos y el estado efectivo del arranque requieren
+comprobación en el destino.
+Para aceptar la corrección en LFS 13.1-systemd real, comprobar primero
+el diagnóstico y la simulación. Revisar el UID y el GID primario de cada
+cuenta requerida junto al nombre y GID de su grupo privado. Comparar los
+resultados con `referencia-lfs.json` y comprobar la coherencia de
+`shadow` y `gshadow` sin divulgar registros protegidos. Si aparece un
+conflicto, resolverlo mediante revisión manual antes de aplicar.
+
+La segunda simulación debe quedar sin cambios tras un alta autorizada.
+La evidencia de esta corrección sobre la instalación real sigue pendiente.
+Los resultados de laboratorio y los históricos constan en
+[resultados-pruebas.md](resultados-pruebas.md).
+
+## Migración controlada en el clon
+
+El equipo confirmó en el clon la corrección del grafo y reportó
+`usb 14 -> 100`, `input 16 -> 24`, `kvm 17 -> 61` y
+`render 18 -> 101`. El cambio deja libres los GID 14, 16 y 18 para
+`clock`, `adm` y `messagebus`. El GID 23 queda reservado para
+`systemd-journal`. La migración preserva grupos, membresías y UID.
+Las altas de identidades se tramitan mediante `--service-accounts`.
+
+La comprobación recorre el volumen ext4 sin seguir enlaces en el
+inventario de propietarios y ACL POSIX. Para configuración inspecciona
+fragmentos sysusers, tmpfiles, reglas udev, unidades y drop-ins systemd,
+NSS, subgid y configuraciones de montaje y cuentas seleccionadas.
+Bloquea reservas o referencias numéricas incompatibles, incluso en
+fragmentos redundantes. Revisar adicionalmente dependencias externas,
+configuraciones de aplicaciones fuera de esas rutas y otros volúmenes
+antes de confirmar que el clon está aislado.
+
+### Acreditación de la versión
+
+La lista oficial de LFS 13.1-systemd contiene systemd 261.2, GCC 16.2.0,
+Bash 5.3, Glibc 2.44 y Binutils 2.47. Bash 5.3.0 corresponde a la base
+5.3. El sufijo `20260726` de Binutils requiere contrastar el archivo fuente,
+los checksums y el registro de compilación e instalación de la copia.
+`/sources/wget-list` evidencia el conjunto de fuentes previsto.
+[Lista oficial de paquetes](https://www.linuxfromscratch.org/lfs/view/13.1-systemd/chapter03/packages.html)
+
+Inspeccionar los campos reales de identificación. Se necesita una declaración
+original y verificable vinculada con el clon: `ID=lfs` con
+`VERSION=13.1-systemd` o `VERSION_ID=13.1-systemd` en `os-release`, o
+la declaración original equivalente de `lsb-release` o `lfs-release`.
+Comprobar `/sbin/init` y la ausencia de contradicciones. Si solo consta
+el nombre Linux From Scratch, conservar el bloqueo y recuperar la
+evidencia original de la construcción. No crear un marcador artificial.
+[Metadatos oficiales de identificación](https://www.linuxfromscratch.org/lfs/view/13.1-systemd/chapter11/theend.html)
+
+El equipo reportó `/boot` vacío y ausencia de módulos bajo
+`/usr/lib/modules`. Confirmar si corresponde montar una partición de
+arranque separada y si hay un kernel disponible por otra vía. Hasta
+entonces se considera un impedimento potencial de arranque. El kernel
+y sus módulos corresponden a otra etapa.
+
+### Comandos para el clon autorizado
+
+Desde Ubuntu Live, con el original desconectado, sustituir los tres
+valores por el dispositivo del clon, su punto de montaje y la ruta
+absoluta del repositorio publicado. Mantener el clon sin otros escritores.
+
+```bash
+LFS_DEVICE=/dev/REEMPLAZAR_PARTICION_DEL_CLON
+LFS_ROOT=/mnt/onyx-ensayo
+REPO=/ruta/absoluta/Kernel
+sudo lsblk -o NAME,TYPE,SIZE,FSTYPE,UUID,MOUNTPOINTS
+sudo blkid -p -- "$LFS_DEVICE"
+LFS_UUID=$(sudo blkid -p -s UUID -o value -- "$LFS_DEVICE")
+PLAN_DIR=$(sudo mktemp -d /var/tmp/krn010-gid.XXXXXXXX)
+PLAN="$PLAN_DIR/plan.json"
+sudo install -d -m 0755 -- "$LFS_ROOT"
+sudo mount -t ext4 -o ro,noload -- "$LFS_DEVICE" "$LFS_ROOT"
+sudo python3 -I -B "$REPO/scripts/krn-010/migrar_gid.py" --dry-run \
+  --root "$LFS_ROOT" --device "$LFS_DEVICE" --uuid "$LFS_UUID" --plan "$PLAN"
+```
+
+Solo si el dry-run termina con código 0, se acredita la versión y se
+autoriza la escritura sobre ese clon, ejecutar:
+
+```bash
+sudo umount -- "$LFS_ROOT" &&
+sudo mount -t ext4 -o rw -- "$LFS_DEVICE" "$LFS_ROOT" &&
+sudo python3 -I -B "$REPO/scripts/krn-010/migrar_gid.py" --apply \
+  --root "$LFS_ROOT" --device "$LFS_DEVICE" --uuid "$LFS_UUID" --plan "$PLAN"
+```
+
+El mensaje de confirmación solicita `MIGRAR GID <UUID>`. Conservar el
+respaldo privado. Antes de aprovisionar cuentas, volver a montar en
+`ro,noload` y repetir el dry-run con `--plan "$PLAN_DIR/verificacion.json"`.
+Debe indicar que los GID ya están migrados y que no hay cambios.
+
+## Diagnóstico comunicado desde el clon independiente
+
+El equipo informó que `default.target` apunta a `graphical.target`, que
+`display-manager.service` no está instalado y que `slices.target` solicita
+`-.slice` y `system.slice` sin archivos propios. Las regresiones en WSL
+confirmaron una advertencia por el servicio opcional y resolución
+implícita de ambas slices. El código también reconoce `init.scope` y
+`-.mount`, sintetizadas por el gestor de systemd. Las unidades de
+dispositivo u otras unidades dependientes del estado de ejecución
+siguen requiriendo evidencia cuando no se pueden resolver offline.
+
+El equipo confirmó que los tres bloqueos del grafo desaparecieron. La
+migración y la identificación de la versión LFS siguen pendientes.
+
+## Ensayo en una copia modificable autorizada
+
+**Registro histórico del inventario previo a la evidencia del equipo.**
+La consulta de VirtualBox 7.2.8 identificó `Onyx-KRN010` apagada con
+el disco diferencial `e229c8cc-500f-45b3-9ab5-4d1db8486c00` adjunto, cuya
+cadena deriva de `70829b36-67ba-4ddd-a0ed-d49ac4818770`.
+Solo se consultaron metadatos. Ese diferencial pertenece a la VM de
+revisión y quedará intacto. Falta autorizar expresamente qué estado se
+usará de origen, la ruta de destino nueva, la VM desechable y el alcance
+de escritura.
+
+Una vez aprobados, con todas las VM que usan esa cadena apagadas,
+verificar el origen con `VBoxManage showmediuminfo disk <UUID-origen>` y
+`VBoxManage showvminfo Onyx-KRN010 --machinereadable`. Confirmar que el
+destino es un archivo inexistente en un directorio aislado. Crear una
+copia completa del medio seleccionado con:
+
+```powershell
+VBoxManage clonemedium <UUID-origen-autorizado> <ruta-nueva-absoluta.vdi> disk --format=VDI --variant=Standard
+VBoxManage showmediuminfo disk <ruta-nueva-absoluta.vdi>
+```
+
+Registrar ruta, UUID nuevo y `Parent UUID: base`. Verificar que el
+clon no esté adjunto a otra VM. Adjuntar solo el clon a una VM
+desechable con Ubuntu Live. Mantener el original y los otros medios
+ONYX fuera de la VM de ensayo. Un clon puede conservar el UUID ext4
+del origen. Identificar dispositivo, VDI y partición mediante
+`lsblk`, `blkid -p` y `findmnt`, además del inventario del hipervisor.
+Montar primero con `ro,noload` en un directorio dedicado y sin
+submontajes. Guardar respaldos privados fuera del clon y usar
+`rw` solo sobre el clon y después de revisar los bloqueos.
+
+1. Ejecutar diagnóstico y simulación. Conservar la versión declarada por
+   `os-release` o `lfs-release`, la verificación de `/sbin/init` y, si
+   existen, el registro de construcción y las versiones en
+   `systemd.pc` y `libsystemd.pc`. La referencia del repositorio está en
+   `referencia-lfs.json`. Una versión de componente complementa la
+   identificación de la copia. La aplicación requiere una declaración
+   coherente de LFS 13.1-systemd.
+2. Confirmar que las cuatro bases sean archivos regulares, sin enlaces
+   ni ACL inesperadas. Registrar propietarios y permisos con
+   `stat -c '%U:%G %a %n'`. Los modos esperados son `0644` para
+   `passwd` y `group`, y `0600` para `shadow` y `gshadow`, todos
+   `root:root`. Si hay una desviación, revisar su origen y corregir
+   explícitamente solo los metadatos de esos archivos en el clon.
+3. Si una base protegida contiene `x`, respaldar las cuatro bases y
+   mantener las copias con acceso exclusivo de root. Confirmar el
+   campo previo con un respaldo confiable de la misma cuenta o grupo
+   y de la misma instalación. Con autorización expresa, restaurar solo
+   ese campo mediante `vipw -s` o `vigr -s` dentro del clon, que
+   conservan el bloqueo de edición. Si el estado anterior se desconoce,
+   detener la reparación. Mantener los registros protegidos fuera de
+   GitHub y de cualquier evidencia compartida.
+4. Para GID 14, 16, 18, 24 y 61, cruzar el informe con el inventario
+   completo del volumen mediante `find -xdev -gid` y `getfacl -n`.
+   Revisar referencias nominales y numéricas en reglas udev y unidades
+   systemd, incluidos sus drop-ins. Documentar cada dependencia, el
+   GID esperado y el estado de la resolución. La reasignación de un GID,
+   sus propietarios o ACL requiere un plan y autorización separados.
+5. Ejecutar `pwck -r -R "$LFS_ROOT"` y `grpck -r -R "$LFS_ROOT"` sobre
+   el clon y guardar sus códigos y un resumen redactado. Comprobar
+   que no haya duplicados o referencias inválidas, y que las cuentas
+   estáticas requeridas tengan UID, GID primario, grupo y shell
+   correctos. Validar directorios de ejecución tras el arranque cuando
+   proceda. Repetir la simulación tras cualquier aplicación autorizada.
+   Debe quedar sin cambios. Si persisten conflictos, conservarlos como
+   pendientes y no dar por completada la corrección.
+
+Se verificaron las bases sintéticas en WSL. La evidencia de aceptación
+del clon real aún está pendiente.
+
 ## Verificaciones offline reportadas por el usuario
 
 Los resultados corresponden al estado activo de `Onyx-KRN010` inspeccionado

@@ -9,6 +9,69 @@ contiene únicamente nombres, identificadores y metadatos de referencia.
 Los registros históricos de ONYX que siguen corresponden a otra copia y
 deben interpretarse según su procedencia en [validación](validacion.md).
 
+## Identidades de servicio en LFS 13.1-systemd
+
+Para cada cuenta estática requerida, la auditoría comprueba que el UID y
+el GID primario de `/etc/passwd` concuerden con el usuario y el grupo
+privado de `referencia-lfs.json`. El grupo debe existir con ese GID en
+`/etc/group`. Se comprueban las colisiones y la coherencia con
+`shadow` y `gshadow`. Un grupo privado ausente para una cuenta existente,
+una discrepancia de identificador o una cuenta requerida sin referencia
+bloquean el plan y requieren revisión manual.
+
+El diagnóstico y la aplicación comparten la auditoría, que se repite
+tras confirmar. Las cuentas dinámicas quedan a cargo de systemd. Si
+`DynamicUser=` reutiliza una cuenta estática detectada, se valida como
+tal. Las altas requieren las bases protegidas ya inicializadas y crean
+únicamente las identidades estáticas necesarias, con contraseña
+bloqueada y `/usr/bin/false`. Se preservan las identidades, pertenencias,
+directorios y registros de autenticación preexistentes.
+
+La suite registró **90 de 90 pruebas aprobadas** en Ubuntu WSL con raíces
+temporales. La validación en LFS real de esta corrección sigue pendiente.
+Consulta [los resultados](resultados-pruebas.md).
+
+## Diagnóstico de autenticación y conflictos GID
+
+`x` remite a la base protegida cuando aparece en `passwd` o `group`.
+Si aparece dentro de `shadow` o `gshadow`, la auditoría indica el archivo
+y la cuenta o grupo afectados. También distingue credenciales reconocibles,
+marcadores bloqueados y campos que requieren revisión. Las credenciales
+existentes se conservan. La lectura admite algunos modos restrictivos
+para poder diagnosticar la copia, pero la aplicación exige `root:root`
+y `0644` para las bases públicas y `0600` para las protegidas.
+
+Las altas parten del `default.target` efectivo. El diagnóstico muestra
+qué unidad y qué relación justifican cada servicio de arranque o
+activado por evento. Los enlaces persistentes se consideran solo
+para targets alcanzados. Las unidades ajenas quedan fuera de las altas.
+Una referencia relevante que no puede resolverse, una máscara
+obligatoria o una instancia requerida que no puede identificarse
+reporta un grafo indeterminado y bloquea el alcance de cuentas.
+Para las cuentas estáticas alcanzables se revisan shell y directorio.
+Los directorios de ejecución se comprueban tras el arranque.
+
+Una unidad ausente en `Wants=` genera una advertencia. Los enlaces
+rotos, las configuraciones ilegibles y las referencias obligatorias
+sin resolver siguen bloqueando. `-.slice`, `system.slice`, `init.scope`
+y `-.mount` se reconocen como unidades implícitas sin generar archivos.
+Las máscaras y los drop-ins explícitos siguen siendo efectivos.
+
+Ante colisiones GID, el diagnóstico lista el identificador afectado, el
+grupo y las referencias encontradas a propietarios numéricos, ACL,
+udev y systemd. La revisión se completa en una copia aislada mediante
+el [procedimiento de ensayo](validacion.md#ensayo-en-una-copia-modificable-autorizada).
+
+## Migración controlada de GID
+
+`migrar_gid.py` migra los cuatro grupos revisados. Requiere un dry-run
+sobre el clon en solo lectura y un plan privado guardado en el anfitrión.
+Vuelve a verificar las bases, el montaje y las dependencias antes de
+aplicar. Respalda las cuatro bases con sus metadatos y cambia solo
+los GID acordados en `group`. Las altas posteriores se realizan con
+`configurar-lfs.sh --service-accounts`. Consulta los
+[comandos de ensayo y aplicación](validacion.md#migraci%C3%B3n-controlada-en-el-clon).
+
 ## Versión del destino y consola
 
 El bloqueo anterior ocurría antes de inspeccionar el destino porque exigía
@@ -68,7 +131,7 @@ La [auditoría](validacion.md#evidencia-offline-del-estado-activo)
 recoge la identidad de los medios, los SHA-256 exactos y el alcance de cada
 comprobación.
 
-Las pruebas automatizadas de esta revisión se ejecutaron en Ubuntu WSL,
+Las pruebas automatizadas de esa revisión histórica se ejecutaron en Ubuntu WSL,
 con raíces temporales. Pasaron las 27, incluidas las pruebas POSIX. La
 [auditoría y el protocolo de recaptura](validacion.md) distinguen esta
 ejecución, las comprobaciones offline reportadas y las pendientes al arrancar.

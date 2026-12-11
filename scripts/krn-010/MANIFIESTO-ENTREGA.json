@@ -1,0 +1,41 @@
+{
+    "incidencia": "KRN-010",
+    "lfs": "13.1-systemd",
+    "rama": "fix/KRN-010-gid-primario",
+    "base": "950cb428da196c1fb20414c4addb98be42bfb5d8",
+    "commit_publicado": "El identificador consta en el PR #11 y en Git.",
+    "validaciones": {
+        "fecha": "2026-12-10",
+        "python_unittest": "90/90 en Ubuntu WSL",
+        "bash_n": "8/8 en Git Bash 5.3.15",
+        "git_diff_check": "0",
+        "lfs_real": "Grafo confirmado por el equipo; migracion y verificacion de version pendientes.",
+        "regresiones_migracion": "9 casos con raices temporales e identidad de montaje simulada"
+    },
+    "algoritmo": "SHA-256",
+    "archivos": {
+        ".gitattributes": "1d5d71dcc6ccd28ab46a335349ecc74742ca4b81f4fcad212f8d134f70f1f13e",
+        "README.md": "384e28953d9ec4fe2c1c8ff6d5a7dcefeb6d41e108d5831b5b19a0a84b3a16bf",
+        "auditoria_lfs.py": "26831e0707f0268676414d34e78d1c53485888e7840235665fde7afb9ff07dfc",
+        "configuracion-referencia.md": "34fc8a32feec65e53f57ca4e09ec4584f140c53749eae5cc5bd3ac898f8794a5",
+        "configurar-lfs.sh": "a9d2614900efa976baf5405eb235368a4d4dd78da8ec55ddec4b78503edd98d9",
+        "configurar_lfs.py": "a1e57908a376f2a23d5b7c2fa97be2233a61182cc4dacf5cd12af485e9153d4c",
+        "consola_lfs.py": "8b0bb6438b7029187936643d2034487a505670142cbcb40d3581d45aaa0ee7f8",
+        "diagnostico-lfs.sh": "5d2a842fcde4e9a914712f8cc494c0cc1ba2e2684a968a8a49993525affba073",
+        "ejecutar-auth-apply.sh": "e6a48b3f80b312793f7533b59f91c6b23e5a2f96b3cba3d1972714f2eb213351",
+        "ejecutar-auth-dry-run.sh": "e366e234a8ad30d684352b6cf30063a6bd270801e3fc9f8502d848ac6471a761",
+        "ejecutar-dry-run.sh": "9e69dc2df96342d934d9f9e2e29607c7302f36ced5854f8cfafe7c5d75c915d0",
+        "ejecutar-system-apply.sh": "d8593b4a1b86d0ce8acbae7e38064bbde88926daede2fcae6d1a95eafb1c1367",
+        "ejecutar-system-dry-run.sh": "3530f4a932aa69fe3321e407c1cefa4c25093ecb11d0a373104cac984b0bc56e",
+        "evidencia-krn010.txt": "1f86dd7a71a2ea0750f44c3c818748ba8fb375379cdfe903da8315ecf2d5db02",
+        "integracion-kiara.md": "2d7cef221c894e6b3c11b4f3c955d1d250dcee68b58ac6eeadd830a3546a5fb3",
+        "lanzador-lfs.sh": "9c25611f6c1a8e8118561cbb16e79461f468d520091a3dcd7ceec0a0ccbd4d30",
+        "migrar_gid.py": "50b7809cb2df6de81c04f2cb706930a5a8567fd3aac6fc7548c99da910be7a97",
+        "referencia-lfs.json": "78ca3fd4c3deaf930a961a76c7f8abe0f8d126e3a9f8a4f755fbcd2d41b07c9e",
+        "resultados-pruebas.md": "2c2ab4f8ffe4f3986b566539c7a97ed32089631e67753b0ad0d1518cb4c0d61b",
+        "test_configurar_lfs.py": "20cdd3f629e512dc1b331e8a89c9441b04cde0c5956d626dbffce94a7798057c",
+        "test_migrar_gid.py": "3c327654c685b6f4d4ad6f940acaf9e081e0b5ded06ad47ec94b48fa7e4481c9",
+        "validacion.md": "8f109b37d5272353acf517b899aa4851a219b622321eb562efe548f9a0248eaa"
+    },
+    "revision_anterior": "ed67c7f799336f8c1b3e91405c40cb60cff4dfba"
+}
