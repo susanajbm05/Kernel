@@ -27,7 +27,7 @@ tal. Las altas requieren las bases protegidas ya inicializadas y crean
 bloqueada y `/usr/bin/false`. Se preservan las identidades, pertenencias,
 directorios y registros de autenticación preexistentes.
 
-La suite registró **81 de 81 pruebas aprobadas** en Ubuntu WSL con raíces
+La suite registró **90 de 90 pruebas aprobadas** en Ubuntu WSL con raíces
 temporales. La validación en LFS real de esta corrección sigue pendiente.
 Consulta [los resultados](resultados-pruebas.md).
 
@@ -61,6 +61,16 @@ Ante colisiones GID, el diagnóstico lista el identificador afectado, el
 grupo y las referencias encontradas a propietarios numéricos, ACL,
 udev y systemd. La revisión se completa en una copia aislada mediante
 el [procedimiento de ensayo](validacion.md#ensayo-en-una-copia-modificable-autorizada).
+
+## Migración controlada de GID
+
+`migrar_gid.py` migra los cuatro grupos revisados. Requiere un dry-run
+sobre el clon en solo lectura y un plan privado guardado en el anfitrión.
+Vuelve a verificar las bases, el montaje y las dependencias antes de
+aplicar. Respalda las cuatro bases con sus metadatos y cambia solo
+los GID acordados en `group`. Las altas posteriores se realizan con
+`configurar-lfs.sh --service-accounts`. Consulta los
+[comandos de ensayo y aplicación](validacion.md#migraci%C3%B3n-controlada-en-el-clon).
 
 ## Versión del destino y consola
 

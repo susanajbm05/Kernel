@@ -1,6 +1,18 @@
 # Resultados de verificación de KRN-010
 
-## Resultado vigente de la corrección de referencias opcionales
+## Resultado vigente de la herramienta de migración
+
+- Suite completa `python3 -B -m unittest discover -s scripts/krn-010 -p 'test_*.py' -q`
+  en Ubuntu WSL. **90 de 90 aprobadas**.
+- `bash -n` aprobado en los ocho scripts y `git diff --check` sin observaciones.
+- Los nueve casos nuevos verifican el flujo dry-run y aplicación,
+  conservación de bases y metadatos, colisiones, referencias numéricas,
+  reservas sysusers, propietarios, ACL, reversión e idempotencia.
+  Se usaron raíces temporales e identidad de montaje simulada.
+- El equipo informó que los tres bloqueos del grafo desaparecieron en
+  el clon real. La nueva migración aún no se ha ejecutado en ese clon.
+
+## Histórico de la corrección de referencias opcionales
 
 | Comprobación | Resultado |
 | --- | --- |

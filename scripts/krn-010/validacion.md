@@ -6,7 +6,7 @@ documenta esas fases y sus simulaciones.
 
 ## Validación de cuentas de servicio
 
-La suite vigente en Ubuntu WSL aprobó **81 de 81** pruebas en raíces
+La suite vigente en Ubuntu WSL aprobó **90 de 90** pruebas en raíces
 temporales. Los ocho scripts pasaron `bash -n` en Git Bash. El grafo
 offline parte de `default.target` y comprueba dependencias y activación
 por eventos conocidas. Los generadores, condiciones de hardware,
@@ -24,6 +24,84 @@ La evidencia de esta corrección sobre la instalación real sigue pendiente.
 Los resultados de laboratorio y los históricos constan en
 [resultados-pruebas.md](resultados-pruebas.md).
 
+## Migración controlada en el clon
+
+El equipo confirmó en el clon la corrección del grafo y reportó
+`usb 14 -> 100`, `input 16 -> 24`, `kvm 17 -> 61` y
+`render 18 -> 101`. El cambio deja libres los GID 14, 16 y 18 para
+`clock`, `adm` y `messagebus`. El GID 23 queda reservado para
+`systemd-journal`. La migración preserva grupos, membresías y UID.
+Las altas de identidades se tramitan mediante `--service-accounts`.
+
+La comprobación recorre el volumen ext4 sin seguir enlaces en el
+inventario de propietarios y ACL POSIX. Para configuración inspecciona
+fragmentos sysusers, tmpfiles, reglas udev, unidades y drop-ins systemd,
+NSS, subgid y configuraciones de montaje y cuentas seleccionadas.
+Bloquea reservas o referencias numéricas incompatibles, incluso en
+fragmentos redundantes. Revisar adicionalmente dependencias externas,
+configuraciones de aplicaciones fuera de esas rutas y otros volúmenes
+antes de confirmar que el clon está aislado.
+
+### Acreditación de la versión
+
+La lista oficial de LFS 13.1-systemd contiene systemd 261.2, GCC 16.2.0,
+Bash 5.3, Glibc 2.44 y Binutils 2.47. Bash 5.3.0 corresponde a la base
+5.3. El sufijo `20260726` de Binutils requiere contrastar el archivo fuente,
+los checksums y el registro de compilación e instalación de la copia.
+`/sources/wget-list` evidencia el conjunto de fuentes previsto.
+[Lista oficial de paquetes](https://www.linuxfromscratch.org/lfs/view/13.1-systemd/chapter03/packages.html)
+
+Inspeccionar los campos reales de identificación. Se necesita una declaración
+original y verificable vinculada con el clon: `ID=lfs` con
+`VERSION=13.1-systemd` o `VERSION_ID=13.1-systemd` en `os-release`, o
+la declaración original equivalente de `lsb-release` o `lfs-release`.
+Comprobar `/sbin/init` y la ausencia de contradicciones. Si solo consta
+el nombre Linux From Scratch, conservar el bloqueo y recuperar la
+evidencia original de la construcción. No crear un marcador artificial.
+[Metadatos oficiales de identificación](https://www.linuxfromscratch.org/lfs/view/13.1-systemd/chapter11/theend.html)
+
+El equipo reportó `/boot` vacío y ausencia de módulos bajo
+`/usr/lib/modules`. Confirmar si corresponde montar una partición de
+arranque separada y si hay un kernel disponible por otra vía. Hasta
+entonces se considera un impedimento potencial de arranque. El kernel
+y sus módulos corresponden a otra etapa.
+
+### Comandos para el clon autorizado
+
+Desde Ubuntu Live, con el original desconectado, sustituir los tres
+valores por el dispositivo del clon, su punto de montaje y la ruta
+absoluta del repositorio publicado. Mantener el clon sin otros escritores.
+
+```bash
+LFS_DEVICE=/dev/REEMPLAZAR_PARTICION_DEL_CLON
+LFS_ROOT=/mnt/onyx-ensayo
+REPO=/ruta/absoluta/Kernel
+sudo lsblk -o NAME,TYPE,SIZE,FSTYPE,UUID,MOUNTPOINTS
+sudo blkid -p -- "$LFS_DEVICE"
+LFS_UUID=$(sudo blkid -p -s UUID -o value -- "$LFS_DEVICE")
+PLAN_DIR=$(sudo mktemp -d /var/tmp/krn010-gid.XXXXXXXX)
+PLAN="$PLAN_DIR/plan.json"
+sudo install -d -m 0755 -- "$LFS_ROOT"
+sudo mount -t ext4 -o ro,noload -- "$LFS_DEVICE" "$LFS_ROOT"
+sudo python3 -I -B "$REPO/scripts/krn-010/migrar_gid.py" --dry-run \
+  --root "$LFS_ROOT" --device "$LFS_DEVICE" --uuid "$LFS_UUID" --plan "$PLAN"
+```
+
+Solo si el dry-run termina con código 0, se acredita la versión y se
+autoriza la escritura sobre ese clon, ejecutar:
+
+```bash
+sudo umount -- "$LFS_ROOT" &&
+sudo mount -t ext4 -o rw -- "$LFS_DEVICE" "$LFS_ROOT" &&
+sudo python3 -I -B "$REPO/scripts/krn-010/migrar_gid.py" --apply \
+  --root "$LFS_ROOT" --device "$LFS_DEVICE" --uuid "$LFS_UUID" --plan "$PLAN"
+```
+
+El mensaje de confirmación solicita `MIGRAR GID <UUID>`. Conservar el
+respaldo privado. Antes de aprovisionar cuentas, volver a montar en
+`ro,noload` y repetir el dry-run con `--plan "$PLAN_DIR/verificacion.json"`.
+Debe indicar que los GID ya están migrados y que no hay cambios.
+
 ## Diagnóstico comunicado desde el clon independiente
 
 El equipo informó que `default.target` apunta a `graphical.target`, que
@@ -35,8 +113,8 @@ implícita de ambas slices. El código también reconoce `init.scope` y
 dispositivo u otras unidades dependientes del estado de ejecución
 siguen requiriendo evidencia cuando no se pueden resolver offline.
 
-El nuevo commit aún no se ha ensayado en el clon. Siguen pendientes la
-resolución de los conflictos GID y la identificación de la versión LFS.
+El equipo confirmó que los tres bloqueos del grafo desaparecieron. La
+migración y la identificación de la versión LFS siguen pendientes.
 
 ## Ensayo en una copia modificable autorizada
 

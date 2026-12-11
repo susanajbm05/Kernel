@@ -70,7 +70,7 @@ def consultar(*orden):
     return resultado.stdout
 
 
-def identidad(raiz, dispositivo, uuid, modo):
+def identidad(raiz, dispositivo, uuid, modo, *, exigir_acl=False):
     """Comprueba el montaje exacto, el superblock y los dispositivos visibles."""
     exigir(raiz != Path("/") and raiz.is_dir(), "La raíz debe ser un directorio distinto de /.")
     exigir(Path("/dev") in dispositivo.parents, "El dispositivo debe resolver dentro de /dev.")
@@ -90,6 +90,7 @@ def identidad(raiz, dispositivo, uuid, modo):
            "El montaje no corresponde a la raíz ext4 completa del dispositivo indicado.")
     opciones = montaje["vfs-options"].split(",")
     opciones_fs = set(montaje["fs-options"].split(","))
+    exigir(not exigir_acl or "noacl" not in opciones_fs, "La migracion exige ACL habilitadas.")
     sin_recuperacion = bool(opciones_fs & {"noload", "norecovery"})
     exigir(modo in opciones and modo in opciones_fs, f"Se requiere un montaje en modo {modo}.")
     exigir(sin_recuperacion == (modo == "ro"),
@@ -722,7 +723,8 @@ def escribir(ruta, archivo):
             os.unlink(temporal)
 
 
-def aplicar(raiz, anteriores, cambios, hogar, uuid, verificar, validar_resultado, respaldar_todo=False):
+def aplicar(raiz, anteriores, cambios, hogar, uuid, verificar, validar_resultado, respaldar_todo=False,
+            preservar_metadatos_respaldo=False):
     # El llamador mantiene el bloqueo. El manifiesto se sincroniza antes del primer cambio.
     verificar()
     exigir(all(leer(raiz, nombre) == anterior for nombre, anterior in anteriores.items()),
@@ -742,7 +744,7 @@ def aplicar(raiz, anteriores, cambios, hogar, uuid, verificar, validar_resultado
         else:
             entrada["modificado"] = False
         if anterior:
-            escribir(respaldo / copia, Archivo(anterior.datos, 0o600))
+            escribir(respaldo / copia, anterior if preservar_metadatos_respaldo else Archivo(anterior.datos, 0o600))
             entrada.update(modo=f"{anterior.modo:04o}", uid=anterior.uid, gid=anterior.gid)
         manifiesto["archivos"].append(entrada)
     escribir(respaldo / "manifiesto.json", Archivo(json.dumps(manifiesto, indent=2).encode(), 0o600))
