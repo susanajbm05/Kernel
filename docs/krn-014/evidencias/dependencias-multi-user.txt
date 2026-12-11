@@ -1,0 +1,5 @@
+total 0
+lrwxrwxrwx 1 root root 15 Nov 28 22:25 dbus.service -> ../dbus.service
+lrwxrwxrwx 1 root root 15 Nov 28 22:15 getty.target -> ../getty.target
+lrwxrwxrwx 1 root root 33 Nov 28 22:15 systemd-ask-password-wall.path -> ../systemd-ask-password-wall.path
+lrwxrwxrwx 1 root root 25 Nov 28 22:15 systemd-logind.service -> ../systemd-logind.service

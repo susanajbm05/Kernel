@@ -1,0 +1,31 @@
+======================================
+ ONYX OS - KRN-014
+ Verificacion de servicios
+======================================
+
+=== D-BUS ===
+[OK] usr/bin/dbus-daemon
+[OK] usr/bin/dbus-send
+[OK] usr/lib/systemd/system/dbus.service
+[OK] usr/lib/systemd/system/dbus.socket
+[OK] usr/share/dbus-1/system.conf
+[OK] usr/share/dbus-1/session.conf
+
+=== UDEV ===
+[OK] usr/bin/udevadm
+[OK] usr/lib/systemd/systemd-udevd
+[OK] usr/lib/systemd/system/systemd-udevd.service
+[OK] usr/lib/udev/rules.d/50-udev-default.rules
+[OK] usr/lib/udev/rules.d/60-input-id.rules
+[OK] usr/lib/udev/rules.d/70-uaccess.rules
+[OK] usr/lib/udev/rules.d/71-seat.rules
+
+=== LOGIND ===
+[OK] usr/bin/loginctl
+[OK] usr/lib/systemd/systemd-logind
+[OK] usr/lib/systemd/system/systemd-logind.service
+[OK] etc/systemd/logind.conf
+
+======================================
+Componentes faltantes: 0
+[OK] Verificacion completada.
