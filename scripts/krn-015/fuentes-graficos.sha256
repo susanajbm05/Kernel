@@ -1,0 +1,11 @@
+# KRN-015 - Sumas SHA-256 de las fuentes de la pila gráfica.
+#
+# Formato: <sha256>  <nombre-exacto-del-tarball>
+#
+# Este archivo se entrega vacío a propósito. Antes de compilar, completa cada
+# línea con la suma publicada en BLFS 13.1-systemd o con la suma calculada tras
+# verificar la firma y el origen del tarball. construir-mesa.sh rechaza cualquier
+# fuente sin suma registrada salvo que se use --permitir-fuentes-sin-suma.
+#
+# Ejemplo de línea (no es una suma real):
+# 0000000000000000000000000000000000000000000000000000000000000000  mesa-25.2.5.tar.xz
