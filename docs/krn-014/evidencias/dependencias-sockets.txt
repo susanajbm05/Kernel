@@ -1,0 +1,20 @@
+total 0
+lrwxrwxrwx 1 root root 14 Nov 28 22:25 dbus.socket -> ../dbus.socket
+lrwxrwxrwx 1 root root 30 Nov 28 22:15 systemd-ask-password.socket -> ../systemd-ask-password.socket
+lrwxrwxrwx 1 root root 26 Nov 28 22:15 systemd-coredump.socket -> ../systemd-coredump.socket
+lrwxrwxrwx 1 root root 23 Nov 28 22:15 systemd-creds.socket -> ../systemd-creds.socket
+lrwxrwxrwx 1 root root 31 Nov 28 22:15 systemd-factory-reset.socket -> ../systemd-factory-reset.socket
+lrwxrwxrwx 1 root root 27 Nov 28 22:15 systemd-hostnamed.socket -> ../systemd-hostnamed.socket
+lrwxrwxrwx 1 root root 28 Nov 28 22:15 systemd-journalctl.socket -> ../systemd-journalctl.socket
+lrwxrwxrwx 1 root root 34 Nov 28 22:15 systemd-journald-dev-log.socket -> ../systemd-journald-dev-log.socket
+lrwxrwxrwx 1 root root 26 Nov 28 22:15 systemd-journald.socket -> ../systemd-journald.socket
+lrwxrwxrwx 1 root root 32 Nov 28 22:15 systemd-logind-varlink.socket -> ../systemd-logind-varlink.socket
+lrwxrwxrwx 1 root root 26 Nov 28 22:15 systemd-machined.socket -> ../systemd-machined.socket
+lrwxrwxrwx 1 root root 30 Nov 28 22:15 systemd-mute-console.socket -> ../systemd-mute-console.socket
+lrwxrwxrwx 1 root root 24 Nov 28 22:15 systemd-repart.socket -> ../systemd-repart.socket
+lrwxrwxrwx 1 root root 31 Nov 28 22:15 systemd-storage-block.socket -> ../systemd-storage-block.socket
+lrwxrwxrwx 1 root root 28 Nov 28 22:15 systemd-storage-fs.socket -> ../systemd-storage-fs.socket
+lrwxrwxrwx 1 root root 24 Nov 28 22:15 systemd-sysext.socket -> ../systemd-sysext.socket
+lrwxrwxrwx 1 root root 31 Nov 28 22:15 systemd-udevd-control.socket -> ../systemd-udevd-control.socket
+lrwxrwxrwx 1 root root 30 Nov 28 22:15 systemd-udevd-kernel.socket -> ../systemd-udevd-kernel.socket
+lrwxrwxrwx 1 root root 31 Nov 28 22:15 systemd-udevd-varlink.socket -> ../systemd-udevd-varlink.socket
