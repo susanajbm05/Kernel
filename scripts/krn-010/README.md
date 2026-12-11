@@ -27,7 +27,7 @@ tal. Las altas requieren las bases protegidas ya inicializadas y crean
 bloqueada y `/usr/bin/false`. Se preservan las identidades, pertenencias,
 directorios y registros de autenticación preexistentes.
 
-La suite registró **75 de 75 pruebas aprobadas** en Ubuntu WSL con raíces
+La suite registró **81 de 81 pruebas aprobadas** en Ubuntu WSL con raíces
 temporales. La validación en LFS real de esta corrección sigue pendiente.
 Consulta [los resultados](resultados-pruebas.md).
 
@@ -50,6 +50,12 @@ obligatoria o una instancia requerida que no puede identificarse
 reporta un grafo indeterminado y bloquea el alcance de cuentas.
 Para las cuentas estáticas alcanzables se revisan shell y directorio.
 Los directorios de ejecución se comprueban tras el arranque.
+
+Una unidad ausente en `Wants=` genera una advertencia. Los enlaces
+rotos, las configuraciones ilegibles y las referencias obligatorias
+sin resolver siguen bloqueando. `-.slice`, `system.slice`, `init.scope`
+y `-.mount` se reconocen como unidades implícitas sin generar archivos.
+Las máscaras y los drop-ins explícitos siguen siendo efectivos.
 
 Ante colisiones GID, el diagnóstico lista el identificador afectado, el
 grupo y las referencias encontradas a propietarios numéricos, ACL,

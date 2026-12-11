@@ -559,6 +559,75 @@ class Configuracion(unittest.TestCase):
     def grafo_fixture(self):
         return lfs.auditoria.unidades_habilitadas(self.raiz, lfs.resolver_lfs, lfs.Bloqueo)
 
+    def test_grafo_graphical_reproduce_clon_sin_display_manager_ni_slices(self):
+        self.unidad_fixture("graphical.target",
+                            "[Unit]\nRequires=multi-user.target\nWants=display-manager.service\n")
+        default = self.raiz / "etc/systemd/system/default.target"
+        default.symlink_to("graphical.target")
+        self.unidad_fixture("multi-user.target", "[Unit]\nWants=slices.target\n")
+        self.unidad_fixture("slices.target", "[Unit]\nWants=-.slice system.slice\n")
+        grafo = self.grafo_fixture()
+        self.assertFalse(grafo.indeterminadas)
+        self.assertEqual(grafo.implicitas, {"-.slice", "system.slice"})
+        self.assertIn(("graphical.target", "Requires", False), grafo.motivos["multi-user.target"])
+        self.assertEqual(grafo.advertencias,
+                         ["graphical.target: display-manager.service ausente; Wants= es opcional."])
+        self.assertNotIn("display-manager.service", grafo.configuraciones)
+        altas, notas, errores = lfs.auditar(self.raiz)
+        self.assertFalse(errores)
+        self.assertEqual(altas, ({}, {}))
+        self.assertIn("Advertencia del grafo", "\n".join(notas))
+        for nombre in grafo.implicitas:
+            self.assertFalse((default.parent / nombre).exists())
+
+    def test_grafo_wants_no_oculta_requires_o_bindsto_de_la_misma_unidad(self):
+        self.unidad_fixture("multi-user.target", "[Unit]\nWants=ausente.service otro.target\n")
+        self.unidad_fixture("otro.target", "[Unit]\nRequires=ausente.service\nBindsTo=segunda.service\n")
+        grafo = self.grafo_fixture()
+        self.assertTrue(any("Wants= es opcional" in nota for nota in grafo.advertencias))
+        for relacion in ("ausente.service no se pudo resolver (Requires)",
+                         "segunda.service no se pudo resolver (BindsTo)"):
+            self.assertIn(relacion, "\n".join(grafo.indeterminadas))
+        self.assertTrue(lfs.auditar(self.raiz)[2])
+
+    def test_grafo_wants_con_configuracion_ilegible_es_indeterminado(self):
+        self.unidad_fixture("multi-user.target", "[Unit]\nWants=ilegible.service\n")
+        base = self.raiz / "etc/systemd/system"
+        (base / "ilegible.service").write_bytes(b"\xff")
+        grafo = self.grafo_fixture()
+        self.assertFalse(grafo.advertencias)
+        self.assertIn("ilegible.service", "\n".join(grafo.indeterminadas))
+
+    def test_grafo_slices_implicitas_respetan_dropins_y_mascaras(self):
+        self.unidad_fixture("multi-user.target", "[Unit]\nRequires=-.slice system.slice\n")
+        self.unidad_fixture("system.slice.d/20-dep.conf", "[Unit]\nRequires=prueba.target\n")
+        self.unidad_fixture("prueba.target")
+        grafo = self.grafo_fixture()
+        self.assertFalse(grafo.indeterminadas)
+        self.assertIn(("system.slice", "Requires", False), grafo.motivos["prueba.target"])
+        (self.raiz / "etc/systemd/system/-.slice").symlink_to("/dev/null")
+        grafo = self.grafo_fixture()
+        self.assertIn("-.slice", grafo.enmascaradas)
+        self.assertNotIn("-.slice", grafo.implicitas)
+        self.assertIn("-.slice enmascarada (Requires)", "\n".join(grafo.indeterminadas))
+
+    def test_grafo_otras_perpetuas_y_unidad_de_dispositivo_indeterminada(self):
+        self.unidad_fixture("multi-user.target",
+                            "[Unit]\nRequires=init.scope -.mount\nWants=desconocido.device\n")
+        grafo = self.grafo_fixture()
+        self.assertEqual(grafo.implicitas, {"init.scope", "-.mount"})
+        self.assertFalse(grafo.advertencias)
+        self.assertIn("desconocido.device", "\n".join(grafo.indeterminadas))
+
+    def test_grafo_wants_de_instancia_con_plantilla_aprovisiona_solo_la_estatica(self):
+        self.unidad_fixture("multi-user.target",
+                            "[Unit]\nWants=cuenta@uuidd.service display-manager.service\n")
+        self.unidad_fixture("cuenta@.service", "[Service]\nUser=%i\n")
+        altas, _, errores = lfs.auditar(self.raiz)
+        self.assertFalse(errores)
+        self.assertEqual(set(altas[0]), {"uuidd"})
+        self.assertEqual(altas[1], {"uuidd": 80})
+
     def test_grafo_default_alias_y_wants(self):
         self.unidad_fixture("multi-user.target", "[Unit]\nWants=directo.service\n")
         self.unidad_fixture("directo.service")

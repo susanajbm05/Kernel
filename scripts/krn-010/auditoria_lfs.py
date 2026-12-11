@@ -25,6 +25,9 @@ CAMPOS_SERVICIO = {"User", "Group", "SupplementaryGroups", "DynamicUser", "PAMNa
                   "Type", "Sockets"}
 ACTIVACION = ("Wants", "Requires", "BindsTo", "Upholds")
 EVENTOS = ("OnFailure", "OnSuccess")
+# Unidades perpetuas sintetizadas por systemd 261.2 para el gestor del sistema.
+UNIDADES_IMPLICITAS = {"-.slice", "system.slice", "init.scope", "-.mount"}
+TIPOS_DE_EJECUCION = {"device", "mount", "automount", "swap", "scope"}
 CAMPOS_UNIDAD = set(ACTIVACION + EVENTOS) | {"Requisite", "After", "Before", "DefaultDependencies"}
 CAMPOS_SOCKET = {"SocketUser", "SocketGroup", "Service", "Accept"}
 NOMBRE_UNIDAD = re.compile(r"[a-zA-Z0-9_.@:\\-]{1,255}\.(?:service|socket|timer|path|target|"
@@ -79,8 +82,16 @@ def directivas(ruta, seccion, campos):
 def archivo_unidad(raiz, resolver, nombre):
     for base in RUTAS_UNIDADES:
         padre = resolver(raiz, base)
-        if os.path.lexists(padre / nombre):
-            return resolver(raiz, f"{base}/{nombre}")
+        try:
+            (padre / nombre).lstat()
+        except FileNotFoundError:
+            # Una ruta de carga enlazada pero rota no acredita ausencia.
+            padre_base, _, ultima = base.rpartition("/")
+            original = resolver(raiz, padre_base) / ultima
+            if original.is_symlink() and not padre.is_dir():
+                raise OSError("Ruta de carga de systemd no resoluble")
+            continue
+        return resolver(raiz, f"{base}/{nombre}")
     return None
 
 
@@ -142,6 +153,8 @@ class GrafoArranque:
     motivos: dict
     indeterminadas: list
     enmascaradas: set
+    implicitas: set
+    advertencias: list
 
 
 def expandir_unidad(valor, nombre):
@@ -189,7 +202,7 @@ def enlaces_dependencia(raiz, resolver, nombres, error_enlace):
 
 def unidades_habilitadas(raiz, resolver, error_enlace=RuntimeError):
     """Recorre solo el arranque persistente y conserva las aristas que lo justifican."""
-    grafo = GrafoArranque({}, defaultdict(set), [], set())
+    grafo = GrafoArranque({}, defaultdict(set), [], set(), set(), [])
     aliases = alias_unidades(raiz, resolver, error_enlace)
     pendientes = deque([("default.target", None, "objetivo inicial", False)])
     visitados = set()
@@ -206,7 +219,7 @@ def unidades_habilitadas(raiz, resolver, error_enlace=RuntimeError):
         arista = origen, relacion, condicional
         if nombre in grafo.configuraciones:
             grafo.motivos[nombre].add(arista)
-        if visita in visitados:
+        if visita in visitados and nombre in grafo.configuraciones:
             continue
         visitados.add(visita)
         if len(visitados) > 4096:
@@ -220,17 +233,24 @@ def unidades_habilitadas(raiz, resolver, error_enlace=RuntimeError):
                     grafo.indeterminadas.append(f"{origen or 'Arranque'}: {nombre} enmascarada ({relacion}).")
                 continue
             if valores is None:
-                grafo.indeterminadas.append(f"{origen or 'Arranque'}: {nombre} no se pudo resolver ({relacion}).")
+                if (archivo is None and not nombres and relacion == "Wants"
+                        and nombre.rsplit(".", 1)[1] not in TIPOS_DE_EJECUCION):
+                    grafo.advertencias.append(
+                        f"{origen}: {nombre} ausente; Wants= es opcional.")
+                else:
+                    grafo.indeterminadas.append(f"{origen or 'Arranque'}: {nombre} no se pudo resolver ({relacion}).")
                 continue
+            if archivo is None:
+                grafo.implicitas.add(nombre)
             grafo.configuraciones[nombre] = valores
             grafo.motivos[nombre].add(arista)
-            canonico = con_instancia(archivo.name, instancia_unidad(nombre))
+            canonico = con_instancia(archivo.name, instancia_unidad(nombre)) if archivo else nombre
             if canonico in nombres and canonico != nombre:
                 pendientes.append((canonico, nombre, "alias", condicional))
             # After/Before and Requisite do not request another unit's start.
             for clave in ACTIVACION + EVENTOS:
                 for destino in shlex.split(valores.get(clave, "")):
-                    pendientes.append((expandir_unidad(destino, nombre), nombre, clave,
+                    pendientes.append((expandir_unidad(destino, canonico), canonico, clave,
                                        condicional or clave in EVENTOS))
             for relacion_enlace, destino, valido in enlaces_dependencia(raiz, resolver, nombres, error_enlace):
                 if not valido:
@@ -264,6 +284,7 @@ def unidades_habilitadas(raiz, resolver, error_enlace=RuntimeError):
         except (OSError, ValueError, error_enlace):
             grafo.indeterminadas.append(f"{nombre}: configuracion o dependencia no interpretable con seguridad.")
     grafo.indeterminadas = list(dict.fromkeys(grafo.indeterminadas))
+    grafo.advertencias = list(dict.fromkeys(grafo.advertencias))
     return grafo
 
 
@@ -286,8 +307,10 @@ def cargar_unidad(raiz, resolver, nombre, aliases):
         archivo = archivo_unidad(raiz, resolver, canonico)
         if archivo is None and plantilla != canonico:
             archivo = archivo_unidad(raiz, resolver, plantilla)
+        if archivo is None and canonico == nombre and nombre in UNIDADES_IMPLICITAS:
+            break
         if not unidad_valida(raiz, archivo):
-            return archivo, None, ()
+            return archivo, None, (nombre,) if canonico != nombre else ()
         siguiente = con_instancia(archivo.name, instancia_unidad(canonico))
         if siguiente == canonico:
             break
@@ -321,12 +344,14 @@ def cargar_unidad(raiz, resolver, nombre, aliases):
             padre = resolver(raiz, base)
             ruta = resolver(raiz, f"{base}/{nivel}")
             if not ruta.is_dir() and os.path.lexists(padre / nivel):
-                return archivo, None, ()
+                return archivo, None, nombres
             if ruta.is_dir():
                 for entrada in sorted(ruta.glob("*.conf")):
                     ajustes[entrada.name] = resolver(raiz, f"{base}/{nivel}/{entrada.name}")
     valores = {}
-    for ruta in (archivo, *(ajustes[n] for n in sorted(ajustes))):
+    fragmentos = [archivo] if archivo is not None else []
+    fragmentos.extend(ajustes[n] for n in sorted(ajustes))
+    for ruta in fragmentos:
         if ruta == raiz / "dev/null":
             continue
         if not ruta.is_file():

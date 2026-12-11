@@ -6,7 +6,7 @@ documenta esas fases y sus simulaciones.
 
 ## Validación de cuentas de servicio
 
-La suite vigente en Ubuntu WSL aprobó **75 de 75** pruebas en raíces
+La suite vigente en Ubuntu WSL aprobó **81 de 81** pruebas en raíces
 temporales. Los ocho scripts pasaron `bash -n` en Git Bash. El grafo
 offline parte de `default.target` y comprueba dependencias y activación
 por eventos conocidas. Los generadores, condiciones de hardware,
@@ -24,9 +24,23 @@ La evidencia de esta corrección sobre la instalación real sigue pendiente.
 Los resultados de laboratorio y los históricos constan en
 [resultados-pruebas.md](resultados-pruebas.md).
 
+## Diagnóstico comunicado desde el clon independiente
+
+El equipo informó que `default.target` apunta a `graphical.target`, que
+`display-manager.service` no está instalado y que `slices.target` solicita
+`-.slice` y `system.slice` sin archivos propios. Las regresiones en WSL
+confirmaron una advertencia por el servicio opcional y resolución
+implícita de ambas slices. El código también reconoce `init.scope` y
+`-.mount`, sintetizadas por el gestor de systemd. Las unidades de
+dispositivo u otras unidades dependientes del estado de ejecución
+siguen requiriendo evidencia cuando no se pueden resolver offline.
+
+El nuevo commit aún no se ha ensayado en el clon. Siguen pendientes la
+resolución de los conflictos GID y la identificación de la versión LFS.
+
 ## Ensayo en una copia modificable autorizada
 
-**Pendiente de autorización para crear e identificar el clon.**
+**Registro histórico del inventario previo a la evidencia del equipo.**
 La consulta de VirtualBox 7.2.8 identificó `Onyx-KRN010` apagada con
 el disco diferencial `e229c8cc-500f-45b3-9ab5-4d1db8486c00` adjunto, cuya
 cadena deriva de `70829b36-67ba-4ddd-a0ed-d49ac4818770`.

@@ -6,21 +6,20 @@
     "commit_publicado": "Consultar MANIFIESTO-PAQUETE.json del ZIP oficial.",
     "validaciones": {
         "fecha": "2026-12-10",
-        "python_unittest": "75/75 en Ubuntu WSL con Python 3.14.4",
+        "python_unittest": "81/81 en Ubuntu WSL",
         "bash_n": "8/8 en Git Bash 5.3.15",
         "git_diff_check": "0",
-        "lfs_real": "PENDIENTE: diagnostico, simulacion, aplicacion, pwck, grpck e idempotencia del clon",
-        "regresiones_grafo": "17 casos incluidos en la suite",
-        "virtualbox": "Inventario de medios en solo lectura; clon aislado autorizado no identificado"
+        "lfs_real": "Diagnostico comunicado por el equipo. Revalidacion, conflictos GID y version LFS pendientes.",
+        "regresiones_grafo": "6 casos nuevos incluidos en la suite"
     },
     "algoritmo": "SHA-256",
     "archivos": {
         ".gitattributes": "1d5d71dcc6ccd28ab46a335349ecc74742ca4b81f4fcad212f8d134f70f1f13e",
-        "README.md": "13ae870d6136da2f191508caece9dd43e0eeff0e605b47468fa9d396355f9912",
-        "auditoria_lfs.py": "1f8655983b215d63cfb767cb98fd888767dd2f7e7aae0d0919acbccbb56f3863",
+        "README.md": "76f1963d457456be13b351637edb58898a19e0ba2a269ee8f270f3fabf8d75f6",
+        "auditoria_lfs.py": "26831e0707f0268676414d34e78d1c53485888e7840235665fde7afb9ff07dfc",
         "configuracion-referencia.md": "34fc8a32feec65e53f57ca4e09ec4584f140c53749eae5cc5bd3ac898f8794a5",
         "configurar-lfs.sh": "a9d2614900efa976baf5405eb235368a4d4dd78da8ec55ddec4b78503edd98d9",
-        "configurar_lfs.py": "a2cb6d24a27b369ef54110336981d74152a3750fc27336fc822007b0d81caa91",
+        "configurar_lfs.py": "7e50456103644ce33a9e5d6621b80f34f09dc654167678ae3aec4f76cc47416e",
         "consola_lfs.py": "8b0bb6438b7029187936643d2034487a505670142cbcb40d3581d45aaa0ee7f8",
         "diagnostico-lfs.sh": "5d2a842fcde4e9a914712f8cc494c0cc1ba2e2684a968a8a49993525affba073",
         "ejecutar-auth-apply.sh": "e6a48b3f80b312793f7533b59f91c6b23e5a2f96b3cba3d1972714f2eb213351",
@@ -32,9 +31,9 @@
         "integracion-kiara.md": "2d7cef221c894e6b3c11b4f3c955d1d250dcee68b58ac6eeadd830a3546a5fb3",
         "lanzador-lfs.sh": "9c25611f6c1a8e8118561cbb16e79461f468d520091a3dcd7ceec0a0ccbd4d30",
         "referencia-lfs.json": "78ca3fd4c3deaf930a961a76c7f8abe0f8d126e3a9f8a4f755fbcd2d41b07c9e",
-        "resultados-pruebas.md": "c49a70f0feceaf9173e0288cddc9337036e9f68862b4f5d18dbd1f7c23c749b2",
-        "test_configurar_lfs.py": "ba4df8bb31944d2d49865716222dbe7c3df48b7b3edfbc01d7654897aff35a4e",
-        "validacion.md": "7a30b50c5d029878dcb9b2ca27847c87deba290e3ec027e87f2bd30c6f3a4506"
+        "resultados-pruebas.md": "be8441d450c41575e289734d6ce8dee768f6e67ad40ea57bd6bd4f8adf7fbacc",
+        "test_configurar_lfs.py": "20cdd3f629e512dc1b331e8a89c9441b04cde0c5956d626dbffce94a7798057c",
+        "validacion.md": "521ceaebbbe3849a2c5ca21f74f2c4394c0d79bfd28359f40269fd8c27aa354e"
     },
-    "revision_anterior": "44e44d386d9126e4523971b7dd428711c8f283ef"
+    "revision_anterior": "9ece4660710ee33c90cfc5385ec3dfbb4715be7a"
 }

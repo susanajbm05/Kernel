@@ -1,6 +1,20 @@
 # Resultados de verificación de KRN-010
 
-## Resultado vigente de la revisión del grafo
+## Resultado vigente de la corrección de referencias opcionales
+
+| Comprobación | Resultado |
+| --- | --- |
+| Suite completa en Ubuntu WSL | **81 de 81 aprobadas**, código 0. |
+| Regresiones nuevas | 6. Reproducción de `graphical.target` y `slices.target`, obligatoriedad en aristas mixtas, configuración ilegible, máscaras y drop-ins de slices, otras unidades implícitas y altas con plantillas. |
+| `bash -n` | Ocho scripts aprobados. |
+| `git diff --check` | Código 0. |
+
+El equipo comunicó el diagnóstico inicial de un clon independiente de LFS.
+Esta revisión reprodujo los tres casos en raíces temporales y no se ejecutó
+sobre el clon. Quedan pendientes los conflictos GID y la verificación
+de versión LFS en el clon.
+
+## Histórico de la revisión inicial del grafo
 
 | Comprobación | Entorno y resultado |
 | --- | --- |

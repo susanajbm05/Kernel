@@ -501,6 +501,9 @@ def auditar(raiz, *, inventario_gid=False, exigir_grafo=True):
         errores.extend(f"Grafo indeterminado: {fallo}" for fallo in grafo.indeterminadas)
     else:
         notas.extend(f"Grafo indeterminado: {fallo}" for fallo in grafo.indeterminadas)
+    notas.extend(f"Advertencia del grafo: {mensaje}" for mensaje in grafo.advertencias)
+    notas.extend(f"{nombre}: unidad especial implicita de systemd, sin archivo de unidad."
+                 for nombre in sorted(grafo.implicitas))
     for nombre in sorted(grafo.enmascaradas):
         notas.append(f"{nombre}: excluida del grafo por mascara.")
     for nombre, motivos in sorted(grafo.motivos.items()):
