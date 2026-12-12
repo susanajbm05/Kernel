@@ -1,0 +1,195 @@
+KRN-013 - REGISTRO DE EVIDENCIAS
+COMPLETAR DURANTE LA VALIDACIÓN
+=========================================================
+
+Este archivo no contiene resultados de la VM de Kiara. Los campos <...> deben
+sustituirse por salidas de terminal, códigos de salida y metadatos verificados.
+No se deben copiar valores de ejemplo como si fueran evidencia.
+
+=== 1. IDENTIDAD DE LA ENTREGA ===
+Fecha y hora con zona: <YYYY-MM-DDTHH:MM:SS-06:00>
+Repositorio: <ruta>
+Rama: <rama>
+Commit: <git rev-parse HEAD>
+Versión LFS: 13.1-systemd
+Hostname previsto: onyx
+Responsable: <nombre>
+
+=== 2. IDENTIDAD DEL MEDIO ===
+VM: <nombre de la VM>
+VDI base: <ruta>
+VDI diferencial activo: <UUID y ruta>
+Instantánea usada: <nombre>
+Cadena de padres: <VBoxManage showmediuminfo / snapshot showvminfo>
+Dispositivo: <por ejemplo /dev/sda1>
+Tipo: <ext4>
+UUID: <uuid verificado>
+Montaje de inspección: <ruta> con <ro,noload>
+Montaje de aplicación: <ruta> con <rw>
+
+Comandos:
+  lsblk -o NAME,TYPE,SIZE,FSTYPE,UUID,MOUNTPOINTS
+  sudo blkid -p -- <dispositivo>
+  findmnt --mountpoint <raíz> -o TARGET,SOURCE,FSTYPE,FSROOT,UUID,VFS-OPTIONS,FS-OPTIONS
+
+Salida:
+<pegar salida>
+
+=== 3. DIAGNÓSTICO OFFLINE ===
+Comando:
+  sudo bash scripts/krn-013/diagnostico-red.sh --root <raíz> --device <dispositivo> --uuid <uuid>
+
+Código de salida: <0|1|2>
+Salida:
+<pegar salida completa>
+
+=== 4. SIMULACIÓN PREVIA ===
+Comando:
+  sudo bash scripts/krn-013/ejecutar-red-dry-run.sh --root <raíz> --device <dispositivo> --uuid <uuid> --hostname onyx
+
+Código de salida: <0|1|2>
+Salida:
+<pegar salida completa, incluidos [OK], [REVISAR], [PLAN] y [BLOQUEADO]>
+
+=== 5. APLICACIÓN ===
+Instantánea previa: <nombre>
+Comando:
+  sudo bash scripts/krn-013/ejecutar-red-apply.sh --root <raíz> --device <dispositivo> --uuid <uuid> --hostname onyx
+
+Confirmaciones introducidas: <UUID y hostname, sin credenciales>
+Código de salida: <0|1>
+Ruta del respaldo: </.krn-013-respaldo-.../manifiesto.json>
+Salida:
+<pegar salida completa>
+
+=== 6. COMPROBACIÓN OFFLINE POSTERIOR ===
+Montaje: <ro,noload>
+Comando:
+  sudo bash scripts/krn-013/ejecutar-red-dry-run.sh --root <raíz> --device <dispositivo> --uuid <uuid> --hostname onyx
+
+Código de salida: <0|2>
+Resultado esperado: [PLAN] Sin cambios de archivos ni enlaces.
+Salida:
+<pegar salida>
+
+Metadatos:
+  sudo stat -c '%n %F %u:%g %a' <rutas administradas>
+  sudo readlink -- <raíz>/etc/resolv.conf
+  sudo readlink -- <raíz>/etc/localtime
+  sudo find <raíz>/etc/systemd/system -maxdepth 3 -type l -printf '%p -> %l\n' | sort
+
+Salida:
+<pegar salida>
+
+SHA-256 antes/después:
+<pegar sha256sum de los archivos administrados y del manifiesto>
+
+=== 7. ARRANQUE Y SERVICIOS ===
+PID 1: <systemd>
+  ps -p 1 -o pid=,comm=,args=
+  readlink -f /proc/1/exe
+  systemctl is-system-running
+  systemctl --failed
+
+Salida:
+<pegar salida>
+
+Servicios:
+  systemctl is-enabled systemd-networkd.service systemd-resolved.service systemd-timesyncd.service systemd-logind.service systemd-journald.service
+  systemctl is-active  systemd-networkd.service systemd-resolved.service systemd-timesyncd.service systemd-logind.service systemd-journald.service
+  systemctl status --no-pager ...
+
+Salida:
+<pegar salida>
+
+=== 8. RED Y DHCP ===
+Comandos:
+  ip -brief link
+  ip -4 address
+  ip -4 route
+  networkctl list
+  networkctl status <interfaz>
+
+Interfaz efectiva: <nombre>
+Estado: <routable/degraded/...>
+Dirección IPv4: <ip/máscara>
+Puerta de enlace: <ip>
+DNS entregado: <ip(s)>
+Concesión DHCP: <resumen>
+Salida:
+<pegar salida>
+
+=== 9. DNS ===
+Comandos:
+  ls -l /etc/resolv.conf
+  readlink -f /etc/resolv.conf
+  cat /etc/resolv.conf
+  resolvectl status
+  resolvectl query example.com
+  getent hosts example.com
+  getent hosts localhost
+
+Resultado de resolvectl query: <éxito/fallo y direcciones>
+Resultado de getent: <éxito/fallo>
+Salida:
+<pegar salida>
+
+=== 10. CONECTIVIDAD ===
+Comandos:
+  ping -c 3 -W 3 1.1.1.1
+  ping -c 3 -W 3 example.com
+
+Resultado: <éxito/fallo, latencias>
+Salida:
+<pegar salida>
+
+=== 11. TIEMPO ===
+Comandos:
+  timedatectl
+  timedatectl show -p Timezone,LocalRTC,NTPSynchronized,CanNTP
+  timedatectl timesync-status
+  readlink -f /etc/localtime
+  cat /etc/adjtime
+  journalctl -b -u systemd-timesyncd.service --no-pager -n 50
+
+Zona: <America/Tegucigalpa>
+NTPSynchronized: <yes/no>
+Servidor NTP efectivo: <host/IP>
+Salida:
+<pegar salida>
+
+=== 12. ADMINISTRACIÓN Y JOURNAL ===
+Comandos:
+  hostnamectl
+  localectl status
+  loginctl list-sessions
+  journalctl --disk-usage
+  stat -c '%U:%G %a %n' /var/log/journal
+  journalctl -b -p warning --no-pager -n 40
+  command -v run0 sudo su
+  getent group wheel
+
+Resultado:
+<pegar salida>
+
+=== 13. PRUEBAS AUTOMATIZADAS ===
+Comandos:
+  python3 -B -m unittest -v scripts/krn-013/test_red_lfs.py
+  python3 -m py_compile scripts/krn-013/red_lfs.py
+  for script in scripts/krn-013/*.sh; do bash -n "$script" || exit; done
+
+Resultado:
+<pegar resumen; la revisión del repositorio reportó 37 pruebas aprobadas>
+
+=== 14. INCIDENCIAS Y PENDIENTES ===
+<describir cualquier [REVISAR], diferencia con el plan, fallo de DHCP/DNS/NTP,
+conflicto de unidades o limitación del entorno>
+
+=== 15. CONCLUSIÓN ===
+Conectividad: <ACREDITADA / PENDIENTE>
+DNS: <ACREDITADA / PENDIENTE>
+Tiempo: <ACREDITADA / PENDIENTE>
+Administración: <ACREDITADA / PENDIENTE>
+Servicios documentados: <SÍ / NO>
+Evidencias adjuntas: <lista>
+Firma / responsable: <nombre y fecha>
