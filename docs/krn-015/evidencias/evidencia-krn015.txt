@@ -1,0 +1,189 @@
+KRN-015 - REGISTRO DE EVIDENCIAS
+COMPLETAR DURANTE LA VALIDACIÓN
+=========================================================
+
+Este archivo no contiene resultados de la VM de Kiara. Los campos <...> deben
+sustituirse por salidas de terminal, códigos de salida y metadatos verificados.
+No se deben copiar valores de ejemplo como si fueran evidencia.
+
+=== 1. IDENTIDAD DE LA ENTREGA ===
+Fecha y hora con zona: <YYYY-MM-DDTHH:MM:SS-06:00>
+Repositorio: <ruta>
+Rama: <rama>
+Commit: <git rev-parse HEAD>
+Versión LFS: 13.1-systemd
+Kernel: <uname -r>
+Hostname previsto: onyx
+Responsable: <nombre>
+
+=== 2. IDENTIDAD DEL MEDIO ===
+VM: <nombre de la VM>
+VDI base: <ruta>
+VDI diferencial activo: <UUID y ruta>
+Instantánea usada: <nombre>
+Cadena de padres: <VBoxManage showmediuminfo / snapshot showvminfo>
+Dispositivo: <por ejemplo /dev/sda1>
+Tipo: <ext4>
+UUID: <uuid verificado>
+Montaje de inspección: <ruta> con <ro,noload>
+Montaje de aplicación: <ruta> con <rw>
+
+Comandos:
+  lsblk -o NAME,TYPE,SIZE,FSTYPE,UUID,MOUNTPOINTS
+  sudo blkid -p -- <dispositivo>
+  findmnt --mountpoint <raíz> -o TARGET,SOURCE,FSTYPE,FSROOT,UUID,VFS-OPTIONS,FS-OPTIONS
+
+Salida:
+<pegar salida>
+
+=== 3. KERNEL Y DRM/KMS ===
+Archivo de configuración: </boot/config-7.1.8>
+Comandos:
+  grep -E '^CONFIG_(DRM|INPUT)' /boot/config-7.1.8
+  lsmod
+  dmesg | grep -iE 'drm|kms|i915|vmwgfx|virtio_gpu|nouveau|amdgpu'
+  ls -l /sys/class/drm
+  for c in /sys/class/drm/card[0-9]*-*; do echo "$c: $(cat "$c/status")"; done
+
+Controladores habilitados: <lista>
+Controlador cargado: <módulo>
+Conectores y estado: <lista>
+Salida:
+<pegar salida>
+
+=== 4. DIAGNÓSTICO OFFLINE ===
+Comando:
+  sudo bash scripts/krn-015/diagnostico-graficos.sh --root <raíz> --device <dispositivo> --uuid <uuid> --usuario <cuenta>
+
+Código de salida: <0|1|2>
+Salida:
+<pegar salida completa>
+
+=== 5. SIMULACIÓN PREVIA ===
+Comando:
+  sudo bash scripts/krn-015/ejecutar-graficos-dry-run.sh --root <raíz> --device <dispositivo> --uuid <uuid> --usuario <cuenta>
+
+Código de salida: <0|1|2>
+Salida:
+<pegar salida completa, incluidos [OK], [REVISAR], [PLAN] y [BLOQUEADO]>
+
+=== 6. CONSTRUCCIÓN DE MESA ===
+Fuentes: <ruta>
+Versiones: libdrm <...>, wayland <...>, wayland-protocols <...>, libevdev <...>, mtdev <...>, libinput <...>, mesa <...>
+Sumas verificadas: <sí/no; ruta de fuentes-graficos.sha256>
+Comando:
+  sudo bash scripts/krn-015/construir-mesa.sh --sources /sources --jobs 2
+
+Código de salida: <0|1>
+Registro: </sources/krn-015-construccion.log>
+Salida resumida:
+<pegar [OK] de bibliotecas y resumen>
+
+Comprobaciones:
+  ldconfig -p | grep -E 'libEGL|libGLESv2|libgbm|libdrm|libinput|libevdev'
+  find /usr/lib/dri -maxdepth 1 -name '*_dri.so' -printf '%f\n' | sort
+  pkg-config --modversion egl gbm libdrm libinput
+
+Salida:
+<pegar salida>
+
+=== 7. APLICACIÓN ===
+Instantánea previa: <nombre>
+Comando:
+  sudo bash scripts/krn-015/ejecutar-graficos-apply.sh --root <raíz> --device <dispositivo> --uuid <uuid> --usuario <cuenta>
+
+Confirmaciones introducidas: <UUID y hostname, sin credenciales>
+Código de salida: <0|1>
+Ruta del respaldo: </.krn-015-respaldo-.../manifiesto.json>
+Salida:
+<pegar salida completa>
+
+=== 8. COMPROBACIÓN OFFLINE POSTERIOR ===
+Montaje: <ro,noload>
+Comando:
+  sudo bash scripts/krn-015/ejecutar-graficos-dry-run.sh --root <raíz> --device <dispositivo> --uuid <uuid> --usuario <cuenta>
+
+Código de salida: <0|2>
+Resultado esperado: [PLAN] Sin cambios de archivos ni enlaces.
+Salida:
+<pegar salida>
+
+Metadatos:
+  sudo stat -c '%n %F %u:%g %a' <rutas administradas>
+  sudo cat <raíz>/etc/udev/rules.d/70-onyx-graficos.rules
+  sudo cat <raíz>/etc/modules-load.d/onyx-graficos.conf
+
+Salida:
+<pegar salida>
+
+SHA-256 antes/después:
+<pegar sha256sum de los archivos administrados y del manifiesto>
+
+=== 9. ARRANQUE Y SERVICIOS ===
+PID 1: <systemd>
+  ps -p 1 -o pid=,comm=,args=
+  systemctl is-system-running
+  systemctl --failed
+
+Salida:
+<pegar salida>
+
+Servicios:
+  systemctl is-active systemd-udevd.service systemd-logind.service
+  systemctl status --no-pager systemd-udevd.service systemd-logind.service
+
+Salida:
+<pegar salida>
+
+=== 10. DISPOSITIVOS GRÁFICOS Y ENTRADA ===
+Comandos:
+  ls -l /dev/dri
+  udevadm info --query=property --name=/dev/dri/card0
+  udevadm info --query=property --name=/dev/input/event0
+  getfacl -p /dev/dri/card0
+  getfacl -p /dev/input/event0
+  loginctl list-sessions
+  loginctl seat-status
+  libinput list-devices
+
+Nodos presentes: <card0, renderD128, event*>
+Etiquetas udev: <uaccess, seat>
+ACL del usuario de la sesión: <rw/no>
+Dispositivos libinput: <lista>
+Salida:
+<pegar salida>
+
+=== 11. MESA EN EJECUCIÓN ===
+Comandos:
+  ldconfig -p | grep -E 'libEGL|libGLESv2|libgbm|libdrm|libinput|libevdev'
+  eglinfo -B
+  glxinfo -B
+  vulkaninfo --summary
+
+Renderizador EGL: <hardware/software>
+Renderizador GL: <hardware/software>
+API Vulkan: <disponible/no aplica>
+Salida:
+<pegar salida>
+
+=== 12. PRUEBAS AUTOMATIZADAS ===
+Comandos:
+  python3 -B -m unittest -v scripts/krn-015/test_graficos_lfs.py
+  python3 -m py_compile scripts/krn-015/graficos_lfs.py
+  for script in scripts/krn-015/*.sh; do bash -n "$script" || exit; done
+
+Resultado:
+<pegar resumen; la revisión del repositorio reportó 37 pruebas aprobadas>
+
+=== 13. INCIDENCIAS Y PENDIENTES ===
+<describir cualquier [REVISAR], diferencia con el plan, fallo de KMS, Mesa,
+libinput, ACL, conflicto de reglas o limitación del entorno>
+
+=== 14. CONCLUSIÓN ===
+DRM/KMS: <ACREDITADO / PENDIENTE>
+Mesa: <ACREDITADO / PENDIENTE>
+Entrada: <ACREDITADO / PENDIENTE>
+Dispositivos y ACL: <ACREDITADO / PENDIENTE>
+Servicios documentados: <SÍ / NO>
+Evidencias adjuntas: <lista>
+Firma / responsable: <nombre y fecha>

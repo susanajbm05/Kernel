@@ -1,0 +1,38 @@
+{
+    "proyecto": "ONYX OS",
+    "incidencia": "KRN-015",
+    "titulo": "Habilitar DRM/KMS, Mesa, entrada y dispositivos gráficos",
+    "version_lfs": "13.1-systemd",
+    "base": "KRN-014 (main fc0d130) + LFS 13.1-systemd, systemd 261.2 y kernel 7.1.8",
+    "rama": "KRN-015",
+    "commit": null,
+    "pr": null,
+    "generado": "2026-12-11",
+    "pruebas": {
+        "total": 37,
+        "resultado": "OK",
+        "entorno": "Windows/Python 3.13.14/Git Bash 5.2.37"
+    },
+    "estado": "listo para revisión; construcción de Mesa y evidencia de arranque pendientes en la copia real",
+    "archivos": {
+        "scripts/krn-015/.gitattributes": "375d1b840ec7cab06a960f46c760d5a2bfc04a4a4c5d4dea205ea8bcc2be7479",
+        "scripts/krn-015/configurar-graficos.sh": "42152f4660e0fe3eff6af80a3ba6eb82a9ea7ae021fbf7956f2661152affeab7",
+        "scripts/krn-015/construir-mesa.sh": "27d9d239f6629175ee5975c6e815c48ea8f7d45c052ba01c7acc9eff2cb8b79a",
+        "scripts/krn-015/diagnostico-graficos.sh": "cddc72ec3fa4df4bc29ca51671c829cbbbb0f37d317ccc91b95851c7ebeacf7d",
+        "scripts/krn-015/ejecutar-graficos-apply.sh": "7123f3253c3ed74dac9a99ff0cba6fd91700e487a294c92f8176358724ac5fd0",
+        "scripts/krn-015/ejecutar-graficos-dry-run.sh": "946b5ce0b979220657bc507ce049730716a4ef2c102ede0652ebd58838684cab",
+        "scripts/krn-015/fuentes-graficos.sha256": "85f61fd26078624328b42acda32b35007e56738fe549b9f45845aebd9d9a0082",
+        "scripts/krn-015/graficos_lfs.py": "a6aecacf4a244700e88e7de6ec997ee7bbdf17a266caf3767486f3997d68816b",
+        "scripts/krn-015/lanzador-graficos.sh": "8bf5aa07fa9eb69996c13393eb9a0c4ecdc8f42c7016d99ffa089927f7c4bab3",
+        "scripts/krn-015/test_graficos_lfs.py": "f46a0107cedf8a9072ff2bd67547a794fa4ee7f9e5fb25b0d4333c3e42d416b7",
+        "scripts/krn-015/verificar-postarranque.sh": "4b269af3904f3f98b8234e9c612716996f5152e3223ec57c65339ad8015ee016",
+        "scripts/krn-015/versiones-graficos.conf": "16add79352a5c538bf83154a7186f78390ac7b0da85185ae3caa5e1a57e13635",
+        "docs/krn-015/configuracion-referencia.md": "b5ae9ae8b77f6bf2c4338415713e32becf3af43490ff9d7ca6f56da57845e96f",
+        "docs/krn-015/evidencias/evidencia-krn015.txt": "31d63f033de3971bac4e7ea8c00a4e3c2211e8afa81eaff9eafd20ccbf51c455",
+        "docs/krn-015/integracion-kiara.md": "99863f060ee6f2cbdf395cb7fed6705e54029c9f37210ce11a3e2e27769b4490",
+        "docs/krn-015/README.md": "f1ae876d9b81b2c03b7f099bfeecd1e9e06eabedd62cd064d38fc1db35e4b940",
+        "docs/krn-015/resultados-pruebas.md": "d29e60669d8d3c7822d7b4852d1c38a0ed399a2c7442d5c4ef8b82f6a05b994b",
+        "docs/krn-015/servicios-systemd.md": "f92fc01ceebf3d7b3872ec185706ea569d9026d7b0a0f1f09228352d1651c23e",
+        "docs/krn-015/validacion.md": "a40c1a4d8240c8aded655ba0f3c678dcf4c6666af2f4db7f3bdd84c706bc68db"
+    }
+}
